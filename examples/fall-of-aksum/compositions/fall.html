@@ -1,0 +1,372 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #1a0d12;
+    }
+    #f-world {
+      position: absolute;
+      left: -200px;
+      top: -60px;
+      width: 2320px;
+      height: 1200px;
+    }
+    #f-world .layer {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 2320px;
+      height: 1200px;
+    }
+    #f-stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 2320px;
+      height: 1200px;
+      perspective: 1800px;
+      perspective-origin: 60% 55%;
+    }
+    #f-stele {
+      position: absolute;
+      left: 1380px;
+      top: 260px;
+      width: 140px;
+      height: 700px;
+      transform-style: preserve-3d;
+    }
+    #f-stele .face {
+      position: absolute;
+      top: 0;
+      height: 700px;
+    }
+    .cap {
+      position: absolute;
+      left: 210px;
+      bottom: 140px;
+      max-width: 980px;
+      padding: 26px 44px 30px;
+      color: #2b1b12;
+    }
+    .cap .plate {
+      position: absolute;
+      inset: 0;
+      background: #f3e4c3;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+    }
+    .cap .date {
+      position: relative;
+      font-family: "EB Garamond", serif;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 0.3em;
+      color: #8f3519;
+    }
+    .cap .line {
+      position: relative;
+      font-family: "EB Garamond", serif;
+      font-weight: 500;
+      font-size: 44px;
+      line-height: 1.16;
+      margin-top: 6px;
+    }
+    .cap .w {
+      display: inline-block;
+    }
+  </style>
+  <div id="root" data-composition-id="fall" data-width="1920" data-height="1080">
+    <svg width="0" height="0" style="position: absolute" data-layout-ignore>
+      <defs>
+        <filter id="f-boil" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence id="f-turb" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="f-smoke" x="-20%" y="-20%" width="140%" height="140%">
+          <feTurbulence id="f-turb2" type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="3" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="60" xChannelSelector="R" yChannelSelector="G" result="d" />
+          <feGaussianBlur in="d" stdDeviation="6" />
+        </filter>
+        <filter id="f-rough" x="-5%" y="-10%" width="110%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="4" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="12" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <linearGradient id="f-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#160a10" />
+          <stop offset="0.45" stop-color="#4a1a16" />
+          <stop offset="0.75" stop-color="#a7421c" />
+          <stop offset="0.9" stop-color="#e07a2c" />
+        </linearGradient>
+        <linearGradient id="f-flame" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="#fff0a8" />
+          <stop offset="0.35" stop-color="#ffb43c" />
+          <stop offset="0.75" stop-color="#e0521e" />
+          <stop offset="1" stop-color="#9a2412" stop-opacity="0.6" />
+        </linearGradient>
+        <radialGradient id="f-fireglow" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#ffb04a" stop-opacity="0.75" />
+          <stop offset="1" stop-color="#ff7a2a" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="f-stonelit" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stop-color="#ff9a3c" stop-opacity="0.55" />
+          <stop offset="0.6" stop-color="#ff9a3c" stop-opacity="0.12" />
+          <stop offset="1" stop-color="#1a0d12" stop-opacity="0.35" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <div id="f-world" data-layout-ignore>
+      <svg class="layer" viewBox="0 0 2320 1200">
+        <rect width="2320" height="1200" fill="url(#f-sky)" />
+        <g id="f-smokeg" filter="url(#f-smoke)" fill="#2a1416" opacity="0.85">
+          <path id="f-smoke1" d="M300,700 C260,560 380,480 340,360 C320,280 420,200 520,180 C480,280 560,360 520,460 C500,560 600,620 560,720 Z" />
+          <path id="f-smoke2" d="M820,680 C760,540 900,460 860,320 C840,240 960,160 1080,150 C1020,260 1100,340 1060,460 C1030,560 1120,620 1080,700 Z" />
+          <path id="f-smoke3" d="M1700,700 C1660,560 1780,480 1740,360 C1720,280 1820,200 1940,190 C1880,290 1960,370 1920,470 C1900,560 1990,620 1960,710 Z" />
+        </g>
+        <path filter="url(#f-boil)" fill="#2c1416" d="M-20,1220 L-20,760 C120,740 220,700 340,698 L520,696 C580,702 600,740 680,750 C800,762 860,724 960,716 L1180,712 C1240,720 1260,760 1340,766 C1460,774 1540,736 1640,730 L1860,728 C1920,734 1950,770 2030,776 C2140,782 2220,760 2340,756 L2340,1220 Z" />
+      </svg>
+      <svg class="layer" id="f-city" viewBox="0 0 2320 1200">
+        <circle cx="700" cy="760" r="520" fill="url(#f-fireglow)" />
+        <circle cx="1500" cy="800" r="420" fill="url(#f-fireglow)" opacity="0.7" />
+        <g filter="url(#f-boil)" fill="#1a0b0e" stroke="#e8823a" stroke-width="2.5" stroke-opacity="0.55">
+          <path d="M380,900 L380,660 L430,660 L430,640 L740,640 L740,660 L790,660 L790,900 Z" />
+          <path d="M470,640 L470,560 L700,560 L700,640 Z" />
+          <path d="M860,900 L860,770 L980,770 L980,900 Z" />
+          <path d="M1000,900 L1000,800 L1100,800 L1100,900 Z" />
+          <path d="M120,900 L120,780 L250,780 L250,900 Z" />
+          <path d="M1190,900 L1190,800 L1236,744 L1282,800 L1282,900 Z" />
+          <path d="M1700,900 L1700,790 L1810,790 L1810,900 Z" />
+          <path d="M1880,900 L1880,808 L1926,752 L1972,808 L1972,900 Z" />
+        </g>
+        <g fill="#ffb24a" opacity="0.9">
+          <rect x="420" y="700" width="22" height="34" /><rect x="480" y="700" width="22" height="34" /><rect x="540" y="700" width="22" height="34" /><rect x="600" y="700" width="22" height="34" /><rect x="660" y="700" width="22" height="34" /><rect x="720" y="700" width="22" height="34" />
+          <rect x="420" y="780" width="22" height="34" /><rect x="540" y="780" width="22" height="34" /><rect x="660" y="780" width="22" height="34" />
+          <rect x="520" y="590" width="20" height="30" /><rect x="580" y="590" width="20" height="30" /><rect x="640" y="590" width="20" height="30" />
+          <rect x="900" y="820" width="20" height="30" /><rect x="1040" y="830" width="20" height="30" /><rect x="170" y="820" width="20" height="30" /><rect x="1740" y="830" width="20" height="30" />
+        </g>
+        <g id="f-flames"></g>
+        <path filter="url(#f-boil)" fill="#140809" d="M-20,1220 L-20,900 C300,890 700,904 1100,898 C1500,892 1900,904 2340,896 L2340,1220 Z" />
+      </svg>
+      <svg class="layer" id="f-broken" viewBox="0 0 2320 1200" opacity="0">
+        <g transform="translate(-140,0)" filter="url(#f-boil)" stroke="#1a0b0e" stroke-width="3" stroke-linejoin="round">
+          <path id="f-piece1" fill="#7b5a48" d="M1300,960 L1520,960 L1520,820 L1312,820 L1296,850 L1308,880 L1290,920 Z" />
+          <path id="f-piece2" fill="#6f5040" d="M1020,962 L1270,962 L1286,918 L1272,880 L1290,850 L1276,822 L1030,822 L1012,860 L1026,900 Z" />
+          <path id="f-piece3" fill="#7b5a48" d="M760,962 L990,962 L1004,906 L992,862 L1010,826 L840,824 Q760,824 760,894 Z" />
+          <g fill="none" stroke="#e8823a" stroke-opacity="0.5" stroke-width="2">
+            <path d="M1330,840 L1500,840 M1330,900 L1500,900 M1050,840 L1260,840 M1050,900 L1260,900 M800,850 L980,850 M790,910 L980,910" />
+          </g>
+          <path fill="#5a3e32" d="M1240,960 l12,-16 l14,4 l4,12 Z M1000,962 l10,-14 l16,6 l2,8 Z M1530,958 l8,-12 l12,4 l2,8 Z" />
+        </g>
+      </svg>
+      <div id="f-stage">
+        <div id="f-stele">
+          <svg class="face" id="f-front" style="left: 0; width: 140px; transform: translateZ(35px)" viewBox="0 0 140 700"></svg>
+          <svg class="face" style="left: 35px; width: 70px; transform: rotateY(90deg) translateZ(70px)" viewBox="0 0 70 700">
+            <path d="M0,700 L0,60 Q0,0 35,0 Q70,0 70,60 L70,700 Z" fill="#3e2a24" stroke="#1a0b0e" stroke-width="3" />
+            <path d="M8,120 L62,120 M8,240 L62,240 M8,360 L62,360 M8,480 L62,480 M8,600 L62,600" stroke="#2a1a16" stroke-width="3" />
+          </svg>
+          <svg class="face" style="left: 35px; width: 70px; transform: rotateY(-90deg) translateZ(70px)" viewBox="0 0 70 700">
+            <path d="M0,700 L0,60 Q0,0 35,0 Q70,0 70,60 L70,700 Z" fill="#5a3c30" stroke="#1a0b0e" stroke-width="3" />
+          </svg>
+        </div>
+      </div>
+      <svg class="layer" id="f-fx" viewBox="0 0 2320 1200">
+        <g id="f-dust" filter="url(#f-smoke)"></g>
+        <g id="f-embers"></g>
+      </svg>
+      <svg class="layer" id="f-queen" viewBox="0 0 2320 1200">
+        <g filter="url(#f-boil)">
+          <path fill="#0d0507" d="M1760,1220 C1780,1100 1840,1040 1940,1020 C2040,1004 2160,1010 2240,1040 C2300,1060 2330,1120 2340,1220 Z" />
+          <path fill="#0d0507" stroke="#ff9a3c" stroke-width="3" stroke-opacity="0.7" d="M1952,1030 C1946,960 1940,900 1950,850 C1956,820 1966,800 1974,790 C1962,780 1958,760 1964,744 C1972,724 1996,720 2008,736 C2016,748 2014,770 2004,782 C2020,792 2030,810 2034,830 L2040,880 C2060,940 2080,990 2106,1032 Z" />
+          <path fill="#0d0507" stroke="#ff9a3c" stroke-width="3" stroke-opacity="0.7" d="M1972,796 C1950,780 1930,756 1916,720 L1904,690 L1916,684 L1930,712 C1944,740 1960,760 1984,780 Z" />
+          <path fill="#5a3424" d="M1898,700 L1914,690 L1890,600 L1878,606 Z" />
+          <path fill="#0d0507" d="M1960,740 C1950,710 1966,690 1990,690 C2014,690 2026,712 2020,736 L2030,760 C2010,750 1990,746 1960,740 Z" />
+        </g>
+        <path id="f-torch" fill="url(#f-flame)" d="M1884,604 C1860,590 1862,560 1880,530 C1884,548 1894,556 1900,560 C1902,540 1896,520 1904,500 C1918,530 1924,566 1904,604 Z" />
+        <circle cx="1890" cy="570" r="90" fill="url(#f-fireglow)" />
+      </svg>
+    </div>
+
+    <div class="cap" id="f-cap1">
+      <div class="plate" style="filter: url(#f-rough)"></div>
+      <div class="date">C. 960 AD</div>
+      <div class="line">Legend tells of Queen Gudit, who put Aksum to the torch.</div>
+    </div>
+    <div class="cap" id="f-cap2" style="top: 130px; bottom: auto">
+      <div class="plate" style="filter: url(#f-rough)"></div>
+      <div class="line">The age of the great stelae was over.</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const DUR = 10;
+      const IMPACT = 6.75;
+      const tl = gsap.timeline({ paused: true });
+      const NS = "http://www.w3.org/2000/svg";
+      function rng(seed) {
+        let s = seed >>> 0;
+        return () => {
+          s = (s * 1664525 + 1013904223) >>> 0;
+          return s / 4294967296;
+        };
+      }
+      const hash = (a, b) => {
+        let h = (a * 374761393 + b * 668265263) >>> 0;
+        h = ((h ^ (h >>> 13)) * 1274126177) >>> 0;
+        return (h ^ (h >>> 16)) / 4294967296;
+      };
+      function el(tag, attrs, parent) {
+        const e = document.createElementNS(NS, tag);
+        for (const k in attrs) e.setAttribute(k, attrs[k]);
+        if (parent) parent.appendChild(e);
+        return e;
+      }
+      const INK = "#1a0b0e";
+
+      // ---- the great stele's carved face, lit by fire
+      const fr = document.getElementById("f-front");
+      (function facade(g, x, y, w, h) {
+        const r = w / 2;
+        el("path", { d: `M${x - r},${y} L${x - r},${y - h + r} Q${x - r},${y - h} ${x},${y - h} Q${x + r},${y - h} ${x + r},${y - h + r} L${x + r},${y} Z`, fill: "#8a6652", stroke: INK, "stroke-width": 3 }, g);
+        const dw = w * 0.42, dh = h * 0.09;
+        el("rect", { x: x - dw / 2, y: y - dh - 6, width: dw, height: dh, fill: "#3e2a24", stroke: INK, "stroke-width": 2 }, g);
+        const top = y - h + r * 1.4, bot = y - h * 0.14, n = 8, st = (bot - top) / n;
+        for (let i = 0; i < n; i++) {
+          const yy = bot - i * st;
+          el("rect", { x: x - r * 0.92, y: yy - st * 0.16, width: w * 0.92, height: st * 0.16, fill: "#6a4c3e", stroke: INK, "stroke-width": 1.6 }, g);
+          for (let k = 0; k < 6; k++) el("circle", { cx: x - r * 0.75 + (k * (w * 0.75)) / 5, cy: yy - st * 0.08, r: 4, fill: "#a6806a", stroke: INK, "stroke-width": 1.2 }, g);
+          for (let k = 0; k < 3; k++) el("rect", { x: x - w * 0.3 + k * 28 + 2, y: yy - st * 0.8, width: 24, height: st * 0.5, fill: "#3e2a24", stroke: INK, "stroke-width": 1.5 }, g);
+        }
+        el("path", { d: `M${x - r},${y} L${x - r},${y - h + r} Q${x - r},${y - h} ${x},${y - h} Q${x + r},${y - h} ${x + r},${y - h + r} L${x + r},${y} Z`, fill: "url(#f-stonelit)" }, g);
+        el("path", { id: "f-crack", d: "M0,452 L22,446 L30,462 L52,450 L64,468 L88,454 L98,470 L118,458 L140,466", fill: "none", stroke: "#120607", "stroke-width": 5, "stroke-linejoin": "round" }, g);
+        el("path", { id: "f-crackglow", d: "M0,452 L22,446 L30,462 L52,450 L64,468 L88,454 L98,470 L118,458 L140,466", fill: "none", stroke: "#ffb04a", "stroke-width": 1.6, "stroke-opacity": 0.8 }, g);
+      })(fr, 70, 700, 140, 700);
+      ["f-crack", "f-crackglow"].forEach((id) => {
+        const c = document.getElementById(id);
+        const L = c.getTotalLength();
+        c.setAttribute("stroke-dasharray", `${L} ${L}`);
+        c.setAttribute("stroke-dashoffset", L);
+      });
+
+      // ---- flames on the rooftops
+      const fg = document.getElementById("f-flames");
+      const flames = [[420, 640, 1.2], [520, 560, 1.0], [640, 560, 1.3], [740, 640, 1.1], [900, 770, 0.9], [1050, 800, 0.8], [160, 780, 1.0], [220, 780, 0.8], [1236, 760, 0.9], [1760, 790, 1.0], [1926, 770, 0.8], [600, 640, 0.9]].map(([x, y, s], i) => {
+        const g = el("g", { transform: `translate(${x},${y})` }, fg);
+        const f = el("path", { d: "M0,0 C-30,-6 -34,-46 -10,-90 C-8,-60 6,-56 10,-52 C12,-82 4,-112 16,-140 C40,-96 46,-40 30,-6 C22,2 8,2 0,0 Z", fill: "url(#f-flame)" }, g);
+        return { f, s, i };
+      });
+
+      // ---- embers (rising, deterministic)
+      const eg = document.getElementById("f-embers");
+      const R = rng(77);
+      const embers = [];
+      for (let i = 0; i < 80; i++) {
+        const c = el("circle", { r: (1.5 + R() * 3).toFixed(1), fill: R() > 0.4 ? "#ffcf6a" : "#ff8a3a" }, eg);
+        embers.push({ c, x0: 100 + R() * 2100, y0: 700 + R() * 300, v: 40 + R() * 90, ph: R() * 6.28, sw: 10 + R() * 30, burst: i < 26 });
+      }
+      // ---- dust puffs along the fallen stele
+      const dg = document.getElementById("f-dust");
+      const Rd = rng(91);
+      const puffs = [];
+      for (let i = 0; i < 18; i++) {
+        const x = 640 + Rd() * 760, y = 900 + Rd() * 60;
+        const c = el("circle", { cx: x, cy: y, r: 60 + Rd() * 70, fill: Rd() > 0.5 ? "#5a3a30" : "#7a5444", opacity: 0 }, dg);
+        puffs.push({ c, x, y, dx: (Rd() - 0.5) * 300, dy: -40 - Rd() * 160, s0: 0.2 + Rd() * 0.3 });
+      }
+
+      const turbs = [document.getElementById("f-turb"), document.getElementById("f-turb2")];
+      const world = document.getElementById("f-world");
+      const clock = { t: 0 };
+      function render(t) {
+        const fr12 = Math.floor(t * 12);
+        turbs.forEach((tb, k) => tb.setAttribute("seed", 1 + ((fr12 + k * 3) % 7)));
+        flames.forEach(({ f, s, i }) => {
+          const sy = s * (0.8 + 0.4 * hash(fr12, i));
+          const sx = s * (0.85 + 0.25 * hash(fr12 + 99, i));
+          f.setAttribute("transform", `scale(${sx.toFixed(3)},${sy.toFixed(3)})`);
+        });
+        embers.forEach((e, i) => {
+          const H = 820;
+          let y = e.y0 - ((t * e.v + i * 37) % H);
+          let x = e.x0 + Math.sin(t * 1.3 + e.ph) * e.sw;
+          let o = Math.min(1, (e.y0 - y) / 120) * Math.min(1, (y - (e.y0 - H)) / 200);
+          if (e.burst) {
+            const u = t - IMPACT;
+            if (u < 0) o = 0;
+            else {
+              x = 640 + (i / 26) * 760 + Math.sin(e.ph) * 120 * Math.min(1, u * 2);
+              y = 900 - (e.v * 2.4 * u - 90 * u * u);
+              o = Math.max(0, 1 - u / 2.2);
+            }
+          }
+          e.c.setAttribute("cx", x.toFixed(1));
+          e.c.setAttribute("cy", y.toFixed(1));
+          e.c.setAttribute("opacity", Math.max(0, o).toFixed(3));
+        });
+        const u = t - IMPACT;
+        puffs.forEach((p) => {
+          if (u < 0) {
+            p.c.setAttribute("opacity", 0);
+            return;
+          }
+          const k = 1 - Math.exp(-u * 2.2);
+          const sc = p.s0 + 1.3 * k;
+          p.c.setAttribute("transform", `translate(${(p.dx * k).toFixed(1)},${(p.dy * k).toFixed(1)}) translate(${p.x},${p.y}) scale(${sc.toFixed(3)}) translate(${-p.x},${-p.y})`);
+          p.c.setAttribute("opacity", (0.7 * Math.min(1, u * 8) * Math.max(0, 1 - u / 3.0)).toFixed(3));
+        });
+        // impact shake: one force, decaying
+        let sx = 0, sy = 0;
+        if (u > 0) {
+          const a = 22 * Math.exp(-u * 4.5);
+          sx = a * Math.sin(u * 55);
+          sy = a * Math.cos(u * 43);
+        }
+        world.style.translate = `${sx.toFixed(2)}px ${sy.toFixed(2)}px`;
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+
+      // camera: drift left across the burning city onto the stele
+      tl.fromTo("#f-world", { x: 160 }, { x: 0, duration: 4.6, ease: "power2.inOut" }, 0);
+      tl.fromTo(["#f-smoke1", "#f-smoke2", "#f-smoke3"], { y: 40 }, { y: -80, duration: DUR, ease: "none" }, 0);
+
+      // ---- the fall
+      gsap.set("#f-stele", { transformOrigin: "0% 100%", rotationY: -26, rotation: 0 });
+      tl.to("#f-crack", { attr: { "stroke-dashoffset": 0 }, duration: 0.35, ease: "power3.out" }, 4.8);
+      tl.to("#f-crackglow", { attr: { "stroke-dashoffset": 0 }, duration: 0.35, ease: "power3.out" }, 4.8);
+      tl.fromTo("#f-stele", { x: 0 }, { x: -4, duration: 0.06, ease: "none", yoyo: true, repeat: 3 }, 4.8);
+      // stillness, then a slow lean that becomes a fall
+      tl.fromTo("#f-stele", { rotation: 0, rotationY: -26 }, { rotation: -6, rotationY: -22, duration: 0.6, ease: "power1.in" }, 5.45);
+      tl.to("#f-stele", { rotation: -90, rotationY: -8, duration: 0.7, ease: "power3.in" }, 6.05);
+      tl.set("#f-stele", { opacity: 0 }, IMPACT);
+      tl.set("#f-broken", { opacity: 1 }, IMPACT);
+      tl.fromTo("#f-piece1", { x: 0, rotation: 0 }, { x: 14, rotation: 2, svgOrigin: "1260 960", duration: 0.5, ease: "power3.out" }, IMPACT);
+      tl.fromTo("#f-piece2", { y: -30, rotation: 0 }, { y: 0, rotation: -1.5, svgOrigin: "1000 960", duration: 0.45, ease: "back.out(1.5)" }, IMPACT);
+      tl.fromTo("#f-piece3", { x: 0, y: -50, rotation: 0 }, { x: -30, y: 0, rotation: -3, svgOrigin: "740 960", duration: 0.55, ease: "back.out(1.4)" }, IMPACT);
+
+      function cap(id, tIn, tOut) {
+        const root = document.getElementById(id);
+        const plate = root.querySelector(".plate");
+        root.querySelectorAll(".date,.line").forEach((p) => {
+          p.innerHTML = p.textContent
+            .trim()
+            .split(/\s+/)
+            .map((w) => '<span class="w">' + w + "</span>")
+            .join(" ");
+        });
+        const ws = root.querySelectorAll(".w");
+        tl.fromTo(plate, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: "power3.out" }, tIn);
+        tl.fromTo(ws, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, stagger: 0.03, ease: "power2.out" }, tIn + 0.15);
+        if (tOut != null) {
+          tl.to(ws, { opacity: 0, filter: "blur(6px)", duration: 0.2, stagger: 0.01, ease: "power2.in" }, tOut);
+          tl.to(plate, { clipPath: "inset(0% 0% 0% 100%)", duration: 0.3, ease: "power3.in" }, tOut + 0.12);
+        }
+      }
+      cap("f-cap1", 0.7, 4.3);
+      cap("f-cap2", 7.2, null);
+
+      window.__timelines["fall"] = tl;
+    })();
+  </script>
+</template>
