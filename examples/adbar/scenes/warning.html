@@ -75,7 +75,7 @@
       const canEyes = drawBarkEyes(document.getElementById("w-canopyface"), 400, 560, 1.25, { trunk: "#26343a" });
       const mouth = el("path", { d: "M250,700 C300,760 500,760 550,700 L520,712 L490,700 L460,716 L430,700 L400,718 L370,700 L340,716 L310,700 L280,712 Z", fill: "#07030a", stroke: OUT, "stroke-width": 4, opacity: 0 }, document.getElementById("w-canopyface"));
       // the boy
-      const boy = drawKid(document.getElementById("w-boy"), { shirt: "#c8403a", shorts: "#2a4a7a" });
+      const boy = drawHuman(document.getElementById("w-boy"), { kind: "boy", H: 300, shirt: "#c8403a", shorts: "#2a4a7a" });
       const axe = el("g", {}, boy.hand);
       el("path", { d: "M-5,-20 L5,-20 L5,120 L-5,120 Z", fill: "#8a5a32", stroke: OUT, "stroke-width": 4 }, axe);
       el("path", { d: "M2,96 C30,90 46,104 50,130 C30,124 14,126 2,132 Z", fill: "#b8c0c8", stroke: OUT, "stroke-width": 4, "stroke-linejoin": "round" }, axe);
@@ -124,7 +124,7 @@
         tree.sway(t, 0.5 + awake * 3.2);
         // boy blocking
         const run = keys(t, [[7.9, 0], [8.9, 1]]);
-        const bx = t < 7.9 ? keys(t, [[0.3, 1250], [2.4, 720]]) : 720 + run * 620;
+        const bx = t < 7.9 ? keys(t, [[0.3, 1250], [2.4, 770]]) : 770 + run * 620;
         const facing = t < 7.8 ? 1 : -1;
         const walking = (t > 0.3 && t < 2.4) || t > 7.9 ? 1 : 0;
         boy.P.setAttribute("transform", `translate(${bx.toFixed(1)},${GROUND}) scale(${(1.15 * facing).toFixed(2)},1.15)`);
@@ -132,10 +132,10 @@
         const recoil = keys(t, [[7.2, 0], [7.5, -8], [7.8, -8]]);
         boy.body.setAttribute("transform", `translate(0,${bb.toFixed(2)}) rotate(${recoil},0,-60)`);
         const glance = keys(t, [[2.6, 0], [2.9, -16], [3.6, -16], [3.9, 0]]);
-        boy.head.setAttribute("transform", `translate(0,${bb.toFixed(2)}) rotate(${(glance + recoil).toFixed(2)},0,-180)`);
+        boy.head.setAttribute("transform", `translate(0,${bb.toFixed(2)}) rotate(${(glance + recoil).toFixed(2)},${boy.nk[0]},${boy.nk[1]})`);
         // arm: carry on shoulder -> wind up -> swing -> drop
         const armA = keys(t, [[0, 196], [3.6, 196], [4.4, 226], [6.3, 226], [IMPACT, 84], [7.2, 84], [7.45, 20], [9, 20]]);
-        boy.arm.setAttribute("transform", `translate(-22,${(-176 + bb).toFixed(2)}) rotate(${armA.toFixed(2)})`);
+        poseArm(boy, armA, armA > 150 ? -40 : -8, bb);
         axe.setAttribute("opacity", t < 7.35 ? 1 : 0);
         axeG.setAttribute("opacity", t < 7.35 ? 0 : 1);
         boy.face.set(keys(t, [[1.5, 0], [1.6, 1], [1.7, 0]]), t < 7.1 ? "sly" : "fear");

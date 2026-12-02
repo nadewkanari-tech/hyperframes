@@ -141,7 +141,7 @@
     (function () {
       const FX = "r";
       /*@COMMON*/
-      const DUR = 8;
+      const DUR = 11;
       const tl = gsap.timeline({ paused: true });
       stdDefs(document.getElementById("r-svg"));
       const endDefs = stdDefs(document.getElementById("r-endeyes"));
@@ -225,8 +225,8 @@
             });
           }),
         );
-        const open = keys(t, [[1.0, 0], [1.6, 0.3], [2.2, 0.3], [2.5, 1.05]]);
-        const hand = keys(t, [[1.5, 0], [3.4, 1]]);
+        const open = keys(t, [[2.95, 0], [3.55, 0.3], [4.15, 0.3], [4.45, 1.05]]);
+        const hand = keys(t, [[3.45, 0], [5.35, 1]]);
         hands.forEach((h) => {
           h.fingers.forEach((f, k) => {
             const a = (-60 + k * 30) * (Math.PI / 180) * (0.4 + hand * 0.8);
@@ -235,8 +235,8 @@
             f.setAttribute("d", `M0,0 Q${(ex * 0.5 + h.side * 10).toFixed(1)},${(ey * 0.5 - 20).toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)}`);
           });
         });
-        setEyes(eyes, open, keys(t, [[2.6, 0], [3.0, -0.6], [3.4, 0]]));
-        setEyes(endEyes, keys(t, [[4.6, 1], [6.5, 1], [6.6, 0], [6.75, 1]]), 0);
+        setEyes(eyes, open, keys(t, [[4.55, 0], [4.95, -0.6], [5.35, 0]]));
+        setEyes(endEyes, keys(t, [[6.55, 1], [8.45, 1], [8.55, 0], [8.70, 1]]), 0);
         mistB(t);
         mist(t);
         motes(t);
@@ -244,15 +244,15 @@
       render(0);
       tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
       // she rises, tilts her head, then leans into the lens
-      tl.fromTo("#r-spirit", { y: 760 }, { y: 0, duration: 2.4, ease: "expo.out" }, 0);
-      tl.fromTo("#r-face", { rotation: 0, svgOrigin: "540 760" }, { rotation: 9, duration: 1.0, ease: "power2.inOut" }, 2.6);
-      tl.fromTo("#r-cam", { scale: 1, svgOrigin: "540 760" }, { scale: 1.06, duration: 1.2, ease: "power1.out" }, 2.4);
-      tl.to("#r-cam", { scale: 1.9, duration: 0.9, ease: "power3.in" }, 3.7);
-      tl.fromTo("#r-black", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 4.5);
-      tl.fromTo("#r-end", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 4.6);
-      tl.fromTo("#r-geez", { opacity: 0, filter: "blur(16px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.7, ease: "power3.out" }, 5.0);
-      tl.fromTo("#r-name span", { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "back.out(1.5)", stagger: 0.07 }, 5.3);
-      tl.fromTo("#r-tag", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 5.6);
+      tl.fromTo("#r-spirit", { y: 760 }, { y: 0, duration: 3.6, ease: "expo.out" }, 0);
+      tl.fromTo("#r-face", { rotation: 0, svgOrigin: "540 760" }, { rotation: 9, duration: 1.0, ease: "power2.inOut" }, 4.55);
+      tl.fromTo("#r-cam", { scale: 1, svgOrigin: "540 760" }, { scale: 1.06, duration: 1.2, ease: "power1.out" }, 4.35);
+      tl.to("#r-cam", { scale: 1.9, duration: 0.9, ease: "power3.in" }, 5.65);
+      tl.fromTo("#r-black", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 6.45);
+      tl.fromTo("#r-end", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 6.55);
+      tl.fromTo("#r-geez", { opacity: 0, filter: "blur(16px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.7, ease: "power3.out" }, 6.95);
+      tl.fromTo("#r-name span", { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "back.out(1.5)", stagger: 0.07 }, 7.25);
+      tl.fromTo("#r-tag", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 7.55);
 
       window.__timelines["reveal"] = tl;
     })();

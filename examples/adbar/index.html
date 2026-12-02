@@ -11,7 +11,7 @@
       #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #070b16; }
       .swrap { position: absolute; inset: 0; }
       /* TikTok-style captions: an overlay on the film, word by word */
-      #caps { position: absolute; left: 120px; right: 180px; top: 1130px; height: 220px; z-index: 40; pointer-events: none; }
+      #caps { position: absolute; left: 120px; right: 180px; top: 330px; height: 240px; z-index: 40; pointer-events: none; }
       .cg { position: absolute; left: 0; right: 0; top: 0; text-align: center; }
       .cgi { position: relative; display: inline-block; padding: 14px 34px 20px; }
       .cgi .plate { position: absolute; inset: 0; background: #f3e4c3; filter: url(#cap-rough); box-shadow: 0 14px 30px rgba(20, 8, 4, 0.5); }
@@ -26,21 +26,33 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="48" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="92" data-width="1080" data-height="1920">
       <div id="w-village" class="swrap">
         <div id="village" class="clip" data-composition-id="village" data-composition-src="compositions/village.html" data-start="0" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
       </div>
       <div id="w-eyes" class="swrap">
         <div id="eyes" class="clip" data-composition-id="eyes" data-composition-src="compositions/eyes.html" data-start="8" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
       </div>
+      <div id="w-lore" class="swrap">
+        <div id="lore" class="clip" data-composition-id="lore" data-composition-src="compositions/lore.html" data-start="16" data-duration="14" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
       <div id="w-offering" class="swrap">
-        <div id="offering" class="clip" data-composition-id="offering" data-composition-src="compositions/offering.html" data-start="16" data-duration="13" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+        <div id="offering" class="clip" data-composition-id="offering" data-composition-src="compositions/offering.html" data-start="30" data-duration="13" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-feast" class="swrap">
+        <div id="feast" class="clip" data-composition-id="feast" data-composition-src="compositions/feast.html" data-start="43" data-duration="10" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
       </div>
       <div id="w-warning" class="swrap">
-        <div id="warning" class="clip" data-composition-id="warning" data-composition-src="compositions/warning.html" data-start="29" data-duration="11" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+        <div id="warning" class="clip" data-composition-id="warning" data-composition-src="compositions/warning.html" data-start="53" data-duration="11" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-fever" class="swrap">
+        <div id="fever" class="clip" data-composition-id="fever" data-composition-src="compositions/fever.html" data-start="64" data-duration="7.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-apology" class="swrap">
+        <div id="apology" class="clip" data-composition-id="apology" data-composition-src="compositions/apology.html" data-start="71.5" data-duration="9.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
       </div>
       <div id="w-reveal" class="swrap">
-        <div id="reveal" class="clip" data-composition-id="reveal" data-composition-src="compositions/reveal.html" data-start="40" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+        <div id="reveal" class="clip" data-composition-id="reveal" data-composition-src="compositions/reveal.html" data-start="81" data-duration="11" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
       </div>
 
       <div id="caps" data-layout-allow-caption-zone></div>
@@ -53,36 +65,49 @@
       </svg>
       <div id="vig" data-layout-ignore></div>
 
-      <audio id="music" class="clip" src="assets/music/adbar-theme.mp3" data-start="0" data-duration="48" data-track-index="2" data-volume="1" data-fade-in="0.8" data-fade-out="1.5"></audio>
+      <audio id="music" class="clip" src="assets/music/adbar-theme-long.mp3" data-start="0" data-duration="92" data-track-index="2" data-volume="1" data-fade-in="0.8" data-fade-out="2"></audio>
       <audio id="vo1" class="clip" src="assets/vo/vo1.mp3" data-start="0.8" data-duration="6.11" data-track-index="3" data-volume="1"></audio>
       <audio id="vo2" class="clip" src="assets/vo/vo2.mp3" data-start="8.5" data-duration="7.47" data-track-index="3" data-volume="1"></audio>
-      <audio id="vo3" class="clip" src="assets/vo/vo3.mp3" data-start="16.6" data-duration="11.46" data-track-index="3" data-volume="1"></audio>
-      <audio id="vo4" class="clip" src="assets/vo/vo4.mp3" data-start="29.4" data-duration="6.26" data-track-index="3" data-volume="1"></audio>
-      <audio id="vo5" class="clip" src="assets/vo/vo5.mp3" data-start="41.6" data-duration="3.31" data-track-index="3" data-volume="1"></audio>
-      <audio id="amb-night1" class="clip" src="assets/sfx/amb-night.mp3" data-start="0" data-duration="8.0" data-track-index="4" data-volume="1" data-fade-in="0.5" data-fade-out="0.6"></audio>
-      <audio id="amb-night2" class="clip" src="assets/sfx/amb-night.mp3" data-start="8" data-duration="8.0" data-track-index="4" data-volume="1" data-fade-in="0.4" data-fade-out="0.6"></audio>
-      <audio id="amb-dawn" class="clip" src="assets/sfx/amb-dawn.mp3" data-start="16" data-duration="11.04" data-track-index="4" data-volume="1" data-fade-in="0.5" data-fade-out="0.6"></audio>
-      <audio id="amb-night3" class="clip" src="assets/sfx/amb-night.mp3" data-start="29" data-duration="8.0" data-track-index="4" data-volume="1" data-fade-in="0.5" data-fade-out="0.6"></audio>
+      <audio id="vo-lore" class="clip" src="assets/vo/vo-lore.mp3" data-start="16.6" data-duration="12.51" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo3" class="clip" src="assets/vo/vo3.mp3" data-start="30.6" data-duration="11.46" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-feast" class="clip" src="assets/vo/vo-feast.mp3" data-start="43.8" data-duration="7.81" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo4" class="clip" src="assets/vo/vo4.mp3" data-start="53.4" data-duration="6.26" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-fever" class="clip" src="assets/vo/vo-fever.mp3" data-start="64.6" data-duration="5.64" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-apology" class="clip" src="assets/vo/vo-apology.mp3" data-start="72.2" data-duration="6.68" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-end" class="clip" src="assets/vo/vo-end.mp3" data-start="82.0" data-duration="5.72" data-track-index="3" data-volume="1"></audio>
+      <audio id="amb-night1" class="clip" src="assets/sfx/amb-night.mp3" data-start="0" data-duration="8" data-track-index="4" data-volume="1" data-fade-in="0.5" data-fade-out="0.6"></audio>
+      <audio id="amb-night2" class="clip" src="assets/sfx/amb-night.mp3" data-start="8" data-duration="8" data-track-index="4" data-volume="1" data-fade-in="0.4" data-fade-out="0.6"></audio>
+      <audio id="amb-time" class="clip" src="assets/sfx/amb-time.mp3" data-start="16" data-duration="13" data-track-index="4" data-volume="1" data-fade-in="0.5" data-fade-out="0.8"></audio>
+      <audio id="amb-dawn" class="clip" src="assets/sfx/amb-dawn.mp3" data-start="30" data-duration="11" data-track-index="4" data-volume="1" data-fade-in="0.5" data-fade-out="0.6"></audio>
+      <audio id="amb-feast" class="clip" src="assets/sfx/feast.mp3" data-start="43" data-duration="10" data-track-index="4" data-volume="1" data-fade-in="0.4" data-fade-out="0.6"></audio>
+      <audio id="amb-night3" class="clip" src="assets/sfx/amb-night.mp3" data-start="53" data-duration="8" data-track-index="4" data-volume="1" data-fade-in="0.5" data-fade-out="0.6"></audio>
+      <audio id="amb-fever" class="clip" src="assets/sfx/fever.mp3" data-start="64" data-duration="7.5" data-track-index="4" data-volume="1" data-fade-in="0.3" data-fade-out="0.5"></audio>
+      <audio id="amb-dawn2" class="clip" src="assets/sfx/amb-dawn.mp3" data-start="71.5" data-duration="9.5" data-track-index="4" data-volume="1" data-fade-in="0.5" data-fade-out="0.6"></audio>
       <audio id="sfx-whoosh1" class="clip" src="assets/sfx/whoosh.mp3" data-start="7.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
       <audio id="sfx-eyes" class="clip" src="assets/sfx/eyes-open.mp3" data-start="9.35" data-duration="2.5" data-track-index="5" data-volume="1"></audio>
       <audio id="sfx-whoosh2" class="clip" src="assets/sfx/whoosh.mp3" data-start="15.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
-      <audio id="sfx-chime" class="clip" src="assets/sfx/chime.mp3" data-start="24.85" data-duration="2.03" data-track-index="5" data-volume="1"></audio>
-      <audio id="sfx-whoosh3" class="clip" src="assets/sfx/whoosh.mp3" data-start="28.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
-      <audio id="sfx-axe" class="clip" src="assets/sfx/axe.mp3" data-start="35.45" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
-      <audio id="sfx-boom" class="clip" src="assets/sfx/boom.mp3" data-start="39.15" data-duration="3.03" data-track-index="5" data-volume="1"></audio>
-      <audio id="sfx-sting" class="clip" src="assets/sfx/sting.mp3" data-start="44.3" data-duration="3.03" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh3" class="clip" src="assets/sfx/whoosh.mp3" data-start="29.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-chime" class="clip" src="assets/sfx/chime.mp3" data-start="38.85" data-duration="2.03" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh4" class="clip" src="assets/sfx/whoosh.mp3" data-start="42.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh5" class="clip" src="assets/sfx/whoosh.mp3" data-start="52.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-axe" class="clip" src="assets/sfx/axe.mp3" data-start="59.45" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh6" class="clip" src="assets/sfx/whoosh.mp3" data-start="63.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh7" class="clip" src="assets/sfx/whoosh.mp3" data-start="71.3" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-forgive" class="clip" src="assets/sfx/forgive.mp3" data-start="78.6" data-duration="2.5" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-boom" class="clip" src="assets/sfx/boom.mp3" data-start="80.15" data-duration="3.03" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-sting" class="clip" src="assets/sfx/sting.mp3" data-start="87.25" data-duration="3.03" data-track-index="5" data-volume="1"></audio>
       <audio id="sfx-whispers" class="clip" src="assets/sfx/whispers.mp3" data-start="11.0" data-duration="4.04" data-track-index="6" data-volume="1"></audio>
-      <audio id="sfx-roots" class="clip" src="assets/sfx/roots.mp3" data-start="35.6" data-duration="4.04" data-track-index="6" data-volume="1"></audio>
-      <audio id="sfx-run" class="clip" src="assets/sfx/run.mp3" data-start="36.0" data-duration="2.03" data-track-index="7" data-volume="1"></audio>
+      <audio id="sfx-roots" class="clip" src="assets/sfx/roots.mp3" data-start="59.6" data-duration="4.04" data-track-index="6" data-volume="1"></audio>
+      <audio id="sfx-run" class="clip" src="assets/sfx/run.mp3" data-start="60.0" data-duration="2.03" data-track-index="7" data-volume="1"></audio>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
-      tl.to({}, { duration: 48 }, 0);
+      tl.to({}, { duration: 92 }, 0);
       window.__timelines["main"] = tl;
 
       // ---- captions: groups of up to three words, each word pops on its spoken time
       (function () {
-        const CAPS = [{"w":[["IN",0.8,false],["THE",0.979,false],["HIGHLANDS",1.248,false],["OF",2.054,false]],"end":2.233,"out":2.233},{"w":[["ETHIOPIA",2.233,true],["EVERY",3.039,false],["VILLAGE",3.487,false],["HAS",4.113,false]],"end":4.382,"out":4.382},{"w":[["A",4.382,false],["GUARDIAN",4.472,true],["THAT",5.188,false],["NO",5.546,false]],"end":5.725,"out":5.725},{"w":[["ONE",5.725,false],["SPEAKS",5.994,false],["OF",6.531,false]],"end":6.8,"out":7.5},{"w":[["THEY",8.5,false],["CALL",8.972,false],["HER",9.445,false],["ADBAR",9.799,true]],"end":10.507,"out":10.507},{"w":[["SHE",10.507,false],["LIVES",10.861,false],["INSIDE",11.452,false],["THE",12.16,false]],"end":12.514,"out":12.514},{"w":[["OLDEST",12.514,true],["TREE",13.223,false],["AND",13.695,false],["SHE",14.049,false]],"end":14.403,"out":14.403},{"w":[["NEVER",14.403,true],["SLEEPS",14.994,true]],"end":15.82,"out":16.52},{"w":[["AT",16.6,false],["DAWN",16.814,false],["THE",17.241,false],["ELDERS",17.562,false]],"end":18.203,"out":18.203},{"w":[["BRING",18.203,false],["HER",18.737,false],["GIFTS",19.058,false]],"end":19.699,"out":19.699},{"w":[["BUTTER",19.699,true],["ON",20.34,false],["HER",20.553,false],["BARK",20.874,false]],"end":21.408,"out":21.408},{"w":[["HONEY",21.408,true],["CLOTH",22.049,true],["TIED",22.584,false],["IN",23.011,false]],"end":23.225,"out":23.225},{"w":[["HER",23.225,false],["BRANCHES",23.545,false],["AND",24.4,false],["IN",24.66,false]],"end":24.834,"out":24.834},{"w":[["RETURN",24.834,false],["SHE",25.355,false],["KEEPS",25.616,false],["SICKNESS",26.05,true]],"end":26.744,"out":26.744},{"w":[["AND",26.744,false],["HUNGER",27.005,true],["AWAY",27.526,false]],"end":27.96,"out":28.66},{"w":[["BUT",29.4,false],["SOME",29.681,false],["THINGS",30.055,false],["YOU",30.616,false]],"end":30.897,"out":30.897},{"w":[["MUST",30.897,false],["NEVER",31.271,true],["DO",31.738,false]],"end":32.019,"out":32.019},{"w":[["NEVER",32.019,true],["CUT",32.487,false],["HER",32.767,false],["BRANCHES",33.048,false]],"end":33.89,"out":33.89},{"w":[["NEVER",33.89,true],["MOCK",34.358,false],["HER",34.732,false],["NAME",35.012,false]],"end":35.48,"out":36.18},{"w":[["BECAUSE",41.6,false],["ADBAR",42.372,true]],"end":42.924,"out":42.924},{"w":[["IS",42.924,false],["ALWAYS",43.145,false],["WATCHING",43.807,true]],"end":44.8,"out":45.5}];
+        const CAPS = [{"w":[["IN",0.8,false],["THE",0.979,false],["HIGHLANDS",1.248,false],["OF",2.054,false]],"end":2.233,"out":2.233},{"w":[["ETHIOPIA",2.233,true],["EVERY",3.039,false],["VILLAGE",3.487,false],["HAS",4.113,false]],"end":4.382,"out":4.382},{"w":[["A",4.382,false],["GUARDIAN",4.472,true],["THAT",5.188,false],["NO",5.546,false]],"end":5.725,"out":5.725},{"w":[["ONE",5.725,false],["SPEAKS",5.994,false],["OF",6.531,false]],"end":6.8,"out":7.5},{"w":[["THEY",8.5,false],["CALL",8.972,false],["HER",9.445,false],["ADBAR",9.799,true]],"end":10.507,"out":10.507},{"w":[["SHE",10.507,false],["LIVES",10.861,false],["INSIDE",11.452,false],["THE",12.16,false]],"end":12.514,"out":12.514},{"w":[["OLDEST",12.514,true],["TREE",13.223,false],["AND",13.695,false],["SHE",14.049,false]],"end":14.403,"out":14.403},{"w":[["NEVER",14.403,true],["SLEEPS",14.994,true]],"end":15.82,"out":16.52},{"w":[["NO",16.6,false],["ONE",16.751,false],["KNOWS",16.978,false],["HOW",17.356,false]],"end":17.583,"out":17.583},{"w":[["OLD",17.583,false],["SHE",17.81,false],["IS",18.037,false]],"end":18.264,"out":18.264},{"w":[["THE",18.264,false],["GRANDMOTHERS",18.49,true],["SAY",19.398,false],["SHE",19.625,false]],"end":19.852,"out":19.852},{"w":[["WAS",19.852,false],["HERE",20.078,false],["BEFORE",20.381,false],["THE",20.835,false]],"end":21.061,"out":21.061},{"w":[["VILLAGE",21.061,false],["ITSELF",21.591,false]],"end":22.12,"out":22.68},{"w":[["FOR",22.68,false],["GENERATIONS",22.942,false]],"end":23.991,"out":23.991},{"w":[["THE",23.991,false],["ELDERS",24.253,false],["HAVE",24.777,false],["GATHERED",25.126,false]],"end":25.825,"out":25.825},{"w":[["IN",25.825,false],["HER",26.0,false],["SHADE",26.262,false],["TO",26.699,false]],"end":26.874,"out":26.874},{"w":[["TALK",26.874,false],["TO",27.311,false],["JUDGE",27.485,false]],"end":28.009,"out":28.009},{"w":[["AND",28.009,false],["TO",28.272,false],["MAKE",28.446,false],["PEACE",28.796,true]],"end":29.32,"out":30.02},{"w":[["AT",30.6,false],["DAWN",30.814,false],["THE",31.241,false],["ELDERS",31.562,false]],"end":32.203,"out":32.203},{"w":[["BRING",32.203,false],["HER",32.737,false],["GIFTS",33.058,false]],"end":33.699,"out":33.699},{"w":[["BUTTER",33.699,true],["ON",34.34,false],["HER",34.553,false],["BARK",34.874,false]],"end":35.408,"out":35.408},{"w":[["HONEY",35.408,true],["CLOTH",36.049,true],["TIED",36.584,false],["IN",37.011,false]],"end":37.225,"out":37.225},{"w":[["HER",37.225,false],["BRANCHES",37.545,false],["AND",38.4,false],["IN",38.66,false]],"end":38.834,"out":38.834},{"w":[["RETURN",38.834,false],["SHE",39.355,false],["KEEPS",39.616,false],["SICKNESS",40.05,true]],"end":40.744,"out":40.744},{"w":[["AND",40.744,false],["HUNGER",41.005,true],["AWAY",41.526,false]],"end":41.96,"out":42.66},{"w":[["ONCE",43.8,false],["A",44.131,false],["YEAR",44.214,false]],"end":44.627,"out":44.627},{"w":[["THE",44.627,false],["WHOLE",44.875,false],["VILLAGE",45.289,false],["FEASTS",45.868,true]],"end":46.364,"out":46.364},{"w":[["BENEATH",46.364,false],["HER",46.943,false],["BRANCHES",47.191,false]],"end":47.935,"out":47.935},{"w":[["SO",47.935,false],["THE",48.101,false],["RAINS",48.349,true],["WILL",48.762,false]],"end":49.093,"out":49.093},{"w":[["COME",49.093,false],["AND",49.424,false],["THE",49.672,false],["HARVEST",49.92,false]],"end":50.496,"out":50.496},{"w":[["WILL",50.496,false],["BE",50.824,false],["GOOD",50.989,false]],"end":51.4,"out":52.1},{"w":[["BUT",53.4,false],["SOME",53.681,false],["THINGS",54.055,false],["YOU",54.616,false]],"end":54.897,"out":54.897},{"w":[["MUST",54.897,false],["NEVER",55.271,true],["DO",55.738,false]],"end":56.019,"out":56.019},{"w":[["NEVER",56.019,true],["CUT",56.487,false],["HER",56.767,false],["BRANCHES",57.048,false]],"end":57.89,"out":57.89},{"w":[["NEVER",57.89,true],["MOCK",58.358,false],["HER",58.732,false],["NAME",59.012,false]],"end":59.48,"out":60.18},{"w":[["THAT",64.6,false],["NIGHT",65.0,false]],"end":65.6,"out":65.6},{"w":[["A",65.6,false],["FEVER",65.7,true],["CAME",66.2,false],["TO",66.6,false]],"end":66.8,"out":66.8},{"w":[["THE",66.8,false],["BOY'S",67.1,false],["HOUSE",67.6,false]],"end":68.2,"out":68.2},{"w":[["AND",68.2,false],["THE",68.5,false],["ELDERS",68.8,false],["KNEW",69.4,false],["WHY",69.8,false]],"end":70.2,"out":70.9},{"w":[["AT",72.2,false],["DAWN",72.382,false]],"end":72.838,"out":72.838},{"w":[["HE",72.838,false],["WALKED",73.02,false],["BACK",73.567,false],["TO",73.931,false]],"end":74.113,"out":74.113},{"w":[["THE",74.113,false],["TREE",74.387,false],["WITH",74.751,false],["BUTTER",75.116,true]],"end":75.662,"out":75.662},{"w":[["IN",75.662,false],["HIS",75.844,false],["HANDS",76.118,false],["AND",76.573,false]],"end":76.847,"out":76.847},{"w":[["ASKED",76.847,false],["HER",77.302,false],["TO",77.576,false],["FORGIVE",77.758,true],["HIM",78.396,false]],"end":78.76,"out":79.46},{"w":[["SHE",82.0,false],["FORGAVE",82.339,true],["HIM",83.129,false],["THIS",83.468,false]],"end":83.92,"out":83.92},{"w":[["TIME",83.92,false],["BECAUSE",84.485,false],["ADBAR",85.275,true],["IS",85.84,false]],"end":86.066,"out":86.066},{"w":[["ALWAYS",86.066,false],["WATCHING",86.744,true]],"end":87.76,"out":88.46}];
         const host = document.getElementById("caps");
         CAPS.forEach((g, gi) => {
           const div = document.createElement("div");
@@ -116,31 +141,51 @@
       // <seams:auto> — generated by seam-stamp.mjs from ledger.json; do not hand-edit.
       // Regenerate: node <motion-doctrine>/scripts/seam-stamp.mjs --ledger ledger.json --write index.html
       gsap.set("#w-village", { autoAlpha: 1, xPercent: 0, yPercent: 0, scale: 1, filter: "blur(0px)", transformOrigin: "50% 50%" });
-      gsap.set(["#w-offering","#w-warning"], { autoAlpha: 0, xPercent: 0, yPercent: 0, scale: 1, filter: "blur(0px)", transformOrigin: "50% 50%" });
+      gsap.set(["#w-lore","#w-offering","#w-feast","#w-warning","#w-fever","#w-apology"], { autoAlpha: 0, xPercent: 0, yPercent: 0, scale: 1, filter: "blur(0px)", transformOrigin: "50% 50%" });
       gsap.set("#w-eyes", { autoAlpha: 0, scale: 0.78, filter: "blur(18px)", xPercent: 0, yPercent: 0, transformOrigin: "50% 50%" });
       gsap.set("#w-reveal", { autoAlpha: 0, scale: 0.78, filter: "blur(18px)", xPercent: 0, yPercent: 0, transformOrigin: "50% 50%" });
       
-      // SEAM — village→eyes : zoom-through into the tree (cut @8)
+      // SEAM — village→eyes : zoom-through (cut @8)
       tl.to("#w-village", { scale: 1.18, filter: "blur(18px)", duration: 0.21, ease: "power3.in" }, 7.79);
       tl.to("#w-village", { autoAlpha: 0, duration: 0.21, ease: "none" }, 7.79);
       tl.set("#w-village", { autoAlpha: 0 }, 8);
       tl.fromTo("#w-eyes", { autoAlpha: 0.15, scale: 0.78, filter: "blur(18px)" }, { autoAlpha: 1, scale: 1.0, filter: "blur(0px)", duration: 0.5, ease: "expo.out", immediateRender: false }, 8);
       
-      // SEAM — eyes→offering : cut-the-curve LEFT (cut @16)
+      // SEAM — eyes→lore : cut-the-curve LEFT (cut @16)
       tl.to("#w-eyes", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 15.66);
       tl.set("#w-eyes", { autoAlpha: 0 }, 16);
-      tl.fromTo("#w-offering", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 16);
+      tl.fromTo("#w-lore", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 16);
       
-      // SEAM — offering→warning : cut-the-curve LEFT (cut @29)
-      tl.to("#w-offering", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 28.66);
-      tl.set("#w-offering", { autoAlpha: 0 }, 29);
-      tl.fromTo("#w-warning", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 29);
+      // SEAM — lore→offering : cut-the-curve LEFT (cut @30)
+      tl.to("#w-lore", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 29.66);
+      tl.set("#w-lore", { autoAlpha: 0 }, 30);
+      tl.fromTo("#w-offering", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 30);
       
-      // SEAM — warning→reveal : zoom-through into her eyes (cut @40)
-      tl.to("#w-warning", { scale: 1.18, filter: "blur(18px)", duration: 0.21, ease: "power3.in" }, 39.79);
-      tl.to("#w-warning", { autoAlpha: 0, duration: 0.21, ease: "none" }, 39.79);
-      tl.set("#w-warning", { autoAlpha: 0 }, 40);
-      tl.fromTo("#w-reveal", { autoAlpha: 0.15, scale: 0.78, filter: "blur(18px)" }, { autoAlpha: 1, scale: 1.0, filter: "blur(0px)", duration: 0.5, ease: "expo.out", immediateRender: false }, 40);
+      // SEAM — offering→feast : cut-the-curve LEFT (cut @43)
+      tl.to("#w-offering", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 42.66);
+      tl.set("#w-offering", { autoAlpha: 0 }, 43);
+      tl.fromTo("#w-feast", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 43);
+      
+      // SEAM — feast→warning : cut-the-curve LEFT (cut @53)
+      tl.to("#w-feast", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 52.66);
+      tl.set("#w-feast", { autoAlpha: 0 }, 53);
+      tl.fromTo("#w-warning", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 53);
+      
+      // SEAM — warning→fever : cut-the-curve LEFT (cut @64)
+      tl.to("#w-warning", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 63.66);
+      tl.set("#w-warning", { autoAlpha: 0 }, 64);
+      tl.fromTo("#w-fever", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 64);
+      
+      // SEAM — fever→apology : cut-the-curve LEFT (cut @71.5)
+      tl.to("#w-fever", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 71.16);
+      tl.set("#w-fever", { autoAlpha: 0 }, 71.5);
+      tl.fromTo("#w-apology", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 71.5);
+      
+      // SEAM — apology→reveal : zoom-through (cut @81)
+      tl.to("#w-apology", { scale: 1.18, filter: "blur(18px)", duration: 0.21, ease: "power3.in" }, 80.79);
+      tl.to("#w-apology", { autoAlpha: 0, duration: 0.21, ease: "none" }, 80.79);
+      tl.set("#w-apology", { autoAlpha: 0 }, 81);
+      tl.fromTo("#w-reveal", { autoAlpha: 0.15, scale: 0.78, filter: "blur(18px)" }, { autoAlpha: 1, scale: 1.0, filter: "blur(0px)", duration: 0.5, ease: "expo.out", immediateRender: false }, 81);
       
       // </seams:auto>
     </script>

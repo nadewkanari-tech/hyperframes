@@ -90,8 +90,8 @@
         leafDark: "#355a3a",
         ribbon: ["#c8403a", "#f2c14e", "#2f8a4a"],
       }, { seed: 11 });
-      const elder = drawElder(document.getElementById("o-elder"));
-      const kid = drawKid(document.getElementById("o-kid"), { dress: "#f2c14e", puffs: true });
+      const elder = drawHuman(document.getElementById("o-elder"), { kind: "elder", H: 450 });
+      const kid = drawHuman(document.getElementById("o-kid"), { kind: "girl", H: 290, dress: "#f2c14e" });
       // props: butter bowl in the elder's hand, honey pot in the girl's
       const bowl = el("g", {}, elder.hand);
       el("path", { d: "M-26,0 L26,0 C22,22 -22,22 -26,0 Z", fill: "#8a5a32", stroke: OUT, "stroke-width": 4 }, bowl);
@@ -102,12 +102,12 @@
       el("path", { d: "M10,-6 C12,4 10,10 12,16", fill: "none", stroke: "#ffcf4a", "stroke-width": 3.5, "stroke-linecap": "round" }, pot);
       // gifts that land on the tree
       const gifts = document.getElementById("o-gifts");
-      const smear = el("g", { opacity: 0, transform: "translate(-62,-10)" }, gifts);
+      const smear = el("g", { opacity: 0, transform: "translate(-50,-180)" }, gifts);
       el("path", { d: "M520,1160 C540,1140 572,1146 576,1170 C580,1196 548,1212 530,1200 C512,1190 508,1172 520,1160 Z", fill: "#f6e6a0", stroke: "#c9a24a", "stroke-width": 3 }, smear);
       el("path", { d: "M528,1210 C530,1240 534,1260 532,1280", fill: "none", stroke: "#f6e6a0", "stroke-width": 8, "stroke-linecap": "round" }, smear);
       const potGround = el("g", { opacity: 0 }, gifts);
-      el("path", { d: "M-16,-6 C-24,10 -20,30 0,32 C20,30 24,10 16,-6 Z", fill: "#b06a3a", stroke: OUT, "stroke-width": 4, transform: "translate(600,1352)" }, potGround);
-      el("path", { d: "M-14,-6 L14,-6 L12,-14 L-12,-14 Z", fill: "#ffb53a", stroke: OUT, "stroke-width": 3, transform: "translate(600,1352)" }, potGround);
+      el("path", { d: "M-16,-6 C-24,10 -20,30 0,32 C20,30 24,10 16,-6 Z", fill: "#b06a3a", stroke: OUT, "stroke-width": 4, transform: "translate(780,1370)" }, potGround);
+      el("path", { d: "M-14,-6 L14,-6 L12,-14 L-12,-14 Z", fill: "#ffb53a", stroke: OUT, "stroke-width": 3, transform: "translate(780,1370)" }, potGround);
       // a new tricolour ribbon that flies up into the branches
       const fr = document.getElementById("o-flyribbon");
       const rib = el("path", { fill: "#2f8a4a", stroke: OUT, "stroke-width": 4, "stroke-linejoin": "round" }, fr);
@@ -137,11 +137,12 @@
         elder.P.setAttribute("transform", `translate(${ex.toFixed(1)},${GROUND}) scale(1.25)`);
         const eb = Math.abs(Math.sin(t * 7)) * -7 * ew;
         const bow = keys(t, [[10.4, 0], [11.0, -10], [12.0, -10], [12.5, -4]]);
+        walkPose(elder, t, ew, 6);
         elder.body.setAttribute("transform", `translate(0,${eb.toFixed(2)})`);
         const look = keys(t, [[8.9, 0], [9.4, -14], [10.4, -14], [10.8, 8]]);
-        elder.head.setAttribute("transform", `translate(0,${eb.toFixed(2)}) rotate(${(look + bow).toFixed(2)},0,-300)`);
+        elder.head.setAttribute("transform", `translate(0,${eb.toFixed(2)}) rotate(${(look + bow).toFixed(2)},${elder.nk[0]},${elder.nk[1]})`);
         const armA = keys(t, [[3.2, 10], [3.7, 72], [4.4, 72], [4.8, 10], [5.7, 10], [6.1, 120], [6.6, 120], [7.0, 10]]);
-        elder.arm.setAttribute("transform", `translate(-34,${(-288 + eb).toFixed(2)}) rotate(${armA.toFixed(2)})`);
+        poseArm(elder, armA, armA > 40 ? -30 : -14, eb);
         bowl.setAttribute("opacity", t < 5.6 ? 1 : 0);
         elder.face.set(keys(t, [[1.2, 0], [1.3, 1], [1.4, 0], [6.9, 0], [7.0, 1], [7.1, 0], [10.6, 0], [11.0, 0.85]]), t > 8.9 ? "smile" : "calm");
         // the girl: walk in behind, crouch to leave honey, look up in wonder
@@ -150,11 +151,15 @@
         kid.P.setAttribute("transform", `translate(${kx.toFixed(1)},${GROUND}) scale(1.12)`);
         const kb = walkPose(kid, t, kw, 10);
         const crouch = keys(t, [[4.8, 0], [5.2, 1], [5.8, 1], [6.2, 0]]);
-        kid.body.setAttribute("transform", `translate(0,${(kb + crouch * 40).toFixed(2)})`);
+        kid.body.setAttribute("transform", `translate(0,${(kb + crouch * 30).toFixed(2)})`);
+        if (crouch > 0) {
+          poseLeg(kid, 0, 40 * crouch, -70 * crouch);
+          poseLeg(kid, 1, 30 * crouch, -60 * crouch);
+        }
         const klook = keys(t, [[8.9, 0], [9.5, -18]]);
-        kid.head.setAttribute("transform", `translate(0,${(kb + crouch * 44).toFixed(2)}) rotate(${klook.toFixed(2)},0,-180)`);
+        kid.head.setAttribute("transform", `translate(0,${(kb + crouch * 44).toFixed(2)}) rotate(${klook.toFixed(2)},${kid.nk[0]},${kid.nk[1]})`);
         const karm = keys(t, [[4.8, 0], [5.2, 54], [5.8, 54], [6.2, 0], [9.4, 0], [9.8, 150]]);
-        kid.arm.setAttribute("transform", `translate(-22,${(-176 + kb + crouch * 40).toFixed(2)}) rotate(${karm.toFixed(2)})`);
+        poseArm(kid, karm, -10, kb + crouch * 30);
         pot.setAttribute("opacity", t < 5.5 ? 1 : 0);
         potGround.setAttribute("opacity", t < 5.5 ? 0 : 1);
         kid.face.set(keys(t, [[2.0, 0], [2.1, 1], [2.2, 0], [7.5, 0], [7.6, 1], [7.7, 0]]), "smile");
@@ -162,7 +167,7 @@
         smear.setAttribute("opacity", keys(t, [[3.75, 0], [4.0, 1]]).toFixed(3));
         // ribbon flight: hand -> branch, then hangs and sways
         const u = keys(t, [[6.1, 0], [7.6, 1]]);
-        const hx = 690 - 200, hy = 1010;
+        const hx = 480, hy = 840;
         const bx = 250, by = 760;
         const x = hx + (bx - hx) * u, y = hy + (by - hy) * u - Math.sin(u * Math.PI) * 180;
         const len = 120, sw = Math.sin(t * 3) * 16 + 14;

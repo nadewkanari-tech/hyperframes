@@ -4,7 +4,7 @@
     {
       "id": "village\u2192eyes",
       "cut": 8,
-      "technique": "zoom-through into the tree",
+      "technique": "zoom-through",
       "exit": {
         "selector": "#w-village",
         "axis": "z",
@@ -18,7 +18,7 @@
       }
     },
     {
-      "id": "eyes\u2192offering",
+      "id": "eyes\u2192lore",
       "cut": 16,
       "technique": "cut-the-curve LEFT",
       "exit": {
@@ -27,17 +27,47 @@
         "dir": -1
       },
       "entry": {
+        "selector": "#w-lore",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "lore\u2192offering",
+      "cut": 30,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-lore",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
         "selector": "#w-offering",
         "axis": "x",
         "dir": -1
       }
     },
     {
-      "id": "offering\u2192warning",
-      "cut": 29,
+      "id": "offering\u2192feast",
+      "cut": 43,
       "technique": "cut-the-curve LEFT",
       "exit": {
         "selector": "#w-offering",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-feast",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "feast\u2192warning",
+      "cut": 53,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-feast",
         "axis": "x",
         "dir": -1
       },
@@ -48,11 +78,41 @@
       }
     },
     {
-      "id": "warning\u2192reveal",
-      "cut": 40,
-      "technique": "zoom-through into her eyes",
+      "id": "warning\u2192fever",
+      "cut": 64,
+      "technique": "cut-the-curve LEFT",
       "exit": {
         "selector": "#w-warning",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-fever",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "fever\u2192apology",
+      "cut": 71.5,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-fever",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-apology",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "apology\u2192reveal",
+      "cut": 81,
+      "technique": "zoom-through",
+      "exit": {
+        "selector": "#w-apology",
         "axis": "z",
         "dir": 1
       },
