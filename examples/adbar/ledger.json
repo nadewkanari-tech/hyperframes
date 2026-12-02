@@ -1,0 +1,67 @@
+{
+  "fps": 30,
+  "seams": [
+    {
+      "id": "village\u2192eyes",
+      "cut": 8,
+      "technique": "zoom-through into the tree",
+      "exit": {
+        "selector": "#w-village",
+        "axis": "z",
+        "dir": 1
+      },
+      "entry": {
+        "selector": "#w-eyes",
+        "axis": "z",
+        "dir": 1,
+        "scanRoot": "#w-eyes"
+      }
+    },
+    {
+      "id": "eyes\u2192offering",
+      "cut": 16,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-eyes",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-offering",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "offering\u2192warning",
+      "cut": 29,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-offering",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-warning",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "warning\u2192reveal",
+      "cut": 40,
+      "technique": "zoom-through into her eyes",
+      "exit": {
+        "selector": "#w-warning",
+        "axis": "z",
+        "dir": 1
+      },
+      "entry": {
+        "selector": "#w-reveal",
+        "axis": "z",
+        "dir": 1,
+        "scanRoot": "#w-reveal"
+      }
+    }
+  ]
+}

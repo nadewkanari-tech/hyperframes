@@ -1,0 +1,188 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f2b48a;
+    }
+    #o-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="offering" data-width="1080" data-height="1920">
+    <svg id="o-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <defs>
+        <linearGradient id="o-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3b3f7e" />
+          <stop offset="0.35" stop-color="#9a6aa0" />
+          <stop offset="0.62" stop-color="#f09a8a" />
+          <stop offset="0.75" stop-color="#ffd09a" />
+        </linearGradient>
+        <radialGradient id="o-sun" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#fff4c8" stop-opacity="1" />
+          <stop offset="0.3" stop-color="#ffd890" stop-opacity="0.7" />
+          <stop offset="1" stop-color="#ffb070" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="o-gold" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#ffe9a0" stop-opacity="0.85" />
+          <stop offset="1" stop-color="#ffcf4a" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="o-ray" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff2c0" stop-opacity="0.35" />
+          <stop offset="1" stop-color="#fff2c0" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <g id="o-world">
+        <rect x="-200" y="-200" width="1480" height="2400" fill="url(#o-sky)" />
+        <g id="o-sunG">
+          <circle cx="860" cy="1060" r="380" fill="url(#o-sun)" />
+          <circle cx="860" cy="1060" r="90" fill="#fff4cc" stroke="#e8a060" stroke-width="5" />
+        </g>
+        <g fill="#fff0d8" opacity="0.85" stroke="#c07a7a" stroke-width="4">
+          <path id="o-cloud1" d="M80,420 C96,390 150,384 172,404 C196,372 262,370 282,404 C316,396 352,410 350,432 L96,432 C70,430 66,418 80,420 Z" />
+          <path id="o-cloud2" d="M680,300 C694,276 740,270 760,288 C780,262 836,262 852,290 C880,284 910,296 908,316 L696,316 C674,314 670,302 680,300 Z" />
+        </g>
+        <path fill="#8a6a9a" stroke="#140b1f" stroke-width="6" d="M-60,1260 L-60,1130 C60,1120 100,1080 160,1074 L330,1070 C370,1076 390,1116 460,1126 C560,1138 600,1100 680,1090 L860,1086 C900,1092 920,1130 990,1140 L1140,1144 L1140,1260 Z" />
+        <path fill="#6a7a4a" stroke="#140b1f" stroke-width="6" d="M-60,1500 L-60,1240 C200,1210 420,1250 620,1240 C820,1230 980,1200 1140,1220 L1140,1500 Z" />
+        <g opacity="0.8">
+          <path d="M760,1060 L560,1500 L700,1500 Z" fill="url(#o-ray)" />
+          <path d="M800,1060 L780,1500 L900,1500 Z" fill="url(#o-ray)" />
+        </g>
+        <circle id="o-goldglow" cx="430" cy="800" r="620" fill="url(#o-gold)" opacity="0" />
+        <g id="o-tree"></g>
+        <g id="o-gifts"></g>
+        <g id="o-kid"></g>
+        <g id="o-elder"></g>
+        <g id="o-flyribbon"></g>
+        <g id="o-sparkles"></g>
+        <path fill="#4f5a32" stroke="#140b1f" stroke-width="6" d="M-60,2000 L-60,1390 C200,1370 500,1384 760,1378 C900,1374 1000,1366 1140,1370 L1140,2000 Z" />
+        <path fill="#6a5a3a" stroke="#140b1f" stroke-width="5" d="M560,1390 C620,1480 600,1600 520,1700 C460,1780 420,1860 400,1960 L640,1960 C640,1860 680,1760 740,1680 C800,1600 780,1480 700,1390 Z" opacity="0.8" />
+        <g id="o-flowers"></g>
+        <g id="o-jebena" transform="translate(250,1400)">
+          <path d="M-34,0 C-46,-30 -40,-60 -14,-70 L-10,-104 L10,-104 L14,-70 C40,-60 46,-30 34,0 Z" fill="#3a2418" stroke="#140b1f" stroke-width="5" stroke-linejoin="round" />
+          <path d="M-36,-30 C-60,-40 -70,-60 -74,-80" fill="none" stroke="#3a2418" stroke-width="10" stroke-linecap="round" />
+          <path d="M32,-50 C56,-50 58,-20 34,-16" fill="none" stroke="#3a2418" stroke-width="8" />
+          <path d="M-60,-100 C-70,-130 -50,-150 -62,-180" fill="none" stroke="#fff8e8" stroke-width="6" stroke-linecap="round" opacity="0.5" />
+        </g>
+        <g fill="none" stroke="#3a4424" stroke-width="5" stroke-linecap="round">
+          <path d="M60,1600 l-8,-46 M80,1604 l8,-58 M96,1602 l18,-40 M920,1640 l-8,-50 M940,1642 l10,-62 M960,1640 l18,-44 M480,1780 l-6,-40 M496,1782 l8,-52" />
+        </g>
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "o";
+      /*@COMMON*/
+      const DUR = 13;
+      const tl = gsap.timeline({ paused: true });
+      stdDefs(document.getElementById("o-svg"));
+      const GROUND = 1384;
+      const tree = drawWarka(document.getElementById("o-tree"), 400, GROUND, 0.92, {
+        trunk: "#6a4a5a",
+        trunkLight: "#9a7a86",
+        trunkDark: "#4a3244",
+        leaf: "#4f7a4a",
+        leafLight: "#7aa25a",
+        leafDark: "#355a3a",
+        ribbon: ["#c8403a", "#f2c14e", "#2f8a4a"],
+      }, { seed: 11 });
+      const elder = drawElder(document.getElementById("o-elder"));
+      const kid = drawKid(document.getElementById("o-kid"), { dress: "#f2c14e", puffs: true });
+      // props: butter bowl in the elder's hand, honey pot in the girl's
+      const bowl = el("g", {}, elder.hand);
+      el("path", { d: "M-26,0 L26,0 C22,22 -22,22 -26,0 Z", fill: "#8a5a32", stroke: OUT, "stroke-width": 4 }, bowl);
+      el("path", { d: "M-20,0 C-12,-14 12,-14 20,0 Z", fill: "#f6e6a0", stroke: OUT, "stroke-width": 3 }, bowl);
+      const pot = el("g", {}, kid.hand);
+      el("path", { d: "M-16,-6 C-24,10 -20,30 0,32 C20,30 24,10 16,-6 Z", fill: "#b06a3a", stroke: OUT, "stroke-width": 4 }, pot);
+      el("path", { d: "M-14,-6 L14,-6 L12,-14 L-12,-14 Z", fill: "#ffb53a", stroke: OUT, "stroke-width": 3 }, pot);
+      el("path", { d: "M10,-6 C12,4 10,10 12,16", fill: "none", stroke: "#ffcf4a", "stroke-width": 5, "stroke-linecap": "round" }, pot);
+      // gifts that land on the tree
+      const gifts = document.getElementById("o-gifts");
+      const smear = el("g", { opacity: 0, transform: "translate(-62,-10)" }, gifts);
+      el("path", { d: "M520,1160 C540,1140 572,1146 576,1170 C580,1196 548,1212 530,1200 C512,1190 508,1172 520,1160 Z", fill: "#f6e6a0", stroke: "#c9a24a", "stroke-width": 3 }, smear);
+      el("path", { d: "M528,1210 C530,1240 534,1260 532,1280", fill: "none", stroke: "#f6e6a0", "stroke-width": 8, "stroke-linecap": "round" }, smear);
+      const potGround = el("g", { opacity: 0 }, gifts);
+      el("path", { d: "M-16,-6 C-24,10 -20,30 0,32 C20,30 24,10 16,-6 Z", fill: "#b06a3a", stroke: OUT, "stroke-width": 4, transform: "translate(600,1352)" }, potGround);
+      el("path", { d: "M-14,-6 L14,-6 L12,-14 L-12,-14 Z", fill: "#ffb53a", stroke: OUT, "stroke-width": 3, transform: "translate(600,1352)" }, potGround);
+      // a new tricolour ribbon that flies up into the branches
+      const fr = document.getElementById("o-flyribbon");
+      const rib = el("path", { fill: "#2f8a4a", stroke: OUT, "stroke-width": 4, "stroke-linejoin": "round" }, fr);
+      const rib2 = el("path", { fill: "none", stroke: "#f2c14e", "stroke-width": 6 }, fr);
+      const rib3 = el("path", { fill: "none", stroke: "#c8403a", "stroke-width": 4 }, fr);
+      // Adey Abeba (meskel daisies) dotting the foreground
+      const fl = document.getElementById("o-flowers");
+      const Rf = rng(31);
+      for (let i = 0; i < 26; i++) {
+        const x = Rf() * 1080, y = 1440 + Rf() * 420, s = 0.7 + Rf() * 0.7;
+        if (x > 470 && x < 760) continue;
+        const f = el("g", { transform: `translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${s.toFixed(2)})` }, fl);
+        el("path", { d: "M0,0 L0,40", stroke: "#3a5a24", "stroke-width": 4 }, f);
+        for (let k = 0; k < 8; k++) el("ellipse", { cx: 0, cy: -12, rx: 5, ry: 12, fill: "#ffd23a", stroke: OUT, "stroke-width": 2, transform: `rotate(${k * 45})` }, f);
+        el("circle", { r: 6, fill: "#8a4a1a", stroke: OUT, "stroke-width": 2 }, f);
+      }
+      const sparkles = makeMotes(document.getElementById("o-sparkles"), 34, 12, [80, 500, 760, 760], "#fff0a0");
+      const goldglow = document.getElementById("o-goldglow");
+
+      const clock = { t: 0 };
+      function render(t) {
+        tree.sway(t, 0.6);
+        // elder: walk in, butter, ribbon, bow
+        const ex = keys(t, [[0, 1260], [2.4, 690]]);
+        const ew = t < 2.4 ? 1 : keys(t, [[2.4, 1], [2.7, 0]]);
+        elder.P.setAttribute("transform", `translate(${ex.toFixed(1)},${GROUND}) scale(1.25)`);
+        const eb = Math.abs(Math.sin(t * 7)) * -7 * ew;
+        const bow = keys(t, [[10.4, 0], [11.0, -10], [12.0, -10], [12.5, -4]]);
+        elder.body.setAttribute("transform", `translate(0,${eb.toFixed(2)})`);
+        const look = keys(t, [[8.9, 0], [9.4, -14], [10.4, -14], [10.8, 8]]);
+        elder.head.setAttribute("transform", `translate(0,${eb.toFixed(2)}) rotate(${(look + bow).toFixed(2)},0,-300)`);
+        const armA = keys(t, [[3.2, 10], [3.7, 72], [4.4, 72], [4.8, 10], [5.7, 10], [6.1, 120], [6.6, 120], [7.0, 10]]);
+        elder.arm.setAttribute("transform", `translate(-34,${(-288 + eb).toFixed(2)}) rotate(${armA.toFixed(2)})`);
+        bowl.setAttribute("opacity", t < 5.6 ? 1 : 0);
+        elder.face.set(keys(t, [[1.2, 0], [1.3, 1], [1.4, 0], [6.9, 0], [7.0, 1], [7.1, 0], [10.6, 0], [11.0, 0.85]]), t > 8.9 ? "smile" : "calm");
+        // the girl: walk in behind, crouch to leave honey, look up in wonder
+        const kx = keys(t, [[0.4, 1460], [2.9, 900]]);
+        const kw = t > 0.4 && t < 2.9 ? 1 : 0;
+        kid.P.setAttribute("transform", `translate(${kx.toFixed(1)},${GROUND}) scale(1.12)`);
+        const kb = walkPose(kid, t, kw, 10);
+        const crouch = keys(t, [[4.8, 0], [5.2, 1], [5.8, 1], [6.2, 0]]);
+        kid.body.setAttribute("transform", `translate(0,${(kb + crouch * 40).toFixed(2)})`);
+        const klook = keys(t, [[8.9, 0], [9.5, -18]]);
+        kid.head.setAttribute("transform", `translate(0,${(kb + crouch * 44).toFixed(2)}) rotate(${klook.toFixed(2)},0,-180)`);
+        const karm = keys(t, [[4.8, 0], [5.2, 54], [5.8, 54], [6.2, 0], [9.4, 0], [9.8, 150]]);
+        kid.arm.setAttribute("transform", `translate(-22,${(-176 + kb + crouch * 40).toFixed(2)}) rotate(${karm.toFixed(2)})`);
+        pot.setAttribute("opacity", t < 5.5 ? 1 : 0);
+        potGround.setAttribute("opacity", t < 5.5 ? 0 : 1);
+        kid.face.set(keys(t, [[2.0, 0], [2.1, 1], [2.2, 0], [7.5, 0], [7.6, 1], [7.7, 0]]), "smile");
+        // butter on the bark
+        smear.setAttribute("opacity", keys(t, [[3.75, 0], [4.0, 1]]).toFixed(3));
+        // ribbon flight: hand -> branch, then hangs and sways
+        const u = keys(t, [[6.1, 0], [7.6, 1]]);
+        const hx = 690 - 200, hy = 1010;
+        const bx = 250, by = 760;
+        const x = hx + (bx - hx) * u, y = hy + (by - hy) * u - Math.sin(u * Math.PI) * 180;
+        const len = 120, sw = Math.sin(t * 3) * 16 + 14;
+        const show = t > 6.1 ? 1 : 0;
+        const d = `M${x - 10},${y} C${x - 12 + sw * 0.4},${y + len * 0.35} ${x - 14 + sw},${y + len * 0.7} ${x - 8 + sw * 1.5},${y + len} L${x + 12 + sw * 1.5},${y + len - 6} C${x + 10 + sw},${y + len * 0.65} ${x + 12 + sw * 0.4},${y + len * 0.3} ${x + 10},${y} Z`;
+        rib.setAttribute("d", d);
+        rib2.setAttribute("d", `M${x},${y + 4} C${x + sw * 0.4},${y + len * 0.35} ${x + sw},${y + len * 0.7} ${x + 2 + sw * 1.5},${y + len - 4}`);
+        rib3.setAttribute("d", `M${x - 5},${y + 4} C${x - 5 + sw * 0.4},${y + len * 0.35} ${x - 5 + sw},${y + len * 0.7} ${x - 3 + sw * 1.5},${y + len - 4}`);
+        fr.setAttribute("opacity", show);
+        // the tree answers: golden glow and falling light
+        const g = keys(t, [[9.0, 0], [9.6, 1], [12.5, 0.7]]);
+        goldglow.setAttribute("opacity", g.toFixed(3));
+        sparkles(t, g);
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      tl.fromTo("#o-sunG", { y: 60 }, { y: -40, duration: DUR, ease: "none" }, 0);
+      tl.fromTo(["#o-cloud1", "#o-cloud2"], { x: 0 }, { x: -70, duration: DUR, ease: "none" }, 0);
+      tl.fromTo("#o-world", { scale: 1.06, svgOrigin: "540 1100" }, { scale: 1, duration: 3.0, ease: "power2.out" }, 0);
+
+      window.__timelines["offering"] = tl;
+    })();
+  </script>
+</template>

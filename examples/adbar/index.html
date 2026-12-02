@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Adbar</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #070b16; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #070b16; }
+      .swrap { position: absolute; inset: 0; }
+      /* TikTok-style captions: an overlay on the film, word by word */
+      #caps { position: absolute; left: 120px; right: 180px; top: 1130px; height: 220px; z-index: 40; pointer-events: none; }
+      .cg { position: absolute; left: 0; right: 0; top: 0; text-align: center; }
+      .cw {
+        display: inline-block; margin: 0 12px;
+        font-family: "Archivo Black", sans-serif; font-size: 70px; line-height: 1.1; text-transform: uppercase;
+        color: #fff8ea; -webkit-text-stroke: 14px #120a1c; paint-order: stroke fill;
+        text-shadow: 0 8px 0 #120a1c, 0 0 30px rgba(0, 0, 0, 0.6);
+      }
+      .cw.em { color: #8ff5cf; }
+      #grain { position: absolute; inset: 0; z-index: 50; pointer-events: none; opacity: 0.18; mix-blend-mode: overlay; }
+      #vig { position: absolute; inset: 0; z-index: 51; pointer-events: none; background: radial-gradient(ellipse 80% 70% at 50% 45%, rgba(0,0,0,0) 55%, rgba(4,2,10,0.55) 100%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="48" data-width="1080" data-height="1920">
+      <div id="w-village" class="swrap">
+        <div id="village" class="clip" data-composition-id="village" data-composition-src="compositions/village.html" data-start="0" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-eyes" class="swrap">
+        <div id="eyes" class="clip" data-composition-id="eyes" data-composition-src="compositions/eyes.html" data-start="8" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-offering" class="swrap">
+        <div id="offering" class="clip" data-composition-id="offering" data-composition-src="compositions/offering.html" data-start="16" data-duration="13" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-warning" class="swrap">
+        <div id="warning" class="clip" data-composition-id="warning" data-composition-src="compositions/warning.html" data-start="29" data-duration="11" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-reveal" class="swrap">
+        <div id="reveal" class="clip" data-composition-id="reveal" data-composition-src="compositions/reveal.html" data-start="40" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+
+      <div id="caps" data-layout-allow-caption-zone></div>
+      <svg id="grain" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+        <filter id="g-noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" /></filter>
+        <rect width="1080" height="1920" filter="url(#g-noise)" />
+      </svg>
+      <div id="vig" data-layout-ignore></div>
+
+      <audio id="music" class="clip" src="assets/music/adbar-theme.mp3" data-start="0" data-duration="48" data-track-index="2" data-volume="1" data-fade-in="0.8" data-fade-out="1.5"></audio>
+      <audio id="vo1" class="clip" src="assets/vo/vo1.mp3" data-start="0.8" data-duration="6.11" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo2" class="clip" src="assets/vo/vo2.mp3" data-start="8.5" data-duration="7.47" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo3" class="clip" src="assets/vo/vo3.mp3" data-start="16.6" data-duration="11.46" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo4" class="clip" src="assets/vo/vo4.mp3" data-start="29.4" data-duration="6.26" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo5" class="clip" src="assets/vo/vo5.mp3" data-start="41.6" data-duration="3.31" data-track-index="3" data-volume="1"></audio>
+      <audio id="amb-night1" class="clip" src="assets/sfx/amb-night.mp3" data-start="0" data-duration="8.0" data-track-index="4" data-volume="1" data-fade-in="0.5" data-fade-out="0.6"></audio>
+      <audio id="amb-night2" class="clip" src="assets/sfx/amb-night.mp3" data-start="8" data-duration="8.0" data-track-index="4" data-volume="1" data-fade-in="0.4" data-fade-out="0.6"></audio>
+      <audio id="amb-dawn" class="clip" src="assets/sfx/amb-dawn.mp3" data-start="16" data-duration="11.04" data-track-index="4" data-volume="1" data-fade-in="0.5" data-fade-out="0.6"></audio>
+      <audio id="amb-night3" class="clip" src="assets/sfx/amb-night.mp3" data-start="29" data-duration="8.0" data-track-index="4" data-volume="1" data-fade-in="0.5" data-fade-out="0.6"></audio>
+      <audio id="sfx-whoosh1" class="clip" src="assets/sfx/whoosh.mp3" data-start="7.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-eyes" class="clip" src="assets/sfx/eyes-open.mp3" data-start="9.35" data-duration="2.5" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh2" class="clip" src="assets/sfx/whoosh.mp3" data-start="15.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-chime" class="clip" src="assets/sfx/chime.mp3" data-start="24.85" data-duration="2.03" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh3" class="clip" src="assets/sfx/whoosh.mp3" data-start="28.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-axe" class="clip" src="assets/sfx/axe.mp3" data-start="35.45" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-boom" class="clip" src="assets/sfx/boom.mp3" data-start="39.15" data-duration="3.03" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-sting" class="clip" src="assets/sfx/sting.mp3" data-start="44.3" data-duration="3.03" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whispers" class="clip" src="assets/sfx/whispers.mp3" data-start="11.0" data-duration="4.04" data-track-index="6" data-volume="1"></audio>
+      <audio id="sfx-roots" class="clip" src="assets/sfx/roots.mp3" data-start="35.6" data-duration="4.04" data-track-index="6" data-volume="1"></audio>
+      <audio id="sfx-run" class="clip" src="assets/sfx/run.mp3" data-start="36.0" data-duration="2.03" data-track-index="7" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 48 }, 0);
+      window.__timelines["main"] = tl;
+
+      // ---- captions: groups of up to three words, each word pops on its spoken time
+      (function () {
+        const CAPS = [{"w":[["IN",0.8,false],["THE",0.979,false],["HIGHLANDS",1.248,false],["OF",2.054,false]],"end":2.233,"out":2.233},{"w":[["ETHIOPIA",2.233,true],["EVERY",3.039,false],["VILLAGE",3.487,false],["HAS",4.113,false]],"end":4.382,"out":4.382},{"w":[["A",4.382,false],["GUARDIAN",4.472,true],["THAT",5.188,false],["NO",5.546,false]],"end":5.725,"out":5.725},{"w":[["ONE",5.725,false],["SPEAKS",5.994,false],["OF",6.531,false]],"end":6.8,"out":7.5},{"w":[["THEY",8.5,false],["CALL",8.972,false],["HER",9.445,false],["ADBAR",9.799,true]],"end":10.507,"out":10.507},{"w":[["SHE",10.507,false],["LIVES",10.861,false],["INSIDE",11.452,false],["THE",12.16,false]],"end":12.514,"out":12.514},{"w":[["OLDEST",12.514,true],["TREE",13.223,false],["AND",13.695,false],["SHE",14.049,false]],"end":14.403,"out":14.403},{"w":[["NEVER",14.403,true],["SLEEPS",14.994,true]],"end":15.82,"out":16.52},{"w":[["AT",16.6,false],["DAWN",16.814,false],["THE",17.241,false],["ELDERS",17.562,false]],"end":18.203,"out":18.203},{"w":[["BRING",18.203,false],["HER",18.737,false],["GIFTS",19.058,false]],"end":19.699,"out":19.699},{"w":[["BUTTER",19.699,true],["ON",20.34,false],["HER",20.553,false],["BARK",20.874,false]],"end":21.408,"out":21.408},{"w":[["HONEY",21.408,true],["CLOTH",22.049,true],["TIED",22.584,false],["IN",23.011,false]],"end":23.225,"out":23.225},{"w":[["HER",23.225,false],["BRANCHES",23.545,false],["AND",24.4,false],["IN",24.66,false]],"end":24.834,"out":24.834},{"w":[["RETURN",24.834,false],["SHE",25.355,false],["KEEPS",25.616,false],["SICKNESS",26.05,true]],"end":26.744,"out":26.744},{"w":[["AND",26.744,false],["HUNGER",27.005,true],["AWAY",27.526,false]],"end":27.96,"out":28.66},{"w":[["BUT",29.4,false],["SOME",29.681,false],["THINGS",30.055,false],["YOU",30.616,false]],"end":30.897,"out":30.897},{"w":[["MUST",30.897,false],["NEVER",31.271,true],["DO",31.738,false]],"end":32.019,"out":32.019},{"w":[["NEVER",32.019,true],["CUT",32.487,false],["HER",32.767,false],["BRANCHES",33.048,false]],"end":33.89,"out":33.89},{"w":[["NEVER",33.89,true],["MOCK",34.358,false],["HER",34.732,false],["NAME",35.012,false]],"end":35.48,"out":36.18},{"w":[["BECAUSE",41.6,false],["ADBAR",42.372,true]],"end":42.924,"out":42.924},{"w":[["IS",42.924,false],["ALWAYS",43.145,false],["WATCHING",43.807,true]],"end":44.8,"out":45.5}];
+        const host = document.getElementById("caps");
+        CAPS.forEach((g, gi) => {
+          const div = document.createElement("div");
+          div.className = "cg";
+          div.id = "cg" + gi;
+          g.w.forEach(([txt, at, em], wi) => {
+            const s = document.createElement("span");
+            s.className = "cw" + (em ? " em" : "");
+            s.id = "cg" + gi + "w" + wi;
+            s.textContent = txt;
+            div.appendChild(s);
+            div.appendChild(document.createTextNode(" "));
+          });
+          host.appendChild(div);
+          gsap.set(div, { autoAlpha: 0 });
+          tl.set(div, { autoAlpha: 1 }, g.w[0][1]);
+          tl.set(div, { autoAlpha: 0 }, g.out);
+          g.w.forEach(([txt, at, em], wi) => {
+            tl.fromTo("#cg" + gi + "w" + wi, { opacity: 0, scale: 0.55, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.2)" }, at);
+          });
+        });
+      })();
+
+      // <seams:auto> — generated by seam-stamp.mjs from ledger.json; do not hand-edit.
+      // Regenerate: node <motion-doctrine>/scripts/seam-stamp.mjs --ledger ledger.json --write index.html
+      gsap.set("#w-village", { autoAlpha: 1, xPercent: 0, yPercent: 0, scale: 1, filter: "blur(0px)", transformOrigin: "50% 50%" });
+      gsap.set(["#w-offering","#w-warning"], { autoAlpha: 0, xPercent: 0, yPercent: 0, scale: 1, filter: "blur(0px)", transformOrigin: "50% 50%" });
+      gsap.set("#w-eyes", { autoAlpha: 0, scale: 0.78, filter: "blur(18px)", xPercent: 0, yPercent: 0, transformOrigin: "50% 50%" });
+      gsap.set("#w-reveal", { autoAlpha: 0, scale: 0.78, filter: "blur(18px)", xPercent: 0, yPercent: 0, transformOrigin: "50% 50%" });
+      
+      // SEAM — village→eyes : zoom-through into the tree (cut @8)
+      tl.to("#w-village", { scale: 1.18, filter: "blur(18px)", duration: 0.21, ease: "power3.in" }, 7.79);
+      tl.to("#w-village", { autoAlpha: 0, duration: 0.21, ease: "none" }, 7.79);
+      tl.set("#w-village", { autoAlpha: 0 }, 8);
+      tl.fromTo("#w-eyes", { autoAlpha: 0.15, scale: 0.78, filter: "blur(18px)" }, { autoAlpha: 1, scale: 1.0, filter: "blur(0px)", duration: 0.5, ease: "expo.out", immediateRender: false }, 8);
+      
+      // SEAM — eyes→offering : cut-the-curve LEFT (cut @16)
+      tl.to("#w-eyes", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 15.66);
+      tl.set("#w-eyes", { autoAlpha: 0 }, 16);
+      tl.fromTo("#w-offering", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 16);
+      
+      // SEAM — offering→warning : cut-the-curve LEFT (cut @29)
+      tl.to("#w-offering", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 28.66);
+      tl.set("#w-offering", { autoAlpha: 0 }, 29);
+      tl.fromTo("#w-warning", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 29);
+      
+      // SEAM — warning→reveal : zoom-through into her eyes (cut @40)
+      tl.to("#w-warning", { scale: 1.18, filter: "blur(18px)", duration: 0.21, ease: "power3.in" }, 39.79);
+      tl.to("#w-warning", { autoAlpha: 0, duration: 0.21, ease: "none" }, 39.79);
+      tl.set("#w-warning", { autoAlpha: 0 }, 40);
+      tl.fromTo("#w-reveal", { autoAlpha: 0.15, scale: 0.78, filter: "blur(18px)" }, { autoAlpha: 1, scale: 1.0, filter: "blur(0px)", duration: 0.5, ease: "expo.out", immediateRender: false }, 40);
+      
+      // </seams:auto>
+    </script>
+  </body>
+</html>
