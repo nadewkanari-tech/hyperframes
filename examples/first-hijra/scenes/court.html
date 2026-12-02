@@ -1,0 +1,107 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #c9a982;
+    }
+    #c-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="court" data-width="1080" data-height="1920">
+    <svg id="c-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <defs>
+        <radialGradient id="c-halo" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#fff2c0" stop-opacity="0.85" />
+          <stop offset="0.4" stop-color="#ffd890" stop-opacity="0.4" />
+          <stop offset="1" stop-color="#ffcf6a" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <g id="c-world" filter="url(#c-boil)">
+        <g id="c-hall"></g>
+        <circle id="c-glow" cx="620" cy="1200" r="520" fill="url(#c-halo)" opacity="0" />
+        <g id="c-palm" transform="translate(-130,330) scale(0.85)" fill="none" stroke="#e8b84a" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"></g>
+        <g id="c-back"></g>
+        <g id="c-front"></g>
+        <g id="c-motes"></g>
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "c";
+      /*@COMMON*/
+      const DUR = 10;
+      const FLOOR = 1520;
+      const tl = gsap.timeline({ paused: true });
+      stdDefs(document.getElementById("c-svg"));
+      drawCourt(document.getElementById("c-hall"), FLOOR);
+      const back = document.getElementById("c-back");
+      const front = document.getElementById("c-front");
+      const king = cast(back, "king", 470);
+      staff(king.handB, 360, true);
+      const guard = cast(back, "guard", 430);
+      staff(guard.hand, 380, false);
+      const envA = cast(back, "envoyA", 420);
+      const envB = cast(back, "envoyB", 410);
+      const group = ["husband", "wife", "widow", "child"].map((w, i) => ({ r: cast(back, w, w === "child" ? 250 : 380 - (i % 2) * 16), x: 860 + i * 52 }));
+      const jafar = cast(front, "jafar", 440);
+      // a palm tree in golden line, drawn as the verses about Mary are recited
+      const pg = document.getElementById("c-palm");
+      const palm = [
+        "M560,860 C566,760 560,640 580,520",
+        "M580,520 C540,480 480,470 430,490",
+        "M580,520 C560,460 520,420 470,410",
+        "M580,520 C600,460 640,420 700,410",
+        "M580,520 C630,490 690,490 740,520",
+        "M580,520 C590,470 580,430 560,390",
+        "M568,560 m-10,0 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0 M592,548 m-9,0 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0 M580,575 m-9,0 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0",
+      ].map((d, i) => {
+        const p = el("path", { d, "stroke-width": i < 6 ? 7 : 4, filter: `url(#${FX}-glow)` }, pg);
+        const L = p.getTotalLength();
+        p.setAttribute("stroke-dasharray", `${L} ${L}`);
+        return { p, L, t0: 7.2 + i * 0.16 };
+      });
+      const motes = makeMotes(document.getElementById("c-motes"), 30, 17, [260, 700, 560, 700], "#fff0b0");
+      const glow = document.getElementById("c-glow");
+
+      const clock = { t: 0 };
+      function render(t) {
+        boilTick(t);
+        king.P.setAttribute("transform", `translate(250,${FLOOR}) scale(-1,1)`);
+        guard.P.setAttribute("transform", `translate(70,${FLOOR - 10}) scale(-0.95,0.95)`);
+        poseArm(guard, 14, -60);
+        poseArm(king, 12, -20);
+        poseArm(king, 26, -64, 0, true);
+        const moved = keys(t, [[7.4, 0], [8.4, 1]]);
+        king.head.setAttribute("transform", `rotate(${(moved * -6).toFixed(2)},${king.nk[0]},${king.nk[1]})`);
+        king.face.set(keys(t, [[2.4, 0], [2.5, 1], [2.6, 0], [8.6, 0], [9.0, 0.45]]), moved > 0.4 ? "sad" : "calm");
+        guard.face.set(keys(t, [[4, 0], [4.1, 1], [4.2, 0]]), "calm");
+        envA.P.setAttribute("transform", `translate(1010,${FLOOR - 40}) scale(0.88)`);
+        envB.P.setAttribute("transform", `translate(1080,${FLOOR - 50}) scale(0.86)`);
+        group.forEach(({ r, x }, i) => r.P.setAttribute("transform", `translate(${x - 200},${FLOOR - 30}) scale(0.9)`));
+        // Ja'far steps forward and speaks
+        const u = keys(t, [[1.6, 0], [3.8, 1]]);
+        jafar.P.setAttribute("transform", `translate(${(820 - u * 240).toFixed(1)},${(FLOOR + 30 + u * 20).toFixed(1)})`);
+        walkPose(jafar, t, u > 0 && u < 1 ? 1 : 0, 5.5);
+        const speak = keys(t, [[5.4, 0], [6.2, 1]]);
+        poseArm(jafar, 18 + speak * 22 + Math.sin(t * 1.6) * 4 * speak, -40 - speak * 30);
+        poseArm(jafar, 14 + speak * 10, -50, 0, true);
+        // the recitation: warm light gathers and drifts toward the king
+        glow.setAttribute("opacity", (speak * (0.8 + 0.2 * Math.sin(t * 2))).toFixed(3));
+        motes(t, speak);
+        palm.forEach((p) => p.p.setAttribute("stroke-dashoffset", (p.L * (1 - keys(t, [[p.t0, 0], [p.t0 + 0.9, 1]]))).toFixed(1)));
+        pg.setAttribute("opacity", (0.9 * keys(t, [[7.1, 0], [7.4, 1]])).toFixed(3));
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      tl.fromTo("#c-world", { scale: 1, svgOrigin: "320 1100" }, { scale: 1.12, duration: DUR, ease: "sine.inOut" }, 0);
+
+      window.__timelines["court"] = tl;
+    })();
+  </script>
+</template>

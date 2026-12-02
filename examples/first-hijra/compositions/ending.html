@@ -1,0 +1,1366 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Naskh Arabic";
+      src: url("assets/fonts/noto-naskh-arabic-700.woff2") format("woff2");
+      font-weight: 700;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Noto Serif Ethiopic";
+      src: url("assets/fonts/noto-serif-ethiopic-700.woff2") format("woff2");
+      font-weight: 700;
+      font-display: block;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f0a070;
+    }
+    #n-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+    #n-title {
+      position: absolute;
+      left: 90px;
+      right: 160px;
+      top: 560px;
+      text-align: center;
+    }
+    #n-ar {
+      font-family: "Noto Naskh Arabic", serif;
+      font-weight: 700;
+      font-size: 92px;
+      color: #fff2d0;
+      text-shadow: 0 2px 18px rgba(80, 30, 20, 0.55);
+      direction: rtl;
+    }
+    #n-name {
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      font-size: 92px;
+      line-height: 1.05;
+      letter-spacing: 0.06em;
+      color: #fff8ea;
+      text-shadow: 0 6px 26px rgba(80, 30, 20, 0.6);
+    }
+    #n-name span {
+      display: inline-block;
+    }
+    #n-geez {
+      font-family: "Noto Serif Ethiopic", serif;
+      font-weight: 700;
+      font-size: 54px;
+      color: #fff2d0;
+      margin-top: 10px;
+      text-shadow: 0 2px 14px rgba(80, 30, 20, 0.55);
+    }
+    #n-sub {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 40px;
+      color: #fff2d0;
+      margin-top: 14px;
+      text-shadow: 0 2px 12px rgba(80, 30, 20, 0.6);
+    }
+    #n-note {
+      font-family: "EB Garamond", serif;
+      font-style: italic;
+      font-size: 38px;
+      line-height: 1.25;
+      color: #fff8ea;
+      margin-top: 40px;
+      text-shadow: 0 2px 12px rgba(80, 30, 20, 0.7);
+    }
+  </style>
+  <div id="root" data-composition-id="ending" data-width="1080" data-height="1920">
+    <svg id="n-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <defs>
+        <linearGradient id="n-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#4a3a7a" />
+          <stop offset="0.35" stop-color="#b8648a" />
+          <stop offset="0.6" stop-color="#f29a6a" />
+          <stop offset="0.75" stop-color="#ffd48a" />
+        </linearGradient>
+        <radialGradient id="n-sun" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#fff2c4" stop-opacity="1" />
+          <stop offset="0.3" stop-color="#ffd08a" stop-opacity="0.6" />
+          <stop offset="1" stop-color="#ffa868" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <g id="n-world" filter="url(#n-boil)">
+        <rect x="-300" y="-1200" width="1680" height="3600" fill="url(#n-sky)" />
+        <circle cx="760" cy="1180" r="440" fill="url(#n-sun)" />
+        <circle cx="760" cy="1180" r="92" fill="#fff0c4" stroke="#e8a060" stroke-width="4" />
+        <path fill="#8a5a6a" stroke="#22140f" stroke-width="4" d="M-60,1400 L-60,1200 C40,1196 80,1160 130,1152 L280,1148 C320,1154 340,1196 400,1204 C480,1210 520,1178 580,1170 L760,1166 C800,1172 820,1210 890,1216 C970,1222 1020,1190 1080,1182 L1140,1180 L1140,1400 Z" />
+        <g id="n-stelae" fill="#5a3a4a" stroke="#22140f" stroke-width="3"></g>
+        <path fill="#9a8a4a" stroke="#22140f" stroke-width="4" d="M-60,2000 L-60,1440 C200,1420 420,1440 640,1436 C860,1432 1000,1420 1140,1424 L1140,2000 Z" />
+        <path fill="url(#n-hatch)" d="M-60,2000 L-60,1620 C400,1600 800,1620 1140,1600 L1140,2000 Z" />
+        <g id="n-village"></g>
+        <g id="n-tree"></g>
+        <g id="n-people"></g>
+        <g id="n-birds" fill="none" stroke="#22140f" stroke-width="3.5" stroke-linecap="round"></g>
+      </g>
+    </svg>
+    <div id="n-title">
+      <div id="n-ar">الهجرة الأولى</div>
+      <div id="n-name"><span>THE</span> <span>FIRST</span> <span>HIJRA</span></div>
+      <div id="n-geez">የመጀመሪያው ሂጅራ</div>
+      <div id="n-sub">Mecca → Aksum · c. 615 CE</div>
+      <div id="n-note">In Negash, Ethiopia, a mosque still honours this welcome.</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const FX = "n";
+      /* eslint-disable no-unused-vars -- a library inlined into each scene by build.py; its functions are used there, not here */
+// Shared drawing kit for the Adbar scenes. scripts/build.py inlines this into each
+// composition (scene files cannot import each other). Everything is deterministic.
+const NS = "http://www.w3.org/2000/svg";
+const OUT = "#22140f";
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function rng(seed) {
+  let s = seed >>> 0;
+  return () => {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+}
+function hash(a, b) {
+  let h = (a * 374761393 + b * 668265263) >>> 0;
+  h = ((h ^ (h >>> 13)) * 1274126177) >>> 0;
+  return (h ^ (h >>> 16)) / 4294967296;
+}
+
+// ---- the warka tree: buttressed trunk, twisting roots, umbrella canopy, cloth ribbons
+// pal: {trunk, trunkLight, trunkDark, leaf, leafLight, leafDark, ribbon:[...]}
+function drawWarka(g, x, y, s, pal, opts = {}) {
+  const T = el("g", { transform: `translate(${x},${y}) scale(${s})` }, g);
+  const roots = el("g", {}, T);
+  [
+    "M-150,-40 C-260,-40 -400,-8 -620,30 C-400,18 -260,10 -130,6 Z",
+    "M-120,-20 C-200,10 -260,60 -330,90 C-240,70 -170,40 -90,10 Z",
+    "M150,-40 C260,-40 400,-6 640,28 C400,16 260,10 130,6 Z",
+    "M120,-20 C210,14 280,56 360,84 C260,66 180,38 90,10 Z",
+    "M-40,-10 C-50,40 -40,80 -70,120 C-20,90 0,50 20,0 Z",
+  ].forEach((d) =>
+    el(
+      "path",
+      { d, fill: pal.trunkDark, stroke: OUT, "stroke-width": 4, "stroke-linejoin": "round" },
+      roots,
+    ),
+  );
+  const trunk = el("g", {}, T);
+  const trunkD =
+    "M-300,0 C-240,-10 -200,-40 -150,-90 C-120,-140 -110,-220 -100,-300 C-95,-380 -110,-450 -150,-520 C-220,-600 -330,-660 -480,-720 L-470,-760 C-330,-710 -210,-660 -120,-600 C-110,-690 -170,-790 -250,-870 L-220,-892 C-140,-810 -80,-730 -50,-630 C-20,-730 40,-830 160,-910 L184,-884 C84,-806 34,-706 34,-606 C124,-666 304,-706 474,-746 L484,-712 C324,-662 174,-602 114,-522 C84,-452 94,-372 104,-302 C114,-222 124,-142 154,-92 C204,-42 244,-12 314,0 Z";
+  el(
+    "path",
+    { d: trunkD, fill: pal.trunk, stroke: OUT, "stroke-width": 4.5, "stroke-linejoin": "round" },
+    trunk,
+  );
+  // shading on the right, highlight on the left
+  el(
+    "path",
+    {
+      d: "M40,-80 C70,-180 60,-320 80,-420 C100,-500 160,-560 300,-640 L330,-610 C200,-560 130,-500 112,-420 C96,-330 110,-200 140,-96 C180,-40 230,-12 300,0 L60,0 Z",
+      fill: pal.trunkDark,
+      opacity: 0.55,
+    },
+    trunk,
+  );
+  el(
+    "path",
+    {
+      d: "M-170,-70 C-140,-150 -128,-260 -120,-330 C-112,-400 -130,-460 -170,-520",
+      fill: "none",
+      stroke: pal.trunkLight,
+      "stroke-width": 14,
+      "stroke-linecap": "round",
+      opacity: 0.6,
+    },
+    trunk,
+  );
+  el(
+    "path",
+    {
+      d: "M40,-80 C70,-180 60,-320 80,-420 C100,-500 160,-560 300,-640 L330,-610 C200,-560 130,-500 112,-420 C96,-330 110,-200 140,-96 C180,-40 230,-12 300,0 L60,0 Z",
+      fill: `url(#${FX}-hatch)`,
+    },
+    trunk,
+  );
+  // bark grain
+  [
+    "M-60,-40 C-70,-160 -50,-260 -64,-380 C-72,-450 -60,-500 -40,-560",
+    "M10,-30 C0,-140 20,-250 6,-360 C-2,-430 14,-500 30,-560",
+    "M-110,-60 C-104,-150 -96,-240 -90,-300",
+    "M70,-60 C76,-150 72,-240 80,-300",
+  ].forEach((d) =>
+    el(
+      "path",
+      { d, fill: "none", stroke: OUT, "stroke-width": 4, "stroke-linecap": "round", opacity: 0.45 },
+      trunk,
+    ),
+  );
+  el(
+    "ellipse",
+    { cx: -30, cy: -330, rx: 22, ry: 34, fill: pal.trunkDark, stroke: OUT, "stroke-width": 4 },
+    trunk,
+  );
+  // canopy: outline pass then fill pass = one merged silhouette with an outer line
+  const can = el("g", {}, T);
+  const blobs = [];
+  const R = rng(opts.seed || 7);
+  for (let i = 0; i < 26; i++) {
+    const a = (i / 26) * Math.PI;
+    const cx = Math.cos(a) * -560 * (0.75 + R() * 0.3);
+    const cy = -900 - Math.sin(a) * 260 * (0.7 + R() * 0.5);
+    blobs.push([cx, cy, 120 + R() * 70]);
+  }
+  for (let i = 0; i < 14; i++)
+    blobs.push([-480 + i * 74 + R() * 30, -980 - R() * 120, 130 + R() * 50]);
+  for (let i = 0; i < 9; i++) blobs.push([-420 + i * 105, -780 - R() * 30, 90 + R() * 30]);
+  const outline = el("g", { fill: OUT }, can);
+  const fill = el("g", { fill: pal.leaf }, can);
+  const light = el("g", { fill: pal.leafLight, opacity: 0.9 }, can);
+  blobs.forEach(([cx, cy, r]) => {
+    el("circle", { cx, cy, r: r + 7 }, outline);
+    el("circle", { cx, cy, r }, fill);
+  });
+  blobs.forEach(([cx, cy, r], i) => {
+    if (cy < -930 && i % 2 === 0)
+      el("circle", { cx: cx - r * 0.2, cy: cy - r * 0.25, r: r * 0.55 }, light);
+  });
+  const shade = el("g", { fill: pal.leafDark, opacity: 0.7 }, can);
+  const hatch = el("g", { fill: `url(#${FX}-hatch)` }, can);
+  blobs.forEach(([cx, cy, r]) => {
+    if (cy > -880) {
+      el("circle", { cx: cx + r * 0.1, cy: cy + r * 0.25, r: r * 0.6 }, shade);
+      el("circle", { cx: cx + r * 0.1, cy: cy + r * 0.3, r: r * 0.55 }, hatch);
+    }
+  });
+  // ribbons tied to the limbs (offerings of cloth)
+  const ribbons = [];
+  if (opts.ribbons !== false) {
+    const rg = el("g", {}, T);
+    [
+      [-380, -690, 0],
+      [-230, -830, 1],
+      [140, -860, 2],
+      [380, -720, 0],
+      [-120, -600, 1],
+      [260, -650, 2],
+    ].forEach(([rx, ry, c], i) => {
+      const r = el(
+        "path",
+        {
+          fill: pal.ribbon[c % pal.ribbon.length],
+          stroke: OUT,
+          "stroke-width": 4,
+          "stroke-linejoin": "round",
+        },
+        rg,
+      );
+      ribbons.push({ r, rx, ry, ph: i * 1.3, len: 110 + (i % 3) * 30 });
+    });
+  }
+  function sway(t, wind = 1) {
+    ribbons.forEach((b) => {
+      const w = Math.sin(t * 2.2 + b.ph) * 14 * wind + wind * 10;
+      const w2 = Math.sin(t * 3.1 + b.ph) * 20 * wind + wind * 22;
+      b.r.setAttribute(
+        "d",
+        `M${b.rx - 10},${b.ry} C${b.rx - 12 + w * 0.4},${b.ry + b.len * 0.35} ${b.rx - 14 + w},${b.ry + b.len * 0.7} ${b.rx - 8 + w2},${b.ry + b.len} L${b.rx + 12 + w2},${b.ry + b.len - 6} C${b.rx + 10 + w},${b.ry + b.len * 0.65} ${b.rx + 12 + w * 0.4},${b.ry + b.len * 0.3} ${b.rx + 10},${b.ry} Z`,
+      );
+    });
+  }
+  sway(0);
+  return { T, trunk, can, roots, sway };
+}
+
+// ---- fireflies / spirit motes, drawn as a function of time
+function makeMotes(g, n, seed, box, color) {
+  const R = rng(seed);
+  const m = [];
+  for (let i = 0; i < n; i++) {
+    const c = el(
+      "circle",
+      { r: (3 + R() * 5).toFixed(1), fill: color, filter: `url(#${FX}-glow)` },
+      g,
+    );
+    m.push({
+      c,
+      x: box[0] + R() * box[2],
+      y: box[1] + R() * box[3],
+      ax: 20 + R() * 50,
+      ay: 20 + R() * 40,
+      f: 0.3 + R() * 0.6,
+      ph: R() * 6.28,
+    });
+  }
+  return (t, k = 1) =>
+    m.forEach((p, i) => {
+      p.c.setAttribute("cx", (p.x + Math.sin(t * p.f + p.ph) * p.ax).toFixed(1));
+      p.c.setAttribute("cy", (p.y + Math.cos(t * p.f * 0.8 + p.ph) * p.ay).toFixed(1));
+      const tw = 0.35 + 0.65 * Math.max(0, Math.sin(t * (1.5 + p.f) + p.ph * 2));
+      p.c.setAttribute("opacity", (tw * k).toFixed(3));
+    });
+}
+
+// ---- glowing eyes in the bark: returns {g, lids, pupils}
+function drawBarkEyes(g, x, y, s, pal) {
+  const E = el("g", { transform: `translate(${x},${y}) scale(${s})` }, g);
+  const parts = [];
+  [-1, 1].forEach((side) => {
+    const ex = side * 70;
+    const sock = el("g", { transform: `translate(${ex},0) rotate(${side * -8})` }, E);
+    const cid = `${FX}-eyeclip-${(drawBarkEyes.n = (drawBarkEyes.n || 0) + 1)}`;
+    const cp = el("clipPath", { id: cid }, sock);
+    el("path", { d: "M-62,0 C-40,-34 40,-34 62,0 C40,30 -40,30 -62,0 Z" }, cp);
+    el("path", { d: "M-62,0 C-40,-34 40,-34 62,0 C40,30 -40,30 -62,0 Z", fill: "#0b0608" }, sock);
+    const inner = el("g", { "clip-path": `url(#${cid})` }, sock);
+    const iris = el("g", {}, inner);
+    el(
+      "ellipse",
+      { cx: 0, cy: 0, rx: 46, ry: 24, fill: "#ffcf4a", filter: `url(#${FX}-glowBig)` },
+      iris,
+    );
+    el("ellipse", { cx: 0, cy: 0, rx: 40, ry: 20, fill: "#ffe9a0" }, iris);
+    const pupil = el("ellipse", { cx: 0, cy: 0, rx: 6, ry: 18, fill: "#1a0a06" }, iris);
+    const lidTop = el(
+      "path",
+      {
+        d: "M-70,2 C-40,-6 40,-6 70,2 L70,-44 L-70,-44 Z",
+        fill: pal.trunk,
+        stroke: OUT,
+        "stroke-width": 3.5,
+      },
+      inner,
+    );
+    const lidBot = el(
+      "path",
+      {
+        d: "M-70,2 C-40,10 40,10 70,2 L70,40 L-70,40 Z",
+        fill: pal.trunk,
+        stroke: OUT,
+        "stroke-width": 3.5,
+      },
+      inner,
+    );
+    el(
+      "path",
+      {
+        d: "M-62,0 C-40,-34 40,-34 62,0 C40,30 -40,30 -62,0 Z",
+        fill: "none",
+        stroke: OUT,
+        "stroke-width": 4.5,
+      },
+      sock,
+    );
+    parts.push({ iris, pupil, lidTop, lidBot });
+  });
+  return { E, parts };
+}
+// open: 0 closed .. 1 open; look: -1..1 horizontal
+function setEyes(eyes, open, look = 0) {
+  eyes.parts.forEach((p) => {
+    const o = Math.max(0, Math.min(1, open));
+    p.lidTop.setAttribute("transform", `translate(0,${(-36 * o).toFixed(2)})`);
+    p.lidBot.setAttribute("transform", `translate(0,${(32 * o).toFixed(2)})`);
+    p.pupil.setAttribute("cx", (look * 22).toFixed(2));
+    p.iris.setAttribute("opacity", Math.min(1, o * 1.6).toFixed(3));
+  });
+}
+
+// ---- standard defs every scene uses (ids prefixed by the scene's FX constant)
+function stdDefs(svg) {
+  const d = el("defs", {}, svg);
+  d.innerHTML = `
+    <filter id="${FX}-glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="${FX}-glowBig" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="14" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="${FX}-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="${FX}-boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="${FX}-turb" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <pattern id="${FX}-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="10" stroke="#22140f" stroke-width="1.8" stroke-opacity="0.38"/></pattern>`;
+  return d;
+}
+
+// ---- smooth keyframes: keys(t, [[t0,v0],[t1,v1],...]) eases between neighbours
+function keys(t, arr) {
+  if (t <= arr[0][0]) return arr[0][1];
+  for (let i = 1; i < arr.length; i++) {
+    if (t <= arr[i][0]) {
+      const [a, va] = arr[i - 1],
+        [b, vb] = arr[i];
+      let u = (t - a) / (b - a);
+      u = u * u * (3 - 2 * u);
+      return va + (vb - va) * u;
+    }
+  }
+  return arr[arr.length - 1][1];
+}
+// mist banks drifting sideways
+function makeMist(g, n, seed, box, color, op) {
+  const R = rng(seed);
+  const m = [];
+  for (let i = 0; i < n; i++) {
+    const e = el(
+      "ellipse",
+      {
+        rx: 220 + R() * 200,
+        ry: 50 + R() * 50,
+        fill: color,
+        opacity: op * (0.5 + R() * 0.5),
+        filter: `url(#${FX}-soft)`,
+      },
+      g,
+    );
+    m.push({ e, x: box[0] + R() * box[2], y: box[1] + R() * box[3], v: 12 + R() * 22, w: box[2] });
+  }
+  return (t) =>
+    m.forEach((p) => {
+      const x = box[0] + ((((p.x - box[0] - p.v * t) % p.w) + p.w) % p.w);
+      p.e.setAttribute("cx", x.toFixed(1));
+      p.e.setAttribute("cy", p.y.toFixed(1));
+    });
+}
+
+// line boil: step the ink filter's noise 12 times a second (call first in render)
+function boilTick(t) {
+  const tb = document.getElementById(`${FX}-turb`);
+  if (tb) tb.setAttribute("seed", 1 + (Math.floor(t * 12) % 6));
+}
+
+/* eslint-disable no-unused-vars -- a library inlined into each scene by build.py; its functions are used there, not here */
+// ---- anatomically proportioned people, drawn in ink (face LEFT; origin at the feet).
+// drawHuman(g, o) -> rig { P, body, head, arm, fore, hand, armB, foreB, handB, legs, face, sh, shB, nk, hip, H }
+//   o.kind: "elder" | "woman" | "man" | "girl" | "boy";  o.H: standing height in px
+// Joints: arm (shoulder) > fore (elbow) > hand; legs[i].hip (hip) > legs[i].knee (knee).
+const SKIN = "#7a4a32",
+  SKIN_D = "#5e3824";
+function tibeb(g, d, w) {
+  // woven border: green / yellow / red bands
+  el(
+    "path",
+    { d, fill: "none", stroke: "#2f8a4a", "stroke-width": w, "stroke-linecap": "round" },
+    g,
+  );
+  el(
+    "path",
+    { d, fill: "none", stroke: "#f2c14e", "stroke-width": w * 0.6, "stroke-linecap": "round" },
+    g,
+  );
+  el(
+    "path",
+    { d, fill: "none", stroke: "#c8403a", "stroke-width": w * 0.25, "stroke-linecap": "round" },
+    g,
+  );
+}
+function shadeOf(c, k = 0.8) {
+  const n = parseInt(c.slice(1), 16);
+  const f = (v) => Math.max(0, Math.round(v * k));
+  return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`;
+}
+// a tapered limb segment from (0,0) down to (0,len): widths at top / bulge / bottom, rounded ends
+function limbD(len, w0, wm, w1, at = 0.35) {
+  const m = len * at;
+  return `M${-w0},0 C${-w0},${-w0 * 0.9} ${w0},${-w0 * 0.9} ${w0},0 C${wm * 1.02},${m} ${w1 * 1.05},${len * 0.8} ${w1},${len} C${w1},${len + w1 * 0.9} ${-w1},${len + w1 * 0.9} ${-w1},${len} C${-w1 * 1.05},${len * 0.8} ${-wm * 1.02},${m} ${-w0},0 Z`;
+}
+// a sleeve / trouser leg over a limb: same taper, open (flat) at `frac` of the length
+function sleeveD(len, w0, wm, w1, frac, pad) {
+  const L = len * frac;
+  const wl = w0 + (w1 - w0) * frac;
+  return `M${-w0 - pad},${-pad * 0.6} C${-w0 - pad},${-w0 - pad} ${w0 + pad},${-w0 - pad} ${w0 + pad},${-pad * 0.6} C${wm + pad},${L * 0.4} ${wl + pad},${L * 0.8} ${wl + pad},${L} L${-wl - pad},${L} C${-wl - pad},${L * 0.8} ${-wm - pad},${L * 0.4} ${-w0 - pad},${-pad * 0.6} Z`;
+}
+function drawHuman(g, o) {
+  const H = o.H;
+  const kind = o.kind;
+  const child = kind === "girl" || kind === "boy";
+  const female = kind === "elder" || kind === "woman" || kind === "girl";
+  const hh = child ? H / 6.2 : H / 7.5; // head height
+  const a = hh * 0.39,
+    b = hh * 0.5; // skull half width / half height
+  const skin = o.skin || SKIN;
+  const cloth = o.cloth || "#f4efe6";
+  // vertical landmarks
+  const yHead = -H + b;
+  const yChin = -H + hh;
+  const yNeck = yChin + hh * 0.26; // base of the neck
+  const ySh = yChin + hh * 0.42; // shoulder line of the torso
+  const yArm = ySh + hh * 0.16; // shoulder joint, tucked under the deltoid
+  const yWaist = -H * 0.61;
+  const yHip = -H * 0.49; // hip joint
+  // widths (half), in head units
+  const W =
+    kind === "man"
+      ? { n: 0.25, s: 0.98, c: 0.82, w: 0.6, h: 0.7 }
+      : child
+        ? { n: 0.21, s: 0.72, c: 0.62, w: 0.55, h: 0.6 }
+        : { n: 0.22, s: 0.84, c: 0.74, w: 0.52, h: 0.78 };
+  const nw = W.n * hh,
+    sw = W.s * hh,
+    cw = W.c * hh,
+    ww = W.w * hh,
+    hw = W.h * hh;
+  const upper = H * 0.185,
+    lower = H * 0.165;
+  const thigh = H * 0.235,
+    shin = H * 0.245;
+  const aw = hh * (kind === "man" ? 0.2 : child ? 0.15 : 0.17); // upper-arm half width at the shoulder
+  const lw = hh * (kind === "man" ? 0.3 : child ? 0.22 : 0.29); // thigh half width at the hip
+  const longDress = kind === "elder" || kind === "woman" || !!o.robe;
+  const tib = o.tibeb !== false;
+  const scarf = o.scarf || "#fbf8f0";
+  const P = el("g", {}, g);
+  const body = el("g", {}, P);
+  const legs = [];
+
+  function leg(x, back) {
+    const hip = el("g", { transform: `translate(${x},${yHip}) rotate(0)` }, body);
+    const sk = back ? shadeOf(skin) : skin;
+    el(
+      "path",
+      { d: limbD(thigh, lw, lw * 1.02, lw * 0.6), fill: sk, stroke: OUT, "stroke-width": 2.6 },
+      hip,
+    );
+    if (kind === "man" && !o.robe)
+      el(
+        "path",
+        {
+          d: sleeveD(thigh, lw, lw * 1.02, lw * 0.6, 1.05, 3),
+          fill: back ? shadeOf("#ece5d6") : "#ece5d6",
+          stroke: OUT,
+          "stroke-width": 2.6,
+        },
+        hip,
+      );
+    if (kind === "boy")
+      el(
+        "path",
+        {
+          d: sleeveD(thigh, lw, lw * 1.02, lw * 0.6, 0.5, 3),
+          fill: back ? shadeOf(o.shorts) : o.shorts,
+          stroke: OUT,
+          "stroke-width": 2.6,
+        },
+        hip,
+      );
+    const knee = el("g", { transform: `translate(0,${thigh}) rotate(0)` }, hip);
+    const kw = lw * 0.6;
+    el(
+      "path",
+      {
+        d: limbD(shin, kw, kw * 1.12, kw * 0.52, 0.28),
+        fill: sk,
+        stroke: OUT,
+        "stroke-width": 2.6,
+      },
+      knee,
+    );
+    if (kind === "man" && !o.robe)
+      el(
+        "path",
+        {
+          d: sleeveD(shin, kw, kw * 1.12, kw * 0.52, 0.62, 2),
+          fill: back ? shadeOf("#ece5d6") : "#ece5d6",
+          stroke: OUT,
+          "stroke-width": 2.6,
+        },
+        knee,
+      );
+    // foot, pointing left
+    const fl = hh * 0.62,
+      fy = shin;
+    el(
+      "path",
+      {
+        d: `M${kw * 0.55},${fy - kw * 0.7} C${kw * 0.8},${fy} ${kw * 0.8},${fy + kw * 0.75} ${kw * 0.3},${fy + kw * 0.75} L${-fl + 6},${fy + kw * 0.75} C${-fl - 4},${fy + kw * 0.75} ${-fl - 2},${fy + kw * 0.1} ${-fl + 8},${fy} C${-fl * 0.5},${fy - kw * 0.3} ${-kw * 0.6},${fy - kw * 0.5} ${-kw * 0.5},${fy - kw * 0.7} Z`,
+        fill: o.shoes ? (back ? shadeOf(o.shoes) : o.shoes) : sk,
+        stroke: OUT,
+        "stroke-width": 2.6,
+        "stroke-linejoin": "round",
+      },
+      knee,
+    );
+    legs.push({ hip, knee, x });
+  }
+  function arm(x, back) {
+    const A = el("g", { transform: `translate(${x},${yArm}) rotate(0)` }, back ? body : P);
+    const sk = back ? shadeOf(skin) : skin;
+    const sleeve =
+      kind === "boy"
+        ? o.shirt
+        : kind === "girl"
+          ? o.dress
+          : longDress
+            ? cloth
+            : kind === "man"
+              ? "#f6f0e2"
+              : null;
+    const sv = sleeve && back ? shadeOf(sleeve) : sleeve;
+    el(
+      "path",
+      { d: limbD(upper, aw, aw * 1.08, aw * 0.72), fill: sk, stroke: OUT, "stroke-width": 2.6 },
+      A,
+    );
+    // sleeve length: long for kemis and shirts under the gabi, short for children
+    const sFrac = longDress || kind === "man" ? 1.08 : 0.5;
+    if (sleeve)
+      el(
+        "path",
+        {
+          d: sleeveD(upper, aw, aw * 1.08, aw * 0.72, sFrac, longDress ? 3 : 2.5),
+          fill: sv,
+          stroke: OUT,
+          "stroke-width": 2.6,
+          "stroke-linejoin": "round",
+        },
+        A,
+      );
+    const F = el("g", { transform: `translate(0,${upper}) rotate(-14)` }, A);
+    const fw = aw * 0.72;
+    el(
+      "path",
+      {
+        d: limbD(lower, fw, fw * 1.05, fw * 0.62, 0.3),
+        fill: sk,
+        stroke: OUT,
+        "stroke-width": 2.6,
+      },
+      F,
+    );
+    if (longDress)
+      el(
+        "path",
+        {
+          d: sleeveD(lower, fw, fw * 1.05, fw * 0.62, 0.86, 3.5),
+          fill: sv,
+          stroke: OUT,
+          "stroke-width": 2.6,
+          "stroke-linejoin": "round",
+        },
+        F,
+      );
+    if (kind === "man")
+      el(
+        "path",
+        {
+          d: sleeveD(lower, fw, fw * 1.05, fw * 0.62, 0.5, 3),
+          fill: sv,
+          stroke: OUT,
+          "stroke-width": 2.6,
+          "stroke-linejoin": "round",
+        },
+        F,
+      );
+    // hand: palm with a thumb toward the front
+    const Hd = el("g", { transform: `translate(0,${lower})` }, F);
+    const hw2 = fw * 0.85,
+      hl = hh * 0.36;
+    el(
+      "path",
+      {
+        d: `M${-hw2},0 C${-hw2 * 1.25},${hl * 0.45} ${-hw2 * 0.9},${hl} ${-hw2 * 0.1},${hl} C${hw2 * 0.8},${hl} ${hw2 * 1.15},${hl * 0.5} ${hw2},0 Z`,
+        fill: sk,
+        stroke: OUT,
+        "stroke-width": 2.4,
+        "stroke-linejoin": "round",
+      },
+      Hd,
+    );
+    el(
+      "path",
+      {
+        d: `M${-hw2 * 0.9},${hl * 0.2} C${-hw2 * 1.6},${hl * 0.35} ${-hw2 * 1.55},${hl * 0.6} ${-hw2 * 1.05},${hl * 0.62}`,
+        fill: sk,
+        stroke: OUT,
+        "stroke-width": 2.2,
+        "stroke-linecap": "round",
+      },
+      Hd,
+    );
+    const hand = el("g", { transform: `translate(0,${hl * 0.55})` }, Hd);
+    return { A, F, hand };
+  }
+
+  // torso silhouette: neck base -> sloping trapezius -> rounded shoulder -> chest -> waist -> hips
+  const torso = (pad = 0, bottom = yHip + hh * 0.15) =>
+    `M${-nw},${yNeck - 2} C${-nw - (sw - nw) * 0.45},${yNeck + hh * 0.02} ${-sw + hh * 0.05},${ySh - hh * 0.12} ${-sw - pad},${ySh + hh * 0.05} ` +
+    `C${-sw - hh * 0.06 - pad},${ySh + hh * 0.35} ${-cw - pad},${ySh + hh * 0.75} ${-cw - pad},${ySh + hh * 1.0} ` +
+    `C${-cw - pad},${yWaist - hh * 0.4} ${-ww - pad},${yWaist - hh * 0.15} ${-ww - pad},${yWaist} ` +
+    `C${-ww - pad},${yWaist + hh * 0.3} ${-hw - pad},${bottom - hh * 0.35} ${-hw - pad},${bottom} L${hw + pad},${bottom} ` +
+    `C${hw + pad},${bottom - hh * 0.35} ${ww + pad},${yWaist + hh * 0.3} ${ww + pad},${yWaist} ` +
+    `C${ww + pad},${yWaist - hh * 0.15} ${cw + pad},${yWaist - hh * 0.4} ${cw + pad},${ySh + hh * 1.0} ` +
+    `C${cw + pad},${ySh + hh * 0.75} ${sw + hh * 0.06 + pad},${ySh + hh * 0.35} ${sw + pad},${ySh + hh * 0.05} ` +
+    `C${sw - hh * 0.05},${ySh - hh * 0.12} ${nw + (sw - nw) * 0.45},${yNeck + hh * 0.02} ${nw},${yNeck - 2} Z`;
+
+  if (o.cape) {
+    el("path", { d: `M${-sw * 0.9},${ySh} C${-sw * 1.4},${-H * 0.5} ${-hw * 1.9},${-H * 0.2} ${-hw * 2.0},${-hh * 0.1} L${hw * 2.1},${-hh * 0.1} C${hw * 2.0},${-H * 0.25} ${sw * 1.5},${-H * 0.5} ${sw * 0.95},${ySh} Z`, fill: o.cape, stroke: OUT, "stroke-width": 3, "stroke-linejoin": "round" }, body);
+    el("path", { d: `M${-hw * 1.95},${-hh * 0.3} L${hw * 2.05},${-hh * 0.3}`, stroke: "#e0b84a", "stroke-width": hh * 0.12 }, body);
+  }
+  const legX = [hw * 0.42, -hw * 0.38];
+  const aB = arm(sw * 0.66, true);
+  if (longDress) {
+    leg(legX[0], true);
+    leg(legX[1], false);
+    // fitted kemis bodice flaring into an ankle-length skirt
+    const hem = -hh * 0.18;
+    el(
+      "path",
+      {
+        d:
+          torso(2, yWaist + hh * 0.2) +
+          ` M${-ww - 2},${yWaist} C${-hw * 1.2},${yWaist + hh * 1.5} ${-hw * 1.55},${-H * 0.2} ${-hw * 1.7},${hem} C${-hw * 0.6},${hem + hh * 0.12} ${hw * 0.6},${hem + hh * 0.12} ${hw * 1.7},${hem} C${hw * 1.55},${-H * 0.2} ${hw * 1.2},${yWaist + hh * 1.5} ${ww + 2},${yWaist} Z`,
+        fill: cloth,
+        stroke: OUT,
+        "stroke-width": 3,
+        "stroke-linejoin": "round",
+        "fill-rule": "nonzero",
+      },
+      body,
+    );
+    el(
+      "path",
+      {
+        d: `M${-hw * 0.2},${yWaist + hh * 0.3} C${-hw * 0.4},${-H * 0.3} ${-hw * 0.7},${-H * 0.15} ${-hw * 0.8},${hem - 2} M${hw * 0.5},${yWaist + hh * 0.4} C${hw * 0.7},${-H * 0.3} ${hw * 1.0},${-H * 0.12} ${hw * 1.1},${hem - 2}`,
+        fill: "none",
+        stroke: shadeOf(cloth, 0.85),
+        "stroke-width": 2.5,
+      },
+      body,
+    );
+    if (tib) tibeb(
+      body,
+      `M${-hw * 1.62},${hem - hh * 0.22} C${-hw * 0.6},${hem - hh * 0.1} ${hw * 0.6},${hem - hh * 0.1} ${hw * 1.62},${hem - hh * 0.22}`,
+      hh * 0.2,
+    );
+    if (tib && female) tibeb(body, `M${-nw * 1.2},${yNeck + hh * 0.05} L${-nw * 0.5},${yNeck + hh * 0.9}`, hh * 0.1);
+    if (o.sash) el("path", { d: `M${-ww - 1},${yWaist - hh * 0.06} C${-ww * 0.3},${yWaist + hh * 0.06} ${ww * 0.3},${yWaist + hh * 0.06} ${ww + 1},${yWaist - hh * 0.06}`, fill: "none", stroke: o.sash, "stroke-width": hh * 0.16, "stroke-linecap": "round" }, body);
+  } else if (kind === "man") {
+    leg(legX[0], true);
+    leg(legX[1], false);
+    // a fitted white tunic to the knee, gently flared
+    const hem = -H * 0.29;
+    el(
+      "path",
+      {
+        d:
+          torso(2, yWaist + hh * 0.2) +
+          ` M${-ww - 2},${yWaist} C${-hw * 1.05},${yWaist + hh * 0.8} ${-hw * 1.2},${hem - hh * 0.4} ${-hw * 1.25},${hem} C${-hw * 0.4},${hem + hh * 0.08} ${hw * 0.4},${hem + hh * 0.08} ${hw * 1.25},${hem} C${hw * 1.2},${hem - hh * 0.4} ${hw * 1.05},${yWaist + hh * 0.8} ${ww + 2},${yWaist} Z`,
+        fill: "#f6f0e2",
+        stroke: OUT,
+        "stroke-width": 3,
+        "stroke-linejoin": "round",
+      },
+      body,
+    );
+    el(
+      "path",
+      {
+        d: `M${-hw * 0.3},${yWaist + hh * 0.3} C${-hw * 0.45},${-H * 0.4} ${-hw * 0.6},${-H * 0.34} ${-hw * 0.7},${hem - 2} M${hw * 0.4},${yWaist + hh * 0.4} C${hw * 0.55},${-H * 0.4} ${hw * 0.7},${-H * 0.35} ${hw * 0.8},${hem - 2}`,
+        fill: "none",
+        stroke: "#d6cfbf",
+        "stroke-width": 2.4,
+      },
+      body,
+    );
+    // the gabi: a thick white shawl over both shoulders, its end hanging down the front
+    const bandW = hh * 0.42;
+    el(
+      "path",
+      {
+        d: `M${sw + 2},${ySh + hh * 0.25} C${sw * 0.9},${ySh - hh * 0.25} ${nw * 1.6},${yNeck - hh * 0.12} ${0},${yNeck - hh * 0.06} C${-nw * 1.6},${yNeck - hh * 0.1} ${-sw * 0.95},${ySh - hh * 0.22} ${-sw - 4},${ySh + hh * 0.2} C${-sw - 6},${ySh + hh * 1.2} ${-cw - 4},${yWaist + hh * 0.5} ${-cw + 2},${-H * 0.4} L${-cw + bandW + 4},${-H * 0.42} C${-cw + bandW},${yWaist} ${-sw + bandW * 0.9},${ySh + hh * 0.9} ${-nw * 0.6},${yNeck + hh * 0.3} C${nw * 0.8},${yNeck + hh * 0.5} ${sw * 0.6},${ySh + hh * 0.6} ${sw * 0.7},${ySh + hh * 1.0} Z`,
+        fill: "#fbf7ee",
+        stroke: OUT,
+        "stroke-width": 3,
+        "stroke-linejoin": "round",
+      },
+      body,
+    );
+    el(
+      "path",
+      {
+        d: `M${-sw * 0.7},${ySh + hh * 0.4} C${-cw * 0.8},${ySh + hh * 1.4} ${-cw * 0.75},${yWaist} ${-cw * 0.7 + bandW * 0.3},${-H * 0.42}`,
+        fill: "none",
+        stroke: "#d6cfbf",
+        "stroke-width": 2.4,
+      },
+      body,
+    );
+    tibeb(
+      body,
+      `M${-cw + 6},${-H * 0.41 - hh * 0.08} L${-cw + bandW},${-H * 0.43 - hh * 0.08}`,
+      hh * 0.1,
+    );
+  } else if (kind === "girl") {
+    leg(legX[0], true);
+    leg(legX[1], false);
+    const hem = -H * 0.27;
+    el(
+      "path",
+      {
+        d:
+          torso(2, yWaist + hh * 0.2) +
+          ` M${-ww - 2},${yWaist} C${-hw * 1.15},${yWaist + hh * 0.6} ${-hw * 1.45},${hem - hh * 0.3} ${-hw * 1.55},${hem} C${-hw * 0.5},${hem + hh * 0.1} ${hw * 0.5},${hem + hh * 0.1} ${hw * 1.55},${hem} C${hw * 1.45},${hem - hh * 0.3} ${hw * 1.15},${yWaist + hh * 0.6} ${ww + 2},${yWaist} Z`,
+        fill: o.dress,
+        stroke: OUT,
+        "stroke-width": 3,
+        "stroke-linejoin": "round",
+      },
+      body,
+    );
+    tibeb(
+      body,
+      `M${-hw * 1.5},${hem - hh * 0.16} C${-hw * 0.5},${hem - hh * 0.06} ${hw * 0.5},${hem - hh * 0.06} ${hw * 1.5},${hem - hh * 0.16}`,
+      hh * 0.16,
+    );
+  } else {
+    leg(legX[0], true);
+    leg(legX[1], false);
+    el(
+      "path",
+      {
+        d: `M${-hw - 2},${yWaist + hh * 0.2} L${hw + 2},${yWaist + hh * 0.2} L${hw + 4},${yHip + hh * 0.25} L${-hw - 4},${yHip + hh * 0.25} Z`,
+        fill: o.shorts,
+        stroke: OUT,
+        "stroke-width": 2.8,
+        "stroke-linejoin": "round",
+      },
+      body,
+    );
+    el(
+      "path",
+      { d: torso(2, yWaist + hh * 0.45), fill: o.shirt, stroke: OUT, "stroke-width": 3 },
+      body,
+    );
+    el(
+      "path",
+      {
+        d: `M${-nw * 1.2},${yNeck} C${-nw * 0.6},${yNeck + hh * 0.22} ${nw * 0.6},${yNeck + hh * 0.22} ${nw * 1.2},${yNeck}`,
+        fill: "none",
+        stroke: OUT,
+        "stroke-width": 2.4,
+      },
+      body,
+    );
+    el(
+      "path",
+      {
+        d: `M${-cw * 0.4},${ySh + hh * 0.8} C${-cw * 0.3},${yWaist - hh * 0.2} ${-ww * 0.4},${yWaist + hh * 0.2} ${-ww * 0.5},${yWaist + hh * 0.42}`,
+        fill: "none",
+        stroke: shadeOf(o.shirt, 0.75),
+        "stroke-width": 2.4,
+      },
+      body,
+    );
+  }
+  // shade the far side of the torso
+  el(
+    "path",
+    {
+      d: `M${cw * 0.35},${ySh + hh * 0.2} C${cw * 0.6},${ySh + hh * 0.8} ${ww * 0.7},${yWaist} ${hw * 0.6},${yHip} L${hw},${yHip} C${hw},${yWaist} ${cw},${ySh + hh * 0.8} ${sw},${ySh + hh * 0.1} Z`,
+      fill: `url(#${FX}-hatch)`,
+      opacity: 0.8,
+    },
+    body,
+  );
+
+  // neck and head
+  const head = el("g", {}, P);
+  el(
+    "path",
+    {
+      d: `M${-a * 0.38},${yChin - b * 0.45} C${-a * 0.42},${yChin + hh * 0.05} ${-nw * 0.95},${yNeck - hh * 0.04} ${-nw * 1.05},${yNeck + 3} L${nw * 1.05},${yNeck + 3} C${nw * 0.95},${yNeck - hh * 0.06} ${a * 0.5},${yChin - b * 0.05} ${a * 0.52},${yChin - b * 0.55} Z`,
+      fill: shadeOf(skin, 0.86),
+      stroke: OUT,
+      "stroke-width": 2.6,
+    },
+    head,
+  );
+  const H0 = el("g", { transform: `translate(0,${yHead})` }, head);
+  if (longDress && female) {
+    // netela: a fine white shawl, over the head and falling down the back and shoulders
+    el(
+      "path",
+      {
+        d: `M${a * 0.1},${-b * 1.2} C${a * 1.4},${-b * 1.12} ${a * 1.62},${b * 0.4} ${a * 1.5},${b * 1.8} C${a * 1.9},${b * 2.6} ${sw * 1.15},${b * 3.2} ${sw * 1.1},${-yHead + yWaist - b * 0.2} L${sw * 0.2},${-yHead + yWaist} C${a * 0.6},${b * 2.6} ${-a * 0.2},${b * 1.6} ${-a * 0.6},${b * 1.2} Z`,
+        fill: scarf,
+        stroke: OUT,
+        "stroke-width": 3,
+        "stroke-linejoin": "round",
+      },
+      H0,
+    );
+    if (tib) tibeb(
+      H0,
+      `M${sw * 1.08},${-yHead + yWaist - b * 0.3} C${sw * 1.1},${b * 3.0} ${a * 1.8},${b * 2.4} ${a * 1.48},${b * 1.75}`,
+      hh * 0.09,
+    );
+  }
+  const skull = `M${a * 0.72},${-b * 0.9} C${a * 0.4},${-b * 1.05} ${-a * 0.5},${-b * 1.06} ${-a * 0.85},${-b * 0.55} C${-a * 1.0},${-b * 0.3} ${-a * 0.98},${-b * 0.15} ${-a * 1.02},${-b * 0.05} C${-a * 1.08},${b * 0.06} ${-a * 1.2},${b * 0.14} ${-a * 1.16},${b * 0.2} C${-a * 1.12},${b * 0.25} ${-a * 1.02},${b * 0.25} ${-a * 0.98},${b * 0.27} C${-a * 1.04},${b * 0.34} ${-a * 1.06},${b * 0.42} ${-a * 0.98},${b * 0.5} C${-a * 0.95},${b * 0.62} ${-a * 0.86},${b * 0.78} ${-a * 0.68},${b * 0.86} C${-a * 0.3},${b * 1.02} ${a * 0.2},${b * 0.92} ${a * 0.5},${b * 0.6} C${a * 0.9},${b * 0.3} ${a * 1.02},${-b * 0.2} ${a * 0.72},${-b * 0.9} Z`;
+  el(
+    "path",
+    { d: skull, fill: skin, stroke: OUT, "stroke-width": 2.8, "stroke-linejoin": "round" },
+    H0,
+  );
+  el(
+    "ellipse",
+    {
+      cx: a * 0.42,
+      cy: b * 0.12,
+      rx: a * 0.15,
+      ry: b * 0.19,
+      fill: skin,
+      stroke: OUT,
+      "stroke-width": 2.4,
+    },
+    H0,
+  );
+  el(
+    "path",
+    {
+      d: `M${a * 0.36},${b * 0.02} C${a * 0.46},${b * 0.06} ${a * 0.46},${b * 0.2} ${a * 0.38},${b * 0.24}`,
+      fill: "none",
+      stroke: SKIN_D,
+      "stroke-width": 1.8,
+    },
+    H0,
+  );
+  el(
+    "path",
+    {
+      d: `M${-a * 0.3},${b * 0.25} C${-a * 0.15},${b * 0.55} ${a * 0.15},${b * 0.7} ${a * 0.4},${b * 0.55}`,
+      fill: "none",
+      stroke: SKIN_D,
+      "stroke-width": 1.8,
+      opacity: 0.6,
+    },
+    H0,
+  );
+  el(
+    "path",
+    {
+      d: `M${-a * 0.94},${-b * 0.02} C${-a * 0.9},${b * 0.1} ${-a * 0.9},${b * 0.17} ${-a * 0.82},${b * 0.23}`,
+      fill: "none",
+      stroke: SKIN_D,
+      "stroke-width": 1.8,
+    },
+    H0,
+  );
+  el(
+    "path",
+    {
+      d: `M${-a * 0.92},${b * 0.4} C${-a * 0.86},${b * 0.43} ${-a * 0.76},${b * 0.43} ${-a * 0.7},${b * 0.4}`,
+      fill: "none",
+      stroke: "#4a2018",
+      "stroke-width": 3,
+      "stroke-linecap": "round",
+    },
+    H0,
+  );
+  if (kind === "elder")
+    el(
+      "path",
+      {
+        d: `M${-a * 0.62},${b * 0.42} C${-a * 0.52},${b * 0.5} ${-a * 0.48},${b * 0.58} ${-a * 0.5},${b * 0.66} M${-a * 0.1},${-b * 0.12} L${a * 0.1},${-b * 0.08} M${-a * 0.55},${-b * 0.5} L${-a * 0.2},${-b * 0.52}`,
+        fill: "none",
+        stroke: SKIN_D,
+        "stroke-width": 1.8,
+      },
+      H0,
+    );
+  if (kind === "boy" || kind === "man") {
+    el(
+      "path",
+      {
+        d: `M${-a * 0.86},${-b * 0.5} C${-a * 0.62},${-b * 1.1} ${a * 0.7},${-b * 1.18} ${a * 0.86},${-b * 0.55} C${a * 1.0},${-b * 0.1} ${a * 0.9},${b * 0.2} ${a * 0.72},${b * 0.28} C${a * 0.6},${-b * 0.05} ${a * 0.2},${-b * 0.4} ${-a * 0.86},${-b * 0.5} Z`,
+        fill: o.hair || "#1a0f14",
+        stroke: OUT,
+        "stroke-width": 2.4,
+      },
+      H0,
+    );
+    if (o.beard)
+      el(
+        "path",
+        {
+          d: `M${-a * 0.96},${b * 0.5} C${-a * 0.85},${b * 1.0} ${-a * 0.15},${b * 1.12} ${a * 0.42},${b * 0.62} C${a * 0.1},${b * 0.78} ${-a * 0.45},${b * 0.7} ${-a * 0.7},${b * 0.48} C${-a * 0.8},${b * 0.55} ${-a * 0.9},${b * 0.55} ${-a * 0.96},${b * 0.5} Z`,
+          fill: o.beard,
+          stroke: OUT,
+          "stroke-width": 2.4,
+        },
+        H0,
+      );
+  }
+  if (kind === "girl") {
+    el(
+      "path",
+      {
+        d: `M${-a * 0.86},${-b * 0.5} C${-a * 0.62},${-b * 1.12} ${a * 0.7},${-b * 1.2} ${a * 0.88},${-b * 0.55} C${a * 1.02},${-b * 0.1} ${a * 0.92},${b * 0.22} ${a * 0.74},${b * 0.3} C${a * 0.6},${-b * 0.05} ${a * 0.2},${-b * 0.42} ${-a * 0.86},${-b * 0.5} Z`,
+        fill: "#1a0f14",
+        stroke: OUT,
+        "stroke-width": 2.4,
+      },
+      H0,
+    );
+    for (let k = 0; k < 4; k++)
+      el(
+        "path",
+        {
+          d: `M${-a * 0.55 + k * a * 0.38},${-b * 0.92} C${-a * 0.5 + k * a * 0.38},${-b * 0.7} ${-a * 0.45 + k * a * 0.4},${-b * 0.55} ${-a * 0.35 + k * a * 0.42},${-b * 0.44}`,
+          fill: "none",
+          stroke: "#3a2a2a",
+          "stroke-width": 1.6,
+        },
+        H0,
+      );
+    el(
+      "path",
+      {
+        d: `M${a * 0.8},${b * 0.05} C${a * 1.05},${b * 0.5} ${a * 0.98},${b * 1.0} ${a * 1.1},${b * 1.45}`,
+        fill: "none",
+        stroke: "#1a0f14",
+        "stroke-width": a * 0.18,
+        "stroke-linecap": "round",
+      },
+      H0,
+    );
+  }
+  if (longDress && female) {
+    el(
+      "path",
+      {
+        d: `M${a * 0.2},${-b * 1.22} C${-a * 0.8},${-b * 1.25} ${-a * 1.22},${-b * 0.62} ${-a * 0.96},${-b * 0.4} C${-a * 0.6},${-b * 0.95} ${a * 0.6},${-b * 1.0} ${a * 0.95},${-b * 0.2} C${a * 1.1},${b * 0.4} ${a * 0.8},${b * 0.9} ${a * 0.55},${b * 1.25} C${a * 1.3},${b * 0.9} ${a * 1.5},${-b * 0.4} ${a * 1.0},${-b * 0.95} Z`,
+        fill: scarf,
+        stroke: OUT,
+        "stroke-width": 2.8,
+        "stroke-linejoin": "round",
+      },
+      H0,
+    );
+  }
+  if (o.turban) {
+    el("path", { d: `M${-a * 0.96},${-b * 0.42} C${-a * 1.1},${-b * 1.1} ${a * 0.2},${-b * 1.45} ${a * 0.95},${-b * 0.95} C${a * 1.15},${-b * 0.6} ${a * 1.05},${-b * 0.2} ${a * 0.86},${-b * 0.12} C${a * 0.4},${-b * 0.32} ${-a * 0.3},${-b * 0.36} ${-a * 0.96},${-b * 0.42} Z`, fill: o.turban, stroke: OUT, "stroke-width": 2.6, "stroke-linejoin": "round" }, H0);
+    el("path", { d: `M${-a * 0.9},${-b * 0.62} C${-a * 0.3},${-b * 0.78} ${a * 0.5},${-b * 0.72} ${a * 0.98},${-b * 0.52} M${-a * 0.82},${-b * 0.86} C${-a * 0.2},${-b * 1.04} ${a * 0.5},${-b * 0.98} ${a * 0.92},${-b * 0.78} M${-a * 0.5},${-b * 1.08} C0,${-b * 1.2} ${a * 0.5},${-b * 1.14} ${a * 0.8},${-b * 1.0}`, fill: "none", stroke: shadeOf(o.turban, 0.78), "stroke-width": 2.2 }, H0);
+    if (o.tail) el("path", { d: `M${a * 0.8},${-b * 0.3} C${a * 1.25},${b * 0.3} ${a * 1.2},${b * 1.0} ${a * 1.35},${b * 1.6} L${a * 0.95},${b * 1.6} C${a * 0.9},${b * 1.0} ${a * 0.85},${b * 0.4} ${a * 0.6},${-b * 0.1} Z`, fill: o.turban, stroke: OUT, "stroke-width": 2.4 }, H0);
+  }
+  if (o.crown) {
+    const cg = el("g", {}, H0);
+    el("path", { d: `M${-a * 0.92},${-b * 0.5} L${-a * 1.02},${-b * 1.55} C${-a * 0.4},${-b * 1.68} ${a * 0.4},${-b * 1.68} ${a * 1.02},${-b * 1.55} L${a * 0.92},${-b * 0.5} C${a * 0.3},${-b * 0.62} ${-a * 0.3},${-b * 0.62} ${-a * 0.92},${-b * 0.5} Z`, fill: "#e0b84a", stroke: OUT, "stroke-width": 2.6, "stroke-linejoin": "round" }, cg);
+    el("path", { d: `M${-a * 0.95},${-b * 0.8} C${-a * 0.3},${-b * 0.9} ${a * 0.3},${-b * 0.9} ${a * 0.95},${-b * 0.8} M${-a * 0.98},${-b * 1.25} C${-a * 0.3},${-b * 1.36} ${a * 0.3},${-b * 1.36} ${a * 0.98},${-b * 1.25}`, fill: "none", stroke: "#a07a24", "stroke-width": 2.2 }, cg);
+    [-0.5, 0, 0.5].forEach((k) => el("circle", { cx: a * k, cy: -b * 1.03, r: a * 0.1, fill: k ? "#c8403a" : "#2f8a4a", stroke: OUT, "stroke-width": 1.6 }, cg));
+    el("path", { d: `M0,${-b * 1.62} L0,${-b * 2.05} M${-a * 0.18},${-b * 1.88} L${a * 0.18},${-b * 1.88}`, stroke: "#e0b84a", "stroke-width": a * 0.12, "stroke-linecap": "round" }, cg);
+  }
+  // eye, brow, mouth (driven by face.set)
+  const eye = el("g", { transform: `translate(${-a * 0.55},${-b * 0.1})` }, H0);
+  const ew = a * 0.27,
+    eh = b * 0.1;
+  el(
+    "path",
+    {
+      d: `M${-ew},0 C${-ew * 0.5},${-eh * 1.6} ${ew * 0.6},${-eh * 1.6} ${ew},0 C${ew * 0.5},${eh * 1.2} ${-ew * 0.5},${eh * 1.2} ${-ew},0 Z`,
+      fill: "#f6efe0",
+      stroke: OUT,
+      "stroke-width": 1.8,
+    },
+    eye,
+  );
+  const iris = el("circle", { cx: -ew * 0.25, cy: 0, r: eh * 0.95, fill: "#1a0f14" }, eye);
+  const lid = el("path", { fill: skin, stroke: OUT, "stroke-width": 1.8 }, eye);
+  const brow = el(
+    "path",
+    { fill: "none", stroke: "#1a0f14", "stroke-width": 2.4, "stroke-linecap": "round" },
+    H0,
+  );
+  const mouth = el(
+    "path",
+    { fill: "none", stroke: "#3a1612", "stroke-width": 2.2, "stroke-linecap": "round" },
+    H0,
+  );
+  const mouthO = el(
+    "ellipse",
+    { cx: -a * 0.8, cy: b * 0.5, rx: 0, ry: 0, fill: "#2a1210", stroke: OUT, "stroke-width": 1.4 },
+    H0,
+  );
+  if (o.faceless) {
+    // the Companions are drawn without facial features
+    [eye, brow, mouth, mouthO].forEach((n) => n.setAttribute("opacity", 0));
+    H0.querySelectorAll("path").forEach((p) => {
+      const st = p.getAttribute("stroke");
+      if (st === SKIN_D || st === "#4a2018") p.remove();
+    });
+  }
+  const face = {
+    set(blink, mood) {
+      const open = mood === "fear" ? 1.35 : 1;
+      const k = Math.max(0, Math.min(1, blink));
+      eye.setAttribute("transform", `translate(${-a * 0.55},${-b * 0.1}) scale(1,${open})`);
+      const ly = -eh * 1.6 + eh * 2.8 * k;
+      lid.setAttribute(
+        "d",
+        `M${-ew * 1.15},${-eh * 1.9} L${ew * 1.15},${-eh * 1.9} L${ew * 1.1},${ly * 0.2} C${ew * 0.5},${ly} ${-ew * 0.5},${ly} ${-ew * 1.1},${ly * 0.2} Z`,
+      );
+      iris.setAttribute("opacity", k > 0.7 ? 0 : 1);
+      const mx = -a * 0.84,
+        my = b * 0.52;
+      if (mood === "fear") {
+        mouth.setAttribute("d", "");
+        mouthO.setAttribute("rx", a * 0.11);
+        mouthO.setAttribute("ry", b * 0.11);
+        brow.setAttribute(
+          "d",
+          `M${-a * 0.85},${-b * 0.42} C${-a * 0.6},${-b * 0.52} ${-a * 0.4},${-b * 0.48} ${-a * 0.25},${-b * 0.36}`,
+        );
+      } else {
+        mouthO.setAttribute("rx", 0);
+        mouthO.setAttribute("ry", 0);
+        const d =
+          mood === "sly"
+            ? `M${mx},${my} Q${mx + a * 0.14},${my + b * 0.02} ${mx + a * 0.3},${my - b * 0.07}`
+            : mood === "sad"
+              ? `M${mx},${my + b * 0.03} Q${mx + a * 0.12},${my - b * 0.03} ${mx + a * 0.26},${my + b * 0.03}`
+              : mood === "calm"
+                ? `M${mx},${my} L${mx + a * 0.24},${my}`
+                : `M${mx - a * 0.02},${my - b * 0.02} Q${mx + a * 0.12},${my + b * 0.08} ${mx + a * 0.28},${my - b * 0.03}`;
+        mouth.setAttribute("d", d);
+        brow.setAttribute(
+          "d",
+          mood === "sly"
+            ? `M${-a * 0.85},${-b * 0.3} C${-a * 0.6},${-b * 0.26} ${-a * 0.4},${-b * 0.32} ${-a * 0.25},${-b * 0.42}`
+            : mood === "sad"
+              ? `M${-a * 0.85},${-b * 0.26} C${-a * 0.6},${-b * 0.36} ${-a * 0.4},${-b * 0.4} ${-a * 0.25},${-b * 0.42}`
+              : `M${-a * 0.85},${-b * 0.32} C${-a * 0.6},${-b * 0.42} ${-a * 0.4},${-b * 0.42} ${-a * 0.25},${-b * 0.34}`,
+        );
+      }
+    },
+  };
+  face.set(0, "calm");
+  const aF = arm(-sw * 0.8, false);
+  return {
+    P,
+    body,
+    head,
+    arm: aF.A,
+    fore: aF.F,
+    hand: aF.hand,
+    armB: aB.A,
+    foreB: aB.F,
+    handB: aB.hand,
+    legs,
+    face,
+    sh: [-sw * 0.8, yArm],
+    shB: [sw * 0.66, yArm],
+    nk: [0, yNeck],
+    head0: H0,
+    fa: a,
+    fb: b,
+    hip: yHip,
+    H,
+  };
+}
+// pose helpers: poseArm(rig, shoulderDeg, elbowDeg, dy, back) / poseLeg(rig, i, hipDeg, kneeDeg)
+function poseArm(rig, deg, elbow = -14, dy = 0, back = false) {
+  const [x, y] = back ? rig.shB : rig.sh;
+  (back ? rig.armB : rig.arm).setAttribute(
+    "transform",
+    `translate(${x},${(y + dy).toFixed(2)}) rotate(${deg.toFixed(2)})`,
+  );
+  (back ? rig.foreB : rig.fore).setAttribute(
+    "transform",
+    `translate(0,${(rig.H * 0.185).toFixed(2)}) rotate(${elbow.toFixed(2)})`,
+  );
+}
+function poseLeg(rig, i, hipDeg, kneeDeg) {
+  const L = rig.legs[i];
+  L.hip.setAttribute("transform", `translate(${L.x},${rig.hip}) rotate(${hipDeg.toFixed(2)})`);
+  L.knee.setAttribute(
+    "transform",
+    `translate(0,${(rig.H * 0.235).toFixed(2)}) rotate(${kneeDeg.toFixed(2)})`,
+  );
+}
+// walk cycle in render(t): hips swing, knees fold on the back-swing, body bobs. Returns the bob.
+function walkPose(rig, t, w, speed = 7) {
+  const s = Math.sin(t * speed);
+  const bob = -Math.abs(Math.cos(t * speed)) * rig.H * 0.012 * w;
+  rig.legs.forEach((L, i) => {
+    const ph = i === 0 ? s : -s;
+    poseLeg(rig, i, ph * 24 * w, Math.max(0, ph) * -32 * w);
+  });
+  rig.body.setAttribute("transform", `translate(0,${bob.toFixed(2)})`);
+  return bob;
+}
+// sitting: thighs forward, shins down
+function sitPose(rig) {
+  rig.legs.forEach((L, i) => poseLeg(rig, i, 84 - i * 6, -84 + i * 4));
+}
+
+/* eslint-disable no-unused-vars -- a library inlined into each scene by build.py; its functions are used there, not here */
+// ---- the cast: one look per character, used in every scene.
+// The Companions and the Meccan envoys are drawn without facial features (faceless: true).
+const CAST = {
+  jafar: { kind: "man", robe: true, cloth: "#efe6d2", turban: "#f4efe4", tail: true, faceless: true, skin: "#9a6a48", tibeb: false, sash: "#7a5a3a" },
+  husband: { kind: "man", robe: true, cloth: "#8a6a4a", turban: "#d8c8a8", faceless: true, skin: "#8a5a3e", tibeb: false, sash: "#4a3424" },
+  wife: { kind: "woman", cloth: "#4a5a7a", scarf: "#2f3a5a", faceless: true, skin: "#9a6a48", tibeb: false },
+  child: { kind: "girl", dress: "#c87a4a", faceless: true, skin: "#9a6a48" },
+  widow: { kind: "woman", cloth: "#7a4a4a", scarf: "#5a2a2a", faceless: true, skin: "#8a5a3e", tibeb: false },
+  king: { kind: "man", robe: true, cloth: "#f4efe6", cape: "#7a1f3a", crown: true, beard: "#2a1a14", sash: "#e0b84a", skin: "#6e4230" },
+  envoyA: { kind: "man", robe: true, cloth: "#5a2a6a", turban: "#c8a04a", faceless: true, skin: "#9a6a48", tibeb: false, sash: "#c8a04a" },
+  envoyB: { kind: "man", robe: true, cloth: "#2a4a6a", turban: "#a04a3a", faceless: true, skin: "#8a5a3e", tibeb: false, sash: "#a04a3a" },
+  guard: { kind: "man", skin: "#6e4230", beard: "#2a1a14" },
+  aksumite: { kind: "woman", cloth: "#f2ece0", skin: "#6e4230" },
+  aksumBoy: { kind: "boy", shirt: "#e8dcc4", shorts: "#6a4a2a", skin: "#6e4230" },
+};
+function cast(g, who, H) {
+  return drawHuman(g, Object.assign({ H }, CAST[who]));
+}
+// a staff with a cross on top (the king's), or a plain walking stick
+function staff(hand, len, cross) {
+  const s = el("g", {}, hand);
+  el("path", { d: `M0,${-len * 0.55} L0,${len * 0.45}`, stroke: "#6a4a2a", "stroke-width": 7, "stroke-linecap": "round" }, s);
+  if (cross) {
+    el("path", { d: `M0,${-len * 0.55 - 34} L0,${-len * 0.55 + 6} M-16,${-len * 0.55 - 18} L16,${-len * 0.55 - 18}`, stroke: "#e0b84a", "stroke-width": 7, "stroke-linecap": "round" }, s);
+    el("circle", { cx: 0, cy: -len * 0.55 - 18, r: 5, fill: "#c8403a", stroke: OUT, "stroke-width": 1.5 }, s);
+  }
+  return s;
+}
+
+// ---- the royal hall of Aksum: stone walls, Aksumite pillars, crimson hangings, window light, the throne
+function drawCourt(g, floorY) {
+  const G = el("g", {}, g);
+  el("rect", { x: -300, y: -300, width: 1700, height: floorY + 300, fill: "#c9a982" }, G);
+  el("rect", { x: -300, y: -300, width: 1700, height: floorY + 300, fill: `url(#${FX}-hatch)`, opacity: 0.5 }, G);
+  // courses of stone
+  for (let y = 200; y < floorY; y += 90) el("path", { d: `M-300,${y} L1400,${y + 6}`, stroke: "#a8875e", "stroke-width": 3 }, G);
+  // high windows with falling light
+  [[260, 360], [820, 340]].forEach(([x, y]) => {
+    el("path", { d: `M${x - 60},${y + 160} L${x - 60},${y} Q${x},${y - 70} ${x + 60},${y} L${x + 60},${y + 160} Z`, fill: "#fff2c8", stroke: OUT, "stroke-width": 4 }, G);
+    el("path", { d: `M${x - 60},${y + 160} L${x + 60},${y + 160} L${x + 280},${floorY + 40} L${x - 80},${floorY + 40} Z`, fill: "#fff2c8", opacity: 0.22 }, G);
+  });
+  // crimson hangings with gold borders
+  [[-40, 120], [960, 120]].forEach(([x, w]) => {
+    el("path", { d: `M${x},-100 L${x + w},-100 L${x + w},${floorY - 40} C${x + w * 0.7},${floorY - 70} ${x + w * 0.3},${floorY - 10} ${x},${floorY - 40} Z`, fill: "#8a2438", stroke: OUT, "stroke-width": 4 }, G);
+    el("path", { d: `M${x + 14},-100 L${x + 14},${floorY - 46} M${x + w - 14},-100 L${x + w - 14},${floorY - 46}`, stroke: "#e0b84a", "stroke-width": 6 }, G);
+  });
+  // pillars with stepped Aksumite capitals
+  [140, 540, 940].forEach((x) => {
+    el("path", { d: `M${x - 44},${floorY} L${x - 40},200 L${x + 40},200 L${x + 44},${floorY} Z`, fill: "#b8966c", stroke: OUT, "stroke-width": 4 }, G);
+    el("path", { d: `M${x + 10},${floorY} L${x + 12},200 L${x + 40},200 L${x + 44},${floorY} Z`, fill: `url(#${FX}-hatch)` }, G);
+    el("path", { d: `M${x - 70},200 L${x - 70},170 L${x - 56},170 L${x - 56},150 L${x + 56},150 L${x + 56},170 L${x + 70},170 L${x + 70},200 Z`, fill: "#a8875e", stroke: OUT, "stroke-width": 4 }, G);
+  });
+  // floor and carpet
+  el("rect", { x: -300, y: floorY, width: 1700, height: 900, fill: "#8a6a48", stroke: OUT, "stroke-width": 4 }, G);
+  el("path", { d: `M-300,${floorY + 70} L1400,${floorY + 70} M-300,${floorY + 170} L1400,${floorY + 170}`, stroke: "#6e5236", "stroke-width": 3 }, G);
+  el("path", { d: `M120,${floorY + 4} L1000,${floorY + 4} L1120,${floorY + 300} L0,${floorY + 300} Z`, fill: "#9a2a3a", stroke: OUT, "stroke-width": 3.5 }, G);
+  el("path", { d: `M140,${floorY + 20} L980,${floorY + 20} L1090,${floorY + 280} L30,${floorY + 280} Z`, fill: "none", stroke: "#e0b84a", "stroke-width": 5 }, G);
+  // the throne: carved wood and gold, on a dais
+  const T = el("g", {}, G);
+  el("path", { d: `M40,${floorY} L40,${floorY - 30} L360,${floorY - 30} L360,${floorY} Z`, fill: "#7a5a3a", stroke: OUT, "stroke-width": 3.5 }, T);
+  el("path", { d: `M110,${floorY - 30} L110,${floorY - 520} Q200,${floorY - 600} 290,${floorY - 520} L290,${floorY - 30} Z`, fill: "#6a3a22", stroke: OUT, "stroke-width": 4 }, T);
+  el("path", { d: `M130,${floorY - 60} L130,${floorY - 500} Q200,${floorY - 566} 270,${floorY - 500} L270,${floorY - 60}`, fill: "none", stroke: "#e0b84a", "stroke-width": 6 }, T);
+  el("path", { d: `M200,${floorY - 590} L200,${floorY - 640} M178,${floorY - 618} L222,${floorY - 618}`, stroke: "#e0b84a", "stroke-width": 8, "stroke-linecap": "round" }, T);
+  return G;
+}
+// leather gifts: a rolled hide tied with straps
+function hide(g, x, y, s, c) {
+  const H = el("g", { transform: `translate(${x},${y}) scale(${s})` }, g);
+  el("path", { d: "M-60,-22 C-62,-34 60,-34 62,-22 L62,22 C60,34 -62,34 -60,22 Z", fill: c || "#9a6a3a", stroke: OUT, "stroke-width": 3 }, H);
+  el("ellipse", { cx: 60, cy: 0, rx: 10, ry: 22, fill: "#7a4a24", stroke: OUT, "stroke-width": 2.5 }, H);
+  el("path", { d: "M-30,-28 L-30,28 M20,-28 L20,28", stroke: "#4a2a14", "stroke-width": 5 }, H);
+  return H;
+}
+
+      const DUR = 18.5;
+      const tl = gsap.timeline({ paused: true });
+      stdDefs(document.getElementById("n-svg"));
+      const sg = document.getElementById("n-stelae");
+      [[860, 1240, 26, 180], [910, 1236, 36, 280], [960, 1240, 28, 200]].forEach(([x, y, w, h]) => {
+        const r = w / 2;
+        el("path", { d: `M${x - r},${y} L${x - r},${y - h + r} Q${x - r},${y - h} ${x},${y - h} Q${x + r},${y - h} ${x + r},${y - h + r} L${x + r},${y} Z` }, sg);
+      });
+      // round thatched houses
+      const vg = document.getElementById("n-village");
+      [[120, 1450, 0.9], [300, 1440, 0.7], [960, 1446, 0.85]].forEach(([x, y, s]) => {
+        const h = el("g", { transform: `translate(${x},${y}) scale(${s})` }, vg);
+        el("path", { d: "M-70,0 L-70,-90 L70,-90 L70,0 Z", fill: "#cdb08a", stroke: OUT, "stroke-width": 4 }, h);
+        el("path", { d: "M-96,-80 L0,-190 L96,-80 Z", fill: "#a1793f", stroke: OUT, "stroke-width": 4, "stroke-linejoin": "round" }, h);
+        el("path", { d: "M-96,-80 L0,-190 L96,-80 Z", fill: `url(#${FX}-hatch)` }, h);
+        el("path", { d: "M-18,0 L-18,-50 Q0,-62 18,-50 L18,0 Z", fill: "#4a3424" }, h);
+      });
+      // a shade tree where neighbours gather
+      drawWarka(document.getElementById("n-tree"), 380, 1500, 0.62, {
+        trunk: "#6a4a4a",
+        trunkLight: "#9a7a76",
+        trunkDark: "#4a3238",
+        leaf: "#5a6a3a",
+        leafLight: "#8a8a44",
+        leafDark: "#3a4a2e",
+        ribbon: ["#c8403a", "#f2c14e", "#2f8a4a"],
+      }, { seed: 14, ribbons: false });
+      // neighbours: a basket of bread passed between friends, children playing, men talking
+      const pg = document.getElementById("n-people");
+      const host = cast(pg, "aksumite", 400);
+      const wife = cast(pg, "wife", 395);
+      const guard = cast(pg, "guard", 425);
+      const husband = cast(pg, "husband", 420);
+      const kidA = cast(pg, "aksumBoy", 270);
+      const kidB = cast(pg, "child", 265);
+      const basket = el("g", {}, host.hand);
+      el("path", { d: "M-34,0 L34,0 L26,30 L-26,30 Z", fill: "#c8a050", stroke: OUT, "stroke-width": 3 }, basket);
+      el("path", { d: "M-34,0 C-20,-16 20,-16 34,0", fill: "#e8d8b0", stroke: OUT, "stroke-width": 2.5 }, basket);
+      el("path", { d: "M-30,10 L30,10 M-28,20 L28,20", stroke: "#8a6a30", "stroke-width": 2.5 }, basket);
+      const birds = [0, 1, 2, 3, 4].map((i) => ({ p: el("path", {}, document.getElementById("n-birds")), dx: i * 46, dy: (i % 2) * 24 }));
+
+      const clock = { t: 0 };
+      function render(t) {
+        boilTick(t);
+        // the bread basket passes from the Aksumite host to her Muslim neighbour
+        host.P.setAttribute("transform", `translate(560,1560) scale(-1,1)`);
+        wife.P.setAttribute("transform", `translate(760,1570)`);
+        const give = keys(t, [[1.2, 0], [2.4, 1], [4.6, 1], [5.4, 0]]);
+        poseArm(host, 14 + give * 70, -30 - give * 30);
+        poseArm(wife, 10 + give * 60, -20 - give * 40);
+        host.face.set(keys(t, [[3, 0], [3.1, 1], [3.2, 0]]), "smile");
+        // the men talk
+        guard.P.setAttribute("transform", `translate(200,1600) scale(-1,1)`);
+        husband.P.setAttribute("transform", `translate(330,1610)`);
+        poseArm(guard, 20 + Math.max(0, Math.sin(t * 2.2)) * 34, -60);
+        poseArm(husband, 20 + Math.max(0, Math.sin(t * 2.2 + 2)) * 34, -60);
+        guard.face.set(keys(t, [[4, 0], [4.1, 1], [4.2, 0]]), "smile");
+        // two children, one Aksumite and one from Mecca, chase each other round the tree
+        [kidA, kidB].forEach((k, i) => {
+          const ph = t * 1.5 + i * 0.9;
+          const x = 640 + Math.sin(ph) * 330, y = 1720 + Math.cos(ph) * 40;
+          k.P.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${Math.cos(ph) > 0 ? 1 : -1},1)`);
+          walkPose(k, t * 1.6 + i, 1, 9);
+          poseArm(k, 30 + Math.sin(t * 9 + i) * 20, -40);
+        });
+        kidA.face.set(0, "smile");
+        // birds cross the sunset
+        const bu = keys(t, [[5, 0], [14, 1]]);
+        birds.forEach((b, i) => {
+          const x = 1200 - bu * 1500 + b.dx, y = 1000 - bu * 160 + b.dy, f = Math.sin(Math.floor(t * 12) * 1.3 + i) * 10;
+          b.p.setAttribute("d", t < 5 ? "" : `M${x - 18},${y - f} Q${x - 8},${y - 6} ${x},${y} Q${x + 8},${y - 6} ${x + 18},${y - f}`);
+        });
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      // camera: settle on the village, then rise into the sunset for the title
+      tl.fromTo("#n-world", { scale: 1.08, svgOrigin: "540 1500" }, { scale: 1, duration: 3, ease: "power2.out" }, 0);
+      tl.fromTo("#n-world", { y: 0 }, { y: 620, duration: 4.0, ease: "power2.inOut" }, 9.6);
+      tl.fromTo("#n-ar", { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.8, ease: "power3.out" }, 11.4);
+      tl.fromTo("#n-name span", { opacity: 0, y: -30, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "back.out(1.4)", stagger: 0.12 }, 11.8);
+      tl.fromTo("#n-geez", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "power2.out" }, 12.4);
+      tl.fromTo("#n-sub", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 12.9);
+      tl.fromTo("#n-note", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.7, ease: "power2.out" }, 13.8);
+
+      window.__timelines["ending"] = tl;
+    })();
+  </script>
+</template>

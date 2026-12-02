@@ -1,0 +1,208 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Naskh Arabic";
+      src: url("assets/fonts/noto-naskh-arabic-700.woff2") format("woff2");
+      font-weight: 700;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Noto Serif Ethiopic";
+      src: url("assets/fonts/noto-serif-ethiopic-700.woff2") format("woff2");
+      font-weight: 700;
+      font-display: block;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f0a070;
+    }
+    #n-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+    #n-title {
+      position: absolute;
+      left: 90px;
+      right: 160px;
+      top: 560px;
+      text-align: center;
+    }
+    #n-ar {
+      font-family: "Noto Naskh Arabic", serif;
+      font-weight: 700;
+      font-size: 92px;
+      color: #fff2d0;
+      text-shadow: 0 2px 18px rgba(80, 30, 20, 0.55);
+      direction: rtl;
+    }
+    #n-name {
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      font-size: 92px;
+      line-height: 1.05;
+      letter-spacing: 0.06em;
+      color: #fff8ea;
+      text-shadow: 0 6px 26px rgba(80, 30, 20, 0.6);
+    }
+    #n-name span {
+      display: inline-block;
+    }
+    #n-geez {
+      font-family: "Noto Serif Ethiopic", serif;
+      font-weight: 700;
+      font-size: 54px;
+      color: #fff2d0;
+      margin-top: 10px;
+      text-shadow: 0 2px 14px rgba(80, 30, 20, 0.55);
+    }
+    #n-sub {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 40px;
+      color: #fff2d0;
+      margin-top: 14px;
+      text-shadow: 0 2px 12px rgba(80, 30, 20, 0.6);
+    }
+    #n-note {
+      font-family: "EB Garamond", serif;
+      font-style: italic;
+      font-size: 38px;
+      line-height: 1.25;
+      color: #fff8ea;
+      margin-top: 40px;
+      text-shadow: 0 2px 12px rgba(80, 30, 20, 0.7);
+    }
+  </style>
+  <div id="root" data-composition-id="ending" data-width="1080" data-height="1920">
+    <svg id="n-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <defs>
+        <linearGradient id="n-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#4a3a7a" />
+          <stop offset="0.35" stop-color="#b8648a" />
+          <stop offset="0.6" stop-color="#f29a6a" />
+          <stop offset="0.75" stop-color="#ffd48a" />
+        </linearGradient>
+        <radialGradient id="n-sun" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#fff2c4" stop-opacity="1" />
+          <stop offset="0.3" stop-color="#ffd08a" stop-opacity="0.6" />
+          <stop offset="1" stop-color="#ffa868" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <g id="n-world" filter="url(#n-boil)">
+        <rect x="-300" y="-1200" width="1680" height="3600" fill="url(#n-sky)" />
+        <circle cx="760" cy="1180" r="440" fill="url(#n-sun)" />
+        <circle cx="760" cy="1180" r="92" fill="#fff0c4" stroke="#e8a060" stroke-width="4" />
+        <path fill="#8a5a6a" stroke="#22140f" stroke-width="4" d="M-60,1400 L-60,1200 C40,1196 80,1160 130,1152 L280,1148 C320,1154 340,1196 400,1204 C480,1210 520,1178 580,1170 L760,1166 C800,1172 820,1210 890,1216 C970,1222 1020,1190 1080,1182 L1140,1180 L1140,1400 Z" />
+        <g id="n-stelae" fill="#5a3a4a" stroke="#22140f" stroke-width="3"></g>
+        <path fill="#9a8a4a" stroke="#22140f" stroke-width="4" d="M-60,2000 L-60,1440 C200,1420 420,1440 640,1436 C860,1432 1000,1420 1140,1424 L1140,2000 Z" />
+        <path fill="url(#n-hatch)" d="M-60,2000 L-60,1620 C400,1600 800,1620 1140,1600 L1140,2000 Z" />
+        <g id="n-village"></g>
+        <g id="n-tree"></g>
+        <g id="n-people"></g>
+        <g id="n-birds" fill="none" stroke="#22140f" stroke-width="3.5" stroke-linecap="round"></g>
+      </g>
+    </svg>
+    <div id="n-title">
+      <div id="n-ar">الهجرة الأولى</div>
+      <div id="n-name"><span>THE</span> <span>FIRST</span> <span>HIJRA</span></div>
+      <div id="n-geez">የመጀመሪያው ሂጅራ</div>
+      <div id="n-sub">Mecca → Aksum · c. 615 CE</div>
+      <div id="n-note">In Negash, Ethiopia, a mosque still honours this welcome.</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const FX = "n";
+      /*@COMMON*/
+      const DUR = 18.5;
+      const tl = gsap.timeline({ paused: true });
+      stdDefs(document.getElementById("n-svg"));
+      const sg = document.getElementById("n-stelae");
+      [[860, 1240, 26, 180], [910, 1236, 36, 280], [960, 1240, 28, 200]].forEach(([x, y, w, h]) => {
+        const r = w / 2;
+        el("path", { d: `M${x - r},${y} L${x - r},${y - h + r} Q${x - r},${y - h} ${x},${y - h} Q${x + r},${y - h} ${x + r},${y - h + r} L${x + r},${y} Z` }, sg);
+      });
+      // round thatched houses
+      const vg = document.getElementById("n-village");
+      [[120, 1450, 0.9], [300, 1440, 0.7], [960, 1446, 0.85]].forEach(([x, y, s]) => {
+        const h = el("g", { transform: `translate(${x},${y}) scale(${s})` }, vg);
+        el("path", { d: "M-70,0 L-70,-90 L70,-90 L70,0 Z", fill: "#cdb08a", stroke: OUT, "stroke-width": 4 }, h);
+        el("path", { d: "M-96,-80 L0,-190 L96,-80 Z", fill: "#a1793f", stroke: OUT, "stroke-width": 4, "stroke-linejoin": "round" }, h);
+        el("path", { d: "M-96,-80 L0,-190 L96,-80 Z", fill: `url(#${FX}-hatch)` }, h);
+        el("path", { d: "M-18,0 L-18,-50 Q0,-62 18,-50 L18,0 Z", fill: "#4a3424" }, h);
+      });
+      // a shade tree where neighbours gather
+      drawWarka(document.getElementById("n-tree"), 380, 1500, 0.62, {
+        trunk: "#6a4a4a",
+        trunkLight: "#9a7a76",
+        trunkDark: "#4a3238",
+        leaf: "#5a6a3a",
+        leafLight: "#8a8a44",
+        leafDark: "#3a4a2e",
+        ribbon: ["#c8403a", "#f2c14e", "#2f8a4a"],
+      }, { seed: 14, ribbons: false });
+      // neighbours: a basket of bread passed between friends, children playing, men talking
+      const pg = document.getElementById("n-people");
+      const host = cast(pg, "aksumite", 400);
+      const wife = cast(pg, "wife", 395);
+      const guard = cast(pg, "guard", 425);
+      const husband = cast(pg, "husband", 420);
+      const kidA = cast(pg, "aksumBoy", 270);
+      const kidB = cast(pg, "child", 265);
+      const basket = el("g", {}, host.hand);
+      el("path", { d: "M-34,0 L34,0 L26,30 L-26,30 Z", fill: "#c8a050", stroke: OUT, "stroke-width": 3 }, basket);
+      el("path", { d: "M-34,0 C-20,-16 20,-16 34,0", fill: "#e8d8b0", stroke: OUT, "stroke-width": 2.5 }, basket);
+      el("path", { d: "M-30,10 L30,10 M-28,20 L28,20", stroke: "#8a6a30", "stroke-width": 2.5 }, basket);
+      const birds = [0, 1, 2, 3, 4].map((i) => ({ p: el("path", {}, document.getElementById("n-birds")), dx: i * 46, dy: (i % 2) * 24 }));
+
+      const clock = { t: 0 };
+      function render(t) {
+        boilTick(t);
+        // the bread basket passes from the Aksumite host to her Muslim neighbour
+        host.P.setAttribute("transform", `translate(560,1560) scale(-1,1)`);
+        wife.P.setAttribute("transform", `translate(760,1570)`);
+        const give = keys(t, [[1.2, 0], [2.4, 1], [4.6, 1], [5.4, 0]]);
+        poseArm(host, 14 + give * 70, -30 - give * 30);
+        poseArm(wife, 10 + give * 60, -20 - give * 40);
+        host.face.set(keys(t, [[3, 0], [3.1, 1], [3.2, 0]]), "smile");
+        // the men talk
+        guard.P.setAttribute("transform", `translate(200,1600) scale(-1,1)`);
+        husband.P.setAttribute("transform", `translate(330,1610)`);
+        poseArm(guard, 20 + Math.max(0, Math.sin(t * 2.2)) * 34, -60);
+        poseArm(husband, 20 + Math.max(0, Math.sin(t * 2.2 + 2)) * 34, -60);
+        guard.face.set(keys(t, [[4, 0], [4.1, 1], [4.2, 0]]), "smile");
+        // two children, one Aksumite and one from Mecca, chase each other round the tree
+        [kidA, kidB].forEach((k, i) => {
+          const ph = t * 1.5 + i * 0.9;
+          const x = 640 + Math.sin(ph) * 330, y = 1720 + Math.cos(ph) * 40;
+          k.P.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${Math.cos(ph) > 0 ? 1 : -1},1)`);
+          walkPose(k, t * 1.6 + i, 1, 9);
+          poseArm(k, 30 + Math.sin(t * 9 + i) * 20, -40);
+        });
+        kidA.face.set(0, "smile");
+        // birds cross the sunset
+        const bu = keys(t, [[5, 0], [14, 1]]);
+        birds.forEach((b, i) => {
+          const x = 1200 - bu * 1500 + b.dx, y = 1000 - bu * 160 + b.dy, f = Math.sin(Math.floor(t * 12) * 1.3 + i) * 10;
+          b.p.setAttribute("d", t < 5 ? "" : `M${x - 18},${y - f} Q${x - 8},${y - 6} ${x},${y} Q${x + 8},${y - 6} ${x + 18},${y - f}`);
+        });
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      // camera: settle on the village, then rise into the sunset for the title
+      tl.fromTo("#n-world", { scale: 1.08, svgOrigin: "540 1500" }, { scale: 1, duration: 3, ease: "power2.out" }, 0);
+      tl.fromTo("#n-world", { y: 0 }, { y: 620, duration: 4.0, ease: "power2.inOut" }, 9.6);
+      tl.fromTo("#n-ar", { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.8, ease: "power3.out" }, 11.4);
+      tl.fromTo("#n-name span", { opacity: 0, y: -30, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "back.out(1.4)", stagger: 0.12 }, 11.8);
+      tl.fromTo("#n-geez", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "power2.out" }, 12.4);
+      tl.fromTo("#n-sub", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 12.9);
+      tl.fromTo("#n-note", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.7, ease: "power2.out" }, 13.8);
+
+      window.__timelines["ending"] = tl;
+    })();
+  </script>
+</template>

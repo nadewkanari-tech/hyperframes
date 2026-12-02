@@ -1,0 +1,113 @@
+{
+  "fps": 30,
+  "seams": [
+    {
+      "id": "mecca\u2192journey",
+      "cut": 18,
+      "technique": "zoom-through",
+      "exit": {
+        "selector": "#w-mecca",
+        "axis": "z",
+        "dir": 1
+      },
+      "entry": {
+        "selector": "#w-journey",
+        "axis": "z",
+        "dir": 1,
+        "scanRoot": "#w-journey"
+      }
+    },
+    {
+      "id": "journey\u2192aksum",
+      "cut": 28.5,
+      "technique": "cut-the-curve RIGHT",
+      "exit": {
+        "selector": "#w-journey",
+        "axis": "x",
+        "dir": 1
+      },
+      "entry": {
+        "selector": "#w-aksum",
+        "axis": "x",
+        "dir": 1
+      }
+    },
+    {
+      "id": "aksum\u2192envoys",
+      "cut": 38,
+      "technique": "cut-the-curve RIGHT",
+      "exit": {
+        "selector": "#w-aksum",
+        "axis": "x",
+        "dir": 1
+      },
+      "entry": {
+        "selector": "#w-envoys",
+        "axis": "x",
+        "dir": 1
+      }
+    },
+    {
+      "id": "envoys\u2192court",
+      "cut": 46,
+      "technique": "cut-the-curve RIGHT",
+      "exit": {
+        "selector": "#w-envoys",
+        "axis": "x",
+        "dir": 1
+      },
+      "entry": {
+        "selector": "#w-court",
+        "axis": "x",
+        "dir": 1
+      }
+    },
+    {
+      "id": "court\u2192twig",
+      "cut": 56,
+      "technique": "zoom-through",
+      "exit": {
+        "selector": "#w-court",
+        "axis": "z",
+        "dir": 1
+      },
+      "entry": {
+        "selector": "#w-twig",
+        "axis": "z",
+        "dir": 1,
+        "scanRoot": "#w-twig"
+      }
+    },
+    {
+      "id": "twig\u2192peace",
+      "cut": 69,
+      "technique": "cut-the-curve RIGHT",
+      "exit": {
+        "selector": "#w-twig",
+        "axis": "x",
+        "dir": 1
+      },
+      "entry": {
+        "selector": "#w-peace",
+        "axis": "x",
+        "dir": 1
+      }
+    },
+    {
+      "id": "peace\u2192ending",
+      "cut": 77.5,
+      "technique": "zoom-through",
+      "exit": {
+        "selector": "#w-peace",
+        "axis": "z",
+        "dir": 1
+      },
+      "entry": {
+        "selector": "#w-ending",
+        "axis": "z",
+        "dir": 1,
+        "scanRoot": "#w-ending"
+      }
+    }
+  ]
+}

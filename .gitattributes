@@ -58,3 +58,4 @@ packages/cli/src/cloud/_gen/** linguist-generated=true
 
 # Example-film music beds are large binaries: route them through LFS.
 examples/adbar/assets/music/*.mp3 filter=lfs diff=lfs merge=lfs -text
+examples/first-hijra/assets/music/*.mp3 filter=lfs diff=lfs merge=lfs -text
