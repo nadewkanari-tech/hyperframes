@@ -35,7 +35,7 @@
           <stop offset="1" stop-color="#fff2c0" stop-opacity="0" />
         </linearGradient>
       </defs>
-      <g id="o-world">
+      <g id="o-world" filter="url(#o-boil)">
         <rect x="-200" y="-200" width="1480" height="2400" fill="url(#o-sky)" />
         <g id="o-sunG">
           <circle cx="860" cy="1060" r="380" fill="url(#o-sun)" />
@@ -45,8 +45,8 @@
           <path id="o-cloud1" d="M80,420 C96,390 150,384 172,404 C196,372 262,370 282,404 C316,396 352,410 350,432 L96,432 C70,430 66,418 80,420 Z" />
           <path id="o-cloud2" d="M680,300 C694,276 740,270 760,288 C780,262 836,262 852,290 C880,284 910,296 908,316 L696,316 C674,314 670,302 680,300 Z" />
         </g>
-        <path fill="#8a6a9a" stroke="#140b1f" stroke-width="6" d="M-60,1260 L-60,1130 C60,1120 100,1080 160,1074 L330,1070 C370,1076 390,1116 460,1126 C560,1138 600,1100 680,1090 L860,1086 C900,1092 920,1130 990,1140 L1140,1144 L1140,1260 Z" />
-        <path fill="#6a7a4a" stroke="#140b1f" stroke-width="6" d="M-60,1500 L-60,1240 C200,1210 420,1250 620,1240 C820,1230 980,1200 1140,1220 L1140,1500 Z" />
+        <path fill="#8a6a9a" stroke="#22140f" stroke-width="4" d="M-60,1260 L-60,1130 C60,1120 100,1080 160,1074 L330,1070 C370,1076 390,1116 460,1126 C560,1138 600,1100 680,1090 L860,1086 C900,1092 920,1130 990,1140 L1140,1144 L1140,1260 Z" />
+        <path fill="#6a7a4a" stroke="#22140f" stroke-width="4" d="M-60,1500 L-60,1240 C200,1210 420,1250 620,1240 C820,1230 980,1200 1140,1220 L1140,1500 Z" />
         <g opacity="0.8">
           <path d="M760,1060 L560,1500 L700,1500 Z" fill="url(#o-ray)" />
           <path d="M800,1060 L780,1500 L900,1500 Z" fill="url(#o-ray)" />
@@ -58,14 +58,14 @@
         <g id="o-elder"></g>
         <g id="o-flyribbon"></g>
         <g id="o-sparkles"></g>
-        <path fill="#4f5a32" stroke="#140b1f" stroke-width="6" d="M-60,2000 L-60,1390 C200,1370 500,1384 760,1378 C900,1374 1000,1366 1140,1370 L1140,2000 Z" />
-        <path fill="#6a5a3a" stroke="#140b1f" stroke-width="5" d="M560,1390 C620,1480 600,1600 520,1700 C460,1780 420,1860 400,1960 L640,1960 C640,1860 680,1760 740,1680 C800,1600 780,1480 700,1390 Z" opacity="0.8" />
+        <path fill="#4f5a32" stroke="#22140f" stroke-width="4" d="M-60,2000 L-60,1390 C200,1370 500,1384 760,1378 C900,1374 1000,1366 1140,1370 L1140,2000 Z" />
+        <path fill="#6a5a3a" stroke="#22140f" stroke-width="5" d="M560,1390 C620,1480 600,1600 520,1700 C460,1780 420,1860 400,1960 L640,1960 C640,1860 680,1760 740,1680 C800,1600 780,1480 700,1390 Z" opacity="0.8" />
         <g id="o-flowers"></g>
         <g id="o-jebena" transform="translate(250,1400)">
-          <path d="M-34,0 C-46,-30 -40,-60 -14,-70 L-10,-104 L10,-104 L14,-70 C40,-60 46,-30 34,0 Z" fill="#3a2418" stroke="#140b1f" stroke-width="5" stroke-linejoin="round" />
+          <path d="M-34,0 C-46,-30 -40,-60 -14,-70 L-10,-104 L10,-104 L14,-70 C40,-60 46,-30 34,0 Z" fill="#3a2418" stroke="#22140f" stroke-width="5" stroke-linejoin="round" />
           <path d="M-36,-30 C-60,-40 -70,-60 -74,-80" fill="none" stroke="#3a2418" stroke-width="10" stroke-linecap="round" />
-          <path d="M32,-50 C56,-50 58,-20 34,-16" fill="none" stroke="#3a2418" stroke-width="8" />
-          <path d="M-60,-100 C-70,-130 -50,-150 -62,-180" fill="none" stroke="#fff8e8" stroke-width="6" stroke-linecap="round" opacity="0.5" />
+          <path d="M32,-50 C56,-50 58,-20 34,-16" fill="none" stroke="#3a2418" stroke-width="5" />
+          <path d="M-60,-100 C-70,-130 -50,-150 -62,-180" fill="none" stroke="#fff8e8" stroke-width="4" stroke-linecap="round" opacity="0.5" />
         </g>
         <g fill="none" stroke="#3a4424" stroke-width="5" stroke-linecap="round">
           <path d="M60,1600 l-8,-46 M80,1604 l8,-58 M96,1602 l18,-40 M920,1640 l-8,-50 M940,1642 l10,-62 M960,1640 l18,-44 M480,1780 l-6,-40 M496,1782 l8,-52" />
@@ -99,7 +99,7 @@
       const pot = el("g", {}, kid.hand);
       el("path", { d: "M-16,-6 C-24,10 -20,30 0,32 C20,30 24,10 16,-6 Z", fill: "#b06a3a", stroke: OUT, "stroke-width": 4 }, pot);
       el("path", { d: "M-14,-6 L14,-6 L12,-14 L-12,-14 Z", fill: "#ffb53a", stroke: OUT, "stroke-width": 3 }, pot);
-      el("path", { d: "M10,-6 C12,4 10,10 12,16", fill: "none", stroke: "#ffcf4a", "stroke-width": 5, "stroke-linecap": "round" }, pot);
+      el("path", { d: "M10,-6 C12,4 10,10 12,16", fill: "none", stroke: "#ffcf4a", "stroke-width": 3.5, "stroke-linecap": "round" }, pot);
       // gifts that land on the tree
       const gifts = document.getElementById("o-gifts");
       const smear = el("g", { opacity: 0, transform: "translate(-62,-10)" }, gifts);
@@ -111,7 +111,7 @@
       // a new tricolour ribbon that flies up into the branches
       const fr = document.getElementById("o-flyribbon");
       const rib = el("path", { fill: "#2f8a4a", stroke: OUT, "stroke-width": 4, "stroke-linejoin": "round" }, fr);
-      const rib2 = el("path", { fill: "none", stroke: "#f2c14e", "stroke-width": 6 }, fr);
+      const rib2 = el("path", { fill: "none", stroke: "#f2c14e", "stroke-width": 4 }, fr);
       const rib3 = el("path", { fill: "none", stroke: "#c8403a", "stroke-width": 4 }, fr);
       // Adey Abeba (meskel daisies) dotting the foreground
       const fl = document.getElementById("o-flowers");
@@ -129,6 +129,7 @@
 
       const clock = { t: 0 };
       function render(t) {
+        boilTick(t);
         tree.sway(t, 0.6);
         // elder: walk in, butter, ribbon, bow
         const ex = keys(t, [[0, 1260], [2.4, 690]]);

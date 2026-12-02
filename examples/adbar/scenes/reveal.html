@@ -46,11 +46,12 @@
       font-family: "Noto Serif Ethiopic", serif;
       font-weight: 700;
       font-size: 120px;
-      color: #8ff5cf;
-      text-shadow: 0 0 30px rgba(120, 245, 200, 0.75), 0 0 80px rgba(120, 245, 200, 0.35);
+      color: #f0c27a;
+      text-shadow: 0 0 24px rgba(240, 194, 122, 0.45);
     }
     #r-name {
-      font-family: "Archivo Black", sans-serif;
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
       font-size: 136px;
       letter-spacing: 0.12em;
       text-indent: 0.12em;
@@ -92,25 +93,25 @@
         </radialGradient>
       </defs>
       <rect width="1080" height="1920" fill="url(#r-bg)" />
-      <g id="r-curtain" fill="none" stroke-linecap="round"></g>
+      <g id="r-curtain" fill="none" stroke-linecap="round" filter="url(#r-boil)"></g>
       <g id="r-mistback"></g>
-      <g id="r-cam">
+      <g id="r-cam" filter="url(#r-boil)">
         <g id="r-spirit">
           <circle cx="540" cy="720" r="420" fill="url(#r-faceglow)" />
           <g id="r-hairback" fill="none" stroke-linecap="round"></g>
           <path
             fill="url(#r-robe)"
-            stroke="#140b1f"
-            stroke-width="7"
+            stroke="#22140f"
+            stroke-width="4.5"
             stroke-linejoin="round"
             d="M400,900 C330,960 300,1100 280,1300 C260,1500 200,1720 120,1960 L960,1960 C880,1720 820,1500 800,1300 C780,1100 750,960 680,900 C640,880 440,880 400,900 Z"
           />
-          <g id="r-bark" fill="none" stroke="#140b1f" stroke-linecap="round" opacity="0.6"></g>
+          <g id="r-bark" fill="none" stroke="#22140f" stroke-linecap="round" opacity="0.6"></g>
           <g id="r-hands"></g>
           <path fill="url(#r-veil)" stroke="#bff8e6" stroke-opacity="0.5" stroke-width="3" d="M540,500 C420,500 360,600 350,720 C340,860 300,980 250,1140 C380,1180 700,1180 830,1140 C780,980 740,860 730,720 C720,600 660,500 540,500 Z" />
           <path id="r-tibeb" fill="none" stroke-linecap="round" d="M260,1120 C400,1160 680,1160 820,1120" />
           <g id="r-face">
-            <path fill="#d9cfbd" stroke="#140b1f" stroke-width="7" d="M540,590 C620,590 662,660 660,740 C658,820 620,880 540,900 C460,880 422,820 420,740 C418,660 460,590 540,590 Z" />
+            <path fill="#d9cfbd" stroke="#22140f" stroke-width="4.5" d="M540,590 C620,590 662,660 660,740 C658,820 620,880 540,900 C460,880 422,820 420,740 C418,660 460,590 540,590 Z" />
             <path fill="#b8a890" opacity="0.6" d="M470,800 C480,850 510,880 540,890 C520,860 500,830 470,800 Z M610,800 C600,850 570,880 540,890 C560,860 580,830 610,800 Z" />
             <g fill="none" stroke="#7a6a5a" stroke-width="3" stroke-linecap="round" opacity="0.8">
               <path d="M500,620 L512,650 L504,670 M580,624 L572,654 M640,700 L624,712 M440,710 L456,720 M520,860 L530,880" />
@@ -193,7 +194,7 @@
         const g = el("g", { transform: `translate(${540 + side * 250},1200)` }, hg);
         const fingers = [];
         for (let k = 0; k < 5; k++) fingers.push(el("path", { fill: "none", stroke: "#3a2a3a", "stroke-width": 9 - k, "stroke-linecap": "round" }, g));
-        el("circle", { r: 26, fill: "#3a2a3a", stroke: OUT, "stroke-width": 5 }, g);
+        el("circle", { r: 26, fill: "#3a2a3a", stroke: OUT, "stroke-width": 3.5 }, g);
         return { side, fingers };
       });
       const eyes = drawBarkEyes(document.getElementById("r-eyes"), 540, 740, 0.62, { trunk: "#d9cfbd" });
@@ -204,6 +205,7 @@
 
       const clock = { t: 0 };
       function render(t) {
+        boilTick(t);
         curtain.forEach((c) => {
           const w = Math.sin(t * 0.9 + c.ph) * 24;
           c.p.setAttribute("d", `M${c.x},-20 C${c.x + w * 0.3},${c.len * 0.4} ${c.x + w},${c.len * 0.7} ${c.x + w * 1.4},${c.len}`);

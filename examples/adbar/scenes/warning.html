@@ -26,16 +26,16 @@
           <stop offset="1" stop-color="#ffcf4a" stop-opacity="0" />
         </radialGradient>
       </defs>
-      <g id="w-shake"><g id="w-world">
+      <g id="w-shake"><g id="w-world" filter="url(#w-boil)">
         <rect x="-300" y="-300" width="1680" height="2600" fill="url(#w-sky)" />
         <circle cx="820" cy="1110" r="80" fill="#f08a4a" opacity="0.8" />
-        <path fill="#3a1a34" stroke="#140b1f" stroke-width="6" d="M-60,1260 L-60,1130 C60,1120 100,1080 160,1074 L330,1070 C370,1076 390,1116 460,1126 C560,1138 600,1100 680,1090 L860,1086 C900,1092 920,1130 990,1140 L1140,1144 L1140,1260 Z" />
-        <path fill="#2a1a2a" stroke="#140b1f" stroke-width="6" d="M-60,1500 L-60,1240 C200,1210 420,1250 620,1240 C820,1230 980,1200 1140,1220 L1140,1500 Z" />
+        <path fill="#3a1a34" stroke="#22140f" stroke-width="4" d="M-60,1260 L-60,1130 C60,1120 100,1080 160,1074 L330,1070 C370,1076 390,1116 460,1126 C560,1138 600,1100 680,1090 L860,1086 C900,1092 920,1130 990,1140 L1140,1144 L1140,1260 Z" />
+        <path fill="#2a1a2a" stroke="#22140f" stroke-width="4" d="M-60,1500 L-60,1240 C200,1210 420,1250 620,1240 C820,1230 980,1200 1140,1220 L1140,1500 Z" />
         <rect id="w-dark" x="-300" y="-300" width="1680" height="2600" fill="#0a0410" opacity="0" />
         <g id="w-tree"></g>
         <circle id="w-halo" cx="400" cy="1040" r="300" fill="url(#w-eyeglow)" opacity="0" />
         <g id="w-gash" opacity="0">
-          <path d="M470,1150 L506,1166 L474,1180 L508,1196" fill="none" stroke="#140b1f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M470,1150 L506,1166 L474,1180 L508,1196" fill="none" stroke="#22140f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
           <path d="M470,1150 L506,1166 L474,1180 L508,1196" fill="none" stroke="#e8c88a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
         </g>
         <g id="w-trunkeyes"></g>
@@ -44,7 +44,7 @@
         <g id="w-axeground" opacity="0"></g>
         <g id="w-boy"></g>
         <g id="w-chips"></g>
-        <path fill="#1e1424" stroke="#140b1f" stroke-width="6" d="M-60,2000 L-60,1390 C200,1370 500,1384 760,1378 C900,1374 1000,1366 1140,1370 L1140,2000 Z" />
+        <path fill="#1e1424" stroke="#22140f" stroke-width="4" d="M-60,2000 L-60,1390 C200,1370 500,1384 760,1378 C900,1374 1000,1366 1140,1370 L1140,2000 Z" />
         <g fill="none" stroke="#120a18" stroke-width="5" stroke-linecap="round">
           <path d="M60,1600 l-8,-46 M80,1604 l8,-58 M96,1602 l18,-40 M920,1640 l-8,-50 M940,1642 l10,-62 M960,1640 l18,-44 M480,1780 l-6,-40 M496,1782 l8,-52" />
         </g>
@@ -73,7 +73,7 @@
       const tree = drawWarka(document.getElementById("w-tree"), 400, GROUND, 0.92, pal, { seed: 11 });
       const trunkEyes = drawBarkEyes(document.getElementById("w-trunkeyes"), 400, 1040, 0.62, { trunk: "#3e2a40" });
       const canEyes = drawBarkEyes(document.getElementById("w-canopyface"), 400, 560, 1.25, { trunk: "#26343a" });
-      const mouth = el("path", { d: "M250,700 C300,760 500,760 550,700 L520,712 L490,700 L460,716 L430,700 L400,718 L370,700 L340,716 L310,700 L280,712 Z", fill: "#07030a", stroke: OUT, "stroke-width": 6, opacity: 0 }, document.getElementById("w-canopyface"));
+      const mouth = el("path", { d: "M250,700 C300,760 500,760 550,700 L520,712 L490,700 L460,716 L430,700 L400,718 L370,700 L340,716 L310,700 L280,712 Z", fill: "#07030a", stroke: OUT, "stroke-width": 4, opacity: 0 }, document.getElementById("w-canopyface"));
       // the boy
       const boy = drawKid(document.getElementById("w-boy"), { shirt: "#c8403a", shorts: "#2a4a7a" });
       const axe = el("g", {}, boy.hand);
@@ -119,6 +119,7 @@
 
       const clock = { t: 0 };
       function render(t) {
+        boilTick(t);
         const awake = keys(t, [[6.9, 0], [7.4, 1]]);
         tree.sway(t, 0.5 + awake * 3.2);
         // boy blocking

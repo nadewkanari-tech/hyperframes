@@ -2,7 +2,7 @@
 // Shared drawing kit for the Adbar scenes. scripts/build.py inlines this into each
 // composition (scene files cannot import each other). Everything is deterministic.
 const NS = "http://www.w3.org/2000/svg";
-const OUT = "#140b1f";
+const OUT = "#22140f";
 function el(tag, attrs, parent) {
   const e = document.createElementNS(NS, tag);
   for (const k in attrs) e.setAttribute(k, attrs[k]);
@@ -36,7 +36,7 @@ function drawWarka(g, x, y, s, pal, opts = {}) {
   ].forEach((d) =>
     el(
       "path",
-      { d, fill: pal.trunkDark, stroke: OUT, "stroke-width": 6, "stroke-linejoin": "round" },
+      { d, fill: pal.trunkDark, stroke: OUT, "stroke-width": 4, "stroke-linejoin": "round" },
       roots,
     ),
   );
@@ -45,7 +45,7 @@ function drawWarka(g, x, y, s, pal, opts = {}) {
     "M-300,0 C-240,-10 -200,-40 -150,-90 C-120,-140 -110,-220 -100,-300 C-95,-380 -110,-450 -150,-520 C-220,-600 -330,-660 -480,-720 L-470,-760 C-330,-710 -210,-660 -120,-600 C-110,-690 -170,-790 -250,-870 L-220,-892 C-140,-810 -80,-730 -50,-630 C-20,-730 40,-830 160,-910 L184,-884 C84,-806 34,-706 34,-606 C124,-666 304,-706 474,-746 L484,-712 C324,-662 174,-602 114,-522 C84,-452 94,-372 104,-302 C114,-222 124,-142 154,-92 C204,-42 244,-12 314,0 Z";
   el(
     "path",
-    { d: trunkD, fill: pal.trunk, stroke: OUT, "stroke-width": 7, "stroke-linejoin": "round" },
+    { d: trunkD, fill: pal.trunk, stroke: OUT, "stroke-width": 4.5, "stroke-linejoin": "round" },
     trunk,
   );
   // shading on the right, highlight on the left
@@ -67,6 +67,14 @@ function drawWarka(g, x, y, s, pal, opts = {}) {
       "stroke-width": 14,
       "stroke-linecap": "round",
       opacity: 0.6,
+    },
+    trunk,
+  );
+  el(
+    "path",
+    {
+      d: "M40,-80 C70,-180 60,-320 80,-420 C100,-500 160,-560 300,-640 L330,-610 C200,-560 130,-500 112,-420 C96,-330 110,-200 140,-96 C180,-40 230,-12 300,0 L60,0 Z",
+      fill: `url(#${FX}-hatch)`,
     },
     trunk,
   );
@@ -113,8 +121,12 @@ function drawWarka(g, x, y, s, pal, opts = {}) {
       el("circle", { cx: cx - r * 0.2, cy: cy - r * 0.25, r: r * 0.55 }, light);
   });
   const shade = el("g", { fill: pal.leafDark, opacity: 0.7 }, can);
+  const hatch = el("g", { fill: `url(#${FX}-hatch)` }, can);
   blobs.forEach(([cx, cy, r]) => {
-    if (cy > -880) el("circle", { cx: cx + r * 0.1, cy: cy + r * 0.25, r: r * 0.6 }, shade);
+    if (cy > -880) {
+      el("circle", { cx: cx + r * 0.1, cy: cy + r * 0.25, r: r * 0.6 }, shade);
+      el("circle", { cx: cx + r * 0.1, cy: cy + r * 0.3, r: r * 0.55 }, hatch);
+    }
   });
   // ribbons tied to the limbs (offerings of cloth)
   const ribbons = [];
@@ -210,7 +222,7 @@ function drawBarkEyes(g, x, y, s, pal) {
         d: "M-70,2 C-40,-6 40,-6 70,2 L70,-44 L-70,-44 Z",
         fill: pal.trunk,
         stroke: OUT,
-        "stroke-width": 5,
+        "stroke-width": 3.5,
       },
       inner,
     );
@@ -220,7 +232,7 @@ function drawBarkEyes(g, x, y, s, pal) {
         d: "M-70,2 C-40,10 40,10 70,2 L70,40 L-70,40 Z",
         fill: pal.trunk,
         stroke: OUT,
-        "stroke-width": 5,
+        "stroke-width": 3.5,
       },
       inner,
     );
@@ -230,7 +242,7 @@ function drawBarkEyes(g, x, y, s, pal) {
         d: "M-62,0 C-40,-34 40,-34 62,0 C40,30 -40,30 -62,0 Z",
         fill: "none",
         stroke: OUT,
-        "stroke-width": 7,
+        "stroke-width": 4.5,
       },
       sock,
     );
@@ -255,7 +267,9 @@ function stdDefs(svg) {
   d.innerHTML = `
     <filter id="${FX}-glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     <filter id="${FX}-glowBig" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="14" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <filter id="${FX}-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="18"/></filter>`;
+    <filter id="${FX}-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="${FX}-boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="${FX}-turb" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <pattern id="${FX}-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="10" stroke="#22140f" stroke-width="1.8" stroke-opacity="0.38"/></pattern>`;
   return d;
 }
 
@@ -392,7 +406,7 @@ function drawElder(g) {
       d: "M10,0 C20,40 24,90 18,130 L-8,130 C-6,90 -6,40 -12,0 Z",
       fill: "#e9e2d4",
       stroke: OUT,
-      "stroke-width": 5,
+      "stroke-width": 3.5,
     },
     armB,
   );
@@ -406,7 +420,7 @@ function drawElder(g) {
       d: "M-58,-300 C-74,-200 -94,-80 -104,-6 L104,-6 C94,-80 74,-200 58,-300 Z",
       fill: "#f4efe6",
       stroke: OUT,
-      "stroke-width": 6,
+      "stroke-width": 4,
       "stroke-linejoin": "round",
     },
     body,
@@ -429,7 +443,7 @@ function drawElder(g) {
       d: "M-82,-300 C-92,-360 -70,-446 4,-452 C74,-446 96,-368 86,-300 C100,-250 110,-206 104,-170 L-96,-186 C-104,-230 -94,-270 -82,-300 Z",
       fill: "#fbf8f0",
       stroke: OUT,
-      "stroke-width": 6,
+      "stroke-width": 4,
       "stroke-linejoin": "round",
     },
     head,
@@ -437,7 +451,7 @@ function drawElder(g) {
   tibeb(head, "M-94,-196 C-40,-176 40,-170 100,-182", 14);
   el(
     "ellipse",
-    { cx: -14, cy: -356, rx: 40, ry: 48, fill: SKIN, stroke: OUT, "stroke-width": 5 },
+    { cx: -14, cy: -356, rx: 40, ry: 48, fill: SKIN, stroke: OUT, "stroke-width": 3.5 },
     head,
   );
   el(
@@ -474,7 +488,7 @@ function drawElder(g) {
       d: "M-14,0 C-20,40 -22,90 -16,130 L12,130 C10,90 12,40 18,0 Z",
       fill: "#f4efe6",
       stroke: OUT,
-      "stroke-width": 5,
+      "stroke-width": 3.5,
     },
     arm,
   );
@@ -502,7 +516,7 @@ function drawKid(g, o) {
         d: "M-34,-186 C-44,-130 -56,-90 -62,-62 L62,-62 C56,-90 44,-130 34,-186 Z",
         fill: o.dress,
         stroke: OUT,
-        "stroke-width": 5,
+        "stroke-width": 3.5,
         "stroke-linejoin": "round",
       },
       body,
@@ -515,7 +529,7 @@ function drawKid(g, o) {
         d: "M-30,-90 L-32,-58 L-2,-58 L0,-80 L2,-58 L32,-58 L30,-90 Z",
         fill: o.shorts,
         stroke: OUT,
-        "stroke-width": 5,
+        "stroke-width": 3.5,
         "stroke-linejoin": "round",
       },
       body,
@@ -526,7 +540,7 @@ function drawKid(g, o) {
         d: "M-36,-186 C-40,-150 -38,-116 -34,-86 L34,-86 C38,-116 40,-150 36,-186 Z",
         fill: o.shirt,
         stroke: OUT,
-        "stroke-width": 5,
+        "stroke-width": 3.5,
         "stroke-linejoin": "round",
       },
       body,
@@ -545,10 +559,10 @@ function drawKid(g, o) {
       head,
     );
   }
-  el("circle", { cx: 0, cy: -232, r: 52, fill: "#1a0f14", stroke: OUT, "stroke-width": 5 }, head);
+  el("circle", { cx: 0, cy: -232, r: 52, fill: "#1a0f14", stroke: OUT, "stroke-width": 3.5 }, head);
   el(
     "ellipse",
-    { cx: -10, cy: -222, rx: 44, ry: 46, fill: SKIN, stroke: OUT, "stroke-width": 5 },
+    { cx: -10, cy: -222, rx: 44, ry: 46, fill: SKIN, stroke: OUT, "stroke-width": 3.5 },
     head,
   );
   el(
@@ -589,4 +603,10 @@ function walkPose(rig, t, w, speed = 9) {
       );
     });
   return b;
+}
+
+// line boil: step the ink filter's noise 12 times a second (call first in render)
+function boilTick(t) {
+  const tb = document.getElementById(`${FX}-turb`);
+  if (tb) tb.setAttribute("seed", 1 + (Math.floor(t * 12) % 6));
 }
