@@ -32,7 +32,7 @@ for line in json.loads((root / "scripts" / "words.json").read_text()):
                 groups.append({"w": cur, "end": round(off + e, 3), "line": line["vo"]})
             cur = []
 for i, g in enumerate(groups):
-    nxt = groups[i + 1]["w"][0][1] if i + 1 < len(groups) else 99
+    nxt = groups[i + 1]["w"][0][1] if i + 1 < len(groups) else 9999
     g["out"] = round(min(nxt, g["end"] + 0.7, 124.2), 3)
     del g["line"]
 caps = json.dumps(groups, separators=(",", ":"))
