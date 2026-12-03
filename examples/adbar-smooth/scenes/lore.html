@@ -1,0 +1,174 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Serif Ethiopic";
+      src: url("assets/fonts/noto-serif-ethiopic-700.woff2") format("woff2");
+      font-weight: 700;
+      font-display: block;
+    }
+    .namelbl {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 470px;
+      z-index: 20;
+      text-align: center;
+      font-family: "Playfair Display", "Noto Serif Ethiopic", serif;
+      font-weight: 700;
+      font-size: 40px;
+      letter-spacing: 0.38em;
+      text-indent: 0.38em;
+      color: #f0c27a;
+      text-shadow: 0 2px 14px rgba(10, 6, 20, 0.85);
+      opacity: 0;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #6a6a9a;
+    }
+    #l-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="lore" data-width="1080" data-height="1920">
+    <div class="namelbl" id="l-name">THE ELDERS</div>
+    <svg id="l-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <defs>
+        <linearGradient id="l-day" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#7fa6c0" />
+          <stop offset="0.6" stop-color="#e8dcb4" />
+        </linearGradient>
+        <linearGradient id="l-night" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0d1430" />
+          <stop offset="0.6" stop-color="#2c3466" />
+        </linearGradient>
+        <linearGradient id="l-dusk" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#4a3a7a" />
+          <stop offset="0.6" stop-color="#e89a7a" />
+        </linearGradient>
+      </defs>
+      <g id="l-world">
+        <rect x="-200" y="-200" width="1480" height="2400" fill="url(#l-day)" />
+        <rect id="l-duskR" x="-200" y="-200" width="1480" height="2400" fill="url(#l-dusk)" opacity="0" />
+        <rect id="l-nightR" x="-200" y="-200" width="1480" height="2400" fill="url(#l-night)" opacity="0" />
+        <g id="l-stars"></g>
+        <circle id="l-sun" r="70" fill="#fff1c8" stroke="#c98a3a" stroke-width="3" />
+        <circle id="l-moon" r="50" fill="#f6ecd0" stroke="#2a1a14" stroke-width="3" />
+        <path fill="#9a8aa0" stroke="#2a1a14" stroke-width="4" d="M-60,1260 L-60,1130 C60,1120 100,1080 160,1074 L330,1070 C370,1076 390,1116 460,1126 C560,1138 600,1100 680,1090 L860,1086 C900,1092 920,1130 990,1140 L1140,1144 L1140,1260 Z" />
+        <path id="l-hill" fill="#7a8a4a" stroke="#2a1a14" stroke-width="4" d="M-60,1500 L-60,1240 C200,1210 420,1250 620,1240 C820,1230 980,1200 1140,1220 L1140,1500 Z" />
+        <g id="l-houses"></g>
+        <path id="l-shadow" fill="#2a1a14" opacity="0.18" />
+        <g id="l-tree"></g>
+        <g id="l-people"></g>
+        <path fill="#5f6a38" stroke="#2a1a14" stroke-width="4" d="M-60,2000 L-60,1390 C200,1370 500,1384 760,1378 C900,1374 1000,1366 1140,1370 L1140,2000 Z" />
+        <path id="l-ground" fill="url(#l-hatch)" d="M-60,2000 L-60,1500 C300,1480 700,1500 1140,1480 L1140,2000 Z" />
+        <rect id="l-nightG" x="-200" y="1380" width="1480" height="700" fill="#0d1430" opacity="0" />
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "l";
+      /*@COMMON*/
+      const DUR = 14;
+      const tl = gsap.timeline({ paused: true });
+      stdDefs(document.getElementById("l-svg"));
+      fgPlants(document.getElementById("l-svg"), "#141a12");
+      const GROUND = 1384;
+      const tree = drawWarka(document.getElementById("l-tree"), 400, GROUND, 0.92, {
+        trunk: "#6a4a5a",
+        trunkLight: "#9a7a86",
+        trunkDark: "#4a3244",
+        leaf: "#4f7a4a",
+        leafLight: "#7aa25a",
+        leafDark: "#355a3a",
+        ribbon: ["#c8403a", "#f2c14e", "#2f8a4a"],
+      }, { seed: 11 });
+      const R = rng(9);
+      const st = document.getElementById("l-stars");
+      for (let i = 0; i < 70; i++) el("circle", { cx: (R() * 1080).toFixed(1), cy: (R() * 1000).toFixed(1), r: (1 + R() * 2).toFixed(1), fill: "#fff6dc" }, st);
+      // the village grows up around her, house by house
+      const hg = document.getElementById("l-houses");
+      const houses = [[860, 1250, 0.7], [980, 1262, 0.6], [740, 1236, 0.55], [120, 1248, 0.6], [1040, 1300, 0.75], [640, 1226, 0.45]].map(([x, y, s], i) => {
+        const h = el("g", { transform: `translate(${x},${y}) scale(${s})`, opacity: 0 }, hg);
+        el("path", { d: "M-70,0 L-70,-80 L70,-80 L70,0 Z", fill: "#cdb08a", stroke: OUT, "stroke-width": 4 }, h);
+        el("path", { d: "M-92,-72 L0,-170 L92,-72 Z", fill: "#a1793f", stroke: OUT, "stroke-width": 4, "stroke-linejoin": "round" }, h);
+        el("path", { d: "M-92,-72 L0,-170 L92,-72 Z", fill: `url(#${FX}-hatch)` }, h);
+        el("path", { d: "M-18,0 L-18,-46 Q0,-58 18,-46 L18,0 Z", fill: "#4a3424" }, h);
+        return { h, at: 1.8 + i * 0.55 };
+      });
+      // the elders' council in her shade
+      const pg = document.getElementById("l-people");
+      const stone = (x, w) => el("path", { d: `M${x - w},${GROUND} C${x - w},${GROUND - 50} ${x + w},${GROUND - 56} ${x + w},${GROUND} Z`, fill: "#8e7b5c", stroke: OUT, "stroke-width": 3.5 }, pg);
+      stone(500, 56);
+      stone(1050, 52);
+      const seatL = drawHuman(pg, { kind: "man", H: 400, beard: "#e8e2d4" });
+      const seatR = drawHuman(pg, { kind: "man", H: 400, beard: "#cfc8b8", skin: "#6e4230" });
+      const standA = drawHuman(pg, { kind: "man", H: 410, skin: "#82503a" });
+      const standB = drawHuman(pg, { kind: "man", H: 405, skin: "#704430" });
+      // a walking stick for the eldest
+      const stick = el("path", { d: "M0,-20 L0,240", stroke: "#6a4a2a", "stroke-width": 7, "stroke-linecap": "round" }, seatL.hand);
+      const people = [seatL, seatR, standA, standB];
+      const nightG = document.getElementById("l-nightG");
+      const sun = document.getElementById("l-sun");
+      const moon = document.getElementById("l-moon");
+      const shadow = document.getElementById("l-shadow");
+
+      const clock = { t: 0 };
+      function render(t) {
+        boilTick(t);
+        tree.sway(t, 0.5);
+        // time-lapse: fast days and nights that slow to a stop by the council
+        const phase = t < 6.2 ? t * 1.35 : 6.2 * 1.35 + (1 - Math.exp(-(t - 6.2) * 1.6)) * 0.9;
+        const day = phase % 2; // 0..2: 0-1 day, 1-2 night
+        const sunU = Math.min(1, day);
+        const night = keys(day, [[0, 0], [0.85, 0], [1.0, 1], [1.85, 1], [2, 0]]);
+        const dusk = keys(day, [[0, 0.6], [0.15, 0], [0.75, 0], [0.95, 0.8], [1.1, 0], [1.85, 0], [2, 0.6]]);
+        document.getElementById("l-nightR").setAttribute("opacity", night.toFixed(3));
+        document.getElementById("l-duskR").setAttribute("opacity", dusk.toFixed(3));
+        nightG.setAttribute("opacity", (night * 0.45).toFixed(3));
+        document.getElementById("l-stars").setAttribute("opacity", night.toFixed(3));
+        sun.setAttribute("cx", (1100 - sunU * 1120).toFixed(1));
+        sun.setAttribute("cy", (1060 - Math.sin(sunU * Math.PI) * 820).toFixed(1));
+        sun.setAttribute("opacity", day < 1 ? 1 : 0);
+        const mU = Math.max(0, day - 1);
+        moon.setAttribute("cx", (1100 - mU * 1120).toFixed(1));
+        moon.setAttribute("cy", (1060 - Math.sin(mU * Math.PI) * 760).toFixed(1));
+        moon.setAttribute("opacity", day >= 1 ? 1 : 0);
+        // the tree's shadow swings with the sun
+        const sx = (sunU - 0.5) * -700;
+        shadow.setAttribute("d", `M300,${GROUND} C${360 + sx * 0.3},${GROUND + 40} ${500 + sx},${GROUND + 70} ${560 + sx},${GROUND + 30} C${520 + sx},${GROUND + 10} ${420},${GROUND - 5} 300,${GROUND} Z`);
+        shadow.setAttribute("opacity", (day < 1 ? 0.22 : 0).toFixed(2));
+        houses.forEach((h) => h.h.setAttribute("opacity", keys(t, [[h.at, 0], [h.at + 0.3, 1]]).toFixed(3)));
+        // council
+        const show = keys(t, [[6.2, 0], [6.9, 1]]);
+        people.forEach((p) => p.P.setAttribute("opacity", show.toFixed(3)));
+        seatL.P.setAttribute("transform", `translate(530,${GROUND}) scale(-1,1)`);
+        seatR.P.setAttribute("transform", `translate(1020,${GROUND})`);
+        const ab = keys(t, [[11.6, 0], [12.4, 1]]);
+        standA.P.setAttribute("transform", `translate(${(690 + ab * 30).toFixed(1)},${GROUND}) scale(-1,1)`);
+        standB.P.setAttribute("transform", `translate(${(870 - ab * 30).toFixed(1)},${GROUND})`);
+        // talk: alternating gestures; judge: the eldest raises his hand; peace: a handshake
+        poseArm(seatL, 40 + Math.sin(t * 2.2) * 6, -50);
+        const judge = keys(t, [[11.0, 0], [11.4, 1], [12.6, 1], [13.0, 0.2]]);
+        poseArm(seatR, 30 + judge * 120 + Math.sin(t * 1.7) * 4 * (1 - judge), -20 - judge * 10);
+        const talkA = t < 11.6 ? Math.max(0, Math.sin(t * 3.1)) * 40 : 0;
+        const talkB = t < 11.6 ? Math.max(0, Math.sin(t * 3.1 + 2)) * 40 : 0;
+        poseArm(standA, 20 + talkA + ab * 50, -30 + ab * 20);
+        poseArm(standB, 20 + talkB + ab * 50, -30 + ab * 20);
+        [seatL, seatR, standA, standB].forEach((p, i) => p.face.set(keys(t, [[2 + i, 0], [2.1 + i, 1], [2.2 + i, 0], [8 + i * 0.7, 0], [8.1 + i * 0.7, 1], [8.2 + i * 0.7, 0]]), t > 12.2 ? "smile" : i < 2 ? "calm" : "sad"));
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      tl.fromTo("#l-world", { scale: 1.12, svgOrigin: "560 1100" }, { scale: 1, duration: DUR, ease: "power1.out" }, 0);
+
+      tl.fromTo("#l-name", { opacity: 0, y: 10, scale: 1.08 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power3.out" }, 6.8);
+      tl.to("#l-name", { opacity: 0, duration: 0.4, ease: "power2.in" }, 11.4);
+      window.__timelines["lore"] = tl;
+    })();
+  </script>
+</template>

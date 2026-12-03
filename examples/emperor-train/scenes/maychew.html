@@ -1,0 +1,109 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #151a26; }
+    #m-svg { position: absolute; left: 0; top: 0; }
+  </style>
+  <div id="root" data-composition-id="maychew" data-width="1080" data-height="1920">
+    <svg id="m-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <g id="m-l0"></g><g id="m-l1"></g><g id="m-l2"></g><g id="m-l3"></g><g id="m-l4"></g><g id="m-ui"></g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "m";
+      /*@COMMON*/
+      const DUR = 15;
+      const tl = gsap.timeline({ paused: true });
+      const svg = document.getElementById("m-svg");
+      stdDefs(svg);
+      const L = [0, 1, 2, 3, 4].map((i) => document.getElementById("m-l" + i));
+      const ui = document.getElementById("m-ui");
+      const cam = camRig([[L[0], 0.05], [L[1], 0.3], [L[2], 0.6], [L[3], 1], [L[4], 1.35]]);
+      el("rect", { x: -3000, y: -3000, width: 8000, height: 9000, fill: grad(svg, "m-sky", [[0, "#232c44"], [0.42, "#5a6076"], [0.5, "#a88a78"], [0.54, "#d9a878"]]) }, L[0]);
+      ridge(L[1], 1140, 51, "#5a5e74", 280, 240, -2000, 4000);
+      ridge(L[2], 1300, 52, "#3d4258", 200, 210, -2000, 4000);
+      const W = L[3];
+      el("rect", { x: -3000, y: 1560, width: 8000, height: 4000, fill: "#232737" }, W);
+      // his hill, on the left
+      el("path", { d: "M-700,1900 L-700,1380 Q-200,1300 260,1360 Q420,1400 520,1600 L600,1900 Z", fill: "#2e3348" }, W);
+      el("path", { d: "M-700,1380 Q-200,1300 260,1360 Q420,1400 520,1600 Q300,1440 -700,1470 Z", fill: "#454c68" }, W);
+      const tent = el("g", { transform: "translate(-240,1372)" }, W);
+      el("path", { d: "M-190,0 L0,-250 L190,0 Z", fill: "#d9cfb8" }, tent);
+      el("path", { d: "M0,-250 L190,0 L60,0 Z", fill: "#000", opacity: 0.18 }, tent);
+      el("path", { d: "M-30,0 L0,-120 L30,0 Z", fill: "#1a1418" }, tent);
+      const tf = el("g", { transform: "translate(0,-250)" }, tent), tflag = drawFlag(tf, ETH, 90, 36);
+      const guard = mob(W, 12, 101, [-650, -60, 1420, 40], { h: 160, colors: ["#b6a274", "#a39162"], pole: 110, hat: "#8a7a52" });
+      const emp = cast(W, "emperorPith");
+      const bino = el("g", {}, emp.armF.hand);
+      el("path", { d: "M-8,-12 h44 v24 h-44 Z", fill: "#14161c" }, bino);
+      const aide = cast(W, "official");
+      // the Italian line, on the right: dug in deeper every day
+      const hill = el("g", {}, W);
+      el("path", { d: "M1500,1900 L1560,1500 Q1900,1240 2500,1220 L3400,1240 L3400,1900 Z", fill: "#2e3348" }, hill);
+      el("path", { d: "M1560,1500 Q1900,1240 2500,1220 L3400,1240 L3400,1330 Q2400,1300 1700,1560 Z", fill: "#454c68" }, hill);
+      const walls = [0, 1, 2, 3].map((i) => el("path", { fill: i % 2 ? "#6a7078" : "#565c66" }, hill));
+      const itaMob = mob(hill, 16, 102, [1820, 3000, 1238, 10], { h: 110, colors: [PAL.ital, PAL.italD], heads: [PAL.pale], hat: "#8b9474", pole: 70, flip: true });
+      const ig = el("g", { transform: "translate(2440,1230)" }, hill), iflag = drawFlag(ig, ITA, 120, 70);
+      const gunsG = el("g", {}, hill);
+      const muz = [0, 1, 2, 3, 4].map((i) => el("circle", { cx: 1840 + i * 230, cy: 1300 - i * 16, r: 34, fill: "#ffd98a", filter: "url(#m-soft)", opacity: 0 }, hill));
+      // the valley between, and the attack that finally comes
+      const charge = mob(W, 26, 103, [-300, 800, 1640, 110], { h: 170, colors: [PAL.white, "#d9cfb8", "#b6a274"], pole: 110 });
+      const dust = clouds(W, 8, 104, [300, 1500, 1900, 260], "#8a8478", 0.5, { rx: 240, ry: 90, vx: 40 });
+      // the pages of the calendar
+      const cal = el("g", {}, ui);
+      const pages = ["24", "27", "29"].map((d, i) => {
+        const G = el("g", { filter: "url(#m-sh)" }, cal);
+        el("path", { d: "M-110,-130 h220 v260 h-220 Z", fill: PAL.paper }, G);
+        el("path", { d: "M-110,-130 h220 v62 h-220 Z", fill: PAL.red }, G);
+        const a = el("text", { x: 0, y: -86, "text-anchor": "middle", "font-family": "'EB Garamond', serif", "font-weight": 700, "font-size": 34, "letter-spacing": "0.18em", fill: PAL.paper }, G); a.textContent = "MARCH";
+        const b = el("text", { x: 0, y: 84, "text-anchor": "middle", "font-family": "'Playfair Display', serif", "font-weight": 700, "font-size": 150, fill: PAL.ink }, G); b.textContent = d;
+        const x = el("path", { d: "M-80,-40 L80,110 M80,-40 L-80,110", stroke: PAL.red, "stroke-width": 14, "stroke-linecap": "round", "stroke-dasharray": 440, "stroke-dashoffset": 440 }, G);
+        return { G, x, t0: 4.9 + i * 1.0 };
+      });
+      const sur = bigText(ui, "SURPRISE", 515, 800, 104, PAL.paper, { ls: "0.1em" });
+      const strike = el("path", { d: "M170,766 L860,766", stroke: PAL.red, "stroke-width": 12, "stroke-dasharray": 690, "stroke-dashoffset": 690 }, ui);
+      const p1 = plate(ui, "MAYCHEW  ·  MARCH 1936", 130, 640, { size: 32 });
+      const p2 = plate(ui, "31 MARCH  ·  THIRTEEN HOURS", 130, 640, { size: 30, bar: PAL.red });
+      const veil = el("rect", { width: 1080, height: 1920, fill: "#5a120c", opacity: 0, style: "mix-blend-mode:multiply" }, ui);
+
+      const clock = { t: 0 };
+      function render(t) {
+        tflag.wave(t); iflag.wave(t, true);
+        guard(t, 0.06, 0, 3);
+        const look = keys(t, [[1.4, 0], [2.2, 1], [9.6, 1], [10.4, 0]]);
+        emp.stand(t, 0).pose({ armF: [58 * look, 118 * look], armB: [40 * look, 110 * look], head: -4 * look }).at(190, 1372, 0.95, false);
+        aide.stand(t, 2).pose({ armF: [50 + Math.sin(t * 2.2) * 10, 30], head: -5 }).at(40, 1378, 0.92, false);
+        const dig = keys(t, [[4.6, 0], [8.2, 1]]);
+        walls.forEach((w, i) => { const h = 16 + dig * (34 + i * 16), y = 1340 - i * 22; w.setAttribute("d", `M${1640 + i * 40},${y + 60} L${1660 + i * 40},${y + 60 - h} L${3200},${y - 80 - h} L${3200},${y - 20} Z`); });
+        itaMob(t, 0.08, 0, 3);
+        pages.forEach((p, i) => {
+          const u = t - p.t0, inn = keys(u, [[0, 0], [0.35, 1]]), out = keys(t, [[8.3 + i * 0.12, 0], [8.9 + i * 0.12, 1]]);
+          p.G.setAttribute("opacity", (inn * (1 - out)).toFixed(3));
+          p.G.setAttribute("transform", `translate(${300 + i * 215},${(1130 - (1 - inn) * 140 + out * 260).toFixed(1)}) rotate(${(-8 + i * 8 + out * 30).toFixed(1)}) scale(${(0.86 + inn * 0.14).toFixed(3)})`);
+          p.x.setAttribute("stroke-dashoffset", (440 * (1 - keys(u, [[0.45, 0], [0.8, 1]]))).toFixed(1));
+        });
+        const sa = keys(t, [[9.8, 0], [10.2, 1], [11.3, 1], [11.7, 0]]);
+        sur.setAttribute("opacity", sa.toFixed(3));
+        strike.setAttribute("stroke-dashoffset", (690 * (1 - keys(t, [[10.4, 0], [10.8, 1]]))).toFixed(1));
+        strike.setAttribute("opacity", sa.toFixed(3));
+        // thirteen hours
+        const go = Math.max(0, t - 11.2);
+        charge(t, keys(t, [[11.0, 0], [11.5, 1]]), go * 300 - keys(t, [[13.2, 0], [15, 1]]) * 420, 10, (m) => clamp((go - 1.4 - m.ph * 0.22) * 1.1));
+        charge.vis = go;
+        dust(t, keys(t, [[11.2, 0], [12.4, 1]]));
+        muz.forEach((m, i) => m.setAttribute("opacity", (go > 0.5 ? Math.max(0, Math.sin(t * 19 + i * 2.1)) ** 6 : 0).toFixed(3)));
+        veil.setAttribute("opacity", (keys(t, [[12.6, 0], [14.6, 0.5]])).toFixed(3));
+        p1(keys(t, [[0.5, 0], [1.1, 1], [4.2, 1], [4.7, 0]]));
+        p2(keys(t, [[11.6, 0], [12.2, 1], [14.6, 1]]));
+        cam(
+          spl(t, [[0, -420], [4.4, -330], [6.4, 1700], [8.4, 1860], [9.8, -440], [11.2, 500], [15, 1000]]),
+          spl(t, [[0, 60], [4.4, 120], [6.4, 60], [8.4, 40], [9.8, 130], [11.2, 330], [15, 300]]),
+          spl(t, [[0, 0.92], [4.4, 1.24], [5.4, 0.98], [6.4, 1.05], [8.4, 1.14], [9.8, 1.2], [11.2, 1.0], [15, 1.16]]),
+        );
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      window.__timelines["maychew"] = tl;
+    })();
+  </script>
+</template>

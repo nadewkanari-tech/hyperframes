@@ -1,0 +1,125 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #08101c;
+    }
+    #e-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="eyes" data-width="1080" data-height="1920">
+    <svg id="e-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <defs>
+        <linearGradient id="e-bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0a1428" />
+          <stop offset="1" stop-color="#132a36" />
+        </linearGradient>
+        <linearGradient id="e-bark" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#2a1f36" />
+          <stop offset="0.3" stop-color="#4a3a5a" />
+          <stop offset="0.7" stop-color="#3a2c48" />
+          <stop offset="1" stop-color="#1c1428" />
+        </linearGradient>
+        <linearGradient id="e-beam" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#cfe0ff" stop-opacity="0.22" />
+          <stop offset="1" stop-color="#cfe0ff" stop-opacity="0" />
+        </linearGradient>
+        <radialGradient id="e-eyeglow" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#ffcf4a" stop-opacity="0.55" />
+          <stop offset="1" stop-color="#ffcf4a" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <g id="e-world">
+        <rect x="-300" y="-300" width="1680" height="3300" fill="url(#e-bg)" />
+        <g id="e-motesback"></g>
+        <path
+          id="e-trunk"
+          fill="url(#e-bark)"
+          stroke="#2a1a14"
+          stroke-width="5"
+          d="M150,-300 L150,1900 C150,2100 90,2260 -60,2420 L-60,2700 L1140,2700 L1140,2420 C990,2260 930,2100 930,1900 L930,-300 Z"
+        />
+        <g id="e-grain" fill="none" stroke="#2a1a14" stroke-linecap="round"></g>
+        <g id="e-moss"></g>
+        <g id="e-band"></g>
+        <circle id="e-halo" cx="540" cy="1300" r="420" fill="url(#e-eyeglow)" opacity="0" />
+        <g id="e-eyes"></g>
+        <g id="e-roots"></g>
+        <path fill="#0c1a22" stroke="#2a1a14" stroke-width="4" d="M-300,2700 L-300,2500 C100,2470 400,2520 600,2510 C800,2500 1000,2470 1380,2490 L1380,2700 Z" />
+        <g id="e-mist"></g>
+        <g id="e-motes"></g>
+      </g>
+      <g opacity="0.9">
+        <path d="M-200,-100 L240,-100 L900,2000 L460,2000 Z" fill="url(#e-beam)" />
+        <path d="M300,-100 L420,-100 L1080,2000 L960,2000 Z" fill="url(#e-beam)" />
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "e";
+      /*@COMMON*/
+      const DUR = 8;
+      const tl = gsap.timeline({ paused: true });
+      stdDefs(document.getElementById("e-svg"));
+      const R = rng(19);
+      // bark ridges: long wavy strokes down the trunk
+      const gr = document.getElementById("e-grain");
+      for (let i = 0; i < 22; i++) {
+        const x = 180 + i * 34 + R() * 12;
+        let d = `M${x},-300`;
+        for (let y = -200; y <= 2300; y += 120) d += ` Q${x + (R() - 0.5) * 50},${y - 60} ${x + (R() - 0.5) * 24},${y}`;
+        el("path", { d, "stroke-width": (2 + R() * 5).toFixed(1), opacity: (0.25 + R() * 0.4).toFixed(2) }, gr);
+      }
+      [[300, 700, 30, 48], [760, 1840, 26, 40], [420, 2050, 40, 30], [700, 520, 22, 36]].forEach(([cx, cy, rx, ry]) => {
+        el("ellipse", { cx, cy, rx, ry, fill: "#1c1428", stroke: "#2a1a14", "stroke-width": 3.5 }, gr);
+        el("ellipse", { cx, cy, rx: rx * 0.45, ry: ry * 0.45, fill: "#0b0610" }, gr);
+      });
+      const mg = document.getElementById("e-moss");
+      [[200, 1500], [880, 1000], [240, 400], [860, 2150], [300, 2200]].forEach(([x, y]) => {
+        for (let k = 0; k < 7; k++) el("circle", { cx: x + (R() - 0.5) * 80, cy: y + (R() - 0.5) * 90, r: 14 + R() * 22, fill: R() > 0.5 ? "#2f6a5a" : "#3f7a62", opacity: 0.85 }, mg);
+      });
+      // a band of offering cloth around the trunk, stained with old butter
+      const bg = document.getElementById("e-band");
+      el("path", { d: "M150,1700 C400,1740 680,1740 930,1700 L930,1780 C680,1820 400,1820 150,1780 Z", fill: "#7a3a4a", stroke: OUT, "stroke-width": 4 }, bg);
+      el("path", { d: "M150,1722 C400,1762 680,1762 930,1722 M150,1756 C400,1796 680,1796 930,1756", fill: "none", stroke: "#c9a24a", "stroke-width": 4 }, bg);
+      el("path", { d: "M600,1770 C610,1830 590,1880 620,1960 L650,1956 C628,1880 646,1830 640,1772 Z", fill: "#7a3a4a", stroke: OUT, "stroke-width": 3.5 }, bg);
+      [[360, 1660, 46], [720, 1640, 36], [520, 1880, 40]].forEach(([x, y, r]) => el("path", { d: `M${x - r},${y} C${x - r * 0.6},${y - r} ${x + r * 0.6},${y - r} ${x + r},${y} C${x + r * 0.4},${y + r * 0.7} ${x - r * 0.4},${y + r * 0.8} ${x - r},${y} Z`, fill: "#e9d9a0", opacity: 0.55 }, bg));
+      // roots at the base
+      const rg = document.getElementById("e-roots");
+      ["M260,2300 C180,2380 60,2420 -80,2480 C80,2470 200,2440 320,2380 Z", "M820,2300 C900,2380 1020,2420 1160,2480 C1000,2470 880,2440 760,2380 Z", "M520,2400 C500,2460 480,2500 440,2540 C520,2520 560,2480 580,2420 Z"].forEach((d) =>
+        el("path", { d, fill: "#2a1f36", stroke: OUT, "stroke-width": 4, "stroke-linejoin": "round" }, rg),
+      );
+      const eyes = drawBarkEyes(document.getElementById("e-eyes"), 540, 1300, 1.5, { trunk: "#3f3050" });
+      const mist = makeMist(document.getElementById("e-mist"), 9, 4, [-300, 2150, 1700, 300], "#9ac8d8", 0.35);
+      const motes = makeMotes(document.getElementById("e-motes"), 22, 8, [40, 900, 1000, 1400], "#9fffd8");
+      const motesB = makeMotes(document.getElementById("e-motesback"), 14, 9, [0, 600, 1080, 1700], "#6fcfb0");
+      const halo = document.getElementById("e-halo");
+
+      const clock = { t: 0 };
+      function render(t) {
+        boilTick(t);
+        const o = keys(t, [[1.5, 0], [1.9, 0.12], [2.3, 0.12], [2.7, 1], [5.9, 1], [6.1, 0.55], [6.5, 1.08]]);
+        const look = keys(t, [[2.8, 0], [3.2, -1], [4.0, -1], [4.4, 1], [5.0, 1], [5.4, 0]]);
+        setEyes(eyes, o, look);
+        halo.setAttribute("opacity", (Math.min(1, o) * (0.8 + 0.2 * Math.sin(t * 3))).toFixed(3));
+        mist(t);
+        motes(t);
+        motesB(t, 0.6);
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+
+      // camera: tilt up the trunk to the knot, then lean into the stare
+      tl.fromTo("#e-world", { y: -700 }, { y: -350, duration: 5.6, ease: "power2.out" }, 0);
+      tl.fromTo("#e-world", { scale: 1, svgOrigin: "540 1300" }, { scale: 1.14, duration: 1.8, ease: "power2.inOut" }, 5.9);
+
+      window.__timelines["eyes"] = tl;
+    })();
+  </script>
+</template>

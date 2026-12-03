@@ -1,0 +1,98 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #c9a982;
+    }
+    #p-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="peace" data-width="1080" data-height="1920">
+    <svg id="p-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <defs>
+        <radialGradient id="p-warm" cx="0.5" cy="0.3" r="0.7">
+          <stop offset="0" stop-color="#fff0c0" stop-opacity="0.55" />
+          <stop offset="1" stop-color="#ffcf6a" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <g id="p-world" filter="url(#p-boil)">
+        <g id="p-hall"></g>
+        <g id="p-gifts"></g>
+        <g id="p-back"></g>
+        <g id="p-front"></g>
+        <rect id="p-warmth" x="-300" y="-300" width="1700" height="2600" fill="url(#p-warm)" opacity="0" />
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "p";
+      /*@COMMON*/
+      const DUR = 8.5;
+      const FLOOR = 1520;
+      const tl = gsap.timeline({ paused: true });
+      stdDefs(document.getElementById("p-svg"));
+      drawCourt(document.getElementById("p-hall"), FLOOR);
+      const back = document.getElementById("p-back");
+      const front = document.getElementById("p-front");
+      const king = cast(back, "king", 470);
+      staff(king.handB, 360, true);
+      const guard = cast(back, "guard", 430);
+      const muslims = ["jafar", "husband", "wife", "widow", "child"].map((w, i) => ({ r: cast(back, w, w === "child" ? 260 : 400 - (i % 2) * 16), x: 520 + i * 64, i }));
+      const envA = cast(front, "envoyA", 440);
+      const envB = cast(front, "envoyB", 430);
+      const gA = hide(envA.hand, 0, 10, 0.8, "#a06a3a");
+      const gB = hide(envB.hand, 0, 10, 0.8, "#8a5a2a");
+      const gifts = document.getElementById("p-gifts");
+      const floor = [hide(gifts, 470, FLOOR + 40, 0.9, "#a06a3a"), hide(gifts, 560, FLOOR + 70, 0.9, "#8a5a2a"), hide(gifts, 420, FLOOR + 90, 0.8, "#b07a44")];
+      const warmth = document.getElementById("p-warmth");
+
+      const clock = { t: 0 };
+      function render(t) {
+        boilTick(t);
+        king.P.setAttribute("transform", `translate(250,${FLOOR}) scale(-1,1)`);
+        guard.P.setAttribute("transform", `translate(${keys(t, [[0.6, 70], [1.6, 340], [2.4, 340], [3.2, 70]]).toFixed(1)},${FLOOR - 10}) scale(-0.95,0.95)`);
+        walkPose(guard, t, (t > 0.6 && t < 1.6) || (t > 2.4 && t < 3.2) ? 1 : 0, 6);
+        // "He sent back the gifts": the hides slide back to the envoys
+        const ret = keys(t, [[1.0, 0], [2.0, 1]]);
+        floor.forEach((g, i) => g.setAttribute("transform", `translate(${(470 + i * 60 + ret * (380 - i * 20)).toFixed(1)},${(FLOOR + 40 + i * 25 - ret * 40).toFixed(1)}) scale(0.9)`));
+        floor.forEach((g) => g.setAttribute("opacity", ret < 1 ? 1 : 0));
+        [gA, gB].forEach((g) => g.setAttribute("opacity", ret >= 1 ? 1 : 0));
+        // the envoys turn and leave the hall
+        const out = keys(t, [[2.2, 0], [4.6, 1]]);
+        envA.P.setAttribute("transform", `translate(${(860 + out * 520).toFixed(1)},${FLOOR + 40}) scale(${t > 2.1 ? -1 : 1},1)`);
+        envB.P.setAttribute("transform", `translate(${(960 + out * 540).toFixed(1)},${FLOOR + 70}) scale(${t > 2.2 ? -1 : 1},1)`);
+        walkPose(envA, t, out > 0 && out < 1 ? 1 : 0, 6);
+        walkPose(envB, t + 0.4, out > 0 && out < 1 ? 1 : 0, 6);
+        poseArm(envA, 30, -70);
+        poseArm(envB, 30, -70);
+        [envA, envB].forEach((e) => e.head.setAttribute("transform", `rotate(${(-out * 14).toFixed(2)},${e.nk[0]},${e.nk[1]})`));
+        // "Go in peace. You are safe in my land."
+        const bless = keys(t, [[3.8, 0], [4.6, 1]]);
+        poseArm(king, 14 + bless * 70, -20 + bless * 6);
+        poseArm(king, 26, -64, 0, true);
+        king.face.set(keys(t, [[1.4, 0], [1.5, 1], [1.6, 0], [6.4, 0], [6.5, 1], [6.6, 0]]), bless > 0.3 ? "smile" : "calm");
+        guard.face.set(keys(t, [[5, 0], [5.1, 1], [5.2, 0]]), "calm");
+        muslims.forEach(({ r, x, i }) => {
+          r.P.setAttribute("transform", `translate(${x},${FLOOR - 20 + (i % 2) * 14})`);
+          const bow = keys(t, [[4.8 + i * 0.06, 0], [5.6 + i * 0.06, 1], [7.4, 1], [8.2, 0.3]]);
+          r.body.setAttribute("transform", `rotate(${(-bow * 14).toFixed(2)},0,${(-r.H * 0.5).toFixed(1)})`);
+          r.head.setAttribute("transform", `rotate(${(-bow * 20).toFixed(2)},${r.nk[0]},${(-r.H * 0.5).toFixed(1)})`);
+          poseArm(r, 10 + bow * 24, -50 - bow * 50);
+        });
+        warmth.setAttribute("opacity", keys(t, [[4.0, 0], [5.4, 1]]).toFixed(3));
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      tl.fromTo("#p-world", { x: -30 }, { x: 30, duration: DUR, ease: "sine.inOut" }, 0);
+      tl.to("#p-world", { scale: 1.1, svgOrigin: "540 1100", duration: 1.0, ease: "power2.in" }, 7.5);
+
+      window.__timelines["peace"] = tl;
+    })();
+  </script>
+</template>

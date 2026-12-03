@@ -1,0 +1,208 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Naskh Arabic";
+      src: url("assets/fonts/noto-naskh-arabic-700.woff2") format("woff2");
+      font-weight: 700;
+      font-display: block;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0b1026;
+    }
+    #m-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+    #m-title {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 640px;
+      text-align: center;
+    }
+    #m-ar {
+      font-family: "Noto Naskh Arabic", serif;
+      font-weight: 700;
+      font-size: 96px;
+      color: #f0c27a;
+      text-shadow: 0 0 24px rgba(240, 194, 122, 0.45);
+      direction: rtl;
+    }
+    #m-name {
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      font-size: 110px;
+      line-height: 1.05;
+      letter-spacing: 0.06em;
+      color: #f6ecd6;
+      text-shadow: 0 6px 30px rgba(10, 10, 30, 0.6);
+    }
+    #m-name span {
+      display: inline-block;
+    }
+    #m-sub {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 42px;
+      color: #f3d98f;
+      margin-top: 14px;
+    }
+  </style>
+  <div id="root" data-composition-id="mecca" data-width="1080" data-height="1920">
+    <svg id="m-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <defs>
+        <linearGradient id="m-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#070b1e" />
+          <stop offset="0.35" stop-color="#18224a" />
+          <stop offset="0.55" stop-color="#3a3466" />
+        </linearGradient>
+        <radialGradient id="m-door" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#fff0c0" stop-opacity="1" />
+          <stop offset="0.35" stop-color="#ffd27a" stop-opacity="0.7" />
+          <stop offset="1" stop-color="#ffb04a" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="m-torch" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#ff9a3c" stop-opacity="0.5" />
+          <stop offset="1" stop-color="#ff7a2a" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="m-win" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#ffd27a" />
+          <stop offset="1" stop-color="#e08a3a" />
+        </radialGradient>
+      </defs>
+      <g id="m-world" filter="url(#m-boil)">
+        <rect x="-300" y="-300" width="1680" height="3300" fill="url(#m-sky)" />
+        <g id="m-stars"></g>
+        <g id="m-moon">
+          <circle cx="760" cy="360" r="90" fill="#f6ecd0" />
+          <circle cx="796" cy="336" r="80" fill="#0f1634" />
+        </g>
+        <!-- the mountains ringing the valley -->
+        <path fill="#2a2850" stroke="#22140f" stroke-width="4" d="M-60,1500 L-60,1160 C40,1110 120,1020 220,1000 C300,990 340,1080 420,1120 C500,1150 560,1060 640,1040 C740,1020 800,1120 880,1130 C960,1140 1040,1060 1140,1040 L1140,1500 Z" />
+        <path fill="url(#m-hatch)" d="M220,1000 C300,990 340,1080 420,1120 L380,1300 L200,1200 Z M640,1040 C740,1020 800,1120 880,1130 L840,1300 L620,1220 Z" />
+        <path fill="#3e3036" stroke="#22140f" stroke-width="4" d="M-60,1900 L-60,1180 C200,1150 400,1190 540,1170 C700,1150 900,1170 1140,1160 L1140,1900 Z" />
+        <g id="m-city"></g>
+        <!-- the alley: walls, doors, the lit doorway at its far end -->
+        <path fill="#5a4636" stroke="#22140f" stroke-width="4" d="M-60,1700 L240,1760 L240,2480 L-60,2600 Z" />
+        <path fill="#4a3a2c" stroke="#22140f" stroke-width="4" d="M1140,1640 L760,1740 L760,2480 L1140,2620 Z" />
+        <path fill="url(#m-hatch)" d="M1140,1640 L760,1740 L760,2480 L1140,2620 Z" />
+        <path fill="#3a2c22" stroke="#22140f" stroke-width="4" d="M240,1760 L760,1740 L760,2160 L240,2180 Z" />
+        <path id="m-doorframe" fill="#1a120c" stroke="#22140f" stroke-width="4" d="M300,2176 L300,1950 Q360,1880 420,1950 L420,2176 Z" />
+        <circle id="m-doorglow" cx="360" cy="2040" r="420" fill="url(#m-door)" opacity="0" />
+        <path id="m-doorlight" fill="#ffe6a8" d="M306,2174 L306,1952 Q360,1890 414,1952 L414,2174 Z" opacity="0" />
+        <path id="m-lightpath" fill="#ffd98a" opacity="0" d="M306,2176 L414,2176 L700,2600 L80,2600 Z" />
+        <path fill="#4a382a" stroke="#22140f" stroke-width="4" d="M-60,2600 L240,2180 L760,2160 L1140,2620 Z" />
+        <path fill="#3a2a20" stroke="#22140f" stroke-width="4" d="M-60,2480 L1140,2480 L1140,2800 L-60,2800 Z" />
+        <path fill="url(#m-hatch)" d="M-60,2480 L1140,2480 L1140,2800 L-60,2800 Z" />
+        <circle id="m-torchglow" cx="1200" cy="2100" r="520" fill="url(#m-torch)" />
+        <g id="m-shadows" fill="#140c10" opacity="0.7"></g>
+        <g id="m-people"></g>
+        <g id="m-motes"></g>
+      </g>
+    </svg>
+    <div id="m-title">
+      <div id="m-ar">الهجرة الأولى</div>
+      <div id="m-name"><span>THE</span> <span>FIRST</span> <span>HIJRA</span></div>
+      <div id="m-sub">Mecca to Aksum · c. 615 CE</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const FX = "m";
+      /*@COMMON*/
+      const DUR = 18;
+      const tl = gsap.timeline({ paused: true });
+      stdDefs(document.getElementById("m-svg"));
+      const R = rng(5);
+      const st = document.getElementById("m-stars");
+      const stars = [];
+      for (let i = 0; i < 130; i++) stars.push({ c: el("circle", { cx: (R() * 1080).toFixed(1), cy: (R() * 1000).toFixed(1), r: (1 + R() * 2.2).toFixed(2), fill: "#fff6dc" }, st), ph: R() * 6.28, b: 0.3 + R() * 0.6 });
+      // the city: flat-roofed houses of mud brick stepping down the valley, the Kaaba at its heart
+      const cg = document.getElementById("m-city");
+      const rows = [[1200, 0.55], [1290, 0.7], [1390, 0.85], [1500, 1.0], [1610, 1.15], [1730, 1.3]];
+      rows.forEach(([y, s], ri) => {
+        for (let x = -40; x < 1120; x += 70 + R() * 60) {
+          if (ri === 1 && x > 470 && x < 610) continue;
+          const w = (60 + R() * 70) * s, h = (50 + R() * 60) * s;
+          el("path", { d: `M${x},${y} L${x},${y - h} L${x + w},${y - h} L${x + w},${y} Z`, fill: ["#5a4a40", "#6a5644", "#7a6450", "#846c56", "#8c735a", "#94795e"][ri], stroke: OUT, "stroke-width": 3 }, cg);
+          if (R() > 0.35) el("rect", { x: x + w * 0.3, y: y - h * 0.65, width: Math.max(6, w * 0.18), height: Math.max(7, h * 0.25), fill: "url(#m-win)" }, cg);
+        }
+      });
+      el("path", { d: "M505,1300 L505,1236 L575,1236 L575,1300 Z", fill: "#14100e", stroke: OUT, "stroke-width": 3 }, cg);
+      el("path", { d: "M505,1252 L575,1252", stroke: "#d8b048", "stroke-width": 5 }, cg);
+      // the family, huddled against the wall
+      const pg = document.getElementById("m-people");
+      const husband = cast(pg, "husband", 420);
+      const wife = cast(pg, "wife", 395);
+      const child = cast(pg, "child", 270);
+      const people = [
+        { r: husband, x: 760 },
+        { r: wife, x: 640 },
+        { r: child, x: 560 },
+      ];
+      poseArm(wife, 30, -60);
+      // torch-lit shadows of men, sliding along the right wall
+      const sh = document.getElementById("m-shadows");
+      const shadows = [0, 1, 2].map((i) => {
+        const g = el("g", {}, sh);
+        el("path", { d: "M0,0 C-20,-120 -10,-300 0,-420 C10,-470 50,-470 60,-420 C70,-300 80,-120 60,0 Z M58,-360 L150,-430 L160,-410 L70,-330 Z", transform: "skewX(-14)" }, g);
+        return { g, d: i * 0.8 };
+      });
+      const motes = makeMotes(document.getElementById("m-motes"), 26, 7, [200, 1950, 600, 520], "#ffe6a8");
+      const torch = document.getElementById("m-torchglow");
+
+      const clock = { t: 0 };
+      function render(t) {
+        boilTick(t);
+        const f12 = Math.floor(t * 12);
+        stars.forEach((s) => s.c.setAttribute("opacity", (s.b * (0.6 + 0.4 * Math.sin(t * 1.4 + s.ph))).toFixed(3)));
+        torch.setAttribute("opacity", (0.75 + 0.25 * hash(f12, 3)).toFixed(3));
+        // menace: shadows creep in while the narration speaks of danger, then recede when the light opens
+        const threat = keys(t, [[4.6, 0], [6.2, 1], [10.5, 1], [12.5, 0]]);
+        shadows.forEach((s, i) => {
+          const x = 1120 - threat * (260 + i * 90) + Math.sin(t * 2 + i) * 10;
+          s.g.setAttribute("transform", `translate(${x.toFixed(1)},${(2470 - i * 6).toFixed(1)}) scale(${(1.05 + i * 0.12).toFixed(2)},${(1.15 + i * 0.1).toFixed(2)})`);
+          s.g.setAttribute("opacity", threat.toFixed(3));
+        });
+        // the light from the doorway (the Prophet's counsel is heard, never shown)
+        const light = keys(t, [[9.6, 0], [11.2, 1]]);
+        document.getElementById("m-doorglow").setAttribute("opacity", light.toFixed(3));
+        document.getElementById("m-doorlight").setAttribute("opacity", light.toFixed(3));
+        document.getElementById("m-lightpath").setAttribute("opacity", (light * 0.35).toFixed(3));
+        motes(t, light);
+        // the family: huddled, then turning to the light, then walking into it
+        const walk = keys(t, [[15.2, 0], [17.9, 1]]);
+        people.forEach((p, i) => {
+          const huddle = keys(t, [[4.8, 0], [6.0, 1], [11.0, 1], [12.0, 0]]);
+          const x = p.x - walk * (300 + i * 40) + huddle * 30;
+          const s = 1 - walk * 0.35;
+          const y = 2480 - walk * 220;
+          p.r.P.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${s.toFixed(3)})`);
+          p.r.P.setAttribute("opacity", (1 - keys(t, [[16.8, 0], [17.9, 0.85]])).toFixed(3));
+          const b = walkPose(p.r, t + i * 0.4, t > 15.2 ? 1 : 0, 6);
+          p.r.head.setAttribute("transform", `translate(0,${b.toFixed(2)}) rotate(${(huddle * 12).toFixed(2)},${p.r.nk[0]},${p.r.nk[1]})`);
+        });
+        poseArm(husband, keys(t, [[4.8, 10], [5.6, 60], [11.0, 60], [11.8, 12]]), -50);
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+
+      // camera: from the crescent moon down over the city into the alley
+      tl.fromTo("#m-world", { y: 0 }, { y: -680, duration: 7.5, ease: "power2.inOut" }, 0);
+      tl.fromTo("#m-world", { x: -40 }, { x: 20, duration: DUR, ease: "none" }, 0);
+      tl.fromTo("#m-world", { scale: 1, svgOrigin: "360 2060" }, { scale: 1.18, duration: 3.2, ease: "power2.in" }, 14.8);
+      // title
+      tl.fromTo("#m-ar", { opacity: 0, filter: "blur(14px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.8, ease: "power3.out" }, 0.3);
+      tl.fromTo("#m-name span", { opacity: 0, y: -40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "back.out(1.5)", stagger: 0.12 }, 0.7);
+      tl.fromTo("#m-sub", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 1.4);
+      tl.to("#m-title", { opacity: 0, y: -60, filter: "blur(10px)", duration: 0.6, ease: "power2.in" }, 4.4);
+
+      window.__timelines["mecca"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,111 @@
+<template>
+  <style>
+    @font-face { font-family: "Noto Serif Ethiopic"; src: url("assets/fonts/noto-serif-ethiopic-700.woff2") format("woff2"); font-weight: 700; font-display: block; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07040a; }
+    #h-svg { position: absolute; left: 0; top: 0; }
+    #h-title { position: absolute; left: 130px; right: 190px; top: 640px; text-align: center; z-index: 6; }
+    #h-name { font-family: "Playfair Display", serif; font-weight: 700; font-size: 96px; line-height: 1.04; letter-spacing: 0.05em; color: #f1e7d2; text-shadow: 0 0 34px rgba(190, 30, 20, 0.85), 0 6px 20px #000; }
+    #h-name span { display: inline-block; }
+    #h-name .red { color: #e23a2a; }
+    #h-geez { font-family: "Noto Serif Ethiopic", serif; font-weight: 700; font-size: 60px; color: #d9c9a8; margin-top: 18px; text-shadow: 0 2px 18px #000; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <svg id="h-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <g id="h-world" filter="url(#h-boil)">
+        <g id="h-hut"></g>
+        <g id="h-fire"></g>
+        <g id="h-tray"></g>
+        <g id="h-labels" font-family="Playfair Display, serif" font-weight="700" font-size="27" text-anchor="middle" fill="#e9dcc0" letter-spacing="3"></g>
+        <g id="h-jeb"></g>
+        <g id="h-dark"></g>
+        <g id="h-eyes"></g>
+      </g>
+    </svg>
+    <div id="h-title">
+      <div id="h-name"><span>THE</span> <span class="red">FOURTH</span> <span>CUP</span></div>
+      <div id="h-geez">አራተኛው ስኒ</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const FX = "h";
+      /*@COMMON*/
+      const DUR = 11.5;
+      const tl = gsap.timeline({ paused: true });
+      const svg = document.getElementById("h-svg");
+      stdDefs(svg);
+      gsap.set("#h-world", { svgOrigin: "540 960" });
+      const world = document.getElementById("h-world");
+      drawHutInside(document.getElementById("h-hut"), 1330).open(0);
+      const fire = drawFire(el("g", { transform: "translate(540,1330)" }, document.getElementById("h-fire")), 1.5);
+      const tg = document.getElementById("h-tray");
+      drawTray(tg, 540, 1640, 640);
+      const CX = [330, 470, 610, 750];
+      const cups = CX.map((x, i) => {
+        const G = el("g", {}, tg);
+        const c = drawCup(G, 2.1, i === 3 ? "#a01c14" : "#3a5a8a");
+        c.G = G;
+        return c;
+      });
+      const lg = document.getElementById("h-labels");
+      const labels = ["ABOL", "TONA", "BARAKA"].map((s, i) => {
+        const tx = el("text", { x: CX[i], y: 1626, opacity: 0 }, lg);
+        tx.textContent = s;
+        return tx;
+      });
+      // the pot, and the hand that pours
+      const JG = el("g", {}, document.getElementById("h-jeb"));
+      const stream = el("path", { fill: "none", stroke: "#1c0c06", "stroke-width": 9, "stroke-linecap": "round" }, document.getElementById("h-jeb"));
+      const jeb = drawJebena(JG, 1.7);
+      jeb.J.firstChild.remove();
+      el("path", { d: "M84,-150 C150,-190 330,-360 640,-580 L700,-510 C400,-300 200,-140 120,-74 Z", fill: "#a79d86", stroke: OUT, "stroke-width": 4 }, jeb.B);
+      el("path", { d: "M60,-140 C40,-110 56,-70 96,-70 C126,-76 130,-120 104,-142 Z", fill: "#523224", stroke: OUT, "stroke-width": 3.5 }, jeb.B);
+      const pool = lightPool(svg, document.getElementById("h-dark"), 540, 1300);
+      const eg = document.getElementById("h-eyes");
+      const eyes = [[500, 760, 13], [566, 752, 10]].map(([x, y, r]) => el("ellipse", { cx: x, cy: y, rx: r, ry: r, fill: "#fff6d8", filter: "url(#h-glow)", opacity: 0 }, eg));
+      const POUR = [[4.75, 5.75], [6.2, 6.95], [7.2, 7.95]];
+
+      const clock = { t: 0 };
+      function render(t) {
+        boilTick(t);
+        // the fire: alive, then it gutters on "never four"
+        const k = keys(t, [[0, 0.2], [1.6, 1], [8.7, 1], [9.5, 0.22]]);
+        fire(t, k);
+        pool((520 + 480 * k) * flick(t), keys(t, [[0, 0.99], [1.6, 0.9], [8.7, 0.9], [9.5, 0.985]]));
+        // the pot travels along the three cups
+        const jx = keys(t, [[3.2, 1700], [4.5, CX[0] + 232], [5.95, CX[0] + 232], [6.25, CX[1] + 232], [6.95, CX[1] + 232], [7.2, CX[2] + 232], [8.0, CX[2] + 232], [8.9, 1800]]);
+        const jy = keys(t, [[3.2, 1300], [4.5, 1480], [8.0, 1480], [8.9, 1200]]);
+        let tilt = 0;
+        POUR.forEach(([a, b]) => (tilt = Math.max(tilt, keys(t, [[a - 0.3, 0], [a, 1], [b, 1], [b + 0.22, 0]]))));
+        JG.setAttribute("transform", `translate(${jx.toFixed(1)},${jy.toFixed(1)})`);
+        jeb.B.setAttribute("transform", `rotate(${(-tilt * 34).toFixed(2)},0,-76)`);
+        const [tx, ty] = worldPt(jeb.B, jeb.tip[0], jeb.tip[1], world);
+        const pouring = tilt > 0.8;
+        stream.setAttribute("d", pouring ? `M${tx.toFixed(1)},${ty.toFixed(1)} Q${(tx - 8).toFixed(1)},${(ty + 40).toFixed(1)} ${(tx - 8).toFixed(1)},1486` : "");
+        cups.forEach((c, i) => {
+          const fill = i < 3 ? keys(t, [[POUR[i][0], 0], [POUR[i][1], 1]]) : 1;
+          const x = i < 3 ? CX[i] : keys(t, [[8.95, 1500], [9.7, CX[3]]]);
+          c.G.setAttribute("transform", `translate(${x.toFixed(1)},1578)`);
+          c.set(t, fill, i < 3 ? fill * k : 0);
+        });
+        labels.forEach((l, i) => l.setAttribute("opacity", (keys(t, [[POUR[i][1] - 0.1, 0], [POUR[i][1] + 0.2, 1], [8.9, 1], [9.4, 0.25]])).toFixed(3)));
+        // something opens its eyes behind the fire
+        const eo = keys(t, [[9.55, 0], [9.9, 1], [11.5, 1]]) * (t > 10.5 && t < 10.62 ? 0 : 1);
+        eyes.forEach((e, i) => {
+          e.setAttribute("opacity", eo.toFixed(3));
+          e.setAttribute("ry", ((i ? 10 : 13) * Math.min(1, eo * 1.4)).toFixed(2));
+        });
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      // camera: out of the flames, down to the cups, then a slow recoil from the fourth
+      tl.fromTo("#h-world", camAt(540, 1240, 2.3), Object.assign(camAt(540, 1400, 1.25, 1160), { duration: 4.2, ease: "power2.inOut" }), 0);
+      tl.to("#h-world", Object.assign(camAt(560, 1470, 1.42, 1180), { duration: 4.4, ease: "sine.inOut" }), 4.3);
+      tl.to("#h-world", Object.assign(camAt(600, 1330, 1.12, 1180), { duration: 2.7, ease: "power2.inOut" }), 8.8);
+      tl.fromTo("#h-name span", { opacity: 0, y: 30, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out", stagger: 0.14 }, 9.9);
+      tl.fromTo("#h-geez", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "power2.out" }, 10.4);
+
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

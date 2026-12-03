@@ -1,0 +1,127 @@
+{
+  "fps": 30,
+  "seams": [
+    {
+      "id": "hook\u2192road",
+      "cut": 11.5,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-hook",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-road",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "road\u2192hut",
+      "cut": 21,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-road",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-hut",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "hut\u2192ceremony",
+      "cut": 32,
+      "technique": "zoom-through",
+      "exit": {
+        "selector": "#w-hut",
+        "axis": "z",
+        "dir": 1
+      },
+      "entry": {
+        "selector": "#w-ceremony",
+        "axis": "z",
+        "dir": 1,
+        "scanRoot": "#w-ceremony"
+      }
+    },
+    {
+      "id": "ceremony\u2192fourth",
+      "cut": 61,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-ceremony",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-fourth",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "fourth\u2192thing",
+      "cut": 74,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-fourth",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-thing",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "thing\u2192dawn",
+      "cut": 84,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-thing",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-dawn",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "dawn\u2192ashes",
+      "cut": 97,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-dawn",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-ashes",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "ashes\u2192home",
+      "cut": 105,
+      "technique": "zoom-through",
+      "exit": {
+        "selector": "#w-ashes",
+        "axis": "z",
+        "dir": 1
+      },
+      "entry": {
+        "selector": "#w-home",
+        "axis": "z",
+        "dir": 1,
+        "scanRoot": "#w-home"
+      }
+    }
+  ]
+}

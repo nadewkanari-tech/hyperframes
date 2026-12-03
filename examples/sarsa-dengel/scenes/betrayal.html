@@ -1,0 +1,179 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #3a2030;
+    }
+    #b-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="betrayal" data-width="1080" data-height="1920">
+    <svg id="b-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <defs>
+        <linearGradient id="b-dusk" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2a1e3e" />
+          <stop offset="0.45" stop-color="#7a3a4a" />
+          <stop offset="0.62" stop-color="#e0805a" />
+        </linearGradient>
+        <linearGradient id="b-day" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8aa8b8" />
+          <stop offset="0.6" stop-color="#e8cfa0" />
+        </linearGradient>
+        <radialGradient id="b-flash" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#fff6c0" stop-opacity="1" />
+          <stop offset="0.4" stop-color="#ffb84a" stop-opacity="0.8" />
+          <stop offset="1" stop-color="#ff7a2a" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <g id="b-shake">
+        <g id="b-world" filter="url(#b-boil)">
+          <!-- set A: Yeshaq's hill above the coast at dusk -->
+          <g id="b-A">
+            <rect x="-300" y="-300" width="1680" height="2600" fill="url(#b-dusk)" />
+            <rect x="-300" y="1180" width="1680" height="300" fill="#4a5a7a" />
+            <g id="b-Asea" fill="none" stroke="#9ab0c8" stroke-width="3" stroke-linecap="round" opacity="0.6"></g>
+            <path fill="#3e2a34" stroke="#22140f" stroke-width="5" stroke-linejoin="round" d="M-300,2300 L-300,1400 C0,1380 200,1320 420,1330 C620,1340 800,1400 1000,1420 C1200,1440 1300,1430 1400,1440 L1400,2300 Z" />
+            <path fill="url(#b-hatch)" d="M500,1336 C700,1360 900,1420 1400,1440 L1400,2300 L500,2300 Z" />
+            <g id="b-Aflag"></g>
+            <g id="b-Ap"></g>
+          </g>
+          <!-- set B: the field of Enderta -->
+          <g id="b-B">
+            <rect x="-300" y="-300" width="1680" height="2600" fill="url(#b-day)" />
+            <g id="b-Bfar"></g>
+            <path fill="#b89a62" stroke="#22140f" stroke-width="5" d="M-300,2300 L-300,1450 C200,1430 700,1440 1400,1420 L1400,2300 Z" />
+            <path fill="url(#b-hatch)" d="M-300,1900 C200,1880 700,1900 1400,1880 L1400,2300 L-300,2300 Z" />
+            <g id="b-eth"></g>
+            <g id="b-horse"></g>
+            <g id="b-ott"></g>
+            <g id="b-cannon"></g>
+            <g id="b-smoke"></g>
+            <g id="b-flashes"></g>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "b";
+      /*@COMMON*/
+      const DUR = 15;
+      const CUT = 6.7;
+      const tl = gsap.timeline({ paused: true });
+      stdDefs(document.getElementById("b-svg"));
+      const R = rng(5);
+      const A = document.getElementById("b-A"), B = document.getElementById("b-B");
+      // ---- set A
+      const seaW = [];
+      for (let i = 0; i < 24; i++) seaW.push({ p: el("path", {}, document.getElementById("b-Asea")), x: -200 + R() * 1400, y: 1200 + R() * 220, ph: R() * 6 });
+      const ap = document.getElementById("b-Ap");
+      const yeshaq = cast(ap, "yeshaq", 460);
+      const osman = cast(ap, "osman", 470);
+      const fA = banner(document.getElementById("b-Aflag"), 520, "ottoman");
+      // ---- set B
+      drawAmbas(document.getElementById("b-Bfar"), 1300, ["#9a8a8a", "#7a6a6a"], 21);
+      const eth = army(document.getElementById("b-eth"), { who: ["warrior", "warrior2"], rows: 2, cols: 3, x: -170, y: 1720, dx: 110, H: 330, rowDy: 80, rowDx: 50, seed: 4, weapon: "spear", shields: true, facing: "right" });
+      const horse = drawHorse(document.getElementById("b-horse"), 1, "#4a3428", "#3a2a5a");
+      const menas = mount(horse, "menas", 300);
+      const mFlag = el("g", {}, menas.hand);
+      const mWave = banner(mFlag, 330, "eth");
+      const ott = army(document.getElementById("b-ott"), { who: ["jan", "jan2"], rows: 2, cols: 3, x: 740, y: 1720, dx: 120, H: 340, rowDy: 80, rowDx: 60, seed: 6, weapon: "musket" });
+      const yB = cast(document.getElementById("b-ott"), "yeshaq", 360);
+      const oFlag = banner(yB.handB, 360, "ottoman");
+      const cannon = drawCannon(el("g", {}, document.getElementById("b-cannon")), 1.0);
+      const smk = document.getElementById("b-smoke");
+      const smokes = ott.men.filter((m) => m.k === 1).map((m, i) => makeSmoke(smk, 30 + i, m.x - 230, 1490, 9.0 + i * 0.05, 7, 70));
+      smokes.push(makeSmoke(smk, 50, 750, 1650, 9.35, 12, 120));
+      const flashes = ott.men.filter((m) => m.k === 1).map((m) => ({ c: el("circle", { r: 70, fill: "url(#b-flash)", opacity: 0 }, document.getElementById("b-flashes")), x: m.x - 230, y: 1490 }));
+      const cf = el("circle", { r: 150, fill: "url(#b-flash)", opacity: 0, cx: 740, cy: 1640 }, document.getElementById("b-flashes"));
+      const shake = document.getElementById("b-shake");
+
+      const clock = { t: 0 };
+      function render(t) {
+        boilTick(t);
+        // the whip-pan between the two sets
+        const w = keys(t, [[CUT - 0.3, 0], [CUT + 0.3, 1]]);
+        A.setAttribute("transform", `translate(${(-w * 1400).toFixed(1)},0)`);
+        B.setAttribute("transform", `translate(${((1 - w) * 1400).toFixed(1)},0)`);
+        A.setAttribute("display", w < 1 ? "inline" : "none");
+        B.setAttribute("display", w > 0 ? "inline" : "none");
+        if (w < 1) {
+          seaW.forEach((s) => {
+            const x = s.x + Math.sin(t + s.ph) * 10;
+            s.p.setAttribute("d", `M${(x - 20).toFixed(1)},${s.y.toFixed(1)} q20,-6 40,0`);
+          });
+          // Yeshaq looks out over the coast; the Pasha comes to meet him
+          yeshaq.P.setAttribute("transform", "translate(380,1660) scale(-1,1)");
+          const come = keys(t, [[4.4, 0], [5.8, 1]]);
+          osman.P.setAttribute("transform", `translate(${(1260 - come * 560).toFixed(1)},1700)`);
+          walkPose(osman, t, come > 0 && come < 1 ? 1 : 0, 6);
+          const shake1 = keys(t, [[5.6, 0], [6.1, 1]]);
+          poseArm(yeshaq, 10 + shake1 * 64, -14 - shake1 * 6);
+          poseArm(yeshaq, 20, -40, 0, true);
+          poseArm(osman, 10 + shake1 * 64, -14 - shake1 * 6);
+          poseArm(osman, 20, -40, 0, true);
+          yeshaq.head.setAttribute("transform", `rotate(${(keys(t, [[3, 0], [4.6, 8]])).toFixed(2)},${yeshaq.nk[0]},${yeshaq.nk[1]})`);
+          yeshaq.face.set(keys(t, [[2.2, 0], [2.3, 1], [2.4, 0]]), t > 2.8 ? "sly" : "calm");
+          osman.face.set(0, "sly");
+          document.getElementById("b-Aflag").setAttribute("transform", `translate(${(1300 - come * 480).toFixed(1)},${(1560 - come * 10).toFixed(1)})`);
+          fA(t);
+        }
+        if (w > 0) {
+          // Ethiopian line advances, then recoils under the guns
+          const back = keys(t, [[10.4, 0], [12.0, 1]]);
+          const adv = keys(t, [[CUT, 0], [8.6, 1]]);
+          eth.pose(t, (adv > 0 && adv < 1) || (back > 0 && back < 1) ? 1 : 0, adv * 90 - back * 240, keys(t, [[7.4, 0], [8.0, 1], [10.4, 1], [10.8, 0]]));
+          // Menas on his horse: charges, then turns back
+          const turn = t > 11.3 ? 1 : -1;
+          const hx = 250 + adv * 80 - back * 140 - keys(t, [[12.2, 0], [15, 260]]);
+          horse.G.setAttribute("transform", `translate(${hx.toFixed(1)},1830) scale(${(0.95 * -turn).toFixed(3)},0.95)`);
+          horse.set(t, (adv > 0 && adv < 1) || back > 0 ? 1 : 0.15, 9);
+          const fall = keys(t, [[10.6, 0], [11.4, 1]]);
+          poseArm(menas, 30 + (1 - fall) * 40, -40);
+          upright(mFlag, 30 + (1 - fall) * 40, -40, -fall * 70);
+          poseArm(menas, 20, -50, 0, true);
+          menas.face.set(keys(t, [[12.6, 0], [13.2, 0.45]]), fall > 0.3 ? "sad" : "calm");
+          mWave(t);
+          // the Ottoman line aims and fires
+          const aim = keys(t, [[8.2, 0], [8.8, 1]]);
+          ott.pose(t, 0, 0, aim);
+          yB.P.setAttribute("transform", "translate(1110,1640) scale(0.95)");
+          poseArm(yB, 14, -30);
+          poseArm(yB, 30, -60, 0, true);
+          yB.face.set(0, "sly");
+          oFlag(t);
+          const cr = t - 9.35;
+          cannon.G.parentNode.setAttribute("transform", `translate(${(830 + (cr > 0 ? Math.exp(-cr * 5) * 40 : 0)).toFixed(1)},1830) scale(-1,1)`);
+          flashes.forEach((f, i) => {
+            const u = t - 9.0 - i * 0.05;
+            f.c.setAttribute("cx", f.x);
+            f.c.setAttribute("cy", f.y);
+            f.c.setAttribute("opacity", (u > 0 ? Math.max(0, 1 - u * 3) : 0).toFixed(3));
+          });
+          cf.setAttribute("opacity", (cr > 0 ? Math.max(0, 1 - cr * 2) : 0).toFixed(3));
+          smokes.forEach((s) => s(t));
+          const sh = cr > 0 ? Math.exp(-cr * 5) * 16 : 0;
+          shake.setAttribute("transform", `translate(${(Math.sin(t * 70) * sh).toFixed(2)},${(Math.cos(t * 53) * sh).toFixed(2)})`);
+        }
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      stamp(tl, "YESHAQ · LORD OF THE COAST", 2.8, 6.3, 640, 60, 38);
+      stamp(tl, "ENDERTA · 1562", 7.0, 11.4);
+      stamp(tl, "EMPEROR MENAS", 11.8, 14.6);
+      // camera
+      tl.fromTo("#b-world", { scale: 1.2, svgOrigin: "540 1500" }, { scale: 1.34, duration: 6.4, ease: "sine.inOut" }, 0);
+      tl.to("#b-world", { scale: 1.12, duration: 0.6, ease: "power2.inOut" }, CUT - 0.3);
+      tl.to("#b-world", { scale: 1.2, x: 60, duration: 3.6, ease: "sine.inOut" }, 7.4);
+      tl.to("#b-world", { scale: 1.6, x: 560, y: -260, duration: 2.4, ease: "power2.inOut" }, 11.6);
+
+      window.__timelines["betrayal"] = tl;
+    })();
+  </script>
+</template>

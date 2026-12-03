@@ -1,0 +1,110 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #151a26; }
+    #g-svg { position: absolute; left: 0; top: 0; }
+  </style>
+  <div id="root" data-composition-id="league" data-width="1080" data-height="1920">
+    <svg id="g-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <g id="g-l0"></g><g id="g-l1"></g><g id="g-l2"></g><g id="g-l3"></g><g id="g-l4"></g><g id="g-ui"></g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "g";
+      /*@COMMON*/
+      const DUR = 14;
+      const tl = gsap.timeline({ paused: true });
+      const svg = document.getElementById("g-svg");
+      stdDefs(svg);
+      const L = [0, 1, 2, 3, 4].map((i) => document.getElementById("g-l" + i));
+      const ui = document.getElementById("g-ui");
+      const cam = camRig([[L[0], 0.05], [L[1], 0.3], [L[2], 0.6], [L[3], 1], [L[4], 1.35]]);
+      // one long wall, three rooms: Geneva, the two armies, the bargain
+      el("rect", { x: -900, y: -900, width: 6900, height: 3800, fill: grad(svg, "g-bg", [[0, "#1c2233"], [1, "#0e1119"]]) }, L[0]);
+      const W = L[3];
+      // --- room A: the League's hall (x 0..1080)
+      const A = el("g", {}, W);
+      el("rect", { x: -300, y: 300, width: 1700, height: 1700, fill: "#2a3046" }, A);
+      [-120, 180, 480, 780, 1080].forEach((x) => { el("path", { d: `M${x},1150 L${x},560 Q${x + 90},470 ${x + 180},560 L${x + 180},1150 Z`, fill: "#8fa0b8", opacity: 0.55 }, A); el("path", { d: `M${x + 86},500 v650 M${x},800 h180`, stroke: "#2a3046", "stroke-width": 8 }, A); });
+      el("path", { d: "M-300,1150 h1700 v60 h-1700 Z", fill: "#1a1f30" }, A);
+      const rows = [0, 1, 2].map((r) => mob(A, 13 - r * 2, 30 + r, [-140 + r * 60, 1220 - r * 60, 1330 + r * 120, 14], { h: 150 + r * 40, colors: ["#1c2030", "#23283a", "#2e3346"], heads: [PAL.pale, "#c99a7a", "#e0b596"] }));
+      el("path", { d: "M330,1900 L360,1560 L720,1560 L750,1900 Z", fill: "#3a2616" }, A);
+      el("path", { d: "M350,1560 h380 v-26 h-380 Z", fill: "#56391f" }, A);
+      const envoy = cast(A, "official");
+      const paper = el("path", { d: "M-6,-34 h44 v58 h-44 Z", fill: PAL.paper }, envoy.armF.hand);
+      const desk = el("g", {}, A);
+      el("path", { d: "M400,1900 L420,1650 L660,1650 L680,1900 Z", fill: "#56391f", filter: "url(#g-sh)" }, desk);
+      el("circle", { cx: 540, cy: 1730, r: 34, fill: "none", stroke: PAL.gold, "stroke-width": 5 }, desk);
+      // --- room B: the two armies (x 1700..2780)
+      const B = el("g", { transform: "translate(1700,0)" }, W);
+      el("rect", { x: -300, y: 300, width: 1700, height: 1700, fill: "#232a3c" }, B);
+      el("rect", { x: -300, y: 300, width: 1700, height: 760, fill: "#3a4630" }, B);
+      el("path", { d: "M-300,1052 h1700 v16 h-1700 Z", fill: PAL.ochre }, B);
+      // Italy: ships, guns, columns
+      const stacks = [[120, 0.9], [420, 1.1], [760, 0.85]].map(([x, s], i) => {
+        const G = el("g", { transform: `translate(${x},720) scale(${s})` }, B);
+        el("path", { d: "M-150,0 L150,0 L120,60 L-120,60 Z", fill: "#12161f" }, G);
+        el("path", { d: "M-70,0 v-50 h140 v50 Z M-26,-50 v-70 h34 v70 Z M34,-50 v-56 h30 v56 Z", fill: "#1b2130" }, G);
+        el("path", { d: "M-26,-112 h34 v14 h-34 Z", fill: PAL.red }, G);
+        return smoke(B, x - 8 * s, 720 - 124 * s, 6, 40 + i, "#1a1e28", { h: 300, lean: 150, r: 26, speed: 0.22 });
+      });
+      el("path", { d: "M-300,780 h1700 v30 h-1700 Z", fill: "#1d2c40" }, B);
+      const itaMob1 = mob(B, 22, 51, [-420, 1500, 880, 20], { h: 110, colors: [PAL.ital, PAL.italD], heads: [PAL.pale], hat: "#8b9474", pole: 62 });
+      const itaMob2 = mob(B, 16, 52, [-420, 1500, 990, 26], { h: 150, colors: [PAL.ital, PAL.italD], heads: [PAL.pale], hat: "#8b9474", pole: 80 });
+      const guns = [200, 620, 1000].map((x) => { const G = el("g", {}, B); el("circle", { cx: 0, cy: -26, r: 26, fill: "#12161f" }, G); el("path", { d: "M-10,-40 L110,-84 L116,-70 L0,-22 Z", fill: "#1b2130" }, G); return [G, x]; });
+      // Ethiopia: a handful of men with old rifles
+      const ethMob = mob(B, 7, 53, [220, 880, 1640, 60], { h: 190, colors: [PAL.white, "#d9cfb8"], pole: 120 });
+      acacia(B, 80, 1720, 1.3, "#141b26");
+      // --- room C: London and Paris (x 3400..4480)
+      const C = el("g", { transform: "translate(3400,0)" }, W);
+      el("rect", { x: -300, y: 300, width: 1700, height: 1700, fill: "#33283a" }, C);
+      el("path", { d: "M-300,300 h1700 v260 Q550,700 -300,560 Z", fill: "#56242a" }, C);
+      [-200, 1100].forEach((x) => el("path", { d: `M${x},300 Q${x + 60},1100 ${x - 40},1900 L${x + 220},1900 Q${x + 120},1100 ${x + 190},300 Z`, fill: "#6e2a2e" }, C));
+      el("rect", { x: -300, y: 1640, width: 1700, height: 400, fill: "#1c1622" }, C);
+      const table = el("g", {}, C);
+      el("path", { d: "M380,1700 L410,1500 L780,1500 L810,1500 L800,1700 Z", fill: "#3a2616", filter: "url(#g-sh)" }, table);
+      const piece = el("g", {}, C);
+      const brit = cast(C, "diplomat"), fren = cast(C, "diplomat2"), duce = cast(C, "duce");
+      const pm = drawHorn(piece, 9, 0, 0);
+      pm.sea.setAttribute("display", "none"); pm.land.setAttribute("display", "none"); pm.eri.setAttribute("display", "none"); pm.som.setAttribute("display", "none");
+      const fg = mob(L[4], 6, 77, [-200, 4800, 2140, 30], { h: 360, colors: ["#090b11"], heads: ["#090b11"] });
+      fg(0);
+      const p1 = plate(ui, "GENEVA  ·  THE LEAGUE OF NATIONS", 130, 640, { size: 28 });
+      const p2 = plate(ui, "ITALY", 130, 640, { size: 36, bar: PAL.red });
+      const p3 = plate(ui, "ETHIOPIA", 130, 1300, { size: 36, bar: "#2f7a3c" });
+      const p4 = plate(ui, "LONDON  ·  PARIS", 130, 640, { size: 32 });
+
+      const clock = { t: 0 };
+      function render(t) {
+        rows.forEach((r, i) => r(t * 0.3, 0.12, 0, 3));
+        const come = keys(t, [[0.3, 0], [2.2, 1]]);
+        const bob = envoy.walk(t, keys(t, [[0.3, 1], [1.9, 1], [2.3, 0]]), 6);
+        envoy.at(120 + come * 400, 1640, 0.9, false, 0, bob);
+        if (come >= 1) envoy.pose({ armF: [70 + Math.sin(t * 2) * 8, 60], armB: [10, 20], legF: [3, 0], legB: [-3, 0], lean: 3, head: -6 });
+        stacks.forEach((s) => s(t));
+        itaMob1(t, 1, t * 46, 7);
+        itaMob2(t, 1, t * 60 - 200, 7);
+        guns.forEach(([G, x], i) => G.setAttribute("transform", `translate(${(x + t * 60 - 500).toFixed(1)},1000)`));
+        ethMob(t, 0.1, 0, 3);
+        // the bargain: Ethiopia slid across the table
+        const sl = keys(t, [[10.6, 0], [12.4, 1]]);
+        brit.stand(t, 0).pose({ armF: [58 + sl * 22, 30] }).at(330 + sl * 30, 1700, 0.95, false);
+        fren.stand(t, 2).pose({ armF: [40 + sl * 30, 50] }).at(190 + sl * 30, 1730, 0.95, false);
+        duce.stand(t, 1).pose({ armF: [20 + sl * 60, 40], head: -2 }).at(860, 1710, 0.98, true);
+        piece.setAttribute("transform", `translate(${(440 + sl * 200).toFixed(1)},${1500 - 62}) skewX(-28) scale(1,0.5) translate(${-9 * 7},${-9 * 9})`);
+        p1(keys(t, [[0.5, 0], [1.1, 1], [3.4, 1], [3.9, 0]]));
+        p2(keys(t, [[4.7, 0], [5.2, 1], [8.9, 1], [9.4, 0]]));
+        p3(keys(t, [[7.5, 0], [8.0, 1], [8.9, 1], [9.4, 0]]));
+        p4(keys(t, [[10.2, 0], [10.8, 1], [13.2, 1], [13.8, 0.4]]));
+        cam(
+          spl(t, [[0, -60], [3.4, 40], [4.6, 1700], [8.9, 1760], [10.1, 3400], [14, 3470]]),
+          spl(t, [[0, 240], [3.4, 200], [4.6, -40], [7.2, -20], [8.2, 330], [8.9, 330], [10.1, 220], [14, 200]]),
+          spl(t, [[0, 1.12], [3.4, 1.26], [4.0, 1.0], [4.7, 1.12], [8.9, 1.2], [9.5, 1.0], [10.2, 1.15], [14, 1.32]]),
+        );
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      window.__timelines["league"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,93 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #151a26; }
+    #b-svg { position: absolute; left: 0; top: 0; }
+  </style>
+  <div id="root" data-composition-id="bath" data-width="1080" data-height="1920">
+    <svg id="b-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <g id="b-l0"></g><g id="b-l1"></g><g id="b-l2"></g><g id="b-l3"></g><g id="b-l4"></g><g id="b-ui"></g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "b";
+      /*@COMMON*/
+      const DUR = 13;
+      const tl = gsap.timeline({ paused: true });
+      const svg = document.getElementById("b-svg");
+      stdDefs(svg);
+      const L = [0, 1, 2, 3, 4].map((i) => document.getElementById("b-l" + i));
+      const ui = document.getElementById("b-ui");
+      const cam = camRig([[L[0], 0.05], [L[1], 0.3], [L[2], 0.6], [L[3], 1], [L[4], 1.35]]);
+      el("rect", { x: -3000, y: -3000, width: 12000, height: 9000, fill: grad(svg, "b-sky", [[0, "#2e3644"], [0.5, "#5a626c"], [0.56, "#2a3040"], [1, "#0e121b"]], 1, 0.0001) }, L[0]);
+      el("rect", { x: -3000, y: -3000, width: 4800, height: 9000, fill: "#59616c" }, L[0]);
+      const night = el("rect", { x: -3000, y: -3000, width: 14000, height: 9000, opacity: 0, fill: grad(svg, "b-nt", [[0, "#0d1220"], [0.45, "#1d2740"], [0.55, "#3a2c40"]]) }, L[0]);
+      const W = L[3];
+      // --- Bath: a Georgian terrace in the rain (x -300..1400)
+      const A = el("g", {}, W);
+      el("rect", { x: -900, y: 700, width: 2500, height: 1000, fill: "#b9ab8c" }, A);
+      el("path", { d: "M-900,700 h2500 v-36 h-2500 Z", fill: "#8f8468" }, A);
+      el("path", { d: "M-900,664 L-900,560 L1600,560 L1600,664 Z", fill: "#4a505a" }, A);
+      for (let i = 0; i < 9; i++) { const x = -820 + i * 270; el("path", { d: `M${x + 40},560 v-90 h60 v90 Z`, fill: "#6a5a4a" }, A); for (let r = 0; r < 3; r++) el("path", { d: `M${x + 60},${780 + r * 290} h110 v${r === 2 ? 240 : 200} h-110 Z`, fill: i === 4 && r === 1 ? "#f4cf7a" : "#3a4250" }, A); el("path", { d: `M${x},700 v1000`, stroke: "#a39574", "stroke-width": 8 }, A); }
+      el("path", { d: "M360,1700 v-340 q60,-60 120,0 v340 Z", fill: "#23303a" }, A);
+      el("rect", { x: -900, y: 1700, width: 2500, height: 1400, fill: "#3a4048" }, A);
+      el("path", { d: "M-900,1700 h2500 v22 h-2500 Z", fill: "#6a707a" }, A);
+      const refl = el("ellipse", { cx: 400, cy: 1900, rx: 420, ry: 60, fill: "#f4cf7a", opacity: 0.12, filter: "url(#b-soft)" }, A);
+      const emp = cast(A, "emperorCoat");
+      const umb = el("g", { transform: "rotate(134)" }, emp.armF.hand);
+      el("path", { d: "M0,10 L0,-250", stroke: "#0c0e13", "stroke-width": 6 }, umb);
+      el("path", { d: "M-170,-240 Q0,-380 170,-240 Q110,-262 56,-240 Q0,-262 -56,-240 Q-110,-262 -170,-240 Z", fill: "#0c0e13" }, umb);
+      const rainG = el("g", { opacity: 0.5 }, L[4]);
+      const RR = rng(5), drops = [];
+      for (let i = 0; i < 90; i++) drops.push({ e: el("path", { stroke: "#cfd6de", "stroke-width": 3, "stroke-linecap": "round" }, rainG), x: -400 + RR() * 2200, ph: RR(), v: 1.4 + RR() * 0.8, l: 50 + RR() * 50 });
+      // --- home: the hills at night, three fires that never join (x 2600..6000)
+      const B = el("g", {}, W);
+      ridge(L[1], 1150, 71, "#1a2238", 280, 240, 1500, 9000);
+      ridge(L[2], 1300, 72, "#141a2c", 200, 220, 1500, 9000);
+      el("rect", { x: 1800, y: 1560, width: 9000, height: 3000, fill: "#0e121c" }, B);
+      ridge(B, 1580, 73, "#111623", 80, 260, 1800, 9000);
+      stars(L[0], 120, 9, [1900, -400, 5000, 1300]);
+      const bands = [2900, 4300, 5700].map((x, i) => {
+        const gl = el("circle", { cx: x, cy: 1560, r: 420, fill: radial(svg, "b-f" + i, [[0, "#f08a2c", 0.4], [1, "#f08a2c", 0]]) }, B);
+        const m = mob(B, 10, 140 + i, [x - 330, x + 330, 1600, 60], { h: 170, colors: ["#cfc4aa", "#b9ad90", "#a89c80"], pole: 110, flip: i === 1 });
+        const f = flame(el("g", { transform: `translate(${x},1700)` }, B), 0.5);
+        const c = cast(B, "patriot");
+        rifle(c.armF.hand, 150);
+        return { x, m, f, c };
+      });
+      // the gap: an empty royal umbrella nobody stands under
+      const gapG = el("g", { transform: "translate(3600,1690)" }, B);
+      el("path", { d: "M0,0 L0,-420", stroke: "#56391f", "stroke-width": 9 }, gapG);
+      el("path", { d: "M-190,-400 Q0,-560 190,-400 L150,-380 L100,-400 L50,-380 L0,-400 L-50,-380 L-100,-400 L-150,-380 Z", fill: "#7a2418" }, gapG);
+      el("path", { d: "M-190,-400 Q0,-560 190,-400", stroke: PAL.gold, "stroke-width": 8, fill: "none" }, gapG);
+      const spot = el("path", { d: "M3400,1720 L3520,900 L3680,900 L3800,1720 Z", fill: "#f3ecda", opacity: 0, filter: "url(#b-soft)" }, B);
+      const p1 = plate(ui, "BATH, ENGLAND  ·  1936 – 1940", 130, 640, { size: 30 });
+      const p2 = plate(ui, "ETHIOPIA  ·  THE PATRIOTS", 130, 640, { size: 30, bar: "#2f7a3c" });
+      const gapT = bigText(ui, "“A SERIOUS GAP”", 515, 1560, 66, PAL.paper, { ls: "0.1em", italic: true });
+
+      const clock = { t: 0 };
+      function render(t) {
+        const bob = emp.walk(t, 0.75, 3.6, 0.2);
+        emp.pose({ armF: [36, 104], head: 9, lean: 5 }).at(40 + t * 62, 1830, 1.0, false, 0, bob);
+        drops.forEach((d) => { const u = (t * d.v + d.ph) % 1, y = -200 + u * 2500, x = d.x - u * 160; d.e.setAttribute("d", `M${x.toFixed(0)},${y.toFixed(0)} l-8,${d.l}`); });
+        rainG.setAttribute("opacity", (0.5 * keys(t, [[3.6, 1], [4.6, 0]])).toFixed(3));
+        bands.forEach((b, i) => { b.m(t, 0.06, 0, 3); b.f(t + i * 1.3); b.c.stand(t, i * 2).pose({ armF: [30, 96] }).at(b.x - 150 + i * 30, 1720, 0.95, i === 1); });
+        const g = keys(t, [[9.2, 0], [10.6, 1]]);
+        night.setAttribute("opacity", keys(t, [[3.7, 0], [4.6, 1]]).toFixed(3));
+        gapG.setAttribute("opacity", keys(t, [[8.6, 0], [9.6, 1]]).toFixed(3));
+        spot.setAttribute("opacity", (g * 0.16).toFixed(3));
+        gapT.setAttribute("opacity", keys(t, [[10.6, 0], [11.2, 1]]).toFixed(3));
+        p1(keys(t, [[0.5, 0], [1.1, 1], [3.5, 1], [3.9, 0]]));
+        p2(keys(t, [[4.6, 0], [5.2, 1], [8.6, 1], [9.0, 0]]));
+        cam(
+          spl(t, [[0, -200], [3.6, 60], [4.9, 2260], [7.0, 3200], [8.8, 4500], [10.4, 3060], [13, 3060]]),
+          spl(t, [[0, 420], [3.6, 400], [4.9, 300], [8.8, 300], [10.4, 240], [13, 220]]),
+          spl(t, [[0, 0.9], [3.6, 1.12], [4.2, 0.9], [4.9, 1.05], [8.8, 1.12], [10.4, 1.0], [13, 1.14]]),
+        );
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      window.__timelines["bath"] = tl;
+    })();
+  </script>
+</template>

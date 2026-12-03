@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>The First Hijra</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #070b16; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #070b16; }
+      .swrap { position: absolute; inset: 0; }
+      /* TikTok-style captions: an overlay on the film, word by word */
+      #caps { position: absolute; left: 120px; right: 180px; top: 330px; height: 240px; z-index: 40; pointer-events: none; }
+      .cg { position: absolute; left: 0; right: 0; top: 0; text-align: center; }
+      .cgi { position: relative; display: inline-block; padding: 14px 34px 20px; }
+      .cgi .plate { position: absolute; inset: 0; background: #f3e4c3; filter: url(#cap-rough); box-shadow: 0 14px 30px rgba(20, 8, 4, 0.5); }
+      .cw {
+        position: relative; display: inline-block; margin: 0 8px;
+        font-family: "EB Garamond", serif; font-weight: 700; font-size: 66px; line-height: 1.12;
+        color: #2b1b12;
+      }
+      .cw.em { color: #8f3519; font-style: italic; }
+      #grain { position: absolute; inset: 0; z-index: 50; pointer-events: none; opacity: 0.5; mix-blend-mode: multiply; }
+      #vig { position: absolute; inset: 0; z-index: 51; pointer-events: none; background: radial-gradient(ellipse 80% 72% at 50% 46%, rgba(0,0,0,0) 52%, rgba(30, 14, 6, 0.5) 100%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="96" data-width="1080" data-height="1920">
+      <div id="w-mecca" class="swrap">
+        <div id="mecca" class="clip" data-composition-id="mecca" data-composition-src="compositions/mecca.html" data-start="0" data-duration="18" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-journey" class="swrap">
+        <div id="journey" class="clip" data-composition-id="journey" data-composition-src="compositions/journey.html" data-start="18" data-duration="10.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-aksum" class="swrap">
+        <div id="aksum" class="clip" data-composition-id="aksum" data-composition-src="compositions/aksum.html" data-start="28.5" data-duration="9.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-envoys" class="swrap">
+        <div id="envoys" class="clip" data-composition-id="envoys" data-composition-src="compositions/envoys.html" data-start="38" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-court" class="swrap">
+        <div id="court" class="clip" data-composition-id="court" data-composition-src="compositions/court.html" data-start="46" data-duration="10" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-twig" class="swrap">
+        <div id="twig" class="clip" data-composition-id="twig" data-composition-src="compositions/twig.html" data-start="56" data-duration="13" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-peace" class="swrap">
+        <div id="peace" class="clip" data-composition-id="peace" data-composition-src="compositions/peace.html" data-start="69" data-duration="8.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-ending" class="swrap">
+        <div id="ending" class="clip" data-composition-id="ending" data-composition-src="compositions/ending.html" data-start="77.5" data-duration="18.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+
+      <div id="caps" data-layout-allow-caption-zone></div>
+      <svg id="grain" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+        <filter id="cap-rough" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="4" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="12" xChannelSelector="R" yChannelSelector="G" /></filter>
+        <filter id="paper-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="7" result="g" /><feColorMatrix in="g" type="matrix" values="0 0 0 0 0.62  0 0 0 0 0.52  0 0 0 0 0.40  0 0 0 -1.1 1.05" /></filter>
+        <filter id="paper-fibre" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.03" numOctaves="2" seed="3" result="f" /><feColorMatrix in="f" type="matrix" values="0 0 0 0 0.80  0 0 0 0 0.70  0 0 0 0 0.56  0 0 0 -0.9 0.95" /></filter>
+        <rect width="1080" height="1920" filter="url(#paper-grain)" />
+        <rect width="1080" height="1920" filter="url(#paper-fibre)" opacity="0.6" />
+      </svg>
+      <div id="vig" data-layout-ignore></div>
+
+      <audio id="music" class="clip" src="assets/music/hijra-theme.mp3" data-start="0" data-duration="96" data-track-index="2" data-volume="1" data-fade-in="0.8" data-fade-out="2.5"></audio>
+      <audio id="vo1" class="clip" src="assets/vo/vo1.mp3" data-start="0.8" data-duration="8.43" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo2" class="clip" src="assets/vo/vo2.mp3" data-start="9.5" data-duration="7.96" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo3" class="clip" src="assets/vo/vo3.mp3" data-start="18.6" data-duration="7.7" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo4" class="clip" src="assets/vo/vo4.mp3" data-start="29.0" data-duration="7.81" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo5" class="clip" src="assets/vo/vo5.mp3" data-start="38.5" data-duration="6.53" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo6" class="clip" src="assets/vo/vo6.mp3" data-start="46.5" data-duration="8.75" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo7" class="clip" src="assets/vo/vo7.mp3" data-start="56.6" data-duration="11.31" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo8" class="clip" src="assets/vo/vo8.mp3" data-start="69.6" data-duration="6.53" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo9" class="clip" src="assets/vo/vo9.mp3" data-start="78.3" data-duration="10.84" data-track-index="3" data-volume="1"></audio>
+      <audio id="amb-mecca" class="clip" src="assets/sfx/amb-mecca.mp3" data-start="0" data-duration="13" data-track-index="4" data-volume="1" data-fade-in="0.6" data-fade-out="0.8"></audio>
+      <audio id="amb-journey" class="clip" src="assets/sfx/amb-journey.mp3" data-start="17.6" data-duration="11" data-track-index="4" data-volume="1" data-fade-in="0.5" data-fade-out="0.8"></audio>
+      <audio id="amb-court" class="clip" src="assets/sfx/amb-court.mp3" data-start="38" data-duration="12" data-track-index="4" data-volume="1" data-fade-in="0.6" data-fade-out="0.8"></audio>
+      <audio id="amb-court2" class="clip" src="assets/sfx/amb-court.mp3" data-start="56" data-duration="12" data-track-index="4" data-volume="1" data-fade-in="0.6" data-fade-out="0.8"></audio>
+      <audio id="amb-peace" class="clip" src="assets/sfx/amb-peace.mp3" data-start="77.5" data-duration="12" data-track-index="4" data-volume="1" data-fade-in="0.8" data-fade-out="2"></audio>
+      <audio id="sfx-whoosh1" class="clip" src="assets/sfx/whoosh.mp3" data-start="17.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh2" class="clip" src="assets/sfx/whoosh.mp3" data-start="28.3" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh3" class="clip" src="assets/sfx/whoosh.mp3" data-start="37.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh4" class="clip" src="assets/sfx/whoosh.mp3" data-start="45.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh5" class="clip" src="assets/sfx/whoosh.mp3" data-start="55.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-grace" class="clip" src="assets/sfx/grace.mp3" data-start="66.0" data-duration="3.03" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh6" class="clip" src="assets/sfx/whoosh.mp3" data-start="68.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh7" class="clip" src="assets/sfx/whoosh.mp3" data-start="77.3" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-grace2" class="clip" src="assets/sfx/grace.mp3" data-start="89.0" data-duration="3.03" data-track-index="5" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 96 }, 0);
+      window.__timelines["main"] = tl;
+
+      // ---- captions: groups of up to three words, each word pops on its spoken time
+      (function () {
+        const CAPS = [{"w":[["MECCA",0.8,true],["AROUND",1.446,false],["THE",2.092,false],["YEAR",2.415,false]],"end":2.846,"out":2.846},{"w":[["615",2.846,false],["A",3.277,false],["SMALL",3.385,false],["GROUP",3.923,false]],"end":4.462,"out":4.462},{"w":[["OF",4.462,false],["MUSLIMS",4.677,true],["FACED",5.431,false],["CRUELTY",5.969,false]],"end":6.723,"out":6.723},{"w":[["AND",6.723,false],["DANGER",7.046,false],["FOR",7.692,false],["THEIR",8.015,false],["FAITH",8.554,true]],"end":9.2,"out":9.5},{"w":[["THE",9.5,false],["PROPHET",9.733,true]],"end":10.355,"out":10.355},{"w":[["PEACE",10.355,true],["BE",10.743,false],["UPON",10.899,false],["HIM",11.21,false]],"end":11.521,"out":11.521},{"w":[["TOLD",11.521,false],["THEM",11.831,false]],"end":12.22,"out":12.22},{"w":[["ACROSS",12.22,false],["THE",12.818,false],["SEA",13.117,true],["IS",13.415,false]],"end":13.615,"out":13.615},{"w":[["A",13.615,false],["KING",13.714,true],["IN",14.113,false],["WHOSE",14.312,false]],"end":14.81,"out":14.81},{"w":[["LAND",14.81,false],["NO",15.209,false],["ONE",15.408,false],["IS",15.707,false]],"end":15.906,"out":15.906},{"w":[["WRONGED",15.906,true],["GO",16.703,false],["TO",16.902,false],["HIM",17.102,false]],"end":17.5,"out":18.2},{"w":[["SO",18.6,false],["THEY",18.786,false],["SLIPPED",19.157,false],["AWAY",19.807,false]],"end":20.178,"out":20.178},{"w":[["BY",20.178,false],["NIGHT",20.364,false]],"end":20.921,"out":20.921},{"w":[["MEN",20.921,false],["WOMEN",21.292,false]],"end":21.849,"out":21.849},{"w":[["WHOLE",21.849,false],["FAMILIES",22.314,false]],"end":23.149,"out":23.149},{"w":[["AND",23.149,false],["CROSSED",23.428,false],["THE",24.078,false],["RED",24.356,false]],"end":24.635,"out":24.635},{"w":[["SEA",24.635,true],["TOWARD",24.913,false],["AFRICA",25.47,true]],"end":26.12,"out":26.82},{"w":[["THEY",29.0,false],["CAME",29.365,false],["TO",29.73,false],["THE",29.913,false]],"end":30.187,"out":30.187},{"w":[["KINGDOM",30.187,false],["OF",30.826,false],["AKSUM",31.008,true]],"end":31.556,"out":31.556},{"w":[["RULED",31.556,false],["BY",32.013,false],["A",32.195,false],["CHRISTIAN",32.287,true]],"end":33.108,"out":33.108},{"w":[["KING",33.108,true],["THE",33.565,false],["NAJASHI",33.839,true]],"end":34.569,"out":34.569},{"w":[["AND",34.569,false],["HE",34.843,false],["LET",35.025,false],["THEM",35.299,false]],"end":35.664,"out":35.664},{"w":[["STAY",35.664,false],["IN",36.03,false],["PEACE",36.212,true]],"end":36.76,"out":37.46},{"w":[["BUT",38.5,false],["MECCA",38.749,true],["SENT",39.165,false],["ENVOYS",39.498,true]],"end":39.997,"out":39.997},{"w":[["AFTER",39.997,false],["THEM",40.413,false],["WITH",40.745,false],["FINE",41.078,false]],"end":41.411,"out":41.411},{"w":[["GIFTS",41.411,true],["OF",41.826,false],["LEATHER",41.993,true],["TO",42.575,false]],"end":42.741,"out":42.741},{"w":[["ASK",42.741,false],["THE",42.991,false],["KING",43.24,true],["TO",43.573,false]],"end":43.739,"out":43.739},{"w":[["HAND",43.739,false],["THEM",44.072,false],["BACK",44.404,false]],"end":44.82,"out":45.52},{"w":[["THE",46.5,false],["KING",46.753,true],["CALLED",47.089,false],["THE",47.595,false]],"end":47.847,"out":47.847},{"w":[["MUSLIMS",47.847,true],["BEFORE",48.437,false],["HIS",48.942,false],["COURT",49.195,false]],"end":49.7,"out":49.7},{"w":[["THEIR",49.7,false],["SPOKESMAN",50.166,false]],"end":51.097,"out":51.097},{"w":[["JA'FAR",51.097,true],["RECITED",51.655,false],["VERSES",52.307,false],["ABOUT",52.866,false]],"end":53.331,"out":53.331},{"w":[["MARY",53.331,true],["THE",53.797,false],["MOTHER",54.076,false],["OF",54.635,false],["JESUS",54.821,true]],"end":55.38,"out":56.08},{"w":[["THE",56.6,false],["KING",56.935,true],["WEPT",57.382,true]],"end":57.94,"out":57.94},{"w":[["HE",57.94,false],["PICKED",58.163,false],["UP",58.833,false],["A",59.057,false]],"end":59.168,"out":59.168},{"w":[["TWIG",59.168,true],["FROM",59.615,false],["THE",60.062,false],["GROUND",60.397,false]],"end":61.067,"out":61.067},{"w":[["AND",61.067,false],["SAID",61.402,false]],"end":61.96,"out":61.96},{"w":[["WHAT",61.96,false],["YOU",62.368,false],["SAY",62.674,false],["OF",62.981,false]],"end":63.185,"out":63.185},{"w":[["JESUS",63.185,true],["AND",63.797,false],["WHAT",64.103,false],["WE",64.512,false]],"end":64.716,"out":64.716},{"w":[["BELIEVE",64.716,false],["DIFFER",65.532,false],["BY",66.145,false],["NO",66.349,false]],"end":66.553,"out":66.553},{"w":[["MORE",66.553,false],["THAN",66.961,false],["THIS",67.37,false]],"end":67.88,"out":68.58},{"w":[["HE",69.6,false],["SENT",69.798,false],["BACK",70.194,false],["THE",70.589,false]],"end":70.886,"out":70.886},{"w":[["GIFTS",70.886,true],["AND",71.48,false],["TO",71.693,false],["THE",71.835,false]],"end":72.047,"out":72.047},{"w":[["MUSLIMS",72.047,true],["HE",72.544,false],["SAID",72.685,false]],"end":73.04,"out":73.04},{"w":[["GO",73.04,false],["IN",73.254,false],["PEACE",73.468,true]],"end":74.109,"out":74.109},{"w":[["YOU",74.109,false],["ARE",74.43,false],["SAFE",74.75,true],["IN",75.178,false]],"end":75.392,"out":75.392},{"w":[["MY",75.392,false],["LAND",75.606,false]],"end":76.14,"out":76.84},{"w":[["FOR",78.3,false],["YEARS",78.544,false],["THEY",78.951,false],["LIVED",79.277,false]],"end":79.684,"out":79.684},{"w":[["IN",79.684,false],["AKSUM",79.847,true]],"end":80.336,"out":80.336},{"w":[["PROTECTED",80.336,false],["BY",81.069,false],["A",81.231,false],["CHRISTIAN",81.313,true]],"end":82.046,"out":82.046},{"w":[["KING",82.046,true],["IT",82.453,false],["IS",82.616,false],["REMEMBERED",82.779,false]],"end":83.593,"out":83.593},{"w":[["AS",83.593,false],["THE",83.756,false],["FIRST",84.0,false],["HIJRA",84.523,true]],"end":85.15,"out":85.15},{"w":[["A",85.15,false],["STORY",85.255,false],["OF",85.778,false],["TWO",85.987,false]],"end":86.301,"out":86.301},{"w":[["FAITHS",86.301,false],["AND",86.928,false],["ONE",87.242,false],["ACT",87.556,false]],"end":87.87,"out":87.87},{"w":[["OF",87.87,false],["KINDNESS",88.079,true]],"end":89.02,"out":89.72}];
+        const host = document.getElementById("caps");
+        CAPS.forEach((g, gi) => {
+          const div = document.createElement("div");
+          div.className = "cg";
+          div.id = "cg" + gi;
+          const box = document.createElement("div");
+          box.className = "cgi";
+          const plate = document.createElement("div");
+          plate.className = "plate";
+          box.appendChild(plate);
+          div.appendChild(box);
+          g.w.forEach(([txt, at, em], wi) => {
+            const s = document.createElement("span");
+            s.className = "cw" + (em ? " em" : "");
+            s.id = "cg" + gi + "w" + wi;
+            s.textContent = txt;
+            box.appendChild(s);
+            box.appendChild(document.createTextNode(" "));
+          });
+          host.appendChild(div);
+          gsap.set(div, { autoAlpha: 0 });
+          tl.set(div, { autoAlpha: 1 }, g.w[0][1]);
+          tl.fromTo(plate, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.22, ease: "power3.out" }, g.w[0][1] - 0.05);
+          tl.set(div, { autoAlpha: 0 }, g.out);
+          g.w.forEach(([txt, at, em], wi) => {
+            tl.fromTo("#cg" + gi + "w" + wi, { opacity: 0, filter: "blur(6px)", y: 6 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.18, ease: "power2.out" }, at);
+          });
+        });
+      })();
+
+      // <seams:auto> — generated by seam-stamp.mjs from ledger.json; do not hand-edit.
+      // Regenerate: node <motion-doctrine>/scripts/seam-stamp.mjs --ledger ledger.json --write index.html
+      gsap.set("#w-mecca", { autoAlpha: 1, xPercent: 0, yPercent: 0, scale: 1, filter: "blur(0px)", transformOrigin: "50% 50%" });
+      gsap.set(["#w-aksum","#w-envoys","#w-court","#w-peace"], { autoAlpha: 0, xPercent: 0, yPercent: 0, scale: 1, filter: "blur(0px)", transformOrigin: "50% 50%" });
+      gsap.set("#w-journey", { autoAlpha: 0, scale: 0.78, filter: "blur(18px)", xPercent: 0, yPercent: 0, transformOrigin: "50% 50%" });
+      gsap.set("#w-twig", { autoAlpha: 0, scale: 0.78, filter: "blur(18px)", xPercent: 0, yPercent: 0, transformOrigin: "50% 50%" });
+      gsap.set("#w-ending", { autoAlpha: 0, scale: 0.78, filter: "blur(18px)", xPercent: 0, yPercent: 0, transformOrigin: "50% 50%" });
+      
+      // SEAM — mecca→journey : zoom-through (cut @18)
+      tl.to("#w-mecca", { scale: 1.18, filter: "blur(18px)", duration: 0.21, ease: "power3.in" }, 17.79);
+      tl.to("#w-mecca", { autoAlpha: 0, duration: 0.21, ease: "none" }, 17.79);
+      tl.set("#w-mecca", { autoAlpha: 0 }, 18);
+      tl.fromTo("#w-journey", { autoAlpha: 0.15, scale: 0.78, filter: "blur(18px)" }, { autoAlpha: 1, scale: 1.0, filter: "blur(0px)", duration: 0.5, ease: "expo.out", immediateRender: false }, 18);
+      
+      // SEAM — journey→aksum : cut-the-curve RIGHT (cut @28.5)
+      tl.to("#w-journey", { xPercent: 12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 28.16);
+      tl.set("#w-journey", { autoAlpha: 0 }, 28.5);
+      tl.fromTo("#w-aksum", { xPercent: -10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 28.5);
+      
+      // SEAM — aksum→envoys : cut-the-curve RIGHT (cut @38)
+      tl.to("#w-aksum", { xPercent: 12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 37.66);
+      tl.set("#w-aksum", { autoAlpha: 0 }, 38);
+      tl.fromTo("#w-envoys", { xPercent: -10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 38);
+      
+      // SEAM — envoys→court : cut-the-curve RIGHT (cut @46)
+      tl.to("#w-envoys", { xPercent: 12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 45.66);
+      tl.set("#w-envoys", { autoAlpha: 0 }, 46);
+      tl.fromTo("#w-court", { xPercent: -10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 46);
+      
+      // SEAM — court→twig : zoom-through (cut @56)
+      tl.to("#w-court", { scale: 1.18, filter: "blur(18px)", duration: 0.21, ease: "power3.in" }, 55.79);
+      tl.to("#w-court", { autoAlpha: 0, duration: 0.21, ease: "none" }, 55.79);
+      tl.set("#w-court", { autoAlpha: 0 }, 56);
+      tl.fromTo("#w-twig", { autoAlpha: 0.15, scale: 0.78, filter: "blur(18px)" }, { autoAlpha: 1, scale: 1.0, filter: "blur(0px)", duration: 0.5, ease: "expo.out", immediateRender: false }, 56);
+      
+      // SEAM — twig→peace : cut-the-curve RIGHT (cut @69)
+      tl.to("#w-twig", { xPercent: 12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 68.66);
+      tl.set("#w-twig", { autoAlpha: 0 }, 69);
+      tl.fromTo("#w-peace", { xPercent: -10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 69);
+      
+      // SEAM — peace→ending : zoom-through (cut @77.5)
+      tl.to("#w-peace", { scale: 1.18, filter: "blur(18px)", duration: 0.21, ease: "power3.in" }, 77.29);
+      tl.to("#w-peace", { autoAlpha: 0, duration: 0.21, ease: "none" }, 77.29);
+      tl.set("#w-peace", { autoAlpha: 0 }, 77.5);
+      tl.fromTo("#w-ending", { autoAlpha: 0.15, scale: 0.78, filter: "blur(18px)" }, { autoAlpha: 1, scale: 1.0, filter: "blur(0px)", duration: 0.5, ease: "expo.out", immediateRender: false }, 77.5);
+      
+      // </seams:auto>
+    </script>
+  </body>
+</html>

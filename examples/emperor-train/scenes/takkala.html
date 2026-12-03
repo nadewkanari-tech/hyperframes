@@ -1,0 +1,106 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0e1119; }
+    #t-svg { position: absolute; left: 0; top: 0; }
+  </style>
+  <div id="root" data-composition-id="takkala" data-width="1080" data-height="1920">
+    <svg id="t-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <g id="t-l0"></g><g id="t-l1"></g><g id="t-l2"></g><g id="t-l3"></g><g id="t-l4"></g><g id="t-ui"></g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "t";
+      /*@COMMON*/
+      const DUR = 16;
+      const tl = gsap.timeline({ paused: true });
+      const svg = document.getElementById("t-svg");
+      stdDefs(svg);
+      const L = [0, 1, 2, 3, 4].map((i) => document.getElementById("t-l" + i));
+      const ui = document.getElementById("t-ui");
+      const cam = camRig([[L[0], 0.05], [L[1], 0.3], [L[2], 0.6], [L[3], 1], [L[4], 1.35]]);
+      el("rect", { x: -3000, y: -3000, width: 14000, height: 12000, fill: grad(svg, "t-sky", [[0, "#0b0f1a"], [0.4, "#182038"], [0.5, "#2a2c48"]]) }, L[0]);
+      stars(L[0], 160, 13, [-300, -300, 1700, 1500]);
+      const moon = el("circle", { cx: 780, cy: 560, r: 54, fill: "#e9e2cc", filter: "url(#t-glow)" }, L[0]);
+      const W = L[3];
+      // --- A: thirty years (x 0)
+      const A = el("g", {}, W);
+      el("rect", { x: -900, y: -900, width: 2600, height: 3100, fill: "#1c2030" }, A);
+      el("circle", { cx: 540, cy: 1150, r: 700, fill: radial(svg, "t-a", [[0, "#c8862a", 0.2], [1, "#c8862a", 0]]) }, A);
+      el("rect", { x: -900, y: 1760, width: 2600, height: 600, fill: "#12151f" }, A);
+      const young = cast(A, "takkala"), old = cast(A, "takkalaOld");
+      const bars = el("g", {}, A);
+      for (let i = 0; i < 9; i++) el("path", { d: `M${i * 150},-900 v3100`, stroke: "#07090e", "stroke-width": 26 }, bars);
+      const year = bigText(ui, "1941", 515, 800, 150, PAL.paper, { ls: "0.04em" });
+      // --- B: the last night (x 2000)
+      const B = el("g", { transform: "translate(2000,0)" }, W);
+      el("rect", { x: -900, y: 1640, width: 3000, height: 2000, fill: "#0b0e16" }, B);
+      const house = el("g", { filter: "url(#t-sh)" }, B);
+      el("path", { d: "M180,1660 L180,1080 L560,860 L940,1080 L940,1660 Z", fill: "#141826" }, house);
+      el("path", { d: "M140,1100 L560,840 L980,1100 L940,1120 L560,890 L180,1120 Z", fill: "#0c0f18" }, house);
+      el("path", { d: "M500,1660 v-250 h120 v250 Z", fill: "#0a0c12" }, house);
+      const wins = [[260, 1240], [720, 1240]].map(([x, y]) => el("path", { d: `M${x},${y} h130 v170 h-130 Z`, fill: "#f4cf7a" }, house));
+      const flash = [[325, 1320], [785, 1320], [560, 1500]].map(([x, y]) => el("circle", { cx: x, cy: y, r: 150, fill: "#fff1c8", filter: "url(#t-soft)", opacity: 0 }, B));
+      acacia(B, -40, 1660, 2.0, "#080a10");
+      acacia(B, 1160, 1660, 1.6, "#080a10");
+      const police = mob(B, 9, 161, [-200, 1300, 1760, 70], { h: 230, colors: ["#090b12"], heads: ["#090b12"], hat: "#090b12", pole: 90, poleColor: "#090b12" });
+      const mf = [[150, 1620], [520, 1640], [900, 1610]].map(([x, y]) => el("circle", { cx: x, cy: y, r: 46, fill: "#ffd98a", filter: "url(#t-soft)", opacity: 0 }, B));
+      // --- C: the rails
+      const C = el("g", { transform: "translate(4000,0)" }, W);
+      ridge(C, 1240, 91, "#141a2c", 160, 240, -760, 2600);
+      el("path", { d: "M-760,1240 h3400 v2400 h-3400 Z", fill: "#0d1019" }, C);
+      for (let i = 0; i < 16; i++) { const u = i / 16, y = 1250 + u * u * 1500, w = 30 + u * u * 900; el("path", { d: `M${540 - w},${y} h${w * 2} v${6 + u * 30} h${-w * 2} Z`, fill: "#241c18" }, C); }
+      el("path", { d: "M528,1244 L-240,2760 M552,1244 L1320,2760", stroke: "#8a909c", "stroke-width": 12, "stroke-linecap": "round" }, C);
+      el("path", { d: "M534,1244 L-180,2760 M546,1244 L1260,2760", stroke: "#3a4252", "stroke-width": 5 }, C);
+      const mist = clouds(C, 7, 171, [-300, 1150, 1700, 220], "#aab2c8", 0.22, { rx: 300, ry: 70, vx: 16 });
+      const t1 = bigText(ui, "THE EMPEROR’S", 515, 800, 84, PAL.paper, { ls: "0.1em" });
+      const t2 = bigText(ui, "TRAIN", 515, 950, 170, PAL.paper, { ls: "0.12em" });
+      const rule = el("path", { d: "M330,996 L700,996", stroke: PAL.red, "stroke-width": 8, "stroke-dasharray": 370, "stroke-dashoffset": 370 }, ui);
+      const cr = [["after Bahru Zewde", 1080, 40, true], ["A History of Modern Ethiopia, 1855–1991", 1136, 30, true]].map(([s, y, z, it]) => bigText(ui, s, 515, y, z, PAL.gold, { font: "'EB Garamond', serif", italic: it, ls: "0.03em" }));
+      const p1 = plate(ui, "BLATTA TAKKALA WALDA-HAWARYAT", 130, 640, { size: 26, bar: PAL.red });
+      const p2 = plate(ui, "ADDIS ABABA  ·  NOVEMBER 1969", 130, 640, { size: 28 });
+      const fade = el("rect", { width: 1080, height: 1920, fill: "#07090e", opacity: 0 }, ui);
+
+      const clock = { t: 0 };
+      function render(t) {
+        const age = keys(t, [[2.6, 0], [5.4, 1]]);
+        young.stand(t, 0).pose({ armF: [10, 40], armB: [6, 30] }).at(540, 1900, 1.9, false);
+        old.stand(t, 0).pose({ armF: [10, 40], armB: [6, 30], lean: 3 }).at(540, 1900, 1.9, false);
+        young.P.setAttribute("opacity", (1 - age).toFixed(3));
+        old.P.setAttribute("opacity", age.toFixed(3));
+        const bz = keys(t, [[2.6, 0], [3.2, 1], [4.8, 1], [5.4, 0]]);
+        bars.setAttribute("opacity", (bz * 0.85).toFixed(3));
+        bars.setAttribute("transform", `translate(${(-200 + t * 40).toFixed(1)},0)`);
+        const yr = Math.round(1941 + keys(t, [[1.6, 0], [5.6, 28]]));
+        if (year.textContent !== String(yr)) year.textContent = String(yr);
+        year.setAttribute("opacity", keys(t, [[0.9, 0], [1.4, 1], [5.9, 1], [6.3, 0]]).toFixed(3));
+        // the shoot-out
+        const shots = [7.1, 7.45, 7.9, 8.3, 8.75];
+        const near = (a) => shots.reduce((m, s) => Math.max(m, t >= s + a && t < s + a + 0.22 ? 1 - (t - s - a) / 0.22 : 0), 0);
+        flash.forEach((f, i) => f.setAttribute("opacity", (near(i * 0.08) * (i === 2 ? 0.5 : 0.9)).toFixed(3)));
+        mf.forEach((f, i) => f.setAttribute("opacity", near(0.18 + i * 0.07).toFixed(3)));
+        const out = keys(t, [[9.0, 0], [9.5, 1]]);
+        wins.forEach((w) => w.setAttribute("opacity", (1 - out * 0.92).toFixed(3)));
+        police(t, 0.04, 0, 3);
+        mist(t, 1);
+        p1(keys(t, [[0.4, 0], [1.0, 1], [2.6, 1], [3.0, 0]]));
+        p2(keys(t, [[6.6, 0], [7.0, 1], [9.4, 1], [9.8, 0]]));
+        const T = keys(t, [[12.9, 0], [13.6, 1]]);
+        t1.setAttribute("opacity", T.toFixed(3));
+        t2.setAttribute("opacity", keys(t, [[13.2, 0], [13.9, 1]]).toFixed(3));
+        t2.setAttribute("letter-spacing", (0.34 - 0.22 * keys(t, [[13.2, 0], [14.6, 1]])).toFixed(3) + "em");
+        rule.setAttribute("stroke-dashoffset", (370 * (1 - keys(t, [[13.7, 0], [14.3, 1]]))).toFixed(1));
+        cr.forEach((e, i) => e.setAttribute("opacity", keys(t, [[14.1 + i * 0.25, 0], [14.6 + i * 0.25, 1]]).toFixed(3)));
+        fade.setAttribute("opacity", keys(t, [[15.4, 0], [16, 1]]).toFixed(3));
+        cam(
+          spl(t, [[0, -80], [5.8, 40], [6.9, 2000], [9.4, 2040], [10.6, 4000], [16, 4000]]),
+          spl(t, [[0, 200], [5.8, 160], [6.9, 420], [9.4, 440], [10.6, 760], [16, 560]]),
+          spl(t, [[0, 0.95], [5.8, 1.14], [6.3, 0.92], [6.9, 1.0], [9.4, 1.14], [10.0, 0.92], [10.6, 1.0], [16, 1.12]]),
+        );
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      window.__timelines["takkala"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,40 @@
+{
+  "fps": 30,
+  "seams": [
+    {
+      "id": "title→empire",
+      "cut": 7,
+      "technique": "zoom-through (push into the city)",
+      "exit": { "selector": "#w-title", "axis": "z", "dir": 1 },
+      "entry": { "selector": "#w-empire", "axis": "z", "dir": 1, "scanRoot": "#w-empire" }
+    },
+    {
+      "id": "empire→trade",
+      "cut": 17,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#w-empire", "axis": "x", "dir": -1 },
+      "entry": { "selector": "#w-trade", "axis": "x", "dir": -1 }
+    },
+    {
+      "id": "trade→land",
+      "cut": 34,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#w-trade", "axis": "x", "dir": -1 },
+      "entry": { "selector": "#w-land", "axis": "x", "dir": -1 }
+    },
+    {
+      "id": "land→fall",
+      "cut": 43,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#w-land", "axis": "x", "dir": -1 },
+      "entry": { "selector": "#w-fall", "axis": "x", "dir": -1 }
+    },
+    {
+      "id": "fall→coda",
+      "cut": 53,
+      "technique": "inverse zoom-through (arrival at dawn)",
+      "exit": { "selector": "#w-fall", "axis": "z", "dir": -1 },
+      "entry": { "selector": "#w-coda", "axis": "z", "dir": -1, "scanRoot": "#w-coda" }
+    }
+  ]
+}
