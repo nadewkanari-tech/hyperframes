@@ -1,0 +1,146 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07040a; }
+    #t-svg { position: absolute; left: 0; top: 0; }
+  </style>
+  <div id="root" data-composition-id="thing" data-width="1080" data-height="1920">
+    <svg id="t-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <defs>
+        <linearGradient id="t-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#05060e" />
+          <stop offset="0.6" stop-color="#141a32" />
+          <stop offset="0.85" stop-color="#2a3352" />
+        </linearGradient>
+      </defs>
+      <g id="t-shake">
+        <g id="t-world" filter="url(#t-boil)">
+          <g id="t-A"></g>
+          <g id="t-B">
+            <rect x="-500" y="-500" width="2100" height="2900" fill="url(#t-sky)" />
+            <g id="t-far"></g>
+            <g id="t-mistB"></g>
+            <g id="t-hut"></g>
+            <g id="t-trees"></g>
+            <g id="t-it"></g>
+            <path fill="#10121e" stroke="#22140f" stroke-width="5" d="M-500,2400 L-500,1640 C0,1610 500,1640 1600,1610 L1600,2400 Z" />
+            <path fill="url(#t-hatch)" d="M-500,1860 C0,1840 500,1860 1600,1840 L1600,2400 L-500,2400 Z" />
+            <g id="t-run"></g>
+            <g id="t-mistF"></g>
+            <g id="t-treesF"></g>
+            <rect id="t-white" x="-500" y="-500" width="2100" height="2900" fill="#9aa2b8" opacity="0" />
+          </g>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "t";
+      /*@COMMON*/
+      const DUR = 10;
+      const CUT = 5.9;
+      const tl = gsap.timeline({ paused: true });
+      const svg = document.getElementById("t-svg");
+      stdDefs(svg);
+      gsap.set("#t-world", { svgOrigin: "540 960" });
+      const A = document.getElementById("t-A"), B = document.getElementById("t-B");
+      // ---- set A: it comes in
+      const S = hutSet(svg, A);
+      const { crone, dawit, cups, FLOOR } = S;
+      crone.P.setAttribute("display", "none"); // she is simply not there any more
+      S.hut.open(1);
+      const cold = el("ellipse", { cx: 880, cy: FLOOR - 250, rx: 300, ry: 420, fill: "#6a7aa8", opacity: 0.13, filter: "url(#t-soft)" }, S.L.top);
+      const TG = el("g", {}, S.L.top);
+      const thing = drawThing(TG, 0.74);
+      // ---- set B: the run
+      drawRidge(document.getElementById("t-far"), 1400, "#141a30", 31, 200);
+      const mistB = makeMist(document.getElementById("t-mistB"), 8, 5, [-500, 1250, 2200, 260], "#8a96b8", 0.5);
+      const mistF = makeMist(document.getElementById("t-mistF"), 12, 11, [-500, 1480, 2200, 420], "#aab4cc", 0.55);
+      const farHut = drawTukul(document.getElementById("t-hut"), 0, 0, 0.42);
+      farHut.light(1);
+      const trs = [], trF = [];
+      for (let i = 0; i < 6; i++) trs.push({ T: drawDeadTree(document.getElementById("t-trees"), 0, 0, 1, "#0a0b16"), x: i * 420, s: 0.8 + (i % 3) * 0.22 });
+      for (let i = 0; i < 3; i++) trF.push({ T: drawDeadTree(document.getElementById("t-treesF"), 0, 0, 1, "#04040a"), x: i * 900, s: 1.9 });
+      const IT = el("g", {}, document.getElementById("t-it"));
+      const it = drawThing(IT, 0.52);
+      const runner = cast(document.getElementById("t-run"), "dawitIn", 330);
+      const shake = document.getElementById("t-shake");
+
+      const clock = { t: 0 };
+      function render(t) {
+        boilTick(t);
+        const w = keys(t, [[CUT - 0.3, 0], [CUT + 0.3, 1]]);
+        A.setAttribute("transform", `translate(${(-w * 1500).toFixed(1)},0)`);
+        B.setAttribute("transform", `translate(${((1 - w) * 1500).toFixed(1)},0)`);
+        A.setAttribute("display", w < 1 ? "inline" : "none");
+        B.setAttribute("display", w > 0 ? "inline" : "none");
+        if (w < 1) {
+          const k = 0.16 + 0.03 * Math.sin(t * 3);
+          S.fire(t, k);
+          S.pool(760 * flick(t), 0.93, 660, FLOOR - 120);
+          cups.forEach((c, i) => c.set(t, 1, 0));
+          // too tall for the door: it folds, steps through, and stands up again behind him
+          const x = keys(t, [[0, 990], [1.4, 930], [3.1, 868]]);
+          const fold = keys(t, [[0, 1.3], [1.6, 1.22], [3.0, 1.0], [5.2, 0.42]]);
+          const sink = keys(t, [[0, 110], [3.0, 70], [5.2, 0]]);
+          const step = t < 3.2 ? Math.sin(t * 3.4) : 0;
+          const reach = keys(t, [[3.9, 0], [5.3, 1]]);
+          thing.set({
+            fold, sink,
+            legA: [20 + step * 22, -40 + Math.min(0, step) * 30 - (1 - fold) * 0],
+            legB: [-6 - step * 22, -20 + Math.min(0, -step) * 30],
+            armA: [-30 + keys(t, [[0, 80], [1.5, 60], [3.2, 30]]) + reach * 46, -20 - reach * 30],
+            armB: [-30 + keys(t, [[0.3, 20], [2.0, 70], [3.4, 20]]), -30],
+            head: keys(t, [[3.0, 10], [5.0, -8]]),
+            eye: 1,
+            grin: keys(t, [[4.2, 0], [5.3, 1]]),
+          });
+          TG.setAttribute("transform", `translate(${x.toFixed(1)},${FLOOR + 30})`);
+          // Dawit shuts his eyes. Then he runs.
+          const bolt = keys(t, [[5.35, 0], [5.9, 1]]);
+          dawit.P.setAttribute("transform", `translate(${(800 - bolt * 620 + Math.sin(t * 43) * 1.6 * (1 - bolt)).toFixed(1)},${FLOOR + 262 - bolt * 100})`);
+          if (bolt > 0) walkPose(dawit, t, 1, 18);
+          else sitPose(dawit);
+          poseArm(dawit, 30 + bolt * 40, -78);
+          poseArm(dawit, 24 - bolt * 50, -70, 0, true);
+          dawit.head.setAttribute("transform", `rotate(${(14 - bolt * 14).toFixed(2)},${dawit.nk[0]},${dawit.nk[1]})`);
+          if (bolt === 0) dawit.body.setAttribute("transform", `rotate(8,0,${(-dawit.H * 0.49).toFixed(1)})`);
+          dawit.face.set(bolt > 0.2 ? 0 : keys(t, [[0.4, 0], [0.9, 1]]), "fear");
+        }
+        if (w > 0) {
+          const u = t - CUT;
+          const sc = u * 760;
+          mistB(t * 3);
+          mistF(t * 5);
+          trs.forEach((tr, i) => tr.T.setAttribute("transform", `translate(${((((tr.x + sc * 0.8) % 2520) + 2520) % 2520 - 600).toFixed(1)},1640) scale(${tr.s})`));
+          trF.forEach((tr, i) => tr.T.setAttribute("transform", `translate(${((((tr.x + sc * 2.0) % 2700) + 2700) % 2700 - 800).toFixed(1)},1960) scale(${tr.s})`));
+          farHut.T.setAttribute("transform", `translate(${(780 + u * 90).toFixed(1)},1600) scale(0.42)`);
+          document.getElementById("t-far").setAttribute("transform", `translate(${(sc * 0.06).toFixed(1)},0)`);
+          // he runs; it does not need to
+          runner.P.setAttribute("transform", `translate(380,1760)`);
+          const bob = walkPose(runner, t, 1.5, 17);
+          runner.body.setAttribute("transform", `translate(0,${bob.toFixed(2)}) rotate(-14,0,${(-runner.H * 0.5).toFixed(1)})`);
+          poseArm(runner, 20 + Math.sin(t * 17) * 50, -84);
+          poseArm(runner, 20 - Math.sin(t * 17) * 50, -84, 0, true);
+          runner.face.set(0, "fear");
+          const st = Math.sin(t * 4.2);
+          it.set({ fold: 0.5, legA: [st * 34, Math.min(0, st) * 40], legB: [-st * 34, Math.min(0, -st) * 40], armA: [40 + st * 8, -34], armB: [26 - st * 8, -30], head: 6, eye: 1, grin: 1 });
+          IT.setAttribute("transform", `translate(${(960 - u * 46).toFixed(1)},${(1650 - Math.abs(Math.cos(t * 4.2)) * 12).toFixed(1)})`);
+          document.getElementById("t-white").setAttribute("opacity", (keys(t, [[9.0, 0], [10, 0.9]])).toFixed(3));
+        }
+        const sh = w > 0 ? 5 : keys(t, [[4.8, 0], [5.6, 4]]);
+        shake.setAttribute("transform", `translate(${(Math.sin(t * 53) * sh).toFixed(2)},${(Math.cos(t * 41) * sh).toFixed(2)})`);
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      const cam = (px, py, s, cy, d, at, ease) => tl.to("#t-world", Object.assign(camAt(px, py, s, cy), { duration: d, ease: ease || "power2.inOut" }), at);
+      tl.set("#t-world", camAt(880, 1250, 1.7, 1150), 0);
+      cam(840, 1230, 1.42, 1150, 3.0, 0, "sine.inOut");
+      cam(800, 1120, 1.3, 1120, 2.4, 3.0, "sine.inOut");
+      cam(540, 1400, 1.2, 1150, 0.6, CUT - 0.3);
+      cam(560, 1430, 1.42, 1150, 3.6, CUT + 0.3, "sine.inOut");
+
+      window.__timelines["thing"] = tl;
+    })();
+  </script>
+</template>
