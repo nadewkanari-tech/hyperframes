@@ -1,5 +1,5 @@
 /* eslint-disable no-unused-vars -- a library inlined into each scene by build.py; its functions are used there, not here */
-// Cut-paper kit for "The Emperor's Train". scripts/build.py inlines this into each
+// Cartoon ink kit for "The Emperor's Train". scripts/build.py inlines this into each
 // composition (scene files cannot import each other). Everything is a pure function of time.
 const NS = "http://www.w3.org/2000/svg";
 const PAL = {
@@ -23,9 +23,25 @@ const PAL = {
   grey: "#6f7582",
   steel: "#3a4252",
 };
+// Cartoon ink: every solid-filled shape gets a drawn outline unless it opts out (stroke given, see-through, or filtered).
+const INKED = { path: 1, rect: 1, ellipse: 1, circle: 1, polygon: 1 };
 function el(tag, attrs, parent) {
   const e = document.createElementNS(NS, tag);
   for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (
+    INKED[tag] &&
+    typeof attrs.fill === "string" &&
+    attrs.fill[0] === "#" &&
+    !("stroke" in attrs) &&
+    !("opacity" in attrs) &&
+    !("filter" in attrs) &&
+    !(tag === "circle" && attrs.r < 5)
+  ) {
+    e.setAttribute("stroke", "#131824");
+    e.setAttribute("stroke-width", 6);
+    e.setAttribute("stroke-linejoin", "round");
+    e.setAttribute("paint-order", "stroke");
+  }
   if (parent) parent.appendChild(e);
   return e;
 }
@@ -83,7 +99,7 @@ function spl(t, p) {
 function stdDefs(svg) {
   const d = el("defs", {}, svg);
   d.innerHTML = `
-    <filter id="${FX}-sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#05070c" flood-opacity="0.45"/></filter>
+    <filter id="${FX}-sh" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
     <filter id="${FX}-soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="22"/></filter>
     <filter id="${FX}-mist" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="40"/></filter>
     <filter id="${FX}-glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
@@ -137,21 +153,26 @@ function fig(parent, o = {}) {
       },
       g,
     );
+  const INK = PAL.ink;
   const mkLeg = (dark) => {
     const th = el("g", {}, In);
-    limb(th, 0, -200, 0, -104, 34, dark ? shade(bottom) : bottom);
+    limb(th, 0, -200, 0, -104, 43, INK);
     const sh = el("g", {}, th);
+    limb(sh, 0, -100, 0, -14, 36, INK);
+    el("path", { d: "M-15,-18 L16,-18 Q38,-10 38,3 L-15,3 Z", fill: shoe }, sh);
     limb(sh, 0, -100, 0, -14, 27, dark ? shade(o.boot || bottom) : o.boot || bottom);
-    el("path", { d: "M-13,-16 L16,-16 Q34,-8 34,2 L-13,2 Z", fill: shoe }, sh);
+    limb(th, 0, -200, 0, -104, 34, dark ? shade(bottom) : bottom);
     return { th, sh };
   };
   const mkArm = (g, dark) => {
     const up = el("g", {}, g);
-    limb(up, 0, -326, 0, -268, 26, dark ? shade(o.sleeve || top) : o.sleeve || top);
+    limb(up, 0, -326, 0, -268, 35, INK);
     const fo = el("g", {}, up);
+    limb(fo, 0, -264, 0, -210, 30, INK);
     limb(fo, 0, -264, 0, -210, 21, dark ? shade(o.sleeve || top) : o.sleeve || top);
     const hand = el("g", { transform: "translate(0,-204)" }, fo);
-    el("circle", { r: 11.5, fill: dark ? shade(skin) : skin }, hand);
+    el("circle", { r: 13, fill: dark ? shade(skin) : skin }, hand);
+    limb(up, 0, -326, 0, -268, 26, dark ? shade(o.sleeve || top) : o.sleeve || top);
     return { up, fo, hand };
   };
   const legB = mkLeg(true);
@@ -209,10 +230,15 @@ function fig(parent, o = {}) {
   if (robe && o.hem)
     el("path", { d: "M-44,-70 L44,-70 L44,-52 Q0,-40 -44,-52 Z", fill: o.hem }, body);
   // head
-  const head = el("g", {}, body);
-  el("path", { d: "M-9,-352 L11,-352 L11,-334 L-9,-334 Z", fill: shade(skin) }, head);
+  const headJ = el("g", {}, body);
+  // a cartoon head: a third larger than life, with a big eye that blinks
+  const head = el("g", { transform: "translate(2,-340) scale(1.32) translate(-2,340)" }, headJ);
+  el("path", { d: "M-9,-354 L11,-354 L11,-330 L-9,-330 Z", fill: shade(skin) }, head);
+  const NOSE = "M24,-388 Q42,-376 38,-368 Q32,-362 24,-366 Z";
+  el("path", { d: NOSE, fill: skin }, head);
+  el("ellipse", { cx: -14, cy: -374, rx: 7, ry: 10, fill: shade(skin, 0.86) }, head);
   el("ellipse", { cx: 5, cy: -376, rx: 24, ry: 28, fill: skin }, head);
-  el("path", { d: "M26,-384 L37,-370 L27,-366 Z", fill: skin }, head);
+  el("path", { d: NOSE, fill: skin, stroke: "none" }, head);
   el(
     "path",
     {
@@ -241,12 +267,44 @@ function fig(parent, o = {}) {
     );
   if (o.tache)
     el("path", { d: "M18,-364 Q28,-368 36,-360 Q28,-358 18,-360 Z", fill: o.tache }, head);
-  el("ellipse", { cx: 18, cy: -380, rx: 3.6, ry: 2.6, fill: "#120c08" }, head);
+  const eye = el("g", {}, head);
+  el(
+    "ellipse",
+    { cx: 17, cy: -380, rx: 7.5, ry: 8.5, fill: "#f6f1e4", stroke: INK, "stroke-width": 2.2 },
+    eye,
+  );
+  el("circle", { cx: 20, cy: -379, r: 3.6, fill: "#120c08", stroke: "none" }, eye);
   el(
     "path",
-    { d: "M10,-388 L26,-386", stroke: "#120c08", "stroke-width": 2.6, "stroke-linecap": "round" },
+    {
+      d: o.browD || "M7,-393 Q17,-398 28,-391",
+      stroke: "#120c08",
+      "stroke-width": 3.4,
+      "stroke-linecap": "round",
+      fill: "none",
+    },
     head,
   );
+  if (!o.beard)
+    el(
+      "path",
+      {
+        d: "M17,-357 Q24,-354 30,-358",
+        stroke: "#120c08",
+        "stroke-width": 2.6,
+        "stroke-linecap": "round",
+        fill: "none",
+      },
+      head,
+    );
+  const blink = (t, ph = 0) => {
+    const u = (((t + ph * 1.7) % 3.7) + 3.7) % 3.7;
+    const k = u < 0.16 ? 0.12 + 0.88 * Math.abs(u / 0.08 - 1) : 1;
+    eye.setAttribute(
+      "transform",
+      `translate(0,${(-380 * (1 - k)).toFixed(2)}) scale(1,${k.toFixed(3)})`,
+    );
+  };
   const hc = o.hatColor || PAL.khaki;
   if (o.hat === "pith") {
     el("path", { d: "M-24,-388 Q-22,-424 6,-424 Q34,-424 34,-390 Z", fill: hc }, head);
@@ -301,7 +359,7 @@ function fig(parent, o = {}) {
     );
   }
   const armF = mkArm(body, false);
-  const f = { P, In, body, head, legF, legB, armF, armB, torso, H: 400 };
+  const f = { P, In, body, head, legF, legB, armF, armB, torso, blink, H: 430 };
   const sway = (k) => {
     if (capeEl)
       capeEl.setAttribute(
@@ -325,7 +383,8 @@ function fig(parent, o = {}) {
     if (p.legB) L(legB, p.legB);
     if (p.armF) A(armF, p.armF);
     if (p.armB) A(armB, p.armB);
-    if (p.head !== undefined) head.setAttribute("transform", `rotate(${p.head.toFixed(2)},2,-346)`);
+    if (p.head !== undefined)
+      headJ.setAttribute("transform", `rotate(${p.head.toFixed(2)},2,-346)`);
     if (p.lean !== undefined) body.setAttribute("transform", `rotate(${p.lean.toFixed(2)},0,-200)`);
     if (p.sway !== undefined) sway(p.sway);
     return f;
@@ -350,10 +409,12 @@ function fig(parent, o = {}) {
       lean: 3 * k,
       sway: k * (0.6 + 0.3 * Math.sin(p * 0.5)),
     });
+    blink(t);
     return Math.abs(c) * 7 * k;
   };
-  f.stand = (t = 0, ph = 0) =>
-    f.pose({
+  f.stand = (t = 0, ph = 0) => {
+    blink(t, ph);
+    return f.pose({
       legF: [3, 0],
       legB: [-3, 0],
       armF: [4, 8],
@@ -362,6 +423,7 @@ function fig(parent, o = {}) {
       lean: Math.sin(t * 0.9 + ph) * 0.6,
       sway: 0.1 + 0.08 * Math.sin(t * 1.1 + ph),
     });
+  };
   f.sit = () => f.pose({ legF: [84, 84], legB: [78, 80], lean: 2 });
   f.stand();
   return f;
@@ -594,6 +656,7 @@ function mob(g, n, seed, box, opts = {}) {
   list.sort((a, b) => a.y - b.y);
   list.forEach((m) => {
     m.G = el("g", {}, g);
+    m.ol = el("path", { stroke: PAL.ink, "stroke-width": 17, "stroke-linecap": "round" }, m.G);
     m.lb = el(
       "path",
       { stroke: shade(m.c, 0.6), "stroke-width": 11, "stroke-linecap": "round" },
@@ -638,6 +701,7 @@ function mob(g, n, seed, box, opts = {}) {
         a = Math.sin(p) * 16 * walk;
       m.lf.setAttribute("d", `M-7,-48 L${(-7 + a).toFixed(1)},0`);
       m.lb.setAttribute("d", `M7,-48 L${(7 - a).toFixed(1)},0`);
+      m.ol.setAttribute("d", `M-7,-48 L${(-7 + a).toFixed(1)},0 M7,-48 L${(7 - a).toFixed(1)},0`);
       const f = typeof fall === "function" ? fall(m) : fall;
       m.G.setAttribute(
         "transform",
@@ -780,7 +844,7 @@ function flame(g, s, cols = ["#b1321c", "#e8872c", "#f6d27a"]) {
     F,
   );
   const fl = cols.map((c, i) => ({
-    p: el("path", { fill: c }, F),
+    p: el("path", { fill: c, stroke: "none" }, F),
     k: [1, 0.7, 0.4][i],
     ph: i * 1.7,
   }));
