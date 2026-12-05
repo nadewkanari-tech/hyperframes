@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Four Bad Years</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #070b16; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #070b16; }
+      .swrap { position: absolute; inset: 0; }
+      /* TikTok-style captions: an overlay on the film, word by word */
+      #caps { position: absolute; left: 120px; right: 180px; top: 330px; height: 240px; z-index: 40; pointer-events: none; }
+      .cg { position: absolute; left: 0; right: 0; top: 0; text-align: center; }
+      .cgi { position: relative; display: inline-block; padding: 14px 34px 20px; }
+      .cgi .plate { position: absolute; inset: 0; background: #0d080a; filter: url(#cap-rough); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.7); }
+      .cw {
+        position: relative; display: inline-block; margin: 0 8px;
+        font-family: "EB Garamond", serif; font-weight: 700; font-size: 66px; line-height: 1.12;
+        color: #efe6d4;
+      }
+      .cw.em { color: #ff5a45; font-style: italic; }
+      #grain { position: absolute; inset: 0; z-index: 50; pointer-events: none; opacity: 0.5; mix-blend-mode: multiply; }
+      #vig { position: absolute; inset: 0; z-index: 51; pointer-events: none; background: radial-gradient(ellipse 80% 72% at 50% 46%, rgba(0,0,0,0) 40%, rgba(4, 2, 6, 0.78) 100%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="158" data-width="1080" data-height="1920">
+      <div id="w-hook" class="swrap">
+        <div id="hook" class="clip" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="13" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-captive" class="swrap">
+        <div id="captive" class="clip" data-composition-id="captive" data-composition-src="compositions/captive.html" data-start="13" data-duration="12" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-sea" class="swrap">
+        <div id="sea" class="clip" data-composition-id="sea" data-composition-src="compositions/sea.html" data-start="25" data-duration="10" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-exchange" class="swrap">
+        <div id="exchange" class="clip" data-composition-id="exchange" data-composition-src="compositions/exchange.html" data-start="35" data-duration="10" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-temper" class="swrap">
+        <div id="temper" class="clip" data-composition-id="temper" data-composition-src="compositions/temper.html" data-start="45" data-duration="10" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-semien" class="swrap">
+        <div id="semien" class="clip" data-composition-id="semien" data-composition-src="compositions/semien.html" data-start="55" data-duration="9.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-purge" class="swrap">
+        <div id="purge" class="clip" data-composition-id="purge" data-composition-src="compositions/purge.html" data-start="64.5" data-duration="11" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-jesuits" class="swrap">
+        <div id="jesuits" class="clip" data-composition-id="jesuits" data-composition-src="compositions/jesuits.html" data-start="75.5" data-duration="11" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-revolt" class="swrap">
+        <div id="revolt" class="clip" data-composition-id="revolt" data-composition-src="compositions/revolt.html" data-start="86.5" data-duration="12.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-tazkaro" class="swrap">
+        <div id="tazkaro" class="clip" data-composition-id="tazkaro" data-composition-src="compositions/tazkaro.html" data-start="99" data-duration="11" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-turks" class="swrap">
+        <div id="turks" class="clip" data-composition-id="turks" data-composition-src="compositions/turks.html" data-start="110" data-duration="10" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-enderta" class="swrap">
+        <div id="enderta" class="clip" data-composition-id="enderta" data-composition-src="compositions/enderta.html" data-start="120" data-duration="10.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-verdict" class="swrap">
+        <div id="verdict" class="clip" data-composition-id="verdict" data-composition-src="compositions/verdict.html" data-start="130.5" data-duration="9.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-end" class="swrap">
+        <div id="end" class="clip" data-composition-id="end" data-composition-src="compositions/end.html" data-start="140" data-duration="18" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+
+      <div id="caps" data-layout-allow-caption-zone></div>
+      <svg id="grain" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+        <filter id="cap-rough" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="4" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="12" xChannelSelector="R" yChannelSelector="G" /></filter>
+        <filter id="paper-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="7" result="g" /><feColorMatrix in="g" type="matrix" values="0 0 0 0 0.62  0 0 0 0 0.52  0 0 0 0 0.40  0 0 0 -1.1 1.05" /></filter>
+        <filter id="paper-fibre" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.03" numOctaves="2" seed="3" result="f" /><feColorMatrix in="f" type="matrix" values="0 0 0 0 0.80  0 0 0 0 0.70  0 0 0 0 0.56  0 0 0 -0.9 0.95" /></filter>
+        <rect width="1080" height="1920" filter="url(#paper-grain)" />
+        <rect width="1080" height="1920" filter="url(#paper-fibre)" opacity="0.6" />
+      </svg>
+      <div id="vig" data-layout-ignore></div>
+
+      <audio id="music" class="clip" src="assets/music/minas-theme.mp3" data-start="0" data-duration="158" data-track-index="2" data-volume="1" data-fade-in="0.6" data-fade-out="2.5"></audio>
+      <audio id="vo01" class="clip" src="assets/vo/vo01.mp3" data-start="0.5" data-duration="10.84" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo02" class="clip" src="assets/vo/vo02.mp3" data-start="13.5" data-duration="10.84" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo03" class="clip" src="assets/vo/vo03.mp3" data-start="25.5" data-duration="8.75" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo04" class="clip" src="assets/vo/vo04.mp3" data-start="35.5" data-duration="8.67" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo05" class="clip" src="assets/vo/vo05.mp3" data-start="45.5" data-duration="8.82" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo06" class="clip" src="assets/vo/vo06.mp3" data-start="55.5" data-duration="8.04" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo07" class="clip" src="assets/vo/vo07.mp3" data-start="65.0" data-duration="9.79" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo08" class="clip" src="assets/vo/vo08.mp3" data-start="76.0" data-duration="9.48" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo09" class="clip" src="assets/vo/vo09.mp3" data-start="87.0" data-duration="11.46" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo10" class="clip" src="assets/vo/vo10.mp3" data-start="99.5" data-duration="9.95" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo11" class="clip" src="assets/vo/vo11.mp3" data-start="110.5" data-duration="8.82" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo12" class="clip" src="assets/vo/vo12.mp3" data-start="120.5" data-duration="9.24" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo13" class="clip" src="assets/vo/vo13.mp3" data-start="131.0" data-duration="8.2" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo14" class="clip" src="assets/vo/vo14.mp3" data-start="140.5" data-duration="15.49" data-track-index="3" data-volume="1"></audio>
+      <audio id="amb-battle0" class="clip" src="assets/sfx/battle.mp3" data-start="0" data-duration="6.5" data-track-index="4" data-volume="1" data-fade-in="0.6" data-fade-out="1.0"></audio>
+      <audio id="amb-wind0" class="clip" src="assets/sfx/wind.mp3" data-start="6" data-duration="7" data-track-index="4" data-volume="1" data-fade-in="0.6" data-fade-out="1.0"></audio>
+      <audio id="amb-wind1" class="clip" src="assets/sfx/wind.mp3" data-start="13" data-duration="10" data-track-index="4" data-volume="1" data-fade-in="0.6" data-fade-out="1.0"></audio>
+      <audio id="amb-sea0" class="clip" src="assets/sfx/sea.mp3" data-start="25" data-duration="10" data-track-index="4" data-volume="1" data-fade-in="0.6" data-fade-out="1.0"></audio>
+      <audio id="amb-wind2" class="clip" src="assets/sfx/wind.mp3" data-start="35" data-duration="10" data-track-index="4" data-volume="1" data-fade-in="0.6" data-fade-out="1.0"></audio>
+      <audio id="amb-court0" class="clip" src="assets/sfx/court.mp3" data-start="45" data-duration="10" data-track-index="4" data-volume="1" data-fade-in="0.6" data-fade-out="1.0"></audio>
+      <audio id="amb-drums0" class="clip" src="assets/sfx/drums.mp3" data-start="55" data-duration="8" data-track-index="4" data-volume="1" data-fade-in="0.6" data-fade-out="1.0"></audio>
+      <audio id="amb-court1" class="clip" src="assets/sfx/court.mp3" data-start="64.5" data-duration="7.2" data-track-index="4" data-volume="1" data-fade-in="0.6" data-fade-out="1.0"></audio>
+      <audio id="amb-night0" class="clip" src="assets/sfx/night.mp3" data-start="71.4" data-duration="4.1" data-track-index="4" data-volume="1" data-fade-in="0.6" data-fade-out="1.0"></audio>
+      <audio id="amb-wind3" class="clip" src="assets/sfx/wind.mp3" data-start="75.5" data-duration="10" data-track-index="4" data-volume="1" data-fade-in="0.6" data-fade-out="1.0"></audio>
+      <audio id="amb-sea1" class="clip" src="assets/sfx/sea.mp3" data-start="86.5" data-duration="7.5" data-track-index="4" data-volume="1" data-fade-in="0.6" data-fade-out="1.0"></audio>
+      <audio id="amb-drums1" class="clip" src="assets/sfx/drums.mp3" data-start="93.5" data-duration="5.5" data-track-index="4" data-volume="1" data-fade-in="0.6" data-fade-out="1.0"></audio>
+      <audio id="amb-battle1" class="clip" src="assets/sfx/battle.mp3" data-start="99" data-duration="4.2" data-track-index="4" data-volume="1" data-fade-in="0.6" data-fade-out="1.0"></audio>
+      <audio id="amb-wind4" class="clip" src="assets/sfx/wind.mp3" data-start="103" data-duration="7" data-track-index="4" data-volume="1" data-fade-in="0.6" data-fade-out="1.0"></audio>
+      <audio id="amb-sea2" class="clip" src="assets/sfx/sea.mp3" data-start="110" data-duration="5" data-track-index="4" data-volume="1" data-fade-in="0.6" data-fade-out="1.0"></audio>
+      <audio id="amb-wind5" class="clip" src="assets/sfx/wind.mp3" data-start="115" data-duration="5" data-track-index="4" data-volume="1" data-fade-in="0.6" data-fade-out="1.0"></audio>
+      <audio id="amb-battle2" class="clip" src="assets/sfx/battle.mp3" data-start="120" data-duration="10" data-track-index="4" data-volume="1" data-fade-in="0.6" data-fade-out="1.0"></audio>
+      <audio id="amb-night1" class="clip" src="assets/sfx/night.mp3" data-start="130.5" data-duration="9.5" data-track-index="4" data-volume="1" data-fade-in="0.6" data-fade-out="1.0"></audio>
+      <audio id="amb-fire0" class="clip" src="assets/sfx/fire.mp3" data-start="140" data-duration="9" data-track-index="4" data-volume="1" data-fade-in="0.6" data-fade-out="1.0"></audio>
+      <audio id="amb-heart0" class="clip" src="assets/sfx/heart.mp3" data-start="141" data-duration="4.6" data-track-index="6" data-volume="1" data-fade-in="0.6" data-fade-out="1.0"></audio>
+      <audio id="amb-night2" class="clip" src="assets/sfx/night.mp3" data-start="148" data-duration="10" data-track-index="4" data-volume="1" data-fade-in="0.6"></audio>
+      <audio id="sfx-crown0" class="clip" src="assets/sfx/crown.mp3" data-start="5.9" data-duration="3.03" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh1" class="clip" src="assets/sfx/whoosh.mp3" data-start="12.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-run" class="clip" src="assets/sfx/run.mp3" data-start="13.8" data-duration="5.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-chains" class="clip" src="assets/sfx/chains.mp3" data-start="18.8" data-duration="3.03" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh2" class="clip" src="assets/sfx/whoosh.mp3" data-start="24.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh3" class="clip" src="assets/sfx/whoosh.mp3" data-start="34.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-ululate0" class="clip" src="assets/sfx/ululate.mp3" data-start="41.4" data-duration="6.03" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh4" class="clip" src="assets/sfx/whoosh.mp3" data-start="44.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-slam" class="clip" src="assets/sfx/slam.mp3" data-start="49.3" data-duration="2.03" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh5" class="clip" src="assets/sfx/whoosh.mp3" data-start="54.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh6" class="clip" src="assets/sfx/whoosh.mp3" data-start="64.3" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh7" class="clip" src="assets/sfx/whoosh.mp3" data-start="75.3" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh8" class="clip" src="assets/sfx/whoosh.mp3" data-start="86.3" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-ululate1" class="clip" src="assets/sfx/ululate.mp3" data-start="93.1" data-duration="6.03" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh9" class="clip" src="assets/sfx/whoosh.mp3" data-start="98.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh10" class="clip" src="assets/sfx/whoosh.mp3" data-start="109.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh11" class="clip" src="assets/sfx/whoosh.mp3" data-start="119.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-muskets" class="clip" src="assets/sfx/muskets.mp3" data-start="123.4" data-duration="4.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-boom0" class="clip" src="assets/sfx/boom.mp3" data-start="124.55" data-duration="3.03" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh12" class="clip" src="assets/sfx/whoosh.mp3" data-start="130.3" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh13" class="clip" src="assets/sfx/whoosh.mp3" data-start="139.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-boom1" class="clip" src="assets/sfx/boom.mp3" data-start="152.4" data-duration="3.03" data-track-index="5" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 158 }, 0);
+      window.__timelines["main"] = tl;
+
+      // ---- captions: groups of up to three words, each word pops on its spoken time
+      (function () {
+        const CAPS = [{"w":[["IN",0.66,false],["MARCH",0.9,false],["1559",1.3,false]],"end":2.82,"out":2.9},{"w":[["EMPEROR",2.9,false],["GELAWDEWOS",3.38,false],["DIED",4.18,true],["FIGHTING",4.66,false]],"end":4.98,"out":5.06},{"w":[["AT",5.06,false],["FATAGAR",5.22,false]],"end":6.26,"out":6.34},{"w":[["THE",6.34,false],["CROWN",6.46,false],["PASSED",6.98,false],["TO",7.18,false]],"end":7.22,"out":7.34},{"w":[["HIS",7.34,false],["YOUNGER",7.5,false],["BROTHER",7.78,false]],"end":8.34,"out":8.46},{"w":[["MINAS",8.46,true],["IT",9.94,false],["WENT",10.1,false],["BADLY",10.42,true]],"end":11.3,"out":12.0},{"w":[["MINAS",13.66,true],["HAD",14.14,false],["GROWN",14.3,false],["UP",14.54,false]],"end":14.62,"out":14.7},{"w":[["A",14.7,false],["PRISONER",14.82,true]],"end":15.58,"out":15.82},{"w":[["IN",15.82,false],["MAY",16.06,false],["1539",16.38,false]],"end":17.66,"out":17.78},{"w":[["STILL",17.78,false],["A",17.95,false],["BOY",18.06,false]],"end":18.62,"out":18.7},{"w":[["HE",18.7,false],["WAS",18.86,false],["CAPTURED",19.02,true],["IN",19.46,false]],"end":19.5,"out":19.66},{"w":[["WAG",19.66,false],["BY",20.06,false],["THE",20.22,false],["ARMY",20.38,false]],"end":20.62,"out":20.7},{"w":[["OF",20.7,false],["IMAM",20.86,false],["AHMAD",21.26,false]],"end":21.9,"out":21.98},{"w":[["AND",21.98,false],["HELD",22.14,false],["FOR",22.46,false],["MORE",22.7,false]],"end":22.78,"out":22.86},{"w":[["THAN",22.86,false],["FIVE",23.18,false],["YEARS",23.58,false]],"end":24.38,"out":25.08},{"w":[["THE",25.58,false],["IMAM",25.74,false],["SENT",26.14,false],["HIM",26.42,false]],"end":26.46,"out":26.54},{"w":[["ACROSS",26.54,false],["THE",26.98,false],["RED",27.1,false],["SEA",27.42,false]],"end":27.9,"out":27.94},{"w":[["TO",27.94,false],["THE",28.06,false],["OTTOMAN",28.22,false],["PASHA",28.62,false]],"end":29.02,"out":29.1},{"w":[["OF",29.1,false],["ZABID",29.26,false]],"end":29.82,"out":29.9},{"w":[["IN",29.9,false],["YEMEN",30.06,false]],"end":30.86,"out":31.06},{"w":[["HISTORIANS",31.06,false],["AGREE",31.5,false],["HE",32.06,false],["WAS",32.22,false]],"end":32.38,"out":32.46},{"w":[["MADE",32.46,false],["TO",32.7,false],["CONVERT",33.02,true],["TO",33.34,false],["ISLAM",33.66,true]],"end":34.22,"out":34.92},{"w":[["IN",35.58,false],["1544",35.78,false]],"end":37.06,"out":37.1},{"w":[["HIS",37.1,false],["MOTHER",37.46,false],["GOT",37.66,false],["HIM",37.82,false]],"end":37.9,"out":37.98},{"w":[["BACK",37.98,false],["HE",38.82,false],["WAS",38.94,false],["SWAPPED",39.18,true]],"end":39.42,"out":39.5},{"w":[["FOR",39.5,false],["THE",39.62,false],["IMAM'S",39.74,false],["OWN",40.22,false]],"end":40.46,"out":40.58},{"w":[["SON",40.58,false],["MUHAMMAD",40.94,false]],"end":41.69,"out":41.71},{"w":[["IN",41.71,false],["A",41.9,false],["DEAL",42.06,false],["ARRANGED",42.26,false]],"end":42.62,"out":42.7},{"w":[["BY",42.7,false],["THE",42.86,false],["TWO",43.02,false],["BOYS'",43.18,false],["MOTHERS",43.5,false]],"end":44.22,"out":44.92},{"w":[["THOSE",45.74,false],["YEARS",46.06,false]],"end":46.66,"out":46.78},{"w":[["SAYS",46.78,false],["THE",47.06,false],["ENCYCLOPAEDIA",47.18,false],["AETHIOPICA",47.98,false]],"end":48.86,"out":49.1},{"w":[["LEFT",49.1,false],["HIM",49.46,false],["IRRITABLE",49.66,true],["AND",50.3,false]],"end":50.46,"out":50.58},{"w":[["IRASCIBLE",50.58,true],["AS",52.3,false],["EMPEROR",52.54,false]],"end":53.18,"out":53.34},{"w":[["HE",53.34,false],["PROVED",53.58,false],["IT",54.02,false]],"end":54.38,"out":55.08},{"w":[["HIS",55.58,false],["FIRST",55.82,false],["WAR",56.22,false],["WAS",56.54,false]],"end":56.7,"out":56.86},{"w":[["AGAINST",56.86,false],["THE",57.06,false],["BETA",57.26,false],["ISRAEL",57.58,false]],"end":57.98,"out":58.06},{"w":[["OF",58.06,false],["SEMIEN",58.22,false]],"end":58.94,"out":59.18},{"w":[["IT",59.18,false],["SETTLED",59.42,false],["NOTHING",60.06,true]],"end":60.34,"out":61.04},{"w":[["SO",61.18,false],["HE",61.66,false],["TURNED",61.9,false],["ON",62.22,false]],"end":62.3,"out":62.42},{"w":[["HIS",62.42,false],["OWN",62.62,false],["COURT",62.94,false]],"end":63.58,"out":64.28},{"w":[["HE",65.08,false],["PUSHED",65.36,false],["OUT",65.64,false],["THE",65.84,false]],"end":65.96,"out":66.04},{"w":[["OLD",66.04,false],["POWERFUL",66.64,false],["COURTIERS",67.08,false],["AND",67.68,false]],"end":67.72,"out":67.8},{"w":[["GOVERNORS",67.8,false],["AND",68.64,false],["REPLACED",68.76,false],["THEM",69.24,false]],"end":69.32,"out":69.4},{"w":[["WITH",69.4,false],["YOUNGER",69.56,false]],"end":70.12,"out":70.24},{"w":[["MORE",70.24,false],["OBEDIENT",70.44,true],["MEN",71.2,false]],"end":71.88,"out":71.92},{"w":[["THE",71.92,false],["GREAT",72.04,false],["LORDS",72.36,false],["BEGAN",72.72,false]],"end":73.0,"out":73.12},{"w":[["TO",73.12,false],["FEAR",73.28,true],["FOR",73.6,false],["THEIR",73.72,false],["POSITIONS",74.2,false]],"end":74.84,"out":75.54},{"w":[["THEN",76.16,false],["HE",76.4,false],["TURNED",76.72,false],["ON",76.96,false]],"end":77.04,"out":77.08},{"w":[["THE",77.08,false],["PORTUGUESE",77.2,false]],"end":78.16,"out":78.28},{"w":[["WHOSE",78.28,false],["COMRADES",78.48,false],["HAD",79.0,false],["DIED",79.2,true]],"end":79.52,"out":79.6},{"w":[["SAVING",79.6,false],["HIS",79.92,false],["BROTHER'S",80.08,false],["THRONE",80.52,false]],"end":81.36,"out":81.48},{"w":[["HE",81.48,false],["BANISHED",81.68,true],["THE",82.0,false],["CATHOLIC",82.21,false]],"end":82.48,"out":82.56},{"w":[["BISHOP",82.56,false],["OVIEDO",82.88,false]],"end":83.52,"out":83.6},{"w":[["AND",83.6,false],["HIS",83.8,false],["PRIESTS",84.0,false],["TO",84.48,false],["FREMONA",84.64,false]],"end":85.44,"out":86.14},{"w":[["BY",87.16,false],["1560",87.36,false]],"end":88.49,"out":88.55},{"w":[["THE",88.55,false],["LORDS",88.68,false],["HAD",89.08,false],["HAD",89.32,false]],"end":89.4,"out":89.48},{"w":[["ENOUGH",89.48,false],["YESHAQ",90.52,false]],"end":91.16,"out":91.24},{"w":[["THE",91.24,false],["BAHR",91.4,false],["NEGASH",91.64,false]],"end":92.28,"out":92.36},{"w":[["MASTER",92.36,false],["OF",92.72,false],["THE",92.84,false],["COAST",93.0,false]],"end":93.48,"out":93.6},{"w":[["REBELLED",93.6,true],["AND",94.44,false],["CROWNED",94.63,false],["MINAS'S",94.92,false]],"end":95.4,"out":95.48},{"w":[["OWN",95.48,false],["NEPHEW",95.68,false]],"end":96.2,"out":96.28},{"w":[["TAZKARO",96.28,true],["AS",97.0,false],["A",97.24,false],["RIVAL",97.29,true],["EMPEROR",97.72,false]],"end":98.44,"out":99.14},{"w":[["MINAS",99.66,true],["COULD",100.06,false],["STILL",100.3,false],["WIN",100.7,false]],"end":100.78,"out":100.86},{"w":[["A",100.86,false],["BATTLE",100.94,false]],"end":101.58,"out":101.82},{"w":[["HE",101.82,false],["ROUTED",102.06,false],["THE",102.42,false],["REBELS",102.58,false]],"end":102.94,"out":103.06},{"w":[["AND",103.06,false],["CAUGHT",103.3,false],["TAZKARO",103.5,true]],"end":104.38,"out":104.62},{"w":[["HE",104.62,false],["PARDONED",104.86,true],["HIM",105.26,false]],"end":105.9,"out":106.46},{"w":[["THEN",106.46,false],["IT",107.02,false],["WAS",107.18,false],["SAID",107.5,false]],"end":107.86,"out":108.06},{"w":[["HAD",108.06,false],["HIM",108.34,false],["KILLED",108.5,true],["ANYWAY",108.9,true]],"end":109.5,"out":110.2},{"w":[["BUT",110.66,false],["YESHAQ",110.94,false],["ESCAPED",111.38,true]],"end":112.1,"out":112.26},{"w":[["AND",112.26,false],["INVITED",112.42,false],["THE",112.9,false],["OTTOMAN",113.06,false]],"end":113.38,"out":113.46},{"w":[["TURKS",113.46,true],["UP",113.94,false],["ONTO",114.22,false],["THE",114.38,false]],"end":114.42,"out":114.5},{"w":[["PLATEAU",114.5,false],["HE",115.62,false],["GAVE",115.74,false],["THEM",116.02,false]],"end":116.18,"out":116.26},{"w":[["DEBARWA",116.26,true],["THEY",117.7,false],["GAVE",117.98,false],["HIM",118.3,false],["MUSKETS",118.5,true]],"end":119.38,"out":120.08},{"w":[["IN",120.58,false],["APRIL",120.82,false],["1562",121.3,false]],"end":122.74,"out":122.82},{"w":[["AT",122.82,false],["ENDERTA",123.02,false]],"end":123.94,"out":124.02},{"w":[["MUSKETS",124.02,true],["AND",124.54,false],["CANNON",124.74,true],["TORE",125.22,false]],"end":125.54,"out":125.58},{"w":[["THE",125.58,false],["EMPEROR'S",125.7,false],["ARMY",126.26,false],["APART",126.62,true]],"end":127.34,"out":127.62},{"w":[["MINAS",127.62,true],["FLED",128.18,true],["INTO",128.62,false],["THE",128.78,false],["MOUNTAINS",128.9,false]],"end":129.78,"out":130.48},{"w":[["A",131.08,false],["JESUIT",131.32,false]],"end":132.04,"out":132.2},{"w":[["NO",132.2,false],["FRIEND",132.44,false],["OF",132.68,false],["HIS",132.92,false]],"end":133.2,"out":133.32},{"w":[["SUMMED",133.32,false],["HIM",133.6,false],["UP",133.72,false],["MINAS",134.6,true]],"end":135.0,"out":135.12},{"w":[["HAD",135.12,false],["ALL",135.36,false],["THE",135.6,false],["BAD",135.84,true]],"end":135.96,"out":136.12},{"w":[["QUALITIES",136.12,false],["OF",136.56,false],["HIS",136.68,false],["BROTHER",136.84,false]],"end":137.48,"out":137.88},{"w":[["AND",137.88,false],["NONE",138.12,true],["OF",138.28,false],["THE",138.44,false],["GOOD",138.68,true]],"end":139.16,"out":139.86},{"w":[["EARLY",140.66,false],["IN",141.06,false],["1563",141.18,false]],"end":142.74,"out":142.82},{"w":[["STILL",142.82,false],["ON",143.14,false],["THE",143.26,false],["MARCH",143.38,false]],"end":144.1,"out":144.18},{"w":[["HE",144.18,false],["FELL",144.34,false],["ILL",144.66,false],["AND",145.14,false]],"end":145.3,"out":145.34},{"w":[["DIED",145.34,true],["HE",146.42,false],["LEFT",146.58,false],["HIS",146.74,false]],"end":146.9,"out":147.02},{"w":[["YOUNG",147.02,false],["SON",147.22,false]],"end":147.7,"out":147.78},{"w":[["SARSA",147.78,false],["DENGEL",148.18,false]],"end":148.9,"out":148.98},{"w":[["A",148.98,false],["SPLIT",149.22,true],["KINGDOM",149.46,false]],"end":150.18,"out":150.26},{"w":[["AND",150.26,false],["THE",150.38,false],["TURKS",150.5,true],["IN",150.94,false]],"end":150.98,"out":151.06},{"w":[["THE",151.06,false],["HIGHLANDS",151.14,false]],"end":152.34,"out":153.04},{"w":[["FOUR",153.06,true],["YEARS",153.46,false]],"end":154.26,"out":154.58},{"w":[["THAT",154.58,false],["WAS",155.06,false],["MINAS",155.34,true]],"end":156.02,"out":156.72}];
+        const host = document.getElementById("caps");
+        CAPS.forEach((g, gi) => {
+          const div = document.createElement("div");
+          div.className = "cg";
+          div.id = "cg" + gi;
+          const box = document.createElement("div");
+          box.className = "cgi";
+          const plate = document.createElement("div");
+          plate.className = "plate";
+          box.appendChild(plate);
+          div.appendChild(box);
+          g.w.forEach(([txt, at, em], wi) => {
+            const s = document.createElement("span");
+            s.className = "cw" + (em ? " em" : "");
+            s.id = "cg" + gi + "w" + wi;
+            s.textContent = txt;
+            box.appendChild(s);
+            box.appendChild(document.createTextNode(" "));
+          });
+          host.appendChild(div);
+          gsap.set(div, { autoAlpha: 0 });
+          tl.set(div, { autoAlpha: 1 }, g.w[0][1]);
+          tl.fromTo(plate, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.22, ease: "power3.out" }, g.w[0][1] - 0.05);
+          tl.set(div, { autoAlpha: 0 }, g.out);
+          g.w.forEach(([txt, at, em], wi) => {
+            tl.fromTo("#cg" + gi + "w" + wi, { opacity: 0, filter: "blur(6px)", y: 6 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.18, ease: "power2.out" }, at);
+          });
+        });
+      })();
+
+      // <seams:auto> — generated by seam-stamp.mjs from ledger.json; do not hand-edit.
+      // Regenerate: node <motion-doctrine>/scripts/seam-stamp.mjs --ledger ledger.json --write index.html
+      gsap.set("#w-hook", { autoAlpha: 1, xPercent: 0, yPercent: 0, scale: 1, filter: "blur(0px)", transformOrigin: "50% 50%" });
+      gsap.set(["#w-sea","#w-exchange","#w-temper","#w-semien","#w-purge","#w-jesuits","#w-revolt","#w-tazkaro","#w-turks","#w-enderta","#w-verdict"], { autoAlpha: 0, xPercent: 0, yPercent: 0, scale: 1, filter: "blur(0px)", transformOrigin: "50% 50%" });
+      gsap.set("#w-captive", { autoAlpha: 0, scale: 0.78, filter: "blur(18px)", xPercent: 0, yPercent: 0, transformOrigin: "50% 50%" });
+      gsap.set("#w-end", { autoAlpha: 0, scale: 0.78, filter: "blur(18px)", xPercent: 0, yPercent: 0, transformOrigin: "50% 50%" });
+      
+      // SEAM — hook→captive : zoom-through (cut @13)
+      tl.to("#w-hook", { scale: 1.18, filter: "blur(18px)", duration: 0.21, ease: "power3.in" }, 12.79);
+      tl.to("#w-hook", { autoAlpha: 0, duration: 0.21, ease: "none" }, 12.79);
+      tl.set("#w-hook", { autoAlpha: 0 }, 13);
+      tl.fromTo("#w-captive", { autoAlpha: 0.15, scale: 0.78, filter: "blur(18px)" }, { autoAlpha: 1, scale: 1.0, filter: "blur(0px)", duration: 0.5, ease: "expo.out", immediateRender: false }, 13);
+      
+      // SEAM — captive→sea : cut-the-curve LEFT (cut @25)
+      tl.to("#w-captive", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 24.66);
+      tl.set("#w-captive", { autoAlpha: 0 }, 25);
+      tl.fromTo("#w-sea", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 25);
+      
+      // SEAM — sea→exchange : cut-the-curve LEFT (cut @35)
+      tl.to("#w-sea", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 34.66);
+      tl.set("#w-sea", { autoAlpha: 0 }, 35);
+      tl.fromTo("#w-exchange", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 35);
+      
+      // SEAM — exchange→temper : cut-the-curve LEFT (cut @45)
+      tl.to("#w-exchange", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 44.66);
+      tl.set("#w-exchange", { autoAlpha: 0 }, 45);
+      tl.fromTo("#w-temper", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 45);
+      
+      // SEAM — temper→semien : cut-the-curve LEFT (cut @55)
+      tl.to("#w-temper", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 54.66);
+      tl.set("#w-temper", { autoAlpha: 0 }, 55);
+      tl.fromTo("#w-semien", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 55);
+      
+      // SEAM — semien→purge : cut-the-curve LEFT (cut @64.5)
+      tl.to("#w-semien", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 64.16);
+      tl.set("#w-semien", { autoAlpha: 0 }, 64.5);
+      tl.fromTo("#w-purge", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 64.5);
+      
+      // SEAM — purge→jesuits : cut-the-curve LEFT (cut @75.5)
+      tl.to("#w-purge", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 75.16);
+      tl.set("#w-purge", { autoAlpha: 0 }, 75.5);
+      tl.fromTo("#w-jesuits", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 75.5);
+      
+      // SEAM — jesuits→revolt : cut-the-curve LEFT (cut @86.5)
+      tl.to("#w-jesuits", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 86.16);
+      tl.set("#w-jesuits", { autoAlpha: 0 }, 86.5);
+      tl.fromTo("#w-revolt", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 86.5);
+      
+      // SEAM — revolt→tazkaro : cut-the-curve LEFT (cut @99)
+      tl.to("#w-revolt", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 98.66);
+      tl.set("#w-revolt", { autoAlpha: 0 }, 99);
+      tl.fromTo("#w-tazkaro", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 99);
+      
+      // SEAM — tazkaro→turks : cut-the-curve LEFT (cut @110)
+      tl.to("#w-tazkaro", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 109.66);
+      tl.set("#w-tazkaro", { autoAlpha: 0 }, 110);
+      tl.fromTo("#w-turks", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 110);
+      
+      // SEAM — turks→enderta : cut-the-curve LEFT (cut @120)
+      tl.to("#w-turks", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 119.66);
+      tl.set("#w-turks", { autoAlpha: 0 }, 120);
+      tl.fromTo("#w-enderta", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 120);
+      
+      // SEAM — enderta→verdict : cut-the-curve LEFT (cut @130.5)
+      tl.to("#w-enderta", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 130.16);
+      tl.set("#w-enderta", { autoAlpha: 0 }, 130.5);
+      tl.fromTo("#w-verdict", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 130.5);
+      
+      // SEAM — verdict→end : zoom-through (cut @140)
+      tl.to("#w-verdict", { scale: 1.18, filter: "blur(18px)", duration: 0.21, ease: "power3.in" }, 139.79);
+      tl.to("#w-verdict", { autoAlpha: 0, duration: 0.21, ease: "none" }, 139.79);
+      tl.set("#w-verdict", { autoAlpha: 0 }, 140);
+      tl.fromTo("#w-end", { autoAlpha: 0.15, scale: 0.78, filter: "blur(18px)" }, { autoAlpha: 1, scale: 1.0, filter: "blur(0px)", duration: 0.5, ease: "expo.out", immediateRender: false }, 140);
+      
+      // </seams:auto>
+    </script>
+  </body>
+</html>
