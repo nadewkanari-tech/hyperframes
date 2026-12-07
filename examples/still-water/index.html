@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Still Water</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #070b16; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #070b16; }
+      .swrap { position: absolute; inset: 0; }
+      /* TikTok-style captions: an overlay on the film, word by word */
+      #caps { position: absolute; left: 120px; right: 180px; top: 330px; height: 240px; z-index: 40; pointer-events: none; }
+      .cg { position: absolute; left: 0; right: 0; top: 0; text-align: center; }
+      .cgi { position: relative; display: inline-block; padding: 14px 34px 20px; }
+      .cgi .plate { position: absolute; inset: 0; background: #0d080a; filter: url(#cap-rough); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.7); }
+      .cw {
+        position: relative; display: inline-block; margin: 0 8px;
+        font-family: "EB Garamond", serif; font-weight: 700; font-size: 66px; line-height: 1.12;
+        color: #efe6d4;
+      }
+      .cw.em { color: #ff5a45; font-style: italic; }
+      #grain { position: absolute; inset: 0; z-index: 50; pointer-events: none; opacity: 0.5; mix-blend-mode: multiply; }
+      #vig { position: absolute; inset: 0; z-index: 51; pointer-events: none; background: radial-gradient(ellipse 80% 72% at 50% 46%, rgba(0,0,0,0) 40%, rgba(4, 2, 6, 0.78) 100%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="120" data-width="1080" data-height="1920">
+      <div id="w-hook" class="swrap">
+        <div id="hook" class="clip" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="12" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-lake" class="swrap">
+        <div id="lake" class="clip" data-composition-id="lake" data-composition-src="compositions/lake.html" data-start="12" data-duration="14" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-fog" class="swrap">
+        <div id="fog" class="clip" data-composition-id="fog" data-composition-src="compositions/fog.html" data-start="26" data-duration="14" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-look" class="swrap">
+        <div id="look" class="clip" data-composition-id="look" data-composition-src="compositions/look.html" data-start="40" data-duration="14" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-pull" class="swrap">
+        <div id="pull" class="clip" data-composition-id="pull" data-composition-src="compositions/pull.html" data-start="54" data-duration="10" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-door" class="swrap">
+        <div id="door" class="clip" data-composition-id="door" data-composition-src="compositions/door.html" data-start="64" data-duration="16" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-fire" class="swrap">
+        <div id="fire" class="clip" data-composition-id="fire" data-composition-src="compositions/fire.html" data-start="80" data-duration="12" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-jar" class="swrap">
+        <div id="jar" class="clip" data-composition-id="jar" data-composition-src="compositions/jar.html" data-start="92" data-duration="18" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-end" class="swrap">
+        <div id="end" class="clip" data-composition-id="end" data-composition-src="compositions/end.html" data-start="110" data-duration="10" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+
+      <div id="caps" data-layout-allow-caption-zone></div>
+      <svg id="grain" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+        <filter id="cap-rough" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="4" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="12" xChannelSelector="R" yChannelSelector="G" /></filter>
+        <filter id="paper-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="7" result="g" /><feColorMatrix in="g" type="matrix" values="0 0 0 0 0.62  0 0 0 0 0.52  0 0 0 0 0.40  0 0 0 -1.1 1.05" /></filter>
+        <filter id="paper-fibre" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.03" numOctaves="2" seed="3" result="f" /><feColorMatrix in="f" type="matrix" values="0 0 0 0 0.80  0 0 0 0 0.70  0 0 0 0 0.56  0 0 0 -0.9 0.95" /></filter>
+        <rect width="1080" height="1920" filter="url(#paper-grain)" />
+        <rect width="1080" height="1920" filter="url(#paper-fibre)" opacity="0.6" />
+      </svg>
+      <div id="vig" data-layout-ignore></div>
+
+      <audio id="mix" class="clip" src="assets/music/still-water-mix.mp3" data-start="0" data-duration="120" data-track-index="2" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 120 }, 0);
+      window.__timelines["main"] = tl;
+
+      // ---- captions: groups of up to three words, each word pops on its spoken time
+      (function () {
+        const CAPS = [{"w":[["ON",1.0,false],["LAKE",1.3,false],["TANA",1.56,false]],"end":1.9,"out":2.5},{"w":[["THE",2.5,false],["FISHERMEN",2.74,false],["KEEP",3.08,false],["ONE",3.52,false],["RULE",3.94,true]],"end":4.34,"out":5.04},{"w":[["WHEN",5.65,false],["THE",5.99,false],["ISLAND",6.17,false],["BELL",6.51,true]],"end":6.75,"out":6.75},{"w":[["RINGS",6.75,false],["FOR",7.05,false],["THE",7.35,false],["LAST",7.47,true]],"end":7.71,"out":7.71},{"w":[["TIME",7.71,false],["YOU",8.73,false],["DO",9.01,false],["NOT",9.13,true]],"end":9.49,"out":9.49},{"w":[["LOOK",9.49,true],["DOWN",9.89,true],["AT",10.17,false],["THE",10.33,false],["WATER",10.47,true]],"end":10.77,"out":11.47},{"w":[["TESFAYE",13.099,false],["HAD",13.479,false],["FISHED",13.719,false],["THE",14.039,false]],"end":14.219,"out":14.219},{"w":[["LAKE",14.219,false],["FOR",14.419,false],["TWENTY",14.639,false],["YEARS",15.019,false]],"end":15.519,"out":16.219},{"w":[["HE",16.819,false],["LAUGHED",16.979,true],["AT",17.299,false],["RULES",17.579,false]],"end":17.879,"out":18.579},{"w":[["ONE",19.85,false],["EVENING",20.11,false]],"end":20.45,"out":20.65},{"w":[["HIS",20.65,false],["NET",20.91,true],["CAUGHT",21.13,false],["ON",21.41,false]],"end":21.61,"out":21.61},{"w":[["SOMETHING",21.61,false],["HEAVY",21.89,true]],"end":22.29,"out":22.99},{"w":[["THE",26.85,false],["MIST",27.09,true],["CAME",27.31,false],["IN",27.59,false]],"end":27.87,"out":27.87},{"w":[["AND",27.87,false],["THE",28.59,false],["SHORE",28.71,false],["WAS",29.01,false],["GONE",29.31,true]],"end":29.65,"out":30.35},{"w":[["THEN",31.411,false],["THE",31.731,false],["BELL",32.031,true],["RANG",32.271,false]],"end":32.611,"out":33.311},{"w":[["ONCE",33.85,false],["TWICE",34.63,false]],"end":35.05,"out":35.67},{"w":[["THE",35.67,false],["LAST",36.03,true],["TIME",36.29,false]],"end":36.69,"out":37.39},{"w":[["HE",41.25,false],["PULLED",41.49,false],["THE",41.71,false],["NET",41.93,true]],"end":42.15,"out":42.15},{"w":[["AND",42.15,false],["HE",42.91,false],["LOOKED",43.05,true],["DOWN",43.23,true]],"end":43.61,"out":44.31},{"w":[["HIS",46.638,false],["FACE",46.998,false],["LOOKED",47.358,true],["BACK",47.618,false]],"end":47.918,"out":47.918},{"w":[["UP",47.918,false],["AT",48.118,false],["HIM",48.258,false]],"end":48.498,"out":48.918},{"w":[["BUT",48.918,false],["IT",49.198,false],["SMILED",49.358,true],["FIRST",49.678,true]],"end":50.238,"out":50.938},{"w":[["SOMETHING",56.11,false],["TOOK",56.31,false],["HIS",56.65,false],["HAND",56.89,true]],"end":57.27,"out":57.27},{"w":[["AND",57.27,false],["THE",57.87,false],["WATER",57.99,true],["CLOSED",58.27,true]],"end":58.89,"out":59.59},{"w":[["NEAR",64.906,false],["MIDNIGHT",65.006,true]],"end":65.466,"out":65.806},{"w":[["HIS",65.806,false],["WIFE",65.946,false],["ALMAZ",66.186,false],["HEARD",66.706,false]],"end":66.906,"out":66.906},{"w":[["THE",66.906,false],["DOOR",67.106,true]],"end":67.386,"out":68.086},{"w":[["TESFAYE",70.367,false],["STOOD",70.647,true],["THERE",70.987,false],["DRIPPING",71.547,true]],"end":71.907,"out":72.607},{"w":[["HE",73.612,false],["DID",73.812,false],["NOT",73.932,true],["SPEAK",74.132,false]],"end":74.492,"out":75.012},{"w":[["HE",75.012,false],["DID",75.232,false],["NOT",75.352,true],["BLINK",75.592,true]],"end":75.852,"out":76.552},{"w":[["HE",81.25,false],["SAT",81.35,false],["BY",81.57,false],["THE",81.79,false]],"end":81.93,"out":81.93},{"w":[["FIRE",81.93,false],["AND",82.25,false],["SMILED",82.81,true],["AT",83.17,false]],"end":83.43,"out":83.43},{"w":[["THEIR",83.43,false],["DAUGHTER",83.59,false]],"end":83.89,"out":84.59},{"w":[["TOO",86.706,false],["WIDE",86.906,true]],"end":87.426,"out":88.126},{"w":[["LITTLE",92.906,false],["HIWOT",93.046,false],["WENT",93.466,false],["TO",93.686,false]],"end":93.866,"out":93.866},{"w":[["THE",93.866,false],["WATER",93.986,true],["JAR",94.246,true],["TO",94.526,false]],"end":94.866,"out":94.866},{"w":[["BRING",94.866,false],["HER",95.026,false],["FATHER",95.186,false],["A",95.506,false],["DRINK",95.746,false]],"end":95.986,"out":96.686},{"w":[["IN",99.25,false],["THE",99.41,false],["WATER",99.55,true]],"end":99.89,"out":99.89},{"w":[["HER",99.89,false],["FATHER'S",100.27,false],["FACE",100.83,false],["WAS",101.05,false],["SCREAMING",101.33,true]],"end":101.89,"out":102.59},{"w":[["BEHIND",104.45,true],["HER",104.47,false]],"end":104.73,"out":104.97},{"w":[["THE",104.97,false],["MAN",105.07,false],["BY",105.29,false],["THE",105.49,false]],"end":105.59,"out":105.59},{"w":[["FIRE",105.59,false],["STOOD",105.95,true],["UP",106.27,false]],"end":106.63,"out":107.33},{"w":[["ON",111.47,false],["LAKE",111.63,false],["TANA",111.83,false]],"end":112.25,"out":112.59},{"w":[["THEY",112.59,false],["KEEP",112.77,false],["THE",112.97,false],["RULE",113.17,true]],"end":113.51,"out":114.21},{"w":[["DO",115.45,false],["NOT",115.53,true],["LOOK",115.87,true],["DOWN",116.27,true]],"end":116.67,"out":118.4}];
+        const host = document.getElementById("caps");
+        CAPS.forEach((g, gi) => {
+          const div = document.createElement("div");
+          div.className = "cg";
+          div.id = "cg" + gi;
+          const box = document.createElement("div");
+          box.className = "cgi";
+          const plate = document.createElement("div");
+          plate.className = "plate";
+          box.appendChild(plate);
+          div.appendChild(box);
+          g.w.forEach(([txt, at, em], wi) => {
+            const s = document.createElement("span");
+            s.className = "cw" + (em ? " em" : "");
+            s.id = "cg" + gi + "w" + wi;
+            s.textContent = txt;
+            box.appendChild(s);
+            box.appendChild(document.createTextNode(" "));
+          });
+          host.appendChild(div);
+          gsap.set(div, { autoAlpha: 0 });
+          tl.set(div, { autoAlpha: 1 }, g.w[0][1]);
+          tl.fromTo(plate, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.22, ease: "power3.out" }, g.w[0][1] - 0.05);
+          tl.set(div, { autoAlpha: 0 }, g.out);
+          g.w.forEach(([txt, at, em], wi) => {
+            tl.fromTo("#cg" + gi + "w" + wi, { opacity: 0, filter: "blur(6px)", y: 6 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.18, ease: "power2.out" }, at);
+          });
+        });
+      })();
+
+      // <seams:auto> — generated by seam-stamp.mjs from ledger.json; do not hand-edit.
+      // Regenerate: node <motion-doctrine>/scripts/seam-stamp.mjs --ledger ledger.json --write index.html
+      gsap.set("#w-hook", { autoAlpha: 1, xPercent: 0, yPercent: 0, scale: 1, filter: "blur(0px)", transformOrigin: "50% 50%" });
+      gsap.set(["#w-lake","#w-fog","#w-pull","#w-door","#w-fire","#w-jar"], { autoAlpha: 0, xPercent: 0, yPercent: 0, scale: 1, filter: "blur(0px)", transformOrigin: "50% 50%" });
+      gsap.set("#w-look", { autoAlpha: 0, scale: 0.78, filter: "blur(18px)", xPercent: 0, yPercent: 0, transformOrigin: "50% 50%" });
+      gsap.set("#w-end", { autoAlpha: 0, scale: 0.78, filter: "blur(18px)", xPercent: 0, yPercent: 0, transformOrigin: "50% 50%" });
+      
+      // SEAM — hook→lake : cut-the-curve LEFT (cut @12)
+      tl.to("#w-hook", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 11.66);
+      tl.set("#w-hook", { autoAlpha: 0 }, 12);
+      tl.fromTo("#w-lake", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 12);
+      
+      // SEAM — lake→fog : cut-the-curve LEFT (cut @26)
+      tl.to("#w-lake", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 25.66);
+      tl.set("#w-lake", { autoAlpha: 0 }, 26);
+      tl.fromTo("#w-fog", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 26);
+      
+      // SEAM — fog→look : zoom-through (cut @40)
+      tl.to("#w-fog", { scale: 1.18, filter: "blur(18px)", duration: 0.21, ease: "power3.in" }, 39.79);
+      tl.to("#w-fog", { autoAlpha: 0, duration: 0.21, ease: "none" }, 39.79);
+      tl.set("#w-fog", { autoAlpha: 0 }, 40);
+      tl.fromTo("#w-look", { autoAlpha: 0.15, scale: 0.78, filter: "blur(18px)" }, { autoAlpha: 1, scale: 1.0, filter: "blur(0px)", duration: 0.5, ease: "expo.out", immediateRender: false }, 40);
+      
+      // SEAM — look→pull : cut-the-curve LEFT (cut @54)
+      tl.to("#w-look", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 53.66);
+      tl.set("#w-look", { autoAlpha: 0 }, 54);
+      tl.fromTo("#w-pull", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 54);
+      
+      // SEAM — pull→door : cut-the-curve LEFT (cut @64)
+      tl.to("#w-pull", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 63.66);
+      tl.set("#w-pull", { autoAlpha: 0 }, 64);
+      tl.fromTo("#w-door", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 64);
+      
+      // SEAM — door→fire : cut-the-curve LEFT (cut @80)
+      tl.to("#w-door", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 79.66);
+      tl.set("#w-door", { autoAlpha: 0 }, 80);
+      tl.fromTo("#w-fire", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 80);
+      
+      // SEAM — fire→jar : cut-the-curve LEFT (cut @92)
+      tl.to("#w-fire", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 91.66);
+      tl.set("#w-fire", { autoAlpha: 0 }, 92);
+      tl.fromTo("#w-jar", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 92);
+      
+      // SEAM — jar→end : zoom-through (cut @110)
+      tl.to("#w-jar", { scale: 1.18, filter: "blur(18px)", duration: 0.21, ease: "power3.in" }, 109.79);
+      tl.to("#w-jar", { autoAlpha: 0, duration: 0.21, ease: "none" }, 109.79);
+      tl.set("#w-jar", { autoAlpha: 0 }, 110);
+      tl.fromTo("#w-end", { autoAlpha: 0.15, scale: 0.78, filter: "blur(18px)" }, { autoAlpha: 1, scale: 1.0, filter: "blur(0px)", duration: 0.5, ease: "expo.out", immediateRender: false }, 110);
+      
+      // </seams:auto>
+    </script>
+  </body>
+</html>
