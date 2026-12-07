@@ -22,6 +22,7 @@
       const L = {};
       ["sky", "stars", "far", "banners", "mid", "camp", "fire", "king", "boy", "near", "mist"].forEach((k) => (L[k] = el("g", {}, world)));
       // EARLY 1563: a fever on the march; the son at the tent door; Turkish fires on the far ridges; the title.
+      const INK = true;
       const defs = svg.querySelector("defs");
       defs.insertAdjacentHTML(
         "beforeend",
@@ -102,7 +103,8 @@
       }
       const clock = { t: 0 };
       render(0);
-      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      const inkSync = typeof INK !== "undefined" && INK ? inkPass(world) : null;
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => { render(clock.t); if (inkSync) inkSync(); } }, 0);
       window.__timelines["end"] = tl;
     })();
   </script>

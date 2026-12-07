@@ -22,6 +22,7 @@
       const L = {};
       ["sky", "far", "shore", "town", "ship", "sea", "pasha", "near"].forEach((k) => (L[k] = el("g", {}, world)));
       // ACROSS THE RED SEA TO ZABID: a gift to the pasha, and a turban for the boy.
+      const INK = true;
       const defs = svg.querySelector("defs");
       defs.insertAdjacentHTML(
         "beforeend",
@@ -112,7 +113,8 @@
       }
       const clock = { t: 0 };
       render(0);
-      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      const inkSync = typeof INK !== "undefined" && INK ? inkPass(world) : null;
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => { render(clock.t); if (inkSync) inkSync(); } }, 0);
       window.__timelines["sea"] = tl;
     })();
   </script>

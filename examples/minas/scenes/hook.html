@@ -22,6 +22,7 @@
       const L = {};
       ["sky", "far", "mid", "army", "fight", "tent", "minas", "crown", "fx", "near"].forEach((k) => (L[k] = el("g", {}, world)));
       // FATAGAR, MARCH 1559: Gelawdewos falls; his crown rolls to his brother's feet; it does not fit.
+      const INK = true;
       const defs = svg.querySelector("defs");
       defs.insertAdjacentHTML(
         "beforeend",
@@ -150,7 +151,8 @@
       }
       const clock = { t: 0 };
       render(0);
-      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      const inkSync = typeof INK !== "undefined" && INK ? inkPass(world) : null;
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => { render(clock.t); if (inkSync) inkSync(); } }, 0);
       window.__timelines["hook"] = tl;
     })();
   </script>

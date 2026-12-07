@@ -22,6 +22,7 @@
       const L = {};
       ["room", "writer", "desk", "book", "fx", "dark"].forEach((k) => (L[k] = el("g", {}, world)));
       // THE VERDICT: a Jesuit at his desk writes the line that stuck.
+      const INK = true;
       const FLOOR = 1660;
       el("rect", { x: -900, y: -900, width: 2900, height: 3800, fill: "#4a3424" }, L.room);
       el("rect", { x: -900, y: -900, width: 2900, height: 3800, fill: `url(#${FX}-hatch)`, opacity: 0.5 }, L.room);
@@ -80,7 +81,8 @@
       }
       const clock = { t: 0 };
       render(0);
-      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      const inkSync = typeof INK !== "undefined" && INK ? inkPass(world) : null;
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => { render(clock.t); if (inkSync) inkSync(); } }, 0);
       window.__timelines["verdict"] = tl;
     })();
   </script>

@@ -22,6 +22,7 @@
       const L = {};
       ["sky", "sea", "cliff", "rock", "lords", "leader", "near"].forEach((k) => (L[k] = el("g", {}, world)));
       // 1560, THE EDGE OF THE PLATEAU ABOVE THE RED SEA: Yeshaq raises the green banner and crowns Tazkaro.
+      const INK = true;
       const defs = svg.querySelector("defs");
       defs.insertAdjacentHTML(
         "beforeend",
@@ -94,7 +95,8 @@
       }
       const clock = { t: 0 };
       render(0);
-      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      const inkSync = typeof INK !== "undefined" && INK ? inkPass(world) : null;
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => { render(clock.t); if (inkSync) inkSync(); } }, 0);
       window.__timelines["revolt"] = tl;
     })();
   </script>

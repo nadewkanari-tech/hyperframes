@@ -22,6 +22,7 @@
       const L = {};
       ["outside", "hall", "throne", "king", "lords", "young", "huddle", "near"].forEach((k) => (L[k] = el("g", {}, world)));
       // THE PURGE: the old lords are waved out, younger men bow in; outside, the old lords whisper.
+      const INK = true;
       const FLOOR = 1650;
       // outside the hall (right of x 1400): night, a torch-lit wall
       el("rect", { x: 1380, y: -900, width: 2400, height: 3800, fill: "#141a2a" }, L.outside);
@@ -95,7 +96,8 @@
       }
       const clock = { t: 0 };
       render(0);
-      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      const inkSync = typeof INK !== "undefined" && INK ? inkPass(world) : null;
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => { render(clock.t); if (inkSync) inkSync(); } }, 0);
       window.__timelines["purge"] = tl;
     })();
   </script>

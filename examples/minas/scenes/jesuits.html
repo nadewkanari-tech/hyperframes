@@ -22,6 +22,7 @@
       const L = {};
       ["sky", "far", "mid", "graves", "road", "portu", "king", "priests", "near"].forEach((k) => (L[k] = el("g", {}, world)));
       // THE PORTUGUESE: the graves of da Gama's men; then the bishop and his priests sent off to Fremona.
+      const INK = true;
       const defs = svg.querySelector("defs");
       defs.insertAdjacentHTML(
         "beforeend",
@@ -107,7 +108,8 @@
       }
       const clock = { t: 0 };
       render(0);
-      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      const inkSync = typeof INK !== "undefined" && INK ? inkPass(world) : null;
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => { render(clock.t); if (inkSync) inkSync(); } }, 0);
       window.__timelines["jesuits"] = tl;
     })();
   </script>

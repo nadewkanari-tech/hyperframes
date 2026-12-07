@@ -22,6 +22,7 @@
       const L = {};
       ["sky", "far", "mid", "trees", "soldiers", "boy", "imam", "near"].forEach((k) => (L[k] = el("g", {}, world)));
       // WAG, MAY 1539: the boy prince is caught by the Imam's men; five years pass over his head.
+      const INK = true;
       const defs = svg.querySelector("defs");
       defs.insertAdjacentHTML(
         "beforeend",
@@ -115,7 +116,8 @@
       }
       const clock = { t: 0 };
       render(0);
-      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      const inkSync = typeof INK !== "undefined" && INK ? inkPass(world) : null;
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => { render(clock.t); if (inkSync) inkSync(); } }, 0);
       window.__timelines["captive"] = tl;
     })();
   </script>
