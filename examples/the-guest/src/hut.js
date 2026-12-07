@@ -463,9 +463,9 @@ export function hut(E) {
           x.restore();
         };
         txt("እንግዳ", -0.058, 0.001, 0.024, "Ethiopic");
-        txt("THE GUEST", 0.045, -0.0005, 0.019, "Cormorant");
+        txt("THE GUEST", 0.053, -0.0005, 0.019, "Cormorant");
         x.fillStyle = "#1e140e";
-        x.fillRect(-0.0035, -0.014, 0.001, 0.028);
+        x.fillRect(-0.0115, -0.014, 0.001, 0.028);
       },
     }),
   );
