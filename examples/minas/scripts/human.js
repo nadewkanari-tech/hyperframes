@@ -759,48 +759,55 @@ function drawHuman(g, o) {
       if (st === SKIN_D || st === "#4a2018") p.remove();
     });
   }
+  // the shapes of one mood (calm is a flat Q so every non-fear mouth shares one path structure)
+  const look = (mood) => {
+    const mx = -a * 0.84,
+      my = b * 0.52;
+    const fear = mood === "fear";
+    const mouthD = fear
+      ? `M${mx + a * 0.04},${my} Q${mx + a * 0.12},${my} ${mx + a * 0.2},${my}`
+      : mood === "sly"
+        ? `M${mx},${my} Q${mx + a * 0.14},${my + b * 0.02} ${mx + a * 0.3},${my - b * 0.07}`
+        : mood === "sad"
+          ? `M${mx},${my + b * 0.03} Q${mx + a * 0.12},${my - b * 0.03} ${mx + a * 0.26},${my + b * 0.03}`
+          : mood === "calm"
+            ? `M${mx},${my} Q${mx + a * 0.12},${my} ${mx + a * 0.24},${my}`
+            : `M${mx - a * 0.02},${my - b * 0.02} Q${mx + a * 0.12},${my + b * 0.08} ${mx + a * 0.28},${my - b * 0.03}`;
+    const browD = fear
+      ? `M${-a * 0.85},${-b * 0.42} C${-a * 0.6},${-b * 0.52} ${-a * 0.4},${-b * 0.48} ${-a * 0.25},${-b * 0.36}`
+      : mood === "sly"
+        ? `M${-a * 0.85},${-b * 0.3} C${-a * 0.6},${-b * 0.26} ${-a * 0.4},${-b * 0.32} ${-a * 0.25},${-b * 0.42}`
+        : mood === "sad"
+          ? `M${-a * 0.85},${-b * 0.26} C${-a * 0.6},${-b * 0.36} ${-a * 0.4},${-b * 0.4} ${-a * 0.25},${-b * 0.42}`
+          : `M${-a * 0.85},${-b * 0.32} C${-a * 0.6},${-b * 0.42} ${-a * 0.4},${-b * 0.42} ${-a * 0.25},${-b * 0.34}`;
+    return { open: fear ? 1.35 : 1, mouthD, browD, o: fear ? 1 : 0 };
+  };
   const face = {
-    set(blink, mood) {
-      const open = mood === "fear" ? 1.35 : 1;
+    // set(blink, mood) as before; set(blink, mood, mood2, u) blends the two expressions (u 0..1)
+    set(blink, mood, mood2, u = 0) {
+      const A = look(mood),
+        B = mood2 ? look(mood2) : A,
+        v = mood2 ? Math.max(0, Math.min(1, u)) : 0;
+      const mix = (x, y) => x + (y - x) * v;
+      const open = mix(A.open, B.open),
+        o = mix(A.o, B.o);
       const k = Math.max(0, Math.min(1, blink));
-      eye.setAttribute("transform", `translate(${-a * 0.55},${-b * 0.1}) scale(1,${open})`);
+      eye.setAttribute(
+        "transform",
+        `translate(${-a * 0.55},${-b * 0.1}) scale(1,${open.toFixed(3)})`,
+      );
       const ly = -eh * 1.6 + eh * 2.8 * k;
       lid.setAttribute(
         "d",
         `M${-ew * 1.15},${-eh * 1.9} L${ew * 1.15},${-eh * 1.9} L${ew * 1.1},${ly * 0.2} C${ew * 0.5},${ly} ${-ew * 0.5},${ly} ${-ew * 1.1},${ly * 0.2} Z`,
       );
       iris.setAttribute("opacity", k > 0.7 ? 0 : 1);
-      const mx = -a * 0.84,
-        my = b * 0.52;
-      if (mood === "fear") {
-        mouth.setAttribute("d", "");
-        mouthO.setAttribute("rx", a * 0.11);
-        mouthO.setAttribute("ry", b * 0.11);
-        brow.setAttribute(
-          "d",
-          `M${-a * 0.85},${-b * 0.42} C${-a * 0.6},${-b * 0.52} ${-a * 0.4},${-b * 0.48} ${-a * 0.25},${-b * 0.36}`,
-        );
-      } else {
-        mouthO.setAttribute("rx", 0);
-        mouthO.setAttribute("ry", 0);
-        const d =
-          mood === "sly"
-            ? `M${mx},${my} Q${mx + a * 0.14},${my + b * 0.02} ${mx + a * 0.3},${my - b * 0.07}`
-            : mood === "sad"
-              ? `M${mx},${my + b * 0.03} Q${mx + a * 0.12},${my - b * 0.03} ${mx + a * 0.26},${my + b * 0.03}`
-              : mood === "calm"
-                ? `M${mx},${my} L${mx + a * 0.24},${my}`
-                : `M${mx - a * 0.02},${my - b * 0.02} Q${mx + a * 0.12},${my + b * 0.08} ${mx + a * 0.28},${my - b * 0.03}`;
-        mouth.setAttribute("d", d);
-        brow.setAttribute(
-          "d",
-          mood === "sly"
-            ? `M${-a * 0.85},${-b * 0.3} C${-a * 0.6},${-b * 0.26} ${-a * 0.4},${-b * 0.32} ${-a * 0.25},${-b * 0.42}`
-            : mood === "sad"
-              ? `M${-a * 0.85},${-b * 0.26} C${-a * 0.6},${-b * 0.36} ${-a * 0.4},${-b * 0.4} ${-a * 0.25},${-b * 0.42}`
-              : `M${-a * 0.85},${-b * 0.32} C${-a * 0.6},${-b * 0.42} ${-a * 0.4},${-b * 0.42} ${-a * 0.25},${-b * 0.34}`,
-        );
-      }
+      const mouthD = v ? lerpD(A.mouthD, B.mouthD, v) : A.mouthD;
+      mouth.setAttribute("d", o > 0.98 ? "" : mouthD);
+      mouth.setAttribute("opacity", (1 - o).toFixed(3));
+      mouthO.setAttribute("rx", (a * 0.11 * o).toFixed(2));
+      mouthO.setAttribute("ry", (b * 0.11 * o).toFixed(2));
+      brow.setAttribute("d", v ? lerpD(A.browD, B.browD, v) : A.browD);
     },
   };
   face.set(0, "calm");
