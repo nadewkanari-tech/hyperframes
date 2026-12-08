@@ -67,3 +67,4 @@ examples/minas/assets/music/*.mp3 filter=lfs diff=lfs merge=lfs -text
 examples/still-water/assets/music/*.mp3 filter=lfs diff=lfs merge=lfs -text
 examples/still-water/assets/vo/*.mp3 filter=lfs diff=lfs merge=lfs -text
 examples/still-water/assets/vo/lines/*.wav filter=lfs diff=lfs merge=lfs -text
+examples/motalami/assets/music/*.mp3 filter=lfs diff=lfs merge=lfs -text
