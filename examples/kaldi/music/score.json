@@ -1,0 +1,28 @@
+{
+  "dur": 63.5,
+  "peak": 0.8899999856948853,
+  "ma_silent": true,
+  "events": [
+    [0.3, "hyoshigi", "clap per printed block"],
+    [1.95, "koto", "red block lands: koto"],
+    [2.35, "shakuhachi", "shakuhachi: G4 slid in"],
+    [7.8, "shamisen", "seal: shamisen chin"],
+    [9.4, "shamisen", "scroll: rising run"],
+    [10.6, "shamisen", "shamisen ostinato 96 BPM"],
+    [11.225, "taiko", "shime-daiko"],
+    [22.4, "shamisen", "startle: sawari bend up"],
+    [22.5, "hyoshigi", "hyoshigi accelerate into the jump"],
+    [23.5, "taiko", "jump: taiko + chord"],
+    [23.55, "shamisen", "in the air: tremolo"],
+    [24.6, "taiko", "landing"],
+    [27.3, "shakuhachi", "climb: long tones"],
+    [35.9, "taiko", "heartbeat tightening"],
+    [39.95, "taiko", "cherries hit the fire: big hit"],
+    [42.7, "shakuhachi", "smoke: low shakuhachi"],
+    [45.0, "koto", "aroma crosses the border: koto rising"],
+    [48.85, "koto", "night: koto glissando"],
+    [50.0, "shamisen", "slow shamisen 72 BPM"],
+    [56.2, "koto", "wash: koto descending"],
+    [60.9, "taiko", "seal: soft taiko + one sawari note"]
+  ]
+}
