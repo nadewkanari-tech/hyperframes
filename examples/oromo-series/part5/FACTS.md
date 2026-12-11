@@ -2,7 +2,8 @@
 
 "DG" = Demmeksa, _Duula Galaa: Liberation and Resettlement_ (doi:10.5281/zenodo.18436246); "GP" = _Gadaa System in
 Practice: Past and Present_ (doi:10.2139/ssrn.6085427); "BS" = _Background to Self-determination_
-(doi:10.5281/zenodo.18289923); all in _New Order in East Africa_ (2018). Tag numbers are the 01–11 labels on the table.
+(doi:10.5281/zenodo.18289923). DG is in _New Order in East Africa_ (2018); BS in _The Ethiopian Federation: Formation,
+Features, and Challenges_ (2018); GP is an SSRN paper. Tag numbers are the 01–11 labels on the table.
 
 | Line    | Claim in the film                                                                                           | Source on screen    | Note                                                                                          |
 | ------- | ----------------------------------------------------------------------------------------------------------- | ------------------- | --------------------------------------------------------------------------------------------- |

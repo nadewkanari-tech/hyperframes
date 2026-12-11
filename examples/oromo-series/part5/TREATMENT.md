@@ -26,3 +26,17 @@ Three chapters share the table this time: Duula Galaa, Gadaa System in Practice,
 **Sound.** D minor; the lords at Gondar warm to F; the Gibe kingdoms move; the conquest sits on a low D pedal with a
 falling line as the polities fall; Adwa is set as two chords, one for each memory; a glass note for every year on
 the strip. Music drops out under every lit quotation.
+
+## Revision: pictures and a map
+
+The first cut was pages and cards only, and it read as text on text. This revision adds two things
+to the light table, both drawn in the 2D overlay so the paper shader stays untouched:
+
+- **Archive prints.** Public-domain or CC0 pictures (Library of Congress, Cleveland Museum of Art,
+  Art Institute of Chicago) are laid on the table beside the page the narration is reading. Each
+  slides in from below, holds with a slow push-in, and slides away; its caption gives the date and
+  the holding archive. A print never stands in for evidence: it shows the period, not the claim.
+- **The map sheet.** A sheet with the Horn of Africa (Natural Earth coastline, simplified) lies on
+  the table, and the camera moves to it between pages. Places, arrows and hatching are drawn on it
+  as the narration names them, with the same colours throughout: blue for the kingdom, amber for
+  Oromo groups. It is schematic, and says so in its corner.

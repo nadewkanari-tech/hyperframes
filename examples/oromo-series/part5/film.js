@@ -332,6 +332,282 @@ const read = (t0, t1, p, z, r, px = 300) => [
   [t1, add2(left(p, z * 1.03, px), [10, 8]), z * 1.03, r],
 ];
 const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+// ---------------- the map sheet: the kingdom and the south, laid on the table (overlay) ----------------
+// coastline from Natural Earth (land, 1:50m, public domain), clipped and simplified; places approximate
+const HORN_LAND = [
+  [
+    [54.0, 21.0],
+    [54.0, 16.95],
+    [53.61, 16.76],
+    [53.3, 16.72],
+    [52.45, 16.39],
+    [52.24, 16.17],
+    [52.17, 15.96],
+    [52.22, 15.66],
+    [51.32, 15.23],
+    [50.53, 15.04],
+    [50.17, 14.85],
+    [49.91, 14.83],
+    [49.35, 14.64],
+    [49.05, 14.46],
+    [48.93, 14.27],
+    [48.67, 14.05],
+    [48.28, 14.0],
+    [47.99, 14.05],
+    [47.41, 13.66],
+    [46.79, 13.47],
+    [45.66, 13.34],
+    [45.39, 13.07],
+    [45.16, 13.0],
+    [45.04, 12.82],
+    [44.75, 12.76],
+    [44.62, 12.82],
+    [44.36, 12.67],
+    [44.01, 12.61],
+    [43.63, 12.74],
+    [43.49, 12.7],
+    [43.48, 12.84],
+    [43.23, 13.27],
+    [43.28, 13.69],
+    [43.23, 13.86],
+    [43.09, 14.01],
+    [42.94, 14.94],
+    [42.86, 15.13],
+    [42.66, 15.23],
+    [42.7, 15.33],
+    [42.79, 15.27],
+    [42.72, 15.65],
+    [42.84, 16.03],
+    [42.7, 16.74],
+    [42.39, 17.12],
+    [42.3, 17.44],
+    [41.66, 18.01],
+    [41.43, 18.45],
+    [41.23, 18.68],
+    [41.12, 19.08],
+    [40.76, 19.75],
+    [40.08, 20.27],
+    [39.88, 20.29],
+    [39.73, 20.39],
+    [39.26, 21.0],
+    [37.14, 21.0],
+    [37.23, 20.56],
+    [37.19, 20.4],
+    [37.25, 19.58],
+    [37.47, 18.82],
+    [37.92, 18.56],
+    [38.2, 18.25],
+    [38.28, 18.29],
+    [38.57, 18.07],
+    [39.03, 17.09],
+    [39.3, 15.92],
+    [39.42, 15.79],
+    [39.5, 15.53],
+    [39.63, 15.45],
+    [39.72, 15.21],
+    [39.79, 15.12],
+    [39.86, 15.47],
+    [40.04, 15.33],
+    [40.08, 15.15],
+    [40.2, 15.01],
+    [40.55, 14.93],
+    [40.8, 14.74],
+    [41.18, 14.62],
+    [41.66, 13.98],
+    [42.24, 13.59],
+    [42.4, 13.21],
+    [42.52, 13.22],
+    [42.73, 13.02],
+    [42.8, 12.86],
+    [42.97, 12.81],
+    [43.0, 12.9],
+    [43.3, 12.46],
+    [43.41, 12.19],
+    [43.34, 12.03],
+    [42.8, 11.74],
+    [42.64, 11.56],
+    [42.52, 11.57],
+    [42.54, 11.51],
+    [42.91, 11.59],
+    [43.16, 11.57],
+    [43.44, 11.35],
+    [43.85, 10.78],
+    [44.28, 10.47],
+    [44.94, 10.44],
+    [45.82, 10.84],
+    [46.56, 10.75],
+    [47.4, 11.17],
+    [47.71, 11.11],
+    [48.02, 11.14],
+    [48.57, 11.32],
+    [49.06, 11.27],
+    [50.11, 11.53],
+    [50.47, 11.73],
+    [50.64, 11.94],
+    [50.79, 11.98],
+    [51.26, 11.83],
+    [51.08, 11.33],
+    [51.14, 10.66],
+    [51.03, 10.44],
+    [51.19, 10.48],
+    [51.19, 10.55],
+    [51.37, 10.48],
+    [51.39, 10.39],
+    [51.21, 10.43],
+    [50.93, 10.34],
+    [50.82, 9.43],
+    [50.43, 8.85],
+    [50.1, 8.2],
+    [49.85, 7.96],
+    [49.67, 7.47],
+    [49.24, 6.78],
+    [49.05, 6.17],
+    [47.98, 4.5],
+    [46.88, 3.29],
+    [46.05, 2.47],
+    [44.92, 1.81],
+    [44.33, 1.39],
+    [43.47, 0.62],
+    [41.98, -0.97],
+    [41.63, -1.58],
+    [41.27, -1.95],
+    [41.0, -1.95],
+    [40.97, -2.0],
+    [28.0, -2.0],
+    [28.0, 21.0],
+    [54.0, 21.0],
+  ],
+  [
+    [42.59, 15.3],
+    [42.55, 15.32],
+    [42.6, 15.43],
+    [42.59, 15.3],
+  ],
+  [
+    [40.08, 16.08],
+    [40.11, 15.99],
+    [39.99, 16.04],
+    [40.08, 16.08],
+  ],
+  [
+    [53.76, 12.64],
+    [54.0, 12.66],
+    [54.0, 12.35],
+    [53.6, 12.34],
+    [53.31, 12.53],
+    [53.53, 12.72],
+    [53.76, 12.64],
+  ],
+  [
+    [41.99, 16.71],
+    [42.06, 16.71],
+    [42.06, 16.8],
+    [42.17, 16.71],
+    [42.16, 16.57],
+    [42.07, 16.67],
+    [41.9, 16.68],
+    [41.78, 16.85],
+    [41.86, 16.89],
+    [41.86, 17.0],
+    [41.95, 16.94],
+    [41.99, 16.71],
+  ],
+  [
+    [40.14, 15.7],
+    [40.18, 15.64],
+    [40.25, 15.7],
+    [40.41, 15.63],
+    [40.4, 15.58],
+    [39.98, 15.61],
+    [39.95, 15.7],
+    [40.07, 15.68],
+    [39.94, 15.74],
+    [40.0, 15.83],
+    [39.95, 15.89],
+    [40.1, 15.84],
+    [40.14, 15.7],
+  ],
+  [
+    [42.76, 13.7],
+    [42.69, 13.67],
+    [42.73, 13.75],
+    [42.8, 13.77],
+    [42.76, 13.7],
+  ],
+  [
+    [42.79, 13.97],
+    [42.69, 14.01],
+    [42.76, 14.07],
+    [42.79, 13.97],
+  ],
+];
+const MAP = { c: [6150, 1500], r: -0.6, w: 1500, h: 1600, S: 88, lon0: 40.25, lat0: 9.6 };
+const mapL = (lon, lat) => [(lon - MAP.lon0) * MAP.S, (MAP.lat0 - lat) * MAP.S + 40];
+const mapW = (lon, lat) => {
+  const o = rot(mapL(lon, lat), (MAP.r * Math.PI) / 180);
+  return [MAP.c[0] + o[0], MAP.c[1] + o[1]];
+};
+// map views: where the camera looks, and how close
+const MV = (lon, lat, z, px = 140) => left(mapW(lon, lat), z, px);
+// layers drawn onto the map, each at its own time (they stay once drawn)
+const ML = {
+  gondar: T.n05 + 1.2,
+  north: wt("n05", "yeju", 0.35) - 0.2,
+  join: wt("n05", "join", 0.85) - 0.3,
+  iyoas: T.n07 + 1.2,
+  regents: T.n08 + 0.8,
+  ali: wt("n08", "1853", 0.8) - 0.1,
+  gibe: T.n12 + 0.4,
+  shewa: T.n16 + 1.0,
+  exp: wt("n16", "south", 0.4) - 0.1,
+  fell: FELL[1],
+  harar: FELL[2],
+  gobana: NOT1[0],
+  agree: NOT1[1],
+  adwa: T.n23 + 0.8,
+  army: wt("n23", "army", 0.25) - 0.1,
+  south: T.n27 + 0.6,
+};
+
+// ---------------- archive prints: images slid onto the table beside the reading cards ----------------
+const PRINTS = [
+  {
+    img: "locbruce2004679936.jpg",
+    t0: T.n01 + 1.0,
+    t1: E.n01 + 0.4,
+    cap: "James Bruce, 1730–1794",
+    sub: "frontispiece, 1830 · Library of Congress",
+  },
+  {
+    img: "locqueen.jpg",
+    t0: T.n05 + 1.6,
+    t1: E.n05 + 0.3,
+    cap: "A Wallo queen, her son and a Muslim cleric",
+    sub: "engraving, 1869 · Library of Congress",
+  },
+  {
+    img: "cma535124.jpg",
+    t0: T.n07 + 0.8,
+    t1: E.n07 + 0.4,
+    cap: "The Twelve Apostles, a diptych",
+    sub: "Gondar, c. 1700 · Cleveland Museum of Art, CC0",
+  },
+  {
+    img: "loctheodore.jpg",
+    t0: wt("n08", "1853", 0.8) - 0.6,
+    t1: E.n08 + 0.4,
+    cap: "Tewodros II",
+    sub: "William Simpson, 1868 · Library of Congress",
+  },
+  {
+    img: "locplough.jpg",
+    t0: T.n20 + 0.8,
+    t1: E.n20 + 0.4,
+    cap: "Ploughing in the highlands",
+    sub: "William Simpson, 1868 · Library of Congress",
+  },
+];
+
 const CAM = [
   // t, centre, zoom, rotation (deg)
   [0.0, hw("bruce", [600, 760]), 0.3, -1.5],
@@ -344,36 +620,46 @@ const CAM = [
   [E.n04 + 0.2, add2(TITLE_C, [10, 40]), 0.44, 1.2],
   [T.n05 - 0.4, mid(TITLE_C, hw("masters", [600, 900])), 0.32, 0],
   // 1. lords at Gondar
-  [T.n05 + 1.2, left(hw("masters", [600, 700]), 0.6, 300), 0.6, -1.2],
+  [T.n05 + 1.0, MV(38.4, 11.9, 0.84), 0.84, -0.6],
+  [E.n05 + 0.1, add2(MV(38.4, 11.9, 0.87), [6, 10]), 0.87, -0.6],
   ...diveKeys(D.mas, P_.mas, -1.2, [-300, -250]),
-  [T.n07 + 1.0, hw("masters", [500, 600]), 0.34, -0.6],
-  [E.n09 + 0.2, hw("masters", [560, 640]), 0.36, -0.6],
+  [T.n07 + 1.0, MV(38.4, 11.9, 0.84), 0.84, -0.6],
+  [E.n08 + 0.2, add2(MV(38.4, 11.9, 0.87), [6, 10]), 0.87, -0.6],
+  [T.n09 + 0.8, hw("masters", [560, 640]), 0.34, -0.6],
+  [E.n09 + 0.2, hw("masters", [580, 660]), 0.36, -0.6],
   // 2. kings of their own
   [T.n10 + 1.2, left(hw("mootii", [600, 1300]), 0.6, 300), 0.6, 1.5],
   ...read(T.n11 + 0.6, E.n11 + 0.2, P_.mon, 0.9, 1.5),
-  [T.n12 + 1.0, mid(hw("mootii", [600, 1300]), hw("impose", [600, 300])), 0.36, 0],
+  [T.n12 + 0.8, MV(37.0, 8.0, 0.95), 0.95, -0.6],
+  [E.n12 + 0.1, add2(MV(37.0, 8.0, 0.98), [6, 10]), 0.98, -0.6],
   ...read(T.n13 + 0.6, PA.imp.t1 + 0.5, P_.imp, 0.9, -1.3),
   ...read(PA.ces.t0 - 0.6, E.n13 + 0.2, P_.ces, 0.9, -1.3),
   [T.n14 + 1.0, left(hw("impose", [600, 700]), 0.6, 300), 0.6, -1.3],
   [E.n15 + 0.2, add2(left(hw("impose", [600, 760]), 0.58, 300), [10, 10]), 0.58, -1.3],
   // 3. the conquest
-  ...read(T.n16 + 1.0, E.n16 + 0.2, P_.trp, 0.9, 1.4),
-  ...read(T.n17 + 0.2, E.n17 + 0.2, P_.fel, 0.9, 1.4),
+  [T.n16 + 0.8, MV(38.6, 8.2, 0.72), 0.72, -0.6],
+  [PA.trp.t0 - 1.7, add2(MV(38.6, 8.2, 0.74), [6, 10]), 0.74, -0.6],
+  ...read(PA.trp.t0 - 0.2, E.n16 + 0.2, P_.trp, 0.9, 1.4),
+  ...read(T.n17 + 0.2, PA.fel.t1 + 0.3, P_.fel, 0.9, 1.4),
+  [PA.fel.t1 + 1.8, MV(38.6, 8.2, 0.72), 0.72, -0.6],
+  [E.n17 + 0.2, add2(MV(38.6, 8.2, 0.74), [6, 10]), 0.74, -0.6],
   [T.n18 + 1.0, left(hw("rifles", [600, 700]), 0.6, 300), 0.6, -1.6],
   ...diveKeys(D.rif, P_.rif, -1.6, [100, 120]),
   ...read(PA.spr.t0 - 0.3, E.n18 + 0.2, P_.spr, 0.9, -1.6),
-  [T.n19 + 1.0, mid(hw("rifles", [600, 900]), hw("halved", [600, 900])), 0.3, 0],
-  [E.n19 + 0.2, add2(mid(hw("rifles", [600, 900]), hw("halved", [600, 900])), [-20, 0]), 0.31, 0],
+  [T.n19 + 1.0, MV(37.6, 8.6, 0.84), 0.84, -0.6],
+  [E.n19 + 0.2, add2(MV(37.6, 8.6, 0.87), [6, 10]), 0.87, -0.6],
   [T.n20 + 1.0, left(hw("halved", [600, 600]), 0.6, 300), 0.6, 1.2],
   ...read(PA.hal.t0 - 0.8, E.n21 + 0.2, P_.hal, 0.9, 1.2),
   ...read(T.n22 + 1.6, E.n22 + 0.2, P_.apo, 0.88, 1.4),
-  [T.n23 + 1.0, mid(hw("conq", [600, 900]), hw("rifles", [600, 900])), 0.26, 0.3],
-  [E.n23 + 0.2, add2(mid(hw("conq", [600, 900]), hw("rifles", [600, 900])), [-20, 20]), 0.27, 0.3],
+  [T.n23 + 0.9, MV(38.8, 11.8, 0.76), 0.76, -0.6],
+  [E.n23 + 0.2, add2(MV(38.8, 11.8, 0.79), [6, 10]), 0.79, -0.6],
   // 4. banned, and kept
   ...read(T.n24 + 1.4, E.n24 + 0.2, P_.ban, 0.9, -1.4),
   ...read(T.n25 + 1.4, E.n25 + 0.2, P_.era, 0.9, 1.2),
   ...read(T.n26 + 1.4, E.n26 + 0.2, P_.mtw, 0.9, -1.6),
-  ...read(T.n27 + 1.4, E.n27 + 0.2, P_.jud, 0.9, 1.5),
+  [T.n27 + 0.7, MV(38.9, 6.4, 0.84), 0.84, -0.6],
+  [PA.jud.t0 - 1.7, add2(MV(38.9, 6.4, 0.87), [6, 10]), 0.87, -0.6],
+  ...read(PA.jud.t0 - 0.2, E.n27 + 0.2, P_.jud, 0.9, 1.5),
   [T.n28 + 0.8, left(hw("unesco", [600, 600]), 0.6, 300), 0.6, -1.1],
   ...diveKeys(D.une, P_.une, -1.1, [200, 200]),
   // the whole table
@@ -534,6 +820,8 @@ for (const pa of PAS) EV.push({ t: pa.t0, type: "lit" }, { t: pa.t1 - 0.15, type
 for (const e of ERA) EV.push({ t: e[2], type: "era", y: e[0] });
 for (const x of [...STOP, ...GIBE, ...FELL, ...NOT1, ...NAME]) EV.push({ t: x, type: "tick" });
 EV.push({ t: E.n04 + 0.3, type: "title" }, { t: T.n29 + 0.2, type: "index" });
+for (const p of PRINTS) EV.push({ t: p.t0, type: "print" }, { t: p.t1 - 0.1, type: "unprint" });
+for (const k of Object.keys(ML)) EV.push({ t: ML[k], type: "mark" });
 EV.sort((a, b) => a.t - b.t);
 window.EV = EV;
 window.DUR = DUR;
@@ -1015,8 +1303,8 @@ function listCard(c, t, o) {
 // what the record shows, and where it comes from (the whole table)
 const SRC = [
   ["Demmeksa, Duula Galaa (2018), in New Order in East Africa", "doi 10.5281/zenodo.18436246"],
-  ["Demmeksa, Gadaa System in Practice: Past and Present", "doi 10.2139/ssrn.6085427"],
-  ["Demmeksa, Background to Self-determination", "doi 10.5281/zenodo.18289923"],
+  ["Demmeksa, Gadaa System in Practice (SSRN)", "doi 10.2139/ssrn.6085427"],
+  ["Demmeksa, Background to Self-determination (2018)", "doi 10.5281/zenodo.18289923"],
   ["items marked general history are not from these chapters", "CC BY 4.0"],
 ];
 function summary(c, t) {
@@ -1331,6 +1619,436 @@ const CARDS = [
   ],
 ];
 
+// ---------------- the map sheet (world-anchored, drawn over the table) ----------------
+const KC = "#2e4bff", // the kingdom
+  OC = "#b45309"; // the Oromo
+const sceneDimAt = (t) =>
+  0.4 * ss(seg(t, E.n04 + 0.2, E.n04 + 0.8)) * (1 - ss(seg(t, T.n05 + 0.3, T.n05 + 0.9))) +
+  0.32 * ss(seg(t, T.n29, T.n29 + 0.6)) * (1 - ss(seg(t, OFF - 0.3, OFF)));
+function halo(c, s, x, y, font, col, align = "left") {
+  c.font = font;
+  c.textAlign = align;
+  c.lineJoin = "round";
+  c.strokeStyle = "rgba(244,240,231,0.92)";
+  c.lineWidth = 9;
+  c.strokeText(s, x, y);
+  c.fillStyle = col;
+  c.fillText(s, x, y);
+  c.textAlign = "left";
+}
+function qpt(p0, p1, p2, u) {
+  const a = (1 - u) * (1 - u),
+    b = 2 * (1 - u) * u,
+    d = u * u;
+  return [a * p0[0] + b * p1[0] + d * p2[0], a * p0[1] + b * p1[1] + d * p2[1]];
+}
+// a curved arrow in map coordinates (lon, lat), drawn up to `u` of its length
+function mArrow(c, a, m, b, u, col, lw = 7) {
+  if (u <= 0) return;
+  const p0 = mapL(...a),
+    p1 = mapL(...m),
+    p2 = mapL(...b);
+  const n = 40,
+    pts = [];
+  for (let i = 0; i <= n * u; i++) pts.push(qpt(p0, p1, p2, i / n));
+  const e = qpt(p0, p1, p2, u);
+  pts.push(e);
+  c.strokeStyle = col;
+  c.lineWidth = lw;
+  c.lineCap = "round";
+  c.beginPath();
+  pts.forEach((p, i) => (i ? c.lineTo(...p) : c.moveTo(...p)));
+  c.stroke();
+  const q = qpt(p0, p1, p2, Math.max(0, u - 0.04)),
+    ang = Math.atan2(e[1] - q[1], e[0] - q[0]),
+    hs = lw * 4.2;
+  c.fillStyle = col;
+  c.beginPath();
+  c.moveTo(e[0] + Math.cos(ang) * hs * 0.5, e[1] + Math.sin(ang) * hs * 0.5);
+  c.lineTo(e[0] + Math.cos(ang + 2.5) * hs, e[1] + Math.sin(ang + 2.5) * hs);
+  c.lineTo(e[0] + Math.cos(ang - 2.5) * hs, e[1] + Math.sin(ang - 2.5) * hs);
+  c.closePath();
+  c.fill();
+}
+function mDot(c, lon, lat, a, col, label, dx = 18, dy = 12, align = "left", font = "500 38px PS") {
+  if (a <= 0) return;
+  const p = mapL(lon, lat);
+  c.save();
+  c.globalAlpha *= a;
+  c.fillStyle = col;
+  c.beginPath();
+  c.arc(p[0], p[1], 10 + 8 * (1 - a), 0, Math.PI * 2);
+  c.fill();
+  if (label) halo(c, label, p[0] + dx, p[1] + dy, font, col, align);
+  c.restore();
+}
+function mText(c, s, lon, lat, a, col, font = "500 34px PS", align = "left") {
+  if (a <= 0) return;
+  const p = mapL(lon, lat);
+  c.save();
+  c.globalAlpha *= a;
+  halo(c, s, p[0], p[1], font, col, align);
+  c.restore();
+}
+function mEll(c, lon, lat, rx, ry, col, fill, dash, a, lw = 5) {
+  if (a <= 0) return;
+  const p = mapL(lon, lat);
+  c.save();
+  c.globalAlpha *= a;
+  c.beginPath();
+  c.ellipse(p[0], p[1], rx * MAP.S, ry * MAP.S, 0, 0, Math.PI * 2);
+  if (fill) {
+    c.fillStyle = fill;
+    c.fill();
+  }
+  if (col) {
+    c.setLineDash(dash || []);
+    c.strokeStyle = col;
+    c.lineWidth = lw;
+    c.stroke();
+    c.setLineDash([]);
+  }
+  c.restore();
+}
+const grow = (t, t0, d = 1.6) => ss(seg(t, t0, t0 + d));
+const fadeIn = (t, t0) => eo(seg(t, t0, t0 + 0.45));
+function drawMap(c, t, st) {
+  const cam = st.cam,
+    z = cam.z,
+    o = w2s(MAP.c, cam),
+    R = 1150 * z;
+  if (o[0] + R < 0 || o[0] - R > W || o[1] + R < 0 || o[1] - R > H) return;
+  const L = lightAt(t),
+    hw2 = MAP.w / 2,
+    hh = MAP.h / 2;
+  c.save();
+  c.translate(o[0], o[1]);
+  c.rotate(cam.th + (MAP.r * Math.PI) / 180);
+  c.scale(z, z);
+  // the sheet, with its shadow on the table
+  c.save();
+  c.shadowColor = "rgba(0,0,0,0.30)";
+  c.shadowBlur = 26;
+  c.shadowOffsetY = 10;
+  const pl = Math.round(244 * L),
+    pl2 = Math.round(240 * L),
+    pl3 = Math.round(231 * L);
+  c.fillStyle = `rgb(${pl},${pl2},${pl3})`;
+  c.fillRect(-hw2, -hh, MAP.w, MAP.h);
+  c.restore();
+  // the map frame
+  const f0 = mapL(32.7, 17.5),
+    f1 = mapL(47.8, 1.7);
+  c.save();
+  c.beginPath();
+  c.rect(f0[0], f0[1], f1[0] - f0[0], f1[1] - f0[1]);
+  c.clip();
+  c.fillStyle = "#d6e0e5";
+  c.fillRect(f0[0], f0[1], f1[0] - f0[0], f1[1] - f0[1]);
+  c.beginPath();
+  for (const ring of HORN_LAND)
+    ring.forEach((p, i) => (i ? c.lineTo(...mapL(p[0], p[1])) : c.moveTo(...mapL(p[0], p[1]))));
+  c.fillStyle = "#f2ede1";
+  c.fill("evenodd");
+  c.strokeStyle = "rgba(40,44,48,0.75)";
+  c.lineWidth = 2.6;
+  c.stroke();
+  // lakes (outlines approximate)
+  mEll(c, 37.3, 12.0, 0.3, 0.36, "rgba(40,44,48,0.6)", "#d6e0e5", null, 1, 2);
+  mEll(c, 36.05, 3.6, 0.16, 1.0, "rgba(40,44,48,0.6)", "#d6e0e5", null, 1, 2);
+  // graticule
+  c.strokeStyle = "rgba(40,60,80,0.14)";
+  c.lineWidth = 1.5;
+  for (let lo = 35; lo <= 45; lo += 5) {
+    c.beginPath();
+    c.moveTo(...mapL(lo, 17.5));
+    c.lineTo(...mapL(lo, 1.7));
+    c.stroke();
+  }
+  for (let la = 5; la <= 15; la += 5) {
+    c.beginPath();
+    c.moveTo(...mapL(32.7, la));
+    c.lineTo(...mapL(47.8, la));
+    c.stroke();
+  }
+  const sea = "italic 400 34px SF";
+  mText(c, "Red Sea", 41.2, 14.9, 1, "rgba(50,80,100,0.75)", sea);
+  mText(c, "Gulf of Aden", 45.0, 12.35, 1, "rgba(50,80,100,0.75)", sea);
+  mText(c, "Indian Ocean", 47.6, 3.0, 1, "rgba(50,80,100,0.75)", sea, "right");
+  mText(c, "ARABIA", 44.6, 15.2, 1, "rgba(40,44,48,0.45)", "500 30px PM");
+  mText(c, "L. Tana", 36.9, 12.0, 1, "rgba(50,80,100,0.8)", "italic 400 26px SF", "right");
+  // layers
+  // 1. lords at Gondar: the northern Oromo join the kingdom
+  // the northern story steps back once the conquest begins
+  const nb = 1 - ss(seg(t, ML.exp - 1.2, ML.exp - 0.2));
+  mDot(
+    c,
+    37.47,
+    12.6,
+    fadeIn(t, ML.gondar),
+    KC,
+    nb > 0.01 ? "Gondar · the royal court" : "Gondar",
+    0,
+    -24,
+    "center",
+    "500 32px PS",
+  );
+  const na = fadeIn(t, ML.north);
+  mDot(c, 39.6, 12.75, na, OC, "Raya", 22, 12);
+  mDot(c, 39.55, 11.85, na, OC, "Yejju", 22, 12);
+  mDot(c, 39.63, 11.13, na, OC, "Wallo", 22, 12);
+  const jg = grow(t, ML.join, 1.8);
+  mArrow(c, [39.35, 11.85], [38.6, 12.7], [37.75, 12.62], jg, OC, 8);
+  mText(
+    c,
+    "allied, then joined, from the early 1600s",
+    39.9,
+    13.6,
+    fadeIn(t, ML.join + 0.5) * nb,
+    OC,
+    "500 30px PS",
+  );
+  const ip = Math.sin(Math.PI * seg(t, ML.iyoas, ML.iyoas + 2.4));
+  if (ip > 0 && nb > 0) mEll(c, 37.47, 12.6, 0.45, 0.45, KC, null, null, ip, 6);
+  mText(
+    c,
+    "Iyoas, 1755: an Oromo mother",
+    37.3,
+    13.5,
+    fadeIn(t, ML.iyoas) * nb,
+    KC,
+    "500 28px PS",
+    "center",
+  );
+  mArrow(c, [39.4, 11.7], [38.5, 11.6], [37.75, 12.35], grow(t, ML.regents, 1.6) * nb, OC, 12);
+  mText(
+    c,
+    "the Yejju regents, 1780s–1853",
+    38.55,
+    10.55,
+    fadeIn(t, ML.regents + 0.6) * nb,
+    OC,
+    "600 32px PS",
+    "center",
+  );
+  mText(
+    c,
+    "Ras Ali II defeated, 1853",
+    38.55,
+    10.1,
+    fadeIn(t, ML.ali) * nb,
+    "rgba(40,44,48,0.85)",
+    "500 28px PS",
+    "center",
+  );
+  // 2. the Gibe kingdoms (positions approximate)
+  const GB = [
+    ["Limmu-Ennarea", 37.05, 8.35, 0],
+    ["Gumma", 36.45, 8.25, 2],
+    ["Gomma", 36.6, 7.85, 3],
+    ["Jimma", 36.85, 7.62, 1],
+    ["Gera", 36.25, 7.55, 4],
+  ];
+  const gb = 1 - ss(seg(t, ML.exp - 1.2, ML.exp - 0.2));
+  for (const [nm, lo, la, i] of GB)
+    mDot(
+      c,
+      lo,
+      la,
+      fadeIn(t, GIBE[i]),
+      OC,
+      i === 1 || gb > 0.01 ? nm : "",
+      i <= 1 ? 20 : -20,
+      10,
+      i <= 1 ? "left" : "right",
+      "500 30px PS",
+    );
+  mText(
+    c,
+    "THE GIBE KINGDOMS (approx.)",
+    36.7,
+    9.0,
+    fadeIn(t, ML.gibe) * gb,
+    OC,
+    "500 28px PM",
+    "center",
+  );
+  // 3. the conquest from Shewa
+  mDot(c, 38.75, 9.05, fadeIn(t, ML.shewa), KC, "Shewa · Menelik", 0, -24, "center");
+  const ex = (d) => grow(t, ML.exp + d, 1.8);
+  mArrow(c, [38.6, 8.9], [37.4, 8.6], [36.6, 7.4], ex(0), KC, 9);
+  mArrow(c, [38.7, 8.85], [38.9, 7.6], [38.4, 6.4], ex(0.3), KC, 9);
+  mArrow(c, [38.9, 8.9], [40.6, 8.3], [41.9, 9.15], ex(0.6), KC, 9);
+  mArrow(c, [38.5, 9.1], [37.2, 9.4], [35.9, 9.0], ex(0.9), KC, 9);
+  mArrow(c, [38.8, 8.85], [39.4, 6.4], [38.6, 4.6], ex(1.2), KC, 9);
+  mText(c, "south, east and west, to 1900", 39.75, 7.3, fadeIn(t, ML.exp + 0.8), KC, "600 30px PS");
+  const fx = (lo, la, nm, tt, dx = 22, al = "left") => {
+    const a = fadeIn(t, tt);
+    if (a <= 0) return;
+    const p = mapL(lo, la);
+    c.save();
+    c.globalAlpha *= a;
+    c.strokeStyle = "#8a1c1c";
+    c.lineWidth = 6;
+    c.beginPath();
+    c.moveTo(p[0] - 14, p[1] - 14);
+    c.lineTo(p[0] + 14, p[1] + 14);
+    c.moveTo(p[0] + 14, p[1] - 14);
+    c.lineTo(p[0] - 14, p[1] + 14);
+    c.stroke();
+    halo(c, nm, p[0] + dx, p[1] + 10, "500 28px PS", "#8a1c1c", al);
+    c.restore();
+  };
+  fx(36.25, 7.15, "Kaffa", ML.fell, -22, "right");
+  fx(37.75, 6.85, "Wolaita", ML.fell + 0.25);
+  fx(38.5, 6.95, "Sidama", ML.fell + 0.5);
+  fx(42.12, 9.31, "Harar", ML.harar);
+  // 4. not one people against another
+  mText(
+    c,
+    "Ras Gobana Dacche, an Oromo general",
+    38.95,
+    10.25,
+    fadeIn(t, ML.gobana),
+    KC,
+    "500 28px PS",
+  );
+  const ag = fadeIn(t, ML.agree);
+  mEll(c, 36.85, 7.62, 0.32, 0.32, "#1f7a3a", null, null, ag, 5);
+  mDot(c, 36.55, 9.08, ag, "#1f7a3a", "Leeqaa", -22, 10, "right", "500 30px PS");
+  mText(c, "by agreement", 36.3, 8.55, ag, "#1f7a3a", "600 30px PS", "right");
+  // 5. Adwa
+  mDot(c, 38.9, 14.16, fadeIn(t, ML.adwa), KC, "Adwa, 1896", 22, 12, "left", "600 36px PS");
+  mText(
+    c,
+    "ITALIAN ERITREA",
+    38.2,
+    15.6,
+    fadeIn(t, ML.adwa + 0.4),
+    "rgba(40,44,48,0.7)",
+    "500 28px PM",
+    "center",
+  );
+  mArrow(c, [38.8, 9.3], [38.2, 11.8], [38.85, 13.85], grow(t, ML.army, 2.0), KC, 10);
+  // 6. the south: Gadaa kept governing
+  const sa = fadeIn(t, ML.south);
+  mDot(c, 38.3, 4.7, sa, OC, "Boorana", 22, 12);
+  mDot(c, 38.9, 5.8, fadeIn(t, ML.south + 0.3), OC, "Guji", 22, 12);
+  mDot(c, 39.95, 8.85, fadeIn(t, ML.south + 0.6), OC, "Karrayyu", 22, -14);
+  mText(
+    c,
+    "Gadaa never stopped governing",
+    39.6,
+    4.1,
+    fadeIn(t, ML.south + 1.0),
+    OC,
+    "600 30px PS",
+  );
+  c.restore(); // clip
+  // frame and title block
+  c.strokeStyle = "rgba(21,23,26,0.8)";
+  c.lineWidth = 2.5;
+  c.strokeRect(f0[0], f0[1], f1[0] - f0[0], f1[1] - f0[1]);
+  text(c, null, "THE KINGDOM AND THE SOUTH · c. 1600–1900", f0[0], f0[1] - 34, "500 36px PM", INK);
+  text(
+    c,
+    null,
+    "schematic · places approximate",
+    f1[0],
+    f0[1] - 34,
+    "400 22px PM",
+    "rgba(21,23,26,0.6)",
+    { align: "right" },
+  );
+  for (const lo of [35, 40, 45])
+    text(c, null, `${lo}°E`, mapL(lo, 1.7)[0], f1[1] + 34, "400 22px PM", "rgba(21,23,26,0.55)", {
+      align: "center",
+    });
+  for (const la of [5, 10, 15])
+    text(
+      c,
+      null,
+      `${la}°N`,
+      f1[0] + 14,
+      mapL(47.8, la)[1] + 8,
+      "400 22px PM",
+      "rgba(21,23,26,0.55)",
+    );
+  const dim = sceneDimAt(t);
+  if (dim > 0) {
+    c.fillStyle = `rgba(0,0,0,${dim})`;
+    c.fillRect(-hw2, -hh, MAP.w, MAP.h);
+  }
+  c.restore();
+}
+
+// ---------------- archive prints ----------------
+const PIM = {};
+const PRINT_LOAD = [...new Set(PRINTS.map((p) => p.img))].map((f) =>
+  img("assets/prints/" + f).then((im) => {
+    PIM[f] = im;
+  }),
+);
+const backOut = (u) => {
+  const s = 1.4;
+  u = clamp(u, 0, 1) - 1;
+  return u * u * ((s + 1) * u + s) + 1;
+};
+function prints(c, t) {
+  PRINTS.forEach((p, i) => {
+    if (t < p.t0 || t > p.t1 + 0.7) return;
+    const im = PIM[p.img];
+    if (!im) return;
+    const Lz = p.zone === "L";
+    const zone = Lz ? { x: 56, y: 444, w: 580, h: 506 } : { x: 1150, y: 452, w: 712, h: 500 };
+    const pad = 16,
+      capH = 70;
+    const s = Math.min((zone.w - 2 * pad) / im.width, (zone.h - 2 * pad - capH) / im.height);
+    const iw = im.width * s,
+      ih = im.height * s;
+    c.font = "500 22px PS";
+    const cw1 = c.measureText(p.cap).width;
+    c.font = "400 16px PM";
+    const cw = Math.max(cw1, c.measureText(p.sub).width);
+    const pw = Math.min(zone.w, Math.max(iw + 2 * pad, cw + 2 * pad + 8)),
+      ph = ih + 2 * pad + capH;
+    const cx = Lz ? zone.x + pw / 2 : zone.x + zone.w - pw / 2,
+      cy = zone.y + ph / 2;
+    const ein = backOut(seg(t, p.t0, p.t0 + 0.75)),
+      eout = ss(seg(t, p.t1, p.t1 + 0.6)),
+      sg = Lz ? -1 : 1,
+      r0 = i % 2 ? 1.4 : -1.2;
+    const dx = sg * 760 * Math.pow(eout, 1.6),
+      dy = (1 - ein) * 620;
+    const rr = r0 + (1 - ein) * 8 * sg + eout * 6 * sg;
+    c.save();
+    c.translate(cx + dx, cy + dy);
+    c.rotate((rr * Math.PI) / 180);
+    c.save();
+    c.shadowColor = "rgba(0,0,0,0.42)";
+    c.shadowBlur = 30;
+    c.shadowOffsetY = 14 + 10 * (1 - ein);
+    c.fillStyle = "#f6f3ec";
+    c.fillRect(-pw / 2, -ph / 2, pw, ph);
+    c.restore();
+    const k = 1 + 0.07 * seg(t, p.t0, p.t1 + 0.6),
+      ix = -iw / 2,
+      iy = -ph / 2 + pad;
+    c.save();
+    c.beginPath();
+    c.rect(ix, iy, iw, ih);
+    c.clip();
+    c.drawImage(im, ix - (iw * (k - 1)) / 2, iy - ih * (k - 1) * 0.35, iw * k, ih * k);
+    c.restore();
+    c.strokeStyle = "rgba(21,23,26,0.18)";
+    c.lineWidth = 1;
+    c.strokeRect(ix, iy, iw, ih);
+    text(c, null, p.cap, -pw / 2 + pad + 4, ph / 2 - 40, "500 22px PS", INK);
+    text(c, null, p.sub, -pw / 2 + pad + 4, ph / 2 - 15, "400 16px PM", "rgba(21,23,26,0.62)");
+    c.restore();
+  });
+}
+
 function overlay(t, st) {
   const c = ov;
   TXT = [];
@@ -1346,10 +2064,12 @@ function overlay(t, st) {
   };
   c.save();
   lensClip();
+  drawMap(c, t, st);
   tableTags(c, t, st);
   tableMarks(c, t, st);
   c.restore();
   lensMarks(c, t, st);
+  prints(c, t);
   for (const [t0, t1, rows, src, id] of CARDS) card(c, t, t0, t1, CX, 74, CW, rows, src, id);
   listCard(c, t, {
     id: "stp",
@@ -1492,10 +2212,7 @@ function setU(st, t) {
   gl.uniform2f(U("uIntC"), ...st.ic);
   gl.uniform1f(U("uS"), st.S);
   gl.uniform1f(U("uK"), st.k);
-  const dimT =
-    0.4 * ss(seg(t, E.n04 + 0.2, E.n04 + 0.8)) * (1 - ss(seg(t, T.n05 + 0.3, T.n05 + 0.9)));
-  const dimS = 0.32 * ss(seg(t, T.n29, T.n29 + 0.6)) * (1 - ss(seg(t, OFF - 0.3, OFF)));
-  gl.uniform1f(U("uSceneDim"), dimT + dimS);
+  gl.uniform1f(U("uSceneDim"), sceneDimAt(t));
   const la = [],
     lb = [],
     lp = [],
@@ -1567,6 +2284,7 @@ async function load() {
       KEYS.flatMap((k) => [IT[k].c[0], IT[k].c[1], (IT[k].r * Math.PI) / 180, IT[k].k]),
     );
   }
+  await Promise.all(PRINT_LOAD); // the archive prints
   window.SUBCHECK_CUES = CUES;
 }
 load().then(() => {

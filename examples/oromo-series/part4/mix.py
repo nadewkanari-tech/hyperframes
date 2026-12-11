@@ -13,9 +13,11 @@ sys.path.insert(0, LIB)
 from core.audio import sampler as S
 from core.audio.sfx import SR, add, noise, bp, lp, hp, env_exp, t_, norm, compress, clack, whoosh, limit
 
-src = open(os.path.join(HERE, 'timeline.js')).read()
-def grab(name): return json.loads(re.search(rf'export const {name} = (.*?);\n', src, re.S).group(1))
-T, E, DUR, LINES = grab('T'), grab('E'), grab('DUR'), grab('LINES')
+import subprocess
+TL = json.loads(subprocess.run(['node', '--input-type=module', '-e',
+    'const m = await import(process.argv[1]); console.log(JSON.stringify({T: m.T, E: m.E, DUR: m.DUR, LINES: m.LINES}))',
+    'file://' + os.path.join(HERE, 'timeline.js')], capture_output=True, text=True, check=True).stdout)
+T, E, DUR, LINES = TL['T'], TL['E'], TL['DUR'], TL['LINES']
 EVJ = json.load(open(os.path.join(HERE, 'events.json')))['ev']
 N = int((DUR + 0.5) * SR)
 S.seed(7)
@@ -132,6 +134,10 @@ for e in EVJ:
     elif k == 'rtick': add(foley, tick(.55, 2600), t0, .16, -.1)
     elif k == 'verdict': add(foley, glass_tap(.6, .9), t0, .3, -.1); add(foley, pen(.3, .8), t0 + 0.05, .3, -.15)
     elif k == 'title': add(foley, glass_tap(.7, .8), t0, .3, 0)
+    elif k == 'print': add(foley, paper(1.1, .9), t0, .3, .3); add(foley, paper(.5, .6), t0 + 0.55, .18, .25)
+    elif k == 'unprint': add(foley, paper(.9, .8), t0, .22, .35)
+    elif k == 'mark': add(foley, pen(.5, .9), t0, .26, -.1)
+    elif k == 'join': add(foley, tick(.5, 1900), t0, .14, .2)
     elif k == 'index':
         for j in range(6): add(foley, paper(.35, .6), t0 + 0.6 + j * 0.3, .16, .3)
 

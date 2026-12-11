@@ -24,6 +24,8 @@ w0 = C.index('function withWorld('); w1 = C.index('\n}\n', w0) + 3; C = C[:w0] +
 D = rng(card0, card1)
 E = rng(r0, len(L))
 frag = lambda f: open(os.path.join(P, 'tools', f)).read().split('\n', 1)[1]  # drop the lint marker line
+E = E.replace('  window.SUBCHECK_CUES = CUES;', '  await Promise.all(PRINT_LOAD); // the archive prints\n  window.SUBCHECK_CUES = CUES;')
+assert 'PRINT_LOAD' in E
 out = '\n'.join([A, frag('part.js'), B, C, D, frag('part_overlay.js'), 'let IMG = {};', E])
 open(os.path.join(P, 'film.js'), 'w').write(out)
 print('film.js', out.count('\n'), 'lines')
