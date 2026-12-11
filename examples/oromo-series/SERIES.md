@@ -12,7 +12,7 @@ The author's own arguments are attributed on screen, and contested ones are mark
 | 3    | The Campaigns         | Duula Galaa luba by luba, 1522–1618, as listed by Bahrey; the laws of war; Gadaa centres. The "reclaiming" thesis, flagged              | Duula Galaa                                                   | `part3/` |
 | 4    | The Myths             | Absorption (moggaasaa, guddifachaa, gabbaro); the Mongol comparison; the Christian kingdom's own expansion; the Adal war                | Duula Galaa; Background to Self-determination                 | `part4/` |
 | 5    | Kingdoms and Conquest | The Gibe monarchies, the Yejju at Gondar, Menelik's conquest, Gadaa suppressed, Gadaa today                                             | Duula Galaa; Gadaa System in Practice                         | `part5/` |
-| 6    | The Federation        | The 1991–95 transition, the Charter, the 1995 constitution, its features and its challenges                                             | The Ethiopian Federation chapters (author's views attributed) | planned  |
+| 6    | The Federation        | The 1991–95 transition, the Charter, the 1995 constitution, its features and its challenges                                             | The Ethiopian Federation chapters (author's views attributed) | `part6/` |
 
 Each part folder holds its own `CREDITS`, `FACTS.md` (every claim → page) and `build.sh`.
 Each part's `tools/assemble.py` builds `film.js` from the shared light-table engine in
