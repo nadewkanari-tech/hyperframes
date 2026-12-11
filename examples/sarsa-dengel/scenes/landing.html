@@ -1,0 +1,147 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #9ccad6;
+    }
+    #l-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="landing" data-width="1080" data-height="1920">
+    <svg id="l-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <defs>
+        <linearGradient id="l-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#7ab4c8" />
+          <stop offset="0.45" stop-color="#bcdcd8" />
+          <stop offset="0.55" stop-color="#f6e2b0" />
+        </linearGradient>
+        <linearGradient id="l-sea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#4aa0a8" />
+          <stop offset="1" stop-color="#2a6a80" />
+        </linearGradient>
+        <radialGradient id="l-flash" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#fff6c0" stop-opacity="1" />
+          <stop offset="0.4" stop-color="#ffb84a" stop-opacity="0.8" />
+          <stop offset="1" stop-color="#ff7a2a" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <g id="l-shake">
+        <g id="l-world" filter="url(#l-boil)">
+          <rect x="-300" y="-300" width="1680" height="2600" fill="url(#l-sky)" />
+          <circle cx="220" cy="560" r="70" fill="#fff4d0" stroke="#22140f" stroke-width="4" />
+          <path fill="#c8a878" stroke="#22140f" stroke-width="4" d="M-300,1010 C-100,960 100,930 260,950 C400,968 520,940 640,960 L640,1040 L-300,1040 Z" />
+          <rect x="-300" y="990" width="1680" height="460" fill="url(#l-sea)" />
+          <g id="l-waves" fill="none" stroke-linecap="round"></g>
+          <g id="l-town"></g>
+          <g id="l-ships"></g>
+          <!-- the stone quay -->
+          <path fill="#d8b884" stroke="#22140f" stroke-width="5" stroke-linejoin="round" d="M-300,2300 L-300,1420 C0,1400 300,1408 600,1400 C800,1396 1000,1404 1400,1400 L1400,2300 Z" />
+          <path fill="#b8966a" stroke="#22140f" stroke-width="4" d="M-300,1420 C0,1400 300,1408 600,1400 C800,1396 1000,1404 1400,1400 L1400,1446 C1000,1450 800,1444 600,1448 C300,1456 0,1446 -300,1466 Z" />
+          <g id="l-stones" fill="none" stroke="#9a7a52" stroke-width="3"></g>
+          <path fill="url(#l-hatch)" d="M-300,1800 C200,1780 700,1800 1400,1780 L1400,2300 L-300,2300 Z" />
+          <g id="l-army"></g>
+          <g id="l-pasha"></g>
+          <g id="l-cannon"></g>
+          <g id="l-smoke"></g>
+          <circle id="l-fl" cx="0" cy="0" r="160" fill="url(#l-flash)" opacity="0" />
+          <g id="l-birds" fill="none" stroke="#22140f" stroke-width="3.5" stroke-linecap="round"></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "l";
+      /*@COMMON*/
+      const DUR = 10;
+      const tl = gsap.timeline({ paused: true });
+      stdDefs(document.getElementById("l-svg"));
+      const R = rng(21);
+      // Massawa: whitewashed houses and a minaret on the island
+      const town = document.getElementById("l-town");
+      el("path", { d: "M600,1060 C680,1010 1000,1000 1400,1010 L1400,1080 L600,1080 Z", fill: "#d8c098", stroke: OUT, "stroke-width": 4 }, town);
+      [[660, 1040, 90, 70], [760, 1030, 110, 90], [880, 1036, 80, 60], [960, 1024, 120, 100], [1080, 1034, 90, 70], [1170, 1028, 120, 84]].forEach(([x, y, w, h], i) => {
+        el("path", { d: `M${x},${y} L${x},${y - h} L${x + w},${y - h} L${x + w},${y} Z`, fill: i % 2 ? "#f4efe2" : "#ebe2cc", stroke: OUT, "stroke-width": 3.5 }, town);
+        el("path", { d: `M${x + w * 0.62},${y - h} L${x + w},${y - h} L${x + w},${y} L${x + w * 0.62},${y} Z`, fill: `url(#${FX}-hatch)` }, town);
+        el("path", { d: `M${x + w * 0.3},${y} L${x + w * 0.3},${y - h * 0.4} Q${x + w * 0.4},${y - h * 0.55} ${x + w * 0.5},${y - h * 0.4} L${x + w * 0.5},${y} Z`, fill: "#4a3424" }, town);
+      });
+      el("path", { d: "M1040,1000 L1044,800 L1076,800 L1080,1000 Z", fill: "#f4efe2", stroke: OUT, "stroke-width": 3.5 }, town);
+      el("path", { d: "M1032,810 L1088,810 L1088,790 L1032,790 Z M1046,790 C1046,750 1074,750 1074,790 Z", fill: "#e8dcc4", stroke: OUT, "stroke-width": 3 }, town);
+      const wg = document.getElementById("l-waves");
+      const waves = [];
+      for (let i = 0; i < 46; i++) {
+        const y = 1040 + R() * 380;
+        waves.push({ p: el("path", { stroke: "#d8f0f0", "stroke-width": (2 + (y - 1000) / 160).toFixed(1), opacity: 0.6 }, wg), x: -200 + R() * 1500, y, w: 20 + (y - 1000) / 10, ph: R() * 6 });
+      }
+      const sg = document.getElementById("l-stones");
+      for (let i = 0; i < 14; i++) el("path", { d: `M${-200 + i * 110},1520 l60,-4 M${-150 + i * 110},1620 l70,-3 M${-180 + i * 110},1720 l60,2` }, sg);
+      // the fleet: two galleys row into the harbour
+      const ships = document.getElementById("l-ships");
+      const gA = el("g", {}, ships), gB = el("g", {}, ships);
+      const swayA = drawGalley(gA, 0.56), swayB = drawGalley(gB, 0.4);
+      // Özdemir Pasha and his janissaries
+      const pasha = cast(document.getElementById("l-pasha"), "ozdemir", 430);
+      const A = army(document.getElementById("l-army"), { who: ["jan", "jan2"], rows: 2, cols: 4, x: -560, y: 1620, dx: 120, H: 360, rowDy: 70, rowDx: 60, seed: 8, weapon: "musket", facing: "right", shrink: 0.12 });
+      const fl = banner(A.men[1].r.handB, 330, "ottoman");
+      const cannon = drawCannon(el("g", {}, document.getElementById("l-cannon")), 1.1);
+      const smoke = makeSmoke(document.getElementById("l-smoke"), 4, 950, 1590, 7.6, 18, 140);
+      const flash = document.getElementById("l-fl");
+      const birds = [0, 1, 2].map((i) => ({ p: el("path", {}, document.getElementById("l-birds")), dx: i * 54, dy: (i % 2) * 26 }));
+      const shake = document.getElementById("l-shake");
+
+      const clock = { t: 0 };
+      function render(t) {
+        boilTick(t);
+        waves.forEach((w) => {
+          const x = w.x + Math.sin(t * 1.1 + w.ph) * 12 + t * 10;
+          w.p.setAttribute("d", `M${(x - w.w).toFixed(1)},${w.y.toFixed(1)} Q${x.toFixed(1)},${(w.y - 6).toFixed(1)} ${(x + w.w).toFixed(1)},${w.y.toFixed(1)}`);
+        });
+        // galleys glide in and slow down
+        const ua = keys(t, [[0, 0], [4.5, 1]]), ub = keys(t, [[0, 0], [5.5, 1]]);
+        gA.setAttribute("transform", `translate(${(-340 + ua * 640).toFixed(1)},${(1300 + Math.sin(t * 1.8) * 5).toFixed(1)}) rotate(${(Math.sin(t * 1.8 + 1) * 1.2).toFixed(2)})`);
+        gB.setAttribute("transform", `translate(${(-500 + ub * 640).toFixed(1)},${(1150 + Math.sin(t * 1.6 + 2) * 4).toFixed(1)})`);
+        swayA(t * (1.2 - ua));
+        swayB(t * (1.2 - ub) + 1);
+        // the Pasha strides onto the quay and points inland
+        const pw = keys(t, [[2.4, 0], [5.0, 1]]);
+        pasha.P.setAttribute("transform", `translate(${(-180 + pw * 560).toFixed(1)},1700) scale(-1,1)`);
+        walkPose(pasha, t, pw > 0 && pw < 1 ? 1 : 0, 6);
+        const point = keys(t, [[5.2, 0], [5.9, 1]]);
+        poseArm(pasha, 14 + point * 76, -20 + point * 10);
+        poseArm(pasha, 18, -40, 0, true);
+        pasha.face.set(keys(t, [[6.8, 0], [6.9, 1], [7.0, 0]]), point > 0.5 ? "sly" : "calm");
+        // the janissaries march in behind him, then raise their muskets
+        const aw = keys(t, [[4.4, 0], [7.0, 1]]);
+        A.pose(t, aw > 0 && aw < 1 ? 1 : 0, aw * 400, keys(t, [[6.6, 0], [7.2, 1]]));
+        fl(t);
+        // the cannon fires
+        const fire = t - 7.6;
+        cannon.G.parentNode.setAttribute("transform", `translate(${(860 - (fire > 0 ? Math.exp(-fire * 5) * 40 : 0)).toFixed(1)},1700) scale(1.0)`);
+        flash.setAttribute("transform", "translate(960,1570)");
+        flash.setAttribute("opacity", (fire > 0 ? Math.max(0, 1 - fire * 1.6) : 0).toFixed(3));
+        smoke(t);
+        const sh = fire > 0 ? Math.exp(-fire * 6) * 18 : 0;
+        shake.setAttribute("transform", `translate(${(Math.sin(t * 70) * sh).toFixed(2)},${(Math.cos(t * 53) * sh).toFixed(2)})`);
+        const bu = keys(t, [[0, 0], [10, 1]]);
+        birds.forEach((b, i) => {
+          const x = 300 + bu * 700 + b.dx, y = 700 - bu * 100 + b.dy, f = Math.sin(Math.floor(t * 12) * 1.3 + i) * 10;
+          b.p.setAttribute("d", `M${x - 18},${y - f} Q${x - 8},${y - 6} ${x},${y} Q${x + 8},${y - 6} ${x + 18},${y - f}`);
+        });
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      stamp(tl, "MASSAWA · 1557", 0.4, 3.0);
+      stamp(tl, "ÖZDEMIR PASHA", 3.2, 9.4);
+      // camera: follow the fleet in, settle on the quay
+      tl.fromTo("#l-world", { scale: 1.42, x: 80, svgOrigin: "540 1500" }, { scale: 1.22, x: 0, duration: 5, ease: "sine.inOut" }, 0);
+      tl.to("#l-world", { scale: 1.3, duration: 2.4, ease: "power2.in" }, 7.6);
+
+      window.__timelines["landing"] = tl;
+    })();
+  </script>
+</template>

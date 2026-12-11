@@ -1,0 +1,87 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #151a26; }
+    #i-svg { position: absolute; left: 0; top: 0; }
+  </style>
+  <div id="root" data-composition-id="invasion" data-width="1080" data-height="1920">
+    <svg id="i-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <g id="i-l0"></g><g id="i-l1"></g><g id="i-l2"></g><g id="i-l3"></g><g id="i-l4"></g><g id="i-ui"></g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "i";
+      /*@COMMON*/
+      const DUR = 13;
+      const tl = gsap.timeline({ paused: true });
+      const svg = document.getElementById("i-svg");
+      stdDefs(svg);
+      const L = [0, 1, 2, 3, 4].map((i) => document.getElementById("i-l" + i));
+      const ui = document.getElementById("i-ui");
+      const cam = camRig([[L[0], 0.05], [L[1], 0.3], [L[2], 0.6], [L[3], 1], [L[4], 1.35]]);
+      el("rect", { x: -900, y: -5000, width: 2900, height: 8000, fill: grad(svg, "i-sky", [[0, "#2c3a56"], [0.4, "#8f9ea6"], [0.7, "#d9c9a0"], [0.78, "#c9a45c"]]) }, L[0]);
+      const sun = el("circle", { cx: 760, cy: 700, r: 90, fill: "#f3e3b0", opacity: 0.8, filter: "url(#i-glow)" }, L[0]);
+      ridge(L[1], 1080, 21, "#8a8f86", 240, 200);
+      ridge(L[2], 1200, 22, "#5d6a58", 180, 170);
+      const W = L[3];
+      // the Mareb
+      el("rect", { x: -900, y: 1300, width: 2900, height: 2000, fill: "#6b6a4a" }, W);
+      el("path", { d: "M-900,1420 C-300,1380 300,1470 900,1420 C1300,1390 1700,1440 2000,1420 L2000,1640 C1500,1600 900,1680 300,1640 C-200,1610 -600,1650 -900,1630 Z", fill: "#4d6f86" }, W);
+      el("path", { d: "M-900,1470 C-300,1440 300,1520 900,1474 C1300,1450 1700,1490 2000,1474", stroke: "#a9c3cf", "stroke-width": 5, fill: "none", opacity: 0.5 }, W);
+      const col2 = mob(W, 26, 61, [-1700, 300, 1330, 30], { h: 150, colors: [PAL.ital, PAL.italD], heads: [PAL.pale, PAL.skin], hat: "#8b9474", pole: 84 });
+      const col1 = mob(W, 22, 62, [-1900, 100, 1560, 70], { h: 220, colors: [PAL.ital, PAL.italD], heads: [PAL.pale], hat: "#8b9474", pole: 110 });
+      const tank = (x0, y, s) => { const G = el("g", {}, W); el("path", { d: "M-110,0 Q-130,-40 -90,-56 L90,-56 Q130,-40 110,0 Z", fill: "#2c3326" }, G); el("path", { d: "M-70,-56 L-50,-110 L50,-110 L74,-56 Z", fill: "#3d4734" }, G); el("path", { d: "M40,-92 L150,-100 L150,-88 L40,-78 Z", fill: "#2c3326" }, G); [-70, -24, 24, 70].forEach((x) => el("circle", { cx: x, cy: -18, r: 17, fill: "#14170f" }, G)); return (t) => G.setAttribute("transform", `translate(${(x0 + t * 70).toFixed(1)},${y}) scale(${s})`); };
+      const tanks = [tank(-700, 1340, 1.25), tank(-1200, 1352, 1.25)];
+      const flagG = el("g", {}, W);
+      const flag = drawFlag(flagG, ITA, 120, 80);
+      // the sky: three hundred and more
+      const sky = el("g", {}, L[3]);
+      const R = rng(8);
+      const planes = [];
+      for (let r = 0; r < 6; r++) for (let c = 0; c < 5; c++) { const p = drawPlane(sky, 0.34 + r * 0.05, "#141922"); planes.push({ p, x: 60 + c * 250 + (r % 2) * 120 + R() * 40, y: -1300 + r * 170 + R() * 30, ph: R() * 6 }); }
+      const two = [0, 1].map((i) => ({ p: drawPlane(L[3], 0.3, "#3a2e1c"), x: 430 + i * 220, y: -1960 }));
+      // gas
+      const gas = clouds(L[3], 16, 5, [-400, 0, 1900, 1500], "#c9c04a", 0.75, { rx: 320, ry: 170, vx: 26, vy: 0 });
+      const gasVeil = el("rect", { x: -900, y: -2600, width: 2900, height: 5600, fill: "#a9a23a", opacity: 0, style: "mix-blend-mode:multiply" }, L[3]);
+      const victims = mob(W, 9, 71, [150, 950, 1250, 30], { h: 150, colors: [PAL.white, "#d9cfb8"] });
+      const c1 = bigText(ui, "300+", 520, 1120, 190, "#f3ecda", { ls: "0.02em" });
+      c1.setAttribute("stroke", "#131824"); c1.setAttribute("stroke-width", 14); c1.setAttribute("paint-order", "stroke");
+      const c2 = bigText(ui, "11", 520, 1120, 190, "#7a2418", { ls: "0.02em" });
+      const p1 = plate(ui, "3 OCTOBER 1935  ·  THE MAREB", 130, 640, { size: 30 });
+      const p2 = plate(ui, "ITALIAN AIRCRAFT, NORTHERN FRONT", 130, 1160, { size: 26 });
+      const p3 = plate(ui, "ETHIOPIA'S ENTIRE AIR FLEET", 130, 1160, { size: 26, bar: "#2f7a3c" });
+      const p4 = plate(ui, "MUSTARD GAS  ·  BANNED SINCE 1925", 130, 1500, { size: 26, bar: "#c9c04a" });
+
+      const clock = { t: 0 };
+      function render(t) {
+        col1(t, 1, t * 80, 7.5);
+        col2(t, 1, t * 64, 7.5);
+        tanks.forEach((f) => f(t));
+        flagG.setAttribute("transform", `translate(${(-380 + t * 80).toFixed(1)},1560)`);
+        flag.wave(t, true);
+        const fly = keys(t, [[4.4, 0], [13, 1]]);
+        planes.forEach((q) => { q.p.G.setAttribute("transform", `translate(${q.x.toFixed(1)},${(q.y + 520 - fly * 420 + Math.sin(t * 1.3 + q.ph) * 8).toFixed(1)}) rotate(180)`); q.p.spin(t); });
+        sky.setAttribute("opacity", keys(t, [[4.2, 0], [5.0, 1]]).toFixed(3));
+        two.forEach((q, i) => { q.p.G.setAttribute("transform", `translate(${(q.x + Math.sin(t + i) * 10).toFixed(1)},${(q.y + Math.cos(t * 1.4 + i) * 8).toFixed(1)})`); q.p.spin(t); });
+        const g = keys(t, [[10.2, 0], [12.6, 1]]);
+        gas(t, g);
+        gasVeil.setAttribute("opacity", (g * 0.5).toFixed(3));
+        victims(t, 0.5 * (1 - g), 0, 6, (m) => clamp(g * 1.6 - (m.ph / 6.28) * 0.6));
+        const a1 = keys(t, [[5.5, 0], [6.0, 1], [8.0, 1], [8.5, 0]]), a2 = keys(t, [[8.8, 0], [9.3, 1], [10.3, 1], [10.8, 0]]);
+        c1.setAttribute("opacity", a1.toFixed(3)); c1.setAttribute("font-size", (150 + a1 * 40).toFixed(1));
+        c2.setAttribute("opacity", a2.toFixed(3)); c2.setAttribute("font-size", (150 + a2 * 40).toFixed(1));
+        p1(keys(t, [[0.5, 0], [1.1, 1], [4.6, 1], [5.1, 0]]));
+        p2(a1); p3(a2);
+        p4(keys(t, [[11.0, 0], [11.6, 1], [13, 1]]));
+        cam(
+          spl(t, [[0, -200], [4.8, 60], [7, 0], [9.4, 0], [11, 0], [13, 20]]),
+          spl(t, [[0, 420], [4.6, 380], [6.2, -1050], [8.2, -1150], [9.2, -2900], [10.2, -2900], [11.6, 200], [13, 300]]),
+          spl(t, [[0, 1.25], [4.6, 1.1], [6.2, 1.0], [8.2, 1.1], [9.2, 1.5], [10.2, 1.55], [11.6, 1.1], [13, 1.25]]),
+        );
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      window.__timelines["invasion"] = tl;
+    })();
+  </script>
+</template>

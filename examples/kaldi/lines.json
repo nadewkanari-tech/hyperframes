@@ -1,0 +1,58 @@
+[
+  {
+    "id": "k1",
+    "text": "In the highlands of Kaffa, a goat-herd named Kaldi kept his goats.",
+    "voice": "bf_emma",
+    "speed": 0.88,
+    "show": "In the highlands of Kaffa, a goatherd named Kaldi kept his goats."
+  },
+  {
+    "id": "k2",
+    "text": "One evening, they would not come home. They were dancing.",
+    "voice": "bf_emma",
+    "speed": 0.88
+  },
+  {
+    "id": "k3",
+    "text": "They had eaten red berries from a glossy shrub.",
+    "voice": "bf_emma",
+    "speed": 0.88
+  },
+  {
+    "id": "k4",
+    "text": "Kaldi tasted them. And he danced too.",
+    "voice": "bf_emma",
+    "speed": 0.88
+  },
+  { "id": "k5", "text": "He carried them up to the monastery.", "voice": "bf_emma", "speed": 0.88 },
+  {
+    "id": "k6",
+    "text": "The abbot called it the devil's fruit, and threw it in the fire.",
+    "voice": "bf_emma",
+    "speed": 0.9
+  },
+  {
+    "id": "k7",
+    "text": "Then the smell of roasting rose over the walls.",
+    "voice": "bf_emma",
+    "speed": 0.86
+  },
+  {
+    "id": "k8",
+    "text": "They raked out the beans, and brewed them.",
+    "voice": "bf_emma",
+    "speed": 0.88
+  },
+  {
+    "id": "k9",
+    "text": "That night, no monk fell asleep at prayer.",
+    "voice": "bf_emma",
+    "speed": 0.88
+  },
+  {
+    "id": "k10",
+    "text": "No one knows if it is true. But the coffee is.",
+    "voice": "bf_emma",
+    "speed": 0.84
+  }
+]

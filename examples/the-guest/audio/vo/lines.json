@@ -1,0 +1,80 @@
+[
+  {
+    "id": "L01",
+    "text": "In my grandmother's village, the hyenas called every night.",
+    "a": 0.0,
+    "b": 4.25
+  },
+  {
+    "id": "L02",
+    "text": "And every night, she told us the rule.",
+    "a": 4.36,
+    "b": 7.15
+  },
+  {
+    "id": "L03",
+    "text": "When a stranger knocks after dark, you let him in.",
+    "a": 7.28,
+    "b": 10.7
+  },
+  {
+    "id": "L04",
+    "text": "You give him bread. You give him the fire.",
+    "a": 10.74,
+    "b": 13.5
+  },
+  {
+    "id": "L05",
+    "text": "But you watch his shadow.",
+    "a": 13.6,
+    "b": 15.6
+  },
+  {
+    "id": "L06",
+    "text": "The night he came, I was seven.",
+    "a": 15.9,
+    "b": 18.2
+  },
+  {
+    "id": "L07",
+    "text": "He ate like a man.",
+    "a": 18.38,
+    "b": 19.8
+  },
+  {
+    "id": "L08",
+    "text": "He laughed like a man.",
+    "a": 19.88,
+    "b": 21.5
+  },
+  {
+    "id": "L09",
+    "text": "But his shadow...",
+    "a": 21.88,
+    "b": 23.12
+  },
+  {
+    "id": "L10",
+    "text": "did not.",
+    "a": 23.18,
+    "b": 24.1
+  },
+  {
+    "id": "L11",
+    "text": "When the light came back, his seat was empty.",
+    "a": 24.7,
+    "b": 27.55
+  },
+  {
+    "id": "L12",
+    "text": "I keep her lamp now.",
+    "a": 27.8,
+    "b": 29.42
+  },
+  {
+    "id": "L13",
+    "text": "And I keep the rule.",
+    "a": 29.52,
+    "b": 30.92
+  }
+]

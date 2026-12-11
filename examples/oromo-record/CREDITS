@@ -1,0 +1,36 @@
+THE RECORD — credits and sources
+
+Pictures (scans on the light table)
+- Jodocus Hondius, "Abissinorum sive Pretiosi Ioannis Imperium", Amsterdam, 1619.
+  Library of Congress, Geography and Map Division, item 2021668727 (World Digital Library, contributed by
+  the Qatar National Library). The LoC says it is unaware of any copyright restrictions; public domain by age.
+  https://www.loc.gov/item/2021668727/
+- Edward Stanford, "The Nile Valley", London, 1910 (detail of the Gibe region).
+  Library of Congress, Geography and Map Division, item 2009580104. Pre-1929, free to use and reuse.
+  https://www.loc.gov/item/2009580104/
+- Page images from three chapters by Deribie Mekonnen Demmeksa (the PDFs supplied for this film), each published
+  under CC BY 4.0 on Zenodo. Duula Galaa is from his book "New Order in East Africa" (2018); the other two
+  are from "Gadaa System: Heritage of Humanity" (2020). Both books are independently published.
+  Pages were cropped and dimmed; quotations are lit, nothing in them is altered.
+    Duula Galaa (Oromo expansion)              doi:10.5281/zenodo.18436246   pp. 294, 301, 313, 323, 351, 356 and title page
+    Age-sets and Gadaa-grades                  doi:10.5281/zenodo.18642769   p. 6
+    Gadaa System: Republican and Federal       doi:10.5281/zenodo.18643066   p. 139
+  Licence: https://creativecommons.org/licenses/by/4.0/
+- Works quoted inside those pages (shown as printed there, credited on screen):
+  Richard Pankhurst, The Ethiopian Borderlands (1997), quoting João Bermudes;
+  Mohammed Hassen, The Oromo of Ethiopia: A History 1570–1860 (1990).
+
+Voice
+- Narration synthesised with Kokoro-82M (Apache-2.0), voice bm_george.
+
+Music and sound
+- Score written for this film; samples from VS Chamber Orchestra: Community Edition and the
+  Versilian Community Sample Library (Versilian Studios, CC0), and the FreePats project (CC0).
+- Foley and the light-table hum are synthesised in code (mix.py).
+
+Type
+- IBM Plex Sans and IBM Plex Mono (SIL Open Font License 1.1).
+- Source Serif 4 (SIL Open Font License 1.1). Licence texts are in fonts/.
+
+The person publishing this film is responsible for checking the rights to every material in it
+before publishing, including the supplied PDFs.

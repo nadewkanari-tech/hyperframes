@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Motalami</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Noto Serif Ethiopic"; src: url("assets/fonts/noto-serif-ethiopic-700.woff2") format("woff2"); font-weight: 700; font-display: block; }
+      @font-face { font-family: "EB Garamond"; src: url("assets/fonts/eb-garamond-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: block; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #040308; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #040308; }
+      #film { position: absolute; inset: 0; overflow: hidden; }
+      #stage { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; will-change: transform; }
+      #stage img, #stage svg, #dim { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; }
+      #stage img { display: none; }
+      #dim { background: #030206; opacity: 0; }
+      #eyeglow { mix-blend-mode: screen; }
+      .layer { position: absolute; left: 0; top: 0; }
+      #rays, #fire { mix-blend-mode: screen; }
+      #tint { position: absolute; inset: 0; background: #ffb347; mix-blend-mode: soft-light; opacity: 0; }
+      #flash { position: absolute; inset: 0; background: #c3121c; mix-blend-mode: screen; opacity: 0; }
+      #white { position: absolute; inset: 0; background: #fff6e2; opacity: 0; }
+      #caps { position: absolute; left: 160px; right: 160px; top: 850px; height: 120px; }
+      #capbg { position: absolute; left: 0; right: 0; top: 760px; height: 320px; background: radial-gradient(ellipse 52% 46% at 50% 62%, rgba(4, 2, 6, 0.72) 0%, rgba(4, 2, 6, 0.45) 55%, rgba(4, 2, 6, 0) 100%); opacity: 0; }
+      .cap { position: absolute; left: 0; right: 0; top: 0; text-align: center; opacity: 0; }
+      .w { display: inline-block; margin: 0 9px; font-family: "EB Garamond", serif; font-weight: 500; font-size: 56px; line-height: 1.15; color: #f3e8d3; text-shadow: 0 3px 14px rgba(0, 0, 0, 0.95), 0 0 34px rgba(0, 0, 0, 0.75); }
+      .w.em { color: #f2b950; }
+      .card { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; }
+      .am { display: block; font-family: "Noto Serif Ethiopic", serif; font-weight: 700; font-size: 150px; line-height: 1; color: #f4e7cf; text-shadow: 0 0 30px rgba(226, 150, 40, 0.55), 0 8px 22px rgba(0, 0, 0, 0.95); }
+      .en { display: inline-block; margin-top: 24px; font-family: "EB Garamond", serif; font-weight: 500; font-size: 40px; letter-spacing: 0.6em; padding-left: 0.6em; color: #e2c48c; text-shadow: 0 3px 12px rgba(0, 0, 0, 0.95); }
+      .sub { display: block; margin-top: 18px; font-family: "EB Garamond", serif; font-weight: 500; font-size: 34px; letter-spacing: 0.08em; color: #d9ccb4; text-shadow: 0 3px 12px rgba(0, 0, 0, 0.95); }
+      .fine { display: block; margin-top: 26px; font-family: "EB Garamond", serif; font-weight: 500; font-size: 30px; letter-spacing: 0.12em; color: #a99b84; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95); }
+      #card-damot { top: 330px; }
+      #card-end { top: 650px; }
+      #grain { position: absolute; left: 0; top: 0; mix-blend-mode: overlay; opacity: 0.42; }
+      #vig { position: absolute; inset: 0; background: radial-gradient(ellipse 76% 72% at 50% 46%, rgba(0, 0, 0, 0) 48%, rgba(2, 1, 5, 0.82) 100%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="63" data-width="1920" data-height="1080">
+      <div id="film" class="clip" data-start="0" data-duration="63" data-track-index="1" data-track-kind="graphics">
+        <div id="stage" data-layout-allow-overflow>
+          <img id="i-k1" src="assets/img/k1.jpg" alt="" />
+          <img id="i-k2" src="assets/img/k2.jpg" alt="" />
+          <img id="i-k3" src="assets/img/k3.jpg" alt="" />
+          <img id="i-k4" src="assets/img/k4.jpg" alt="" />
+          <img id="i-r1" src="assets/img/r1.jpg" alt="" />
+          <img id="i-r2" src="assets/img/r2.jpg" alt="" />
+          <img id="i-r3" src="assets/img/r3.jpg" alt="" />
+          <img id="i-r4" src="assets/img/r4.jpg" alt="" />
+          <img id="i-a1" src="assets/img/a1.jpg" alt="" />
+          <img id="i-a2" src="assets/img/a2.jpg" alt="" />
+          <img id="i-a3" src="assets/img/a3.jpg" alt="" />
+          <img id="i-g1" src="assets/img/g1.jpg" alt="" />
+          <img id="i-g2" src="assets/img/g2.jpg" alt="" />
+          <img id="i-g4" src="assets/img/g4.jpg" alt="" />
+          <svg id="lids" viewBox="0 0 1280 720" data-layout-ignore>
+            <defs>
+              <clipPath id="almL"><path id="almLp" /></clipPath>
+              <clipPath id="almR"><path id="almRp" /></clipPath>
+              <filter id="soft1" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="0.5" /></filter>
+            </defs>
+            <g clip-path="url(#almL)" filter="url(#soft1)"><ellipse id="lidL" fill="#2a1208" /><ellipse id="lashL" fill="none" stroke="#080201" stroke-width="2.6" /></g>
+            <g clip-path="url(#almR)" filter="url(#soft1)"><ellipse id="lidR" fill="#241008" /><ellipse id="lashR" fill="none" stroke="#080201" stroke-width="2.4" /></g>
+          </svg>
+          <div id="dim"></div>
+          <svg id="eyeglow" viewBox="0 0 1280 720" data-layout-ignore>
+            <defs>
+              <radialGradient id="gEye"><stop offset="0" stop-color="#ffe6a0" stop-opacity="0.85" /><stop offset="0.35" stop-color="#ffab2e" stop-opacity="0.55" /><stop offset="1" stop-color="#7a2a00" stop-opacity="0" /></radialGradient>
+              <radialGradient id="gHalo"><stop offset="0" stop-color="#ff9a2a" stop-opacity="0.35" /><stop offset="1" stop-color="#5a1800" stop-opacity="0" /></radialGradient>
+            </defs>
+            <g id="eyeg"></g>
+          </svg>
+        </div>
+        <svg id="fire" class="layer" width="1920" height="1080" viewBox="0 0 1920 1080" data-layout-ignore>
+          <defs>
+            <radialGradient id="gFire" cx="0.5" cy="1" r="0.9"><stop offset="0" stop-color="#ff7a1e" stop-opacity="0.55" /><stop offset="0.5" stop-color="#b8300a" stop-opacity="0.18" /><stop offset="1" stop-color="#300800" stop-opacity="0" /></radialGradient>
+          </defs>
+          <rect id="fireRect" width="1920" height="1080" fill="url(#gFire)" opacity="0" />
+        </svg>
+        <svg id="rays" class="layer" width="1920" height="1080" viewBox="0 0 1920 1080" data-layout-ignore>
+          <defs>
+            <linearGradient id="gRay" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff3cf" stop-opacity="0.75" /><stop offset="1" stop-color="#ffcf7a" stop-opacity="0" /></linearGradient>
+            <filter id="rayBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14" /></filter>
+          </defs>
+          <g id="rayg" filter="url(#rayBlur)" opacity="0"></g>
+        </svg>
+        <svg id="fx" class="layer" width="1920" height="1080" viewBox="0 0 1920 1080" data-layout-ignore>
+          <defs>
+            <filter id="mote" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="1.3" /></filter>
+            <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+            <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a0" /><stop offset="0.55" stop-color="#e2a23a" /><stop offset="1" stop-color="#8a5310" /></linearGradient>
+            <filter id="rgb" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+              <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r" />
+              <feOffset id="rgbR" in="r" dx="0" dy="0" result="ro" />
+              <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" result="gb" />
+              <feOffset id="rgbB" in="gb" dx="0" dy="0" result="gbo" />
+              <feBlend in="ro" in2="gbo" mode="screen" />
+            </filter>
+          </defs>
+          <g id="ash"></g>
+          <g id="embers" filter="url(#mote)"></g>
+          <g id="feathers"></g>
+          <g id="speed"></g>
+          <g id="glyph" transform="translate(960 470)" opacity="0">
+            <g id="ring"></g>
+            <path id="glyphP" fill="url(#gGold)" stroke="#fff0c8" stroke-width="3" filter="url(#glow)" />
+          </g>
+        </svg>
+        <div id="tint"></div>
+        <div id="flash"></div>
+        <div id="white"></div>
+        <svg id="grain" width="1920" height="1080" viewBox="0 0 1920 1080" data-layout-ignore>
+          <filter id="noise" x="0" y="0" width="100%" height="100%"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="1" /><feColorMatrix type="saturate" values="0" /></filter>
+          <rect width="1920" height="1080" filter="url(#noise)" />
+        </svg>
+        <div id="vig"></div>
+        <div id="capbg"></div>
+        <div id="caps"></div>
+        <div id="card-damot" class="card">
+          <span class="am">ዳሞት</span>
+          <span class="en">DAMOT</span>
+          <span class="sub">and its king, Motalami</span>
+        </div>
+        <div id="card-end" class="card">
+          <span class="am">ሞተለሚ</span>
+          <svg id="end-lines" width="1920" height="60" viewBox="0 0 1920 60" style="position: absolute; left: 0; top: 168px" data-layout-ignore></svg>
+          <span class="en">MOTALAMI</span>
+          <span class="sub">KING OF DAMOT</span>
+          <span class="fine" id="fine">13th century · history and legend</span>
+        </div>
+      </div>
+      <audio id="music" class="clip" src="assets/music/motalami.mp3" data-start="0" data-duration="63" data-track-index="2" data-volume="1"></audio>
+    </div>
+    <script>
+      (function () {
+        /*@VENDOR*/
+        /*@BEATS*/
+        /*@SCENE*/
+      })();
+    </script>
+  </body>
+</html>

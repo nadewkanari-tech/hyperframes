@@ -1,0 +1,127 @@
+{
+  "fps": 30,
+  "seams": [
+    {
+      "id": "hook\u2192lake",
+      "cut": 12,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-hook",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-lake",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "lake\u2192fog",
+      "cut": 26,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-lake",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-fog",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "fog\u2192look",
+      "cut": 40,
+      "technique": "zoom-through",
+      "exit": {
+        "selector": "#w-fog",
+        "axis": "z",
+        "dir": 1
+      },
+      "entry": {
+        "selector": "#w-look",
+        "axis": "z",
+        "dir": 1,
+        "scanRoot": "#w-look"
+      }
+    },
+    {
+      "id": "look\u2192pull",
+      "cut": 54,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-look",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-pull",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "pull\u2192door",
+      "cut": 64,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-pull",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-door",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "door\u2192fire",
+      "cut": 80,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-door",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-fire",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "fire\u2192jar",
+      "cut": 92,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-fire",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-jar",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "jar\u2192end",
+      "cut": 110,
+      "technique": "zoom-through",
+      "exit": {
+        "selector": "#w-jar",
+        "axis": "z",
+        "dir": 1
+      },
+      "entry": {
+        "selector": "#w-end",
+        "axis": "z",
+        "dir": 1,
+        "scanRoot": "#w-end"
+      }
+    }
+  ]
+}

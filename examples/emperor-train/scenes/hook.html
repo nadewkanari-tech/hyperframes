@@ -1,0 +1,111 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #131824; }
+    #h-svg { position: absolute; left: 0; top: 0; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <svg id="h-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <g id="h-l0"></g><g id="h-l1"></g><g id="h-l2"></g><g id="h-l3"></g><g id="h-l4"></g><g id="h-ui"></g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "h";
+      /*@COMMON*/
+      const DUR = 13.5;
+      const tl = gsap.timeline({ paused: true });
+      const svg = document.getElementById("h-svg");
+      stdDefs(svg);
+      const L = [0, 1, 2, 3, 4].map((i) => document.getElementById("h-l" + i));
+      const cam = camRig([[L[0], 0.04], [L[1], 0.22], [L[2], 0.5], [L[3], 1], [L[4], 1.35]]);
+      const GY = 1400;
+      // sky
+      el("rect", { x: -900, y: -900, width: 2900, height: 3800, fill: grad(svg, "h-sky", [[0, "#0d1220"], [0.5, "#232c48"], [0.72, "#5a3a3a"], [0.8, "#8a4a2c"]]) }, L[0]);
+      stars(L[0], 90, 3, [-200, -200, 1500, 900]);
+      // far highlands, where the war still is
+      ridge(L[1], 1010, 11, "#1e2740", 220, 190);
+      const glowG = el("g", {}, L[1]);
+      const flashes = [[180, 930], [420, 880], [700, 940], [930, 900], [-60, 960]].map(([x, y], i) => ({ e: el("circle", { cx: x, cy: y, r: 60, fill: "#ff9a3a", filter: "url(#h-mist)", opacity: 0 }, glowG), ph: i * 1.9 }));
+      ridge(L[2], 1150, 5, "#161d30", 150, 170);
+      const hillMob = mob(L[2], 26, 9, [-250, 1350, 1108, 30], { h: 62, colors: ["#0c1019"], heads: ["#0c1019"], pole: 60, poleColor: "#0c1019" });
+      const fires = [[140, 1120, 0.3], [640, 1132, 0.36], [1020, 1118, 0.28]].map(([x, y, s]) => flame(el("g", { transform: `translate(${x},${y})` }, L[2]), s));
+      // the station
+      const st = el("g", {}, L[2]);
+      el("path", { d: "M-420,1420 L-420,1040 L-330,960 L120,960 L210,1040 L210,1420 Z", fill: "#0f131d" }, st);
+      [-340, -200, -60, 80].forEach((x) => el("path", { d: `M${x},1330 L${x},1140 Q${x + 45},1090 ${x + 90},1140 L${x + 90},1330 Z`, fill: "#e9b860", opacity: 0.75 }, st));
+      // ground, platform, rails, train
+      el("rect", { x: -900, y: GY, width: 2900, height: 1600, fill: "#0e121b" }, L[3]);
+      el("rect", { x: -900, y: GY, width: 2900, height: 16, fill: "#3a3f4c" }, L[3]);
+      drawRails(L[3], GY - 2);
+      const TG = el("g", {}, L[3]);
+      const train = drawTrain(el("g", { transform: "scale(1.5)" }, TG), 3, { royal: "#3a1a16" });
+      const steam = clouds(L[3], 7, 4, [-200, GY - 150, 1500, 160], "#d8d4cc", 0.22, { rx: 150, ry: 60, vx: -30 });
+      const platform = el("g", {}, L[3]);
+      el("rect", { x: -900, y: GY + 16, width: 2900, height: 150, fill: "#232733" }, platform);
+      el("rect", { x: -900, y: GY + 16, width: 2900, height: 10, fill: "#4a505e" }, platform);
+      const PY = GY + 96;
+      const aide = cast(platform, "official");
+      const guard = cast(platform, "warrior");
+      rifle(guard.armF.hand, 150);
+      const emp = cast(platform, "emperor");
+      const stay = cast(platform, "takkala");
+      // foreground lamp
+      const lamp = el("g", {}, L[4]);
+      el("path", { d: "M1010,2000 L1010,820 Q1010,780 960,780", stroke: "#0a0c12", "stroke-width": 16, fill: "none", "stroke-linecap": "round" }, lamp);
+      el("circle", { cx: 950, cy: 800, r: 26, fill: "#f4cf7a", filter: "url(#h-glow)" }, lamp);
+      el("circle", { cx: 950, cy: 800, r: 240, fill: radial(svg, "h-lampg", [[0, "#f4cf7a", 0.3], [1, "#f4cf7a", 0]]) }, lamp);
+      const fgMob = mob(L[4], 9, 21, [-260, 1300, 2080, 40], { h: 330, colors: ["#07090e"], heads: ["#07090e"] });
+      fgMob(0);
+      const ui = document.getElementById("h-ui");
+      const tag = plate(ui, "ADDIS ABABA  ·  MAY 1936", 130, 640, { size: 32 });
+      const word = bigText(ui, "DESERTION", 515, 1010, 118, "#e9dcc0", { ls: "0.08em" });
+      const rule = el("path", { d: "M250,1050 L780,1050", stroke: PAL.red, "stroke-width": 8, "stroke-dasharray": 530, "stroke-dashoffset": 530 }, ui);
+      const dim = el("rect", { width: 1080, height: 1920, fill: "#0a0d15", opacity: 0 }, ui);
+      ui.insertBefore(dim, ui.firstChild);
+
+      const clock = { t: 0 };
+      function render(t) {
+        // the Emperor walks to the royal carriage and climbs aboard
+        const go = keys(t, [[1.2, 0], [5.4, 1]]);
+        const up = keys(t, [[5.3, 0], [6.2, 1]]);
+        const walking = go > 0 && go < 1 ? 1 : 0;
+        const wk = keys(t, [[1.2, 0], [1.7, 1], [5.0, 1], [5.4, 0]]);
+        const bob = emp.walk(t, wk, 6.4);
+        emp.at(60 + go * 420 + up * 50, PY - up * 46, 0.74, false, 0, bob);
+        emp.P.setAttribute("opacity", (1 - keys(t, [[5.7, 0], [6.3, 1]])).toFixed(3));
+        const b2 = aide.walk(t + 0.4, wk * keys(t, [[4.2, 1], [4.8, 0]]), 6.4);
+        aide.at(-70 + keys(t, [[1.2, 0], [4.8, 1]]) * 330, PY + 14, 0.72, false, 0, b2);
+        if (t > 4.8) aide.pose({ armF: [60 * keys(t, [[5.0, 0], [5.6, 1], [7.5, 1], [8.4, 0]]), 40], head: -4 });
+        guard.stand(t, 2).pose({ armF: [30, 100] }).at(700, PY + 6, 0.74, true);
+        // one man stays on the platform and watches it go
+        stay.stand(t, 1).at(840, PY + 24, 0.74, t < 7.4, 0, 0);
+        stay.pose({ head: -3 + keys(t, [[7.4, 0], [9, 6]]) });
+        // the train pulls out
+        const dt = Math.max(0, t - 6.7);
+        const dist = 62 * dt * dt * (0.6 + 0.4 * Math.min(1, dt / 3));
+        TG.setAttribute("transform", `translate(${(-560 + dist).toFixed(1)},${GY - 2})`);
+        train.roll(dist / 1.5);
+        steam(t, keys(t, [[6.2, 0.3], [7.4, 1], [10, 0.5]]));
+        // behind him the hills are still fighting
+        const war = keys(t, [[0, 0.35], [6.6, 0.4], [8.2, 1], [10.6, 1], [12, 0.6]]);
+        flashes.forEach((f) => f.e.setAttribute("opacity", (war * Math.max(0, Math.sin(t * 7.3 + f.ph) * Math.sin(t * 2.1 + f.ph * 2)) ** 3).toFixed(3)));
+        fires.forEach((f, i) => f(t + i, 0.6 + 0.5 * war));
+        hillMob(t, 1, t * 16, 5);
+        tag(keys(t, [[0.4, 0], [1.0, 1], [4.6, 1], [5.2, 0]]));
+        const w = keys(t, [[11.9, 0], [12.5, 1]]);
+        word.setAttribute("opacity", w.toFixed(3));
+        word.setAttribute("letter-spacing", (0.3 - 0.22 * w).toFixed(3) + "em");
+        rule.setAttribute("stroke-dashoffset", (530 * (1 - keys(t, [[12.3, 0], [13.0, 1]]))).toFixed(1));
+        dim.setAttribute("opacity", (w * 0.55).toFixed(3));
+        cam(
+          spl(t, [[0, -40], [5.6, 0], [8.4, -150], [10.6, -100], [13.5, 120]]),
+          spl(t, [[0, 210], [5.6, 190], [8.6, -30], [10.6, 0], [13.5, 150]]),
+          spl(t, [[0, 1.2], [5.6, 1.42], [8.6, 1.5], [10.6, 1.42], [13.5, 1.02]]),
+        );
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,92 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0a0c1a; }
+    #u-svg { position: absolute; left: 0; top: 0; }
+  </style>
+  <div id="root" data-composition-id="hut" data-width="1080" data-height="1920">
+    <svg id="u-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <defs>
+        <linearGradient id="u-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#05060e" />
+          <stop offset="0.6" stop-color="#141a32" />
+          <stop offset="0.85" stop-color="#2a3352" />
+        </linearGradient>
+      </defs>
+      <g id="u-world" filter="url(#u-boil)">
+        <rect x="-500" y="-500" width="2100" height="2900" fill="url(#u-sky)" />
+        <g id="u-far"></g>
+        <g id="u-mistB"></g>
+        <g id="u-trees"></g>
+        <path fill="#10121e" stroke="#22140f" stroke-width="5" d="M-500,2400 L-500,1560 C0,1500 400,1440 700,1430 C1000,1440 1300,1500 1600,1540 L1600,2400 Z" />
+        <path fill="url(#u-hatch)" d="M-500,1800 C0,1760 500,1790 1600,1760 L1600,2400 L-500,2400 Z" />
+        <path id="u-spill" fill="#ff9a3a" opacity="0" d="M610,1452 L724,1452 L900,1900 L330,1900 Z" filter="url(#u-soft)" />
+        <g id="u-hut"></g>
+        <g id="u-man"></g>
+        <g id="u-mistF"></g>
+        <g id="u-dark"></g>
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "u";
+      /*@COMMON*/
+      const DUR = 11;
+      const tl = gsap.timeline({ paused: true });
+      const svg = document.getElementById("u-svg");
+      stdDefs(svg);
+      gsap.set("#u-world", { svgOrigin: "540 960" });
+      drawRidge(document.getElementById("u-far"), 1360, "#141a30", 21, 220);
+      const tg = document.getElementById("u-trees");
+      drawDeadTree(tg, 150, 1520, 1.2, "#090a14");
+      drawDeadTree(tg, 1010, 1490, 0.9, "#090a14");
+      const mistB = makeMist(document.getElementById("u-mistB"), 8, 5, [-500, 1180, 2200, 260], "#8a96b8", 0.5);
+      const mistF = makeMist(document.getElementById("u-mistF"), 12, 11, [-500, 1380, 2200, 460], "#aab4cc", 0.6);
+      const hut = drawTukul(document.getElementById("u-hut"), 667, 1452, 1.0);
+      // she stands in the doorway, a shape against the fire
+      const crone = cast(hut.slot, "crone", 150);
+      crone.P.setAttribute("style", "filter:brightness(0.12)");
+      const man = cast(document.getElementById("u-man"), "dawit", 300);
+      const st = staff(man.hand, 270, false);
+      const pool = lightPool(svg, document.getElementById("u-dark"), 667, 1380, "#04050c");
+
+      const clock = { t: 0 };
+      function render(t) {
+        boilTick(t);
+        mistB(t * 1.2);
+        mistF(t * 1.8);
+        // the fog parts: one hut. Then: one fire.
+        const part = keys(t, [[1.0, 1], [3.4, 0.35]]);
+        document.getElementById("u-mistF").setAttribute("opacity", part.toFixed(3));
+        const lit = keys(t, [[4.0, 0], [4.5, 1]]) * flick(t);
+        hut.light(lit);
+        document.getElementById("u-spill").setAttribute("opacity", (lit * 0.3).toFixed(3));
+        // and her: she was not there, and then she was
+        const her = keys(t, [[5.9, 0], [6.5, 1]]);
+        crone.P.setAttribute("transform", "translate(0,2)");
+        crone.P.setAttribute("opacity", her.toFixed(3));
+        const beck = keys(t, [[8.6, 0], [9.3, 1]]);
+        poseArm(crone, 20 + beck * 60 + Math.sin(t * 3.2) * 9 * beck, -30 - beck * 60);
+        crone.head.setAttribute("transform", `rotate(${(-beck * 8).toFixed(2)},${crone.nk[0]},${crone.nk[1]})`);
+        // Dawit comes up the slope, slows, and stops
+        const go = keys(t, [[0, 0], [5.6, 1]]);
+        const mx = 80 + go * 260;
+        const my = 1740 - go * 50;
+        man.P.setAttribute("transform", `translate(${mx.toFixed(1)},${my.toFixed(1)}) scale(-1,1)`);
+        walkPose(man, t, t < 5.6 ? 1 - keys(t, [[4.6, 0], [5.6, 1]]) * 0.8 : 0, 5.6);
+        poseArm(man, 24, -60);
+        upright(st, 24, -60);
+        poseArm(man, 8, -16, 0, true);
+        man.face.set(keys(t, [[3, 0], [3.1, 1], [3.2, 0]]), t > 6.2 ? "fear" : "calm");
+        man.head.setAttribute("transform", `rotate(${(-keys(t, [[1.2, 0], [2.0, 8]])).toFixed(2)},${man.nk[0]},${man.nk[1]})`);
+        pool(520 + lit * 520, 0.93 - lit * 0.1);
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      tl.fromTo("#u-world", camAt(500, 1400, 1.08, 1100), Object.assign(camAt(560, 1380, 1.3, 1120), { duration: 5.6, ease: "sine.inOut" }), 0);
+      tl.to("#u-world", Object.assign(camAt(660, 1340, 2.5, 1180), { duration: 5.2, ease: "power2.inOut" }), 5.7);
+
+      window.__timelines["hut"] = tl;
+    })();
+  </script>
+</template>

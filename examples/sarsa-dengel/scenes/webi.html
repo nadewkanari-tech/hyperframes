@@ -1,0 +1,180 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #c8b890;
+    }
+    #w-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="webi" data-width="1080" data-height="1920">
+    <svg id="w-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <defs>
+        <linearGradient id="w-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#7aa0b8" />
+          <stop offset="0.55" stop-color="#f0d8a0" />
+        </linearGradient>
+        <linearGradient id="w-sky2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8a8aa8" />
+          <stop offset="0.55" stop-color="#e8c890" />
+        </linearGradient>
+        <linearGradient id="w-river" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#5a8a9a" />
+          <stop offset="1" stop-color="#3a6a7a" />
+        </linearGradient>
+      </defs>
+      <g id="w-world" filter="url(#w-boil)">
+        <g id="w-A">
+          <rect x="-300" y="-300" width="1680" height="2600" fill="url(#w-sky)" />
+          <g id="w-city"></g>
+          <path fill="#b89a62" stroke="#22140f" stroke-width="5" d="M-300,2300 L-300,1560 C200,1540 700,1560 1400,1540 L1400,2300 Z" />
+          <path fill="url(#w-hatch)" d="M-300,1880 C200,1860 700,1880 1400,1860 L1400,2300 L-300,2300 Z" />
+          <g id="w-Aarmy"></g>
+          <g id="w-Ahorse"></g>
+        </g>
+        <g id="w-B">
+          <rect x="-300" y="-300" width="1680" height="2600" fill="url(#w-sky2)" />
+          <g id="w-Bfar"></g>
+          <path fill="#a89a5a" stroke="#22140f" stroke-width="5" d="M-300,2300 L-300,1480 C200,1460 700,1480 1400,1460 L1400,2300 Z" />
+          <g id="w-harari"></g>
+          <g id="w-sultan"></g>
+          <g id="w-eth"></g>
+          <g id="w-horse"></g>
+          <path fill="url(#w-river)" stroke="#22140f" stroke-width="5" d="M-300,2300 L-300,1760 C100,1740 500,1770 900,1750 C1100,1740 1300,1750 1400,1748 L1400,2300 Z" />
+          <g id="w-ripples" fill="none" stroke="#d8eef0" stroke-linecap="round"></g>
+          <g id="w-drift"></g>
+          <g id="w-dust"></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "w";
+      /*@COMMON*/
+      const DUR = 15;
+      const CUT = 5.8;
+      const tl = gsap.timeline({ paused: true });
+      stdDefs(document.getElementById("w-svg"));
+      const R = rng(61);
+      const A = document.getElementById("w-A"), B = document.getElementById("w-B");
+      // ---- set A: Harar, the walled city on its hill
+      const city = document.getElementById("w-city");
+      el("path", { d: "M-300,1600 C0,1500 300,1300 600,1290 C900,1300 1200,1480 1400,1560 L1400,1700 L-300,1700 Z", fill: "#c8a870", stroke: OUT, "stroke-width": 5 }, city);
+      el("path", { d: "M80,1420 L80,1260 L1000,1240 L1000,1420 Z", fill: "#e8dcc0", stroke: OUT, "stroke-width": 5 }, city);
+      for (let x = 80; x < 990; x += 60) el("path", { d: `M${x},${1262 - (x - 80) * 0.022} L${x},${1236 - (x - 80) * 0.022} L${x + 34},${1236 - (x - 80) * 0.022} L${x + 34},${1262 - (x - 80) * 0.022} Z`, fill: "#e8dcc0", stroke: OUT, "stroke-width": 3.5 }, city);
+      el("path", { d: "M480,1420 L480,1320 Q540,1260 600,1320 L600,1420 Z", fill: "#4a3424", stroke: OUT, "stroke-width": 4 }, city);
+      el("path", { d: "M440,1300 L440,1200 L640,1200 L640,1300 Z", fill: "#e8dcc0", stroke: OUT, "stroke-width": 4 }, city);
+      el("path", { d: "M780,1250 L780,1000 L830,1000 L830,1250 Z M770,1010 L840,1010 L840,990 L770,990 Z M786,990 C786,950 824,950 824,990 Z", fill: "#f4efe2", stroke: OUT, "stroke-width": 4 }, city);
+      el("path", { d: "M180,1250 C180,1170 320,1170 320,1250 Z", fill: "#e8dcc0", stroke: OUT, "stroke-width": 4 }, city);
+      el("rect", { x: 80, y: 1236, width: 920, height: 184, fill: `url(#${FX}-hatch)`, opacity: 0.45 }, city);
+      const hA = army(document.getElementById("w-Aarmy"), { who: ["harari"], rows: 2, cols: 4, x: 220, y: 1720, dx: 120, H: 320, rowDy: 70, rowDx: 50, seed: 7, weapon: "spear", shields: true });
+      const gA = banner(hA.men[2].r.handB, 360, "green");
+      const hsA = drawHorse(document.getElementById("w-Ahorse"), 1, "#8a6a4a", "#2f6a3a");
+      const sultanA = mount(hsA, "sultan", 300);
+      // ---- set B: the Webi River
+      drawAmbas(document.getElementById("w-Bfar"), 1360, ["#8a8a8a", "#6a6a6a"], 8);
+      const har = army(document.getElementById("w-harari"), { who: ["harari"], rows: 1, cols: 4, x: 60, y: 1700, dx: 120, H: 320, seed: 3, weapon: "spear", shields: true, facing: "right" });
+      const sultan = cast(document.getElementById("w-sultan"), "sultan", 410);
+      const gFlag = el("g", {}, sultan.handB);
+      const gB = banner(gFlag, 420, "green");
+      const eth = army(document.getElementById("w-eth"), { who: ["warrior", "warrior2"], rows: 2, cols: 3, x: 1300, y: 1720, dx: 120, H: 330, rowDy: 70, rowDx: 50, seed: 11, weapon: "spear", shields: true });
+      const horse = drawHorse(document.getElementById("w-horse"), 1, "#e8e0d0", "#7a1f3a");
+      const sarsa = mount(horse, "sarsa", 310);
+      const sword = scimitar(sarsa.hand, 130);
+      const rp = document.getElementById("w-ripples");
+      const rip = [];
+      for (let i = 0; i < 34; i++) rip.push({ p: el("path", { "stroke-width": (2 + R() * 3).toFixed(1), opacity: 0.7 }, rp), x: -200 + R() * 1500, y: 1790 + R() * 140, w: 20 + R() * 40, ph: R() * 6 });
+      const dust = makeMist(document.getElementById("w-dust"), 10, 9, [-200, 1560, 1500, 160], "#e8d8b0", 0.3);
+      // the fallen green banner drifting away downstream
+      const drift = el("g", {}, document.getElementById("w-drift"));
+      el("path", { d: "M-80,0 C-40,-14 40,14 90,-4 L96,30 C40,44 -40,22 -86,34 Z", fill: "#2f6a3a", stroke: OUT, "stroke-width": 3.5 }, drift);
+      el("path", { d: "M-120,10 L130,4", stroke: "#6a4a2a", "stroke-width": 7, "stroke-linecap": "round" }, drift);
+
+      const clock = { t: 0 };
+      function render(t) {
+        boilTick(t);
+        const w = keys(t, [[CUT - 0.3, 0], [CUT + 0.3, 1]]);
+        A.setAttribute("transform", `translate(${(-w * 1400).toFixed(1)},0)`);
+        B.setAttribute("transform", `translate(${((1 - w) * 1400).toFixed(1)},0)`);
+        A.setAttribute("display", w < 1 ? "inline" : "none");
+        B.setAttribute("display", w > 0 ? "inline" : "none");
+        if (w < 1) {
+          // the sultan's army marches out of Harar
+          const m = keys(t, [[0, 0], [6, 1]]);
+          hA.pose(t, 1, -m * 260);
+          gA(t);
+          hsA.G.setAttribute("transform", `translate(${(860 - m * 300).toFixed(1)},1840) scale(0.95)`);
+          hsA.set(t, 0.5, 5);
+          poseArm(sultanA, 50, -60);
+          poseArm(sultanA, 20, -40, 0, true);
+          sultanA.face.set(keys(t, [[3, 0], [3.1, 1], [3.2, 0]]), "sly");
+        }
+        if (w > 0) {
+          // the emperor's army charges in from the right
+          const ch = keys(t, [[CUT + 0.2, 0], [8.4, 1]]);
+          eth.pose(t, ch > 0 && ch < 1 ? 1 : 0, -ch * 560, keys(t, [[7.6, 0], [8.2, 1]]));
+          horse.G.setAttribute("transform", `translate(${(1420 - ch * 640).toFixed(1)},1840) scale(0.95)`);
+          horse.set(t, ch > 0 && ch < 1 ? 1 : 0.1, 10);
+          const swing = Math.max(0, Math.sin((t - 7.6) * 6)) * (t > 7.6 && t < 9.4 ? 1 : 0);
+          const mercy = keys(t, [[10.6, 0], [11.2, 1]]);
+          poseArm(sarsa, 120 - swing * 60 - mercy * 90, -30);
+          sword.setAttribute("transform", `rotate(${(-40 + mercy * 120).toFixed(2)})`);
+          poseArm(sarsa, 30, -40, 0, true);
+          sarsa.face.set(0, "calm");
+          // the Harari line is broken: men fall on "crushed"
+          har.pose(t, 0, -keys(t, [[9.0, 0], [10, 300]]), keys(t, [[6.4, 0], [7.0, 1], [8.2, 1], [8.6, 0]]));
+          har.men.forEach((m, i) => {
+            const f = keys(t, [[8.3 + i * 0.12, 0], [8.8 + i * 0.12, 1]]);
+            if (i % 2 === 0) fallPose(m.r, m.x, m.y, f, 1, true);
+            m.r.P.setAttribute("opacity", (1 - keys(t, [[9.4, 0], [10.0, 1]])).toFixed(3));
+          });
+          // the sultan is taken; his banner falls into the river and floats away
+          const cap = keys(t, [[9.8, 0], [10.8, 1]]);
+          sultan.P.setAttribute("transform", `translate(${(300 + cap * 150).toFixed(1)},1700) scale(-1,1)`);
+          walkPose(sultan, t, cap > 0 && cap < 1 ? 1 : 0, 5);
+          const drop = keys(t, [[11.7, 0], [12.4, 1]]);
+          poseArm(sultan, 14 - cap * 6, -20);
+          poseArm(sultan, 30 - drop * 20, -50, 0, true);
+          upright(gFlag, 30 - drop * 20, -50, drop * 100);
+          gFlag.setAttribute("opacity", t < 12.4 ? 1 : 0);
+          sultan.head.setAttribute("transform", `rotate(${(-cap * 16).toFixed(2)},${sultan.nk[0]},${sultan.nk[1]})`);
+          sultan.face.set(cap * 0.5, cap > 0.2 ? "sad" : "fear");
+          gB(t);
+          const dr = keys(t, [[12.4, 0], [15, 1]]);
+          drift.setAttribute("transform", `translate(${(420 - dr * 520).toFixed(1)},${(1784 + Math.sin(t * 2) * 6).toFixed(1)}) rotate(${(Math.sin(t * 1.6) * 4).toFixed(2)})`);
+          drift.setAttribute("opacity", t > 12.4 ? 1 : 0);
+          rip.forEach((r) => {
+            const x = r.x - t * 30 + Math.sin(t * 1.3 + r.ph) * 10;
+            const xx = ((x + 300) % 1700 + 1700) % 1700 - 300;
+            r.p.setAttribute("d", `M${(xx - r.w).toFixed(1)},${r.y.toFixed(1)} Q${xx.toFixed(1)},${(r.y - 6).toFixed(1)} ${(xx + r.w).toFixed(1)},${r.y.toFixed(1)}`);
+          });
+          dust(t * (t > 7.2 && t < 9.6 ? 5 : 1));
+          // two warriors close in beside the sultan
+          if (t > 9.8) eth.men.slice(0, 2).forEach((m, i) => {
+            const u = keys(t, [[9.8, 0], [10.8, 1]]);
+            m.r.P.setAttribute("transform", `translate(${(m.x - 560 + u * ([260, 640][i] - (m.x - 560))).toFixed(1)},${m.y}) scale(${i === 0 ? -1 : 1},1)`);
+          });
+        }
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      stamp(tl, "HARAR · 1576", 0.3, 2.6);
+      stamp(tl, "SULTAN MUHAMMAD IBN NASIR", 2.8, 5.5, 640, 60, 36);
+      stamp(tl, "THE WEBI RIVER", 6.1, 9.6);
+      stamp(tl, "THE SULTAN CAPTURED", 10.6, 14.6);
+      tl.fromTo("#w-world", { scale: 1.32, svgOrigin: "540 1700" }, { scale: 1.42, duration: 5.4, ease: "sine.inOut" }, 0);
+      tl.to("#w-world", { scale: 1.28, duration: 0.6, ease: "power2.inOut" }, CUT - 0.3);
+      tl.to("#w-world", { scale: 1.4, x: 40, duration: 3.6, ease: "sine.inOut" }, 6.4);
+      tl.to("#w-world", { scale: 1.6, x: 160, y: 20, duration: 2.6, ease: "power2.inOut" }, 10.0);
+      tl.to("#w-world", { scale: 1.66, x: 300, duration: 2.4, ease: "sine.inOut" }, 12.6);
+
+      window.__timelines["webi"] = tl;
+    })();
+  </script>
+</template>

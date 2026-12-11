@@ -1,0 +1,77 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #151a26; }
+    #a-svg { position: absolute; left: 0; top: 0; }
+  </style>
+  <div id="root" data-composition-id="aradom" data-width="1080" data-height="1920">
+    <svg id="a-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <g id="a-l0"></g><g id="a-l1"></g><g id="a-l2"></g><g id="a-l3"></g><g id="a-l4"></g><g id="a-ui"></g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "a";
+      /*@COMMON*/
+      const DUR = 10.5;
+      const tl = gsap.timeline({ paused: true });
+      const svg = document.getElementById("a-svg");
+      stdDefs(svg);
+      const L = [0, 1, 2, 3, 4].map((i) => document.getElementById("a-l" + i));
+      const ui = document.getElementById("a-ui");
+      const cam = camRig([[L[0], 0.05], [L[1], 0.3], [L[2], 0.6], [L[3], 1], [L[4], 1.35]]);
+      el("rect", { x: -6000, y: -3000, width: 12000, height: 9000, fill: grad(svg, "a-sky", [[0, "#3a4258"], [0.42, "#8a8478"], [0.5, "#c9a070"]]) }, L[0]);
+      ridge(L[1], 1150, 41, "#6a6a70", 260, 240, -5000, 3000);
+      ridge(L[2], 1290, 42, "#4a4c58", 200, 200, -5000, 3000);
+      const W = L[3];
+      el("rect", { x: -6000, y: 1560, width: 12000, height: 4000, fill: "#2a2c38" }, W);
+      amba(W, 620, 1580, 760, 620, "#343848", "#5a6074");
+      const top = mob(W, 14, 91, [330, 900, 952, 14], { h: 84, colors: [PAL.white, "#d9cfb8"], pole: 60 });
+      const booms = [[420, 940], [640, 925], [820, 945], [540, 1200], [760, 1300]].map(([x, y], i) => ({ x, y, t0: 1.6 + i * 0.55, f: el("circle", { cx: x, cy: y, r: 10, fill: "#ffd98a", filter: "url(#a-soft)", opacity: 0 }, W), s: smoke(W, x, y, 6, 95 + i, "#1c1e26", { h: 520, lean: -160, r: 40, speed: 0.2 }) }));
+      const planes = [0, 1, 2, 3].map((i) => ({ p: drawPlane(L[2], 0.5, "#12161f"), i }));
+      const rout = mob(W, 20, 92, [-200, 900, 1640, 90], { h: 170, colors: [PAL.white, "#d9cfb8", "#c9bea4"], pole: 100, flip: true });
+      const mulu = cast(W, "ras", { beard: "#f3ecda", sash: "#2f7a3c" });
+      const banner = el("g", {}, W), fl = drawFlag(banner, ETH, 130, 60);
+      // far to the west: Imru's column, still in order, crossing the Takkaze
+      el("path", { d: "M-4300,1700 C-3700,1660 -3200,1740 -2600,1700 L-2600,1900 C-3200,1940 -3700,1860 -4300,1900 Z", fill: "#4d6f86" }, W);
+      const imruCol = mob(W, 24, 93, [-4400, -2700, 1640, 26], { h: 170, colors: [PAL.white, "#d9cfb8"], pole: 104, flip: true });
+      const imru = cast(W, "rasYoung");
+      const ig = el("g", {}, W), ifl = drawFlag(ig, ETH, 130, 60);
+      acacia(L[4], -3900, 2200, 3.4, "#0a0c13");
+      const p1 = plate(ui, "AMBA ARADOM  ·  FEBRUARY 1936", 130, 640, { size: 30 });
+      const p2 = plate(ui, "RAS MULUGETA  ·  KILLED IN THE RETREAT", 130, 1500, { size: 25, bar: PAL.red });
+      const p3 = plate(ui, "RAS IMRU  ·  10,000 MEN IN ORDER", 130, 1500, { size: 27, bar: "#2f7a3c" });
+
+      const clock = { t: 0 };
+      function render(t) {
+        planes.forEach((q) => { q.p.G.setAttribute("transform", `translate(${(-500 + t * 300 - q.i * 330).toFixed(1)},${520 + (q.i % 2) * 110}) rotate(90)`); q.p.spin(t); });
+        booms.forEach((b) => { const u = t - b.t0; b.f.setAttribute("r", u > 0 ? (40 + u * 260).toFixed(1) : 0); b.f.setAttribute("opacity", u > 0 ? Math.max(0, 0.95 - u * 1.6).toFixed(3) : 0); b.s(t, u > 0 ? Math.min(1, u) : 0); });
+        const br = keys(t, [[2.4, 0], [3.6, 1]]);
+        top(t, br, -br * 160 - Math.max(0, t - 3.4) * 60, 8, (m) => clamp((br - 0.4) * (m.ph / 3)));
+        const run = Math.max(0, t - 3.6);
+        rout(t, keys(t, [[3.4, 0], [4, 1]]), -run * 150, 9.5, (m) => clamp((run - 0.8 - m.ph * 0.4) * 0.9));
+        // the old war minister goes down
+        const fall = keys(t, [[5.5, 0], [6.5, 1]]);
+        const bob = mulu.walk(t, (1 - fall) * keys(t, [[3.4, 0], [4, 1]]), 5);
+        mulu.at(820 - Math.min(run, 2.2) * 110, 1720 + fall * 10, 0.95, true, -fall * 84, bob);
+        if (fall > 0) mulu.pose({ armF: [70 * fall, 20], armB: [-40 * fall, 10], head: -10 * fall });
+        banner.setAttribute("transform", `translate(${(700 - Math.min(run, 2.6) * 110).toFixed(1)},1730) rotate(${(-fall * 74).toFixed(1)})`);
+        fl.wave(t);
+        imruCol(t, 1, -t * 60, 6.5);
+        imru.at(-2850 - t * 60 + 300, 1720, 0.95, true, 0, imru.walk(t, 1, 5.6));
+        ig.setAttribute("transform", `translate(${(-2760 - t * 60 + 300).toFixed(1)},1730)`);
+        ifl.wave(t);
+        p1(keys(t, [[0.5, 0], [1.1, 1], [3.6, 1], [4.1, 0]]));
+        p2(keys(t, [[5.2, 0], [5.8, 1], [7.0, 1], [7.4, 0]]));
+        p3(keys(t, [[8.0, 0], [8.6, 1], [10.2, 1]]));
+        cam(
+          spl(t, [[0, 0], [3.4, 100], [5.2, -120], [7.0, -330], [8.2, -3560], [10.5, -3760]]),
+          spl(t, [[0, -160], [3.4, 60], [5.2, 420], [7.0, 440], [8.2, 380], [10.5, 380]]),
+          spl(t, [[0, 0.92], [3.4, 1.12], [5.2, 1.3], [7.0, 1.4], [7.6, 1.0], [8.2, 1.1], [10.5, 1.2]]),
+        );
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      window.__timelines["aradom"] = tl;
+    })();
+  </script>
+</template>

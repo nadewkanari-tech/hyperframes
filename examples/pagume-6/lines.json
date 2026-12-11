@@ -1,0 +1,89 @@
+[
+  {
+    "id": "d1",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "text": "Night desk. Pah-goo-meh six. Two fifty-one.",
+    "show": "Night desk. Pagume six. 2:51.",
+    "asr": "Night desk. Pagume six. 2:51."
+  },
+  {
+    "id": "d2",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "text": "Rule one. Film every guest after midnight."
+  },
+  {
+    "id": "d3",
+    "voice": "am_michael",
+    "speed": 0.88,
+    "text": "If she asks for four oh four.",
+    "show": "\"If she asks for 404.\"",
+    "asr": "If she asks for 404."
+  },
+  { "id": "d4", "voice": "am_michael", "speed": 0.9, "text": "Three floors. Nobody is coming." },
+  {
+    "id": "d5",
+    "voice": "am_michael",
+    "speed": 0.82,
+    "text": "Ih-mah-yeh?",
+    "show": "Emaye?",
+    "asr": "Emaye?"
+  },
+  { "id": "d6", "voice": "am_michael", "speed": 0.86, "text": "The door is locked." },
+  { "id": "w1", "voice": "bf_isabella", "speed": 0.8, "text": "I want a room." },
+  {
+    "id": "d7",
+    "voice": "am_michael",
+    "speed": 0.95,
+    "text": "Yes. Room two oh six is free, I can.",
+    "show": "Yes. Room 206 is free, I can—",
+    "asr": "Yes. Room 206 is free, I can."
+  },
+  {
+    "id": "w2",
+    "voice": "bf_isabella",
+    "speed": 0.8,
+    "text": "Room four oh four.",
+    "show": "Room 404.",
+    "asr": "Room 404."
+  },
+  {
+    "id": "d8",
+    "voice": "am_michael",
+    "speed": 0.86,
+    "text": "Ih-mah-yeh. There is no fourth floor.",
+    "show": "Emaye. There is no fourth floor.",
+    "asr": "Emaye. There is no fourth floor."
+  },
+  { "id": "w3", "voice": "bf_isabella", "speed": 0.8, "text": "The key is behind you." },
+  { "id": "d9", "voice": "am_michael", "speed": 0.84, "text": "That wasn't there." },
+  {
+    "id": "d10",
+    "voice": "am_michael",
+    "speed": 0.86,
+    "text": "Tesfaye. He had this desk before me."
+  },
+  { "id": "w4", "voice": "bf_isabella", "speed": 0.8, "text": "Write your name." },
+  { "id": "d11", "voice": "am_michael", "speed": 0.86, "text": "No." },
+  { "id": "d12", "voice": "am_michael", "speed": 0.84, "text": "There are only three floors." },
+  { "id": "d13", "voice": "am_michael", "speed": 0.88, "text": "Rule four. Don't answer." },
+  {
+    "id": "w5",
+    "voice": "bf_isabella",
+    "speed": 0.8,
+    "text": "The room is ready, Dawit.",
+    "asr": "The room is ready, dow it."
+  },
+  { "id": "d14", "voice": "am_michael", "speed": 0.86, "text": "Rule one. Film every guest." },
+  { "id": "d15", "voice": "am_michael", "speed": 0.86, "text": "This is the top floor." },
+  {
+    "id": "d16",
+    "voice": "am_michael",
+    "speed": 0.82,
+    "text": "Ih-mah-yeh? Are you here?",
+    "show": "Emaye? Are you here?",
+    "asr": "Emaye? Are you here?"
+  },
+  { "id": "w6", "voice": "bf_isabella", "speed": 0.76, "text": "Write your name." }
+]

@@ -1,0 +1,57 @@
+THE RECORD · PART 6 · THE FEDERATION — credits and sources
+
+Pictures (scans on the light table)
+- Page images from five chapters by Deribie Mekonnen Demmeksa, in his book "The Ethiopian Federation:
+  Formation, Features, and Challenges" (independently published, 2018), all published under CC BY 4.0.
+  Pages were cropped and dimmed; quotations are lit, nothing in them is altered. Page numbers are as printed;
+  the Practical Challenges chapter has no printed numbers, so its pages are cited by PDF page.
+    The Transitional Period of Ethiopia, 1991–1995            doi:10.5281/zenodo.18285856
+      title record (abstract); pp. 9, 10, 12, 13, 15, 22, 29 (also cited: pp. 11, 21, 27)
+    Federalism and Ethiopian Federalism                       doi:10.5281/zenodo.18318206
+      p. 27 (abstract cited)
+    Features of Ethiopian Federalism                          doi:10.5281/zenodo.18318395
+      pp. 14, 21 (abstract cited)
+    Conceptual Challenges of Describing Ethiopian Federalism  doi:10.5281/zenodo.18317798
+      title record (abstract); pp. 11, 19
+    Practical Challenges of Ethiopian Federalism              doi:10.5281/zenodo.18318703
+      PDF pp. 3, 5, 14, 16 (also cited: PDF p. 15)
+  Licence: https://creativecommons.org/licenses/by/4.0/
+- Works quoted inside those pages (shown as printed there): the Transitional Period Charter (1991);
+  the Constitution of the FDRE (1995); Human Rights Watch (1992); Abraham (1994); Lencho Lata (1998, 1999);
+  Hale (2004); and others the author cites.
+- Items marked "general history" on screen (the dates the constitution was adopted and took effect,
+  Eritrea's independence in 1993, Oromia's working language and the Qubee alphabet, the 2007 census
+  figure for Addis Ababa, and the events after 2018) are not from the author's chapters. They are stated
+  as of 2026.
+
+Archive prints (laid on the table beside the pages)
+- Library of Congress, Geography and Map Division (US government maps, free to use and reuse):
+    Ethiopia, administrative divisions, CIA, 1977   https://www.loc.gov/item/94686091/
+      (cropped below the map, removing the library's stamp)
+    Ethiopia, CIA, 1999                              https://www.loc.gov/item/00556310/
+      (cropped to the map)
+- Library of Congress: William Simpson, watercolour from the Abyssinian expedition, 1868
+    https://www.loc.gov/item/2021670466/  (the archive's title uses an old exonym; the caption on screen
+    says "An Oromo woman", and the picture was cropped below the handwritten title)
+  Prints were resized and cropped; the files are in assets/prints/ and are not part of the repository.
+
+Map
+- The map sheet is drawn in code. Coastline from Natural Earth land (public domain), via the world-atlas
+  package (ISC licence); the regional states from Natural Earth admin-1 states and provinces, 1:10m
+  (public domain), simplified. It is schematic: borders are approximate, and the conflict marks show
+  areas, not front lines.
+
+Voice
+- Narration synthesised with Kokoro-82M (Apache-2.0), voice bm_george.
+
+Music and sound
+- Score written for this film; samples from VS Chamber Orchestra: Community Edition and the
+  Versilian Community Sample Library (Versilian Studios, CC0), and the FreePats project (CC0).
+- Foley and the light-table hum are synthesised in code (mix.py).
+
+Type
+- IBM Plex Sans and IBM Plex Mono (SIL Open Font License 1.1).
+- Source Serif 4 (SIL Open Font License 1.1). Licence texts are in fonts/.
+
+The person publishing this film is responsible for checking the rights to every material in it
+before publishing, including the supplied PDFs.

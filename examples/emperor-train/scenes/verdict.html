@@ -1,0 +1,57 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #1a1014; }
+    #v-svg { position: absolute; left: 0; top: 0; }
+  </style>
+  <div id="root" data-composition-id="verdict" data-width="1080" data-height="1920">
+    <svg id="v-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <g id="v-l0"></g><g id="v-l1"></g><g id="v-l2"></g><g id="v-l3"></g><g id="v-l4"></g><g id="v-ui"></g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "v";
+      /*@COMMON*/
+      const DUR = 11.5;
+      const tl = gsap.timeline({ paused: true });
+      const svg = document.getElementById("v-svg");
+      stdDefs(svg);
+      const L = [0, 1, 2, 3, 4].map((i) => document.getElementById("v-l" + i));
+      const ui = document.getElementById("v-ui");
+      const cam = camRig([[L[0], 0.05], [L[1], 0.3], [L[2], 0.6], [L[3], 1], [L[4], 1.35]]);
+      el("rect", { x: -900, y: -900, width: 2900, height: 3800, fill: grad(svg, "v-bg", [[0, "#3a1a1a"], [1, "#150d12"]]) }, L[0]);
+      el("circle", { cx: 420, cy: 1000, r: 900, fill: radial(svg, "v-g", [[0, "#c8862a", 0.25], [1, "#c8862a", 0]]) }, L[1]);
+      // behind him: the paper shield he trusted
+      const sh = el("g", {}, el("g", { transform: "translate(-40,-150)" }, L[2]));
+      const halves = [-1, 1].map((sd) => {
+        const G = el("g", {}, sh);
+        el("path", { d: sd < 0 ? "M540,560 L250,640 L250,1010 Q270,1250 540,1400 L500,1200 L560,1040 L510,860 L560,700 Z" : "M540,560 L830,640 L830,1010 Q810,1250 540,1400 L500,1200 L560,1040 L510,860 L560,700 Z", fill: sd < 0 ? "#d9cfb8" : "#c9bea4" }, G);
+        el("path", { d: sd < 0 ? "M400,800 h70 M380,900 h90 M400,1000 h70" : "M620,800 h90 M610,900 h110 M620,1000 h90", stroke: "#56633a", "stroke-width": 10, "stroke-linecap": "round", opacity: 0.6 }, G);
+        return G;
+      });
+      const stars5 = el("g", {}, sh);
+      const W = L[3];
+      const emp = cast(W, "emperor");
+      const q = [["“War was a burden", 700], ["he assumed", 790], ["uneasily.”", 880]].map(([s, y]) => bigText(ui, s, 130, y, 72, PAL.paper, { anchor: "start", italic: true, ls: "0.01em" }));
+      const src = bigText(ui, "— BAHRU ZEWDE", 134, 960, 30, PAL.gold, { anchor: "start", font: "'EB Garamond', serif", ls: "0.2em" });
+      const cs = [["COLLECTIVE", 900], ["SECURITY", 980]].map(([s, y]) => bigText(sh, s, 540, y, 62, "#2a3020", { ls: "0.1em" }));
+      const ill = plate(ui, "“AN ILLUSION”", 130, 1500, { size: 30, bar: PAL.red });
+
+      const clock = { t: 0 };
+      function render(t) {
+        emp.stand(t * 0.6, 0).pose({ armF: [6, 10], armB: [-6, 6], head: 4 + keys(t, [[5.6, 0], [7, 8]]) }).at(820 - keys(t, [[5.4, 0], [7.4, 60]]), 2360, 2.7, true);
+        q.forEach((e, i) => { const a = keys(t, [[2.9 + i * 0.55, 0], [3.5 + i * 0.55, 1], [5.6, 1], [6.1, 0]]); e.setAttribute("opacity", a.toFixed(3)); e.setAttribute("transform", `translate(${((1 - Math.min(1, a * 1.2)) * -30).toFixed(1)},0)`); });
+        src.setAttribute("opacity", keys(t, [[4.6, 0], [5.0, 1], [5.6, 1], [6.1, 0]]).toFixed(3));
+        const show = keys(t, [[6.0, 0], [7.2, 1]]), brk = keys(t, [[9.2, 0], [10.6, 1]]);
+        sh.setAttribute("opacity", show.toFixed(3));
+        halves.forEach((G, i) => { const sd = i ? 1 : -1; G.setAttribute("transform", `translate(${(sd * brk * 130).toFixed(1)},${(brk * brk * 260).toFixed(1)}) rotate(${(sd * brk * 22).toFixed(2)},540,1400)`); });
+        cs.forEach((e, i) => { const a = keys(t, [[7.0 + i * 0.3, 0], [7.5 + i * 0.3, 1]]); e.setAttribute("opacity", (a * (1 - brk)).toFixed(3)); });
+        ill(keys(t, [[9.6, 0], [10.2, 1], [11.5, 1]]));
+        cam(spl(t, [[0, 120], [5.6, 40], [7.4, -60], [11.5, -20]]), spl(t, [[0, 60], [5.6, 20], [7.4, 40], [11.5, 90]]), spl(t, [[0, 1.0], [5.6, 1.1], [7.4, 0.98], [11.5, 1.08]]));
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      window.__timelines["verdict"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,188 @@
+{
+  "fps": 30,
+  "seams": [
+    {
+      "id": "hook\u2192walwal",
+      "cut": 13.5,
+      "technique": "zoom-through",
+      "exit": {
+        "selector": "#w-hook",
+        "axis": "z",
+        "dir": 1
+      },
+      "entry": {
+        "selector": "#w-walwal",
+        "axis": "z",
+        "dir": 1,
+        "scanRoot": "#w-walwal"
+      }
+    },
+    {
+      "id": "walwal\u2192league",
+      "cut": 25.5,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-walwal",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-league",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "league\u2192invasion",
+      "cut": 39.5,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-league",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-invasion",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "invasion\u2192rases",
+      "cut": 52.5,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-invasion",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-rases",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "rases\u2192aradom",
+      "cut": 66,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-rases",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-aradom",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "aradom\u2192maychew",
+      "cut": 76.5,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-aradom",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-maychew",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "maychew\u2192verdict",
+      "cut": 91.5,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-maychew",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-verdict",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "verdict\u2192council",
+      "cut": 103,
+      "technique": "zoom-through",
+      "exit": {
+        "selector": "#w-verdict",
+        "axis": "z",
+        "dir": 1
+      },
+      "entry": {
+        "selector": "#w-council",
+        "axis": "z",
+        "dir": 1,
+        "scanRoot": "#w-council"
+      }
+    },
+    {
+      "id": "council\u2192flight",
+      "cut": 116,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-council",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-flight",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "flight\u2192bath",
+      "cut": 127,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-flight",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-bath",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "bath\u2192return",
+      "cut": 140,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-bath",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-return",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "return\u2192takkala",
+      "cut": 153.5,
+      "technique": "zoom-through",
+      "exit": {
+        "selector": "#w-return",
+        "axis": "z",
+        "dir": 1
+      },
+      "entry": {
+        "selector": "#w-takkala",
+        "axis": "z",
+        "dir": 1,
+        "scanRoot": "#w-takkala"
+      }
+    }
+  ]
+}
