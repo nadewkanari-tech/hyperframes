@@ -20,4 +20,4 @@ AF="volume=${GAIN:--4.3}dB,alimiter=limit=0.6:attack=0.5:release=50:level=false,
 ffmpeg -y -i "$P/out/video.mp4" -i "$P/mix.wav" -map 0:v -map 1:a -af "$AF" \
   -c:v libx264 -preset medium -crf 24 -pix_fmt yuv420p -c:a aac -b:a 256k -shortest "$P/oromo-part4-myths.mp4"
 "$LIB/.venv/bin/python" "$LIB/core/render/srt.py" "$P/out/cues.json" "$P/subtitles_en.srt"
-(cd "$LIB" && node core/render/still.mjs "$P" 242 --q 'nosubs=1' --out "$P/out/poster")
+(cd "$LIB" && node core/render/still.mjs "$P" 97 --q 'nosubs=1' --out "$P/out/poster")
