@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Embabo 1882</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Noto Serif Ethiopic";
+        src: url("assets/fonts/noto-serif-ethiopic-700.woff2") format("woff2");
+        font-weight: 700;
+      }
+      html,
+      body {
+        margin: 0;
+        background: #000;
+      }
+      #main {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+      .vid {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+      }
+      .shade {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 18%),
+          linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 34%);
+        z-index: 7;
+      }
+      .flash {
+        position: absolute;
+        inset: 0;
+        background: #ffe3b8;
+        opacity: 0;
+        z-index: 8;
+      }
+      .chap {
+        position: absolute;
+        left: 130px;
+        top: 300px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        opacity: 0;
+        z-index: 9;
+        font-family: "Oswald", sans-serif;
+        color: #fff;
+        text-shadow: 0 3px 12px rgba(0, 0, 0, 0.8);
+      }
+      .chap b {
+        font-family: "Archivo Black", sans-serif;
+        font-size: 40px;
+        color: #111;
+        background: #ff8a3d;
+        padding: 4px 14px;
+        transform: skewX(-10deg);
+      }
+      .chap span {
+        background: rgba(10, 8, 6, 0.72);
+        padding: 2px 14px;
+        font-size: 44px;
+        font-weight: 700;
+        letter-spacing: 6px;
+      }
+      .cap {
+        position: absolute;
+        left: 124px;
+        right: 300px;
+        top: 870px;
+        text-align: left;
+        opacity: 0;
+        z-index: 10;
+        font-family: "Archivo Black", sans-serif;
+        font-size: 66px;
+        line-height: 1.08;
+        text-transform: uppercase;
+        color: #fff;
+        -webkit-text-stroke: 10px #000;
+        paint-order: stroke fill;
+        text-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+      }
+      .cap .w {
+        display: inline-block;
+        opacity: 0.4;
+      }
+      .cap .hot {
+        color: #ff8a3d;
+      }
+      .card {
+        position: absolute;
+        left: 124px;
+        right: 196px;
+        opacity: 0;
+        z-index: 9;
+        font-family: "Oswald", sans-serif;
+        color: #fff;
+      }
+      #hook {
+        top: 360px;
+        text-align: center;
+      }
+      #hook .ge {
+        font-family: "Noto Serif Ethiopic", serif;
+        font-size: 54px;
+        color: #ff8a3d;
+        letter-spacing: 4px;
+      }
+      #hook h1 {
+        margin: 10px 0 0;
+        font-family: "Archivo Black", sans-serif;
+        font-size: 78px;
+        line-height: 0.98;
+        text-transform: uppercase;
+        -webkit-text-stroke: 12px #000;
+        paint-order: stroke fill;
+      }
+      #hook p {
+        margin: 22px 0 0;
+        font-size: 44px;
+        letter-spacing: 8px;
+        text-shadow: 0 3px 12px #000;
+      }
+      .tag {
+        top: 400px;
+        background: rgba(10, 8, 6, 0.78);
+        border-left: 10px solid #ff8a3d;
+        padding: 26px 34px;
+        font-size: 46px;
+        line-height: 1.2;
+      }
+      .tag small {
+        display: block;
+        font-size: 30px;
+        letter-spacing: 4px;
+        color: #ff8a3d;
+        margin-bottom: 6px;
+      }
+      #vs {
+        top: 400px;
+        display: flex;
+        gap: 22px;
+      }
+      #vs > div {
+        flex: 1;
+        background: rgba(10, 8, 6, 0.8);
+        padding: 24px 26px;
+        font-size: 38px;
+        line-height: 1.35;
+      }
+      #vs h3 {
+        margin: 0 0 10px;
+        font-family: "Archivo Black", sans-serif;
+        font-size: 44px;
+      }
+      #vsA {
+        border-top: 10px solid #c0392b;
+      }
+      #vsB {
+        border-top: 10px solid #2f6fb5;
+      }
+      #end {
+        /* right of Gobena in the last shot: clear of his head, above the captions, inside the safe area */
+        top: 300px;
+        left: 458px;
+        text-align: left;
+      }
+      #end h2 {
+        margin: 0;
+        font-family: "Archivo Black", sans-serif;
+        font-size: 78px;
+        line-height: 1;
+        color: #ff8a3d;
+        -webkit-text-stroke: 9px #000;
+        paint-order: stroke fill;
+      }
+      #end p {
+        margin: 16px 0 0;
+        padding: 16px 20px;
+        background: rgba(10, 8, 6, 0.8);
+        font-size: 36px;
+        line-height: 1.3;
+      }
+      #end small {
+        display: block;
+        margin-top: 10px;
+        font-size: 28px;
+        color: #e8dccb;
+      }
+      .grain {
+        position: absolute;
+        inset: 0;
+        z-index: 11;
+        opacity: 0.07;
+        mix-blend-mode: overlay;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="main"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="62"
+      data-width="1080"
+      data-height="1920"
+    >
+      <video
+        id="b1"
+        class="clip vid"
+        src="clips/b1.mp4"
+        muted
+        playsinline
+        data-start="0"
+        data-duration="10"
+        data-track-index="0"
+      ></video>
+      <video
+        id="b2"
+        class="clip vid"
+        src="clips/b2.mp4"
+        muted
+        playsinline
+        data-start="10"
+        data-duration="10"
+        data-track-index="0"
+      ></video>
+      <video
+        id="b3"
+        class="clip vid"
+        src="clips/b3.mp4"
+        muted
+        playsinline
+        data-start="20"
+        data-duration="10"
+        data-track-index="0"
+      ></video>
+      <video
+        id="b4"
+        class="clip vid"
+        src="clips/b4.mp4"
+        muted
+        playsinline
+        data-start="30"
+        data-duration="10"
+        data-track-index="0"
+      ></video>
+      <video
+        id="b5"
+        class="clip vid"
+        src="clips/b5.mp4"
+        muted
+        playsinline
+        data-start="40"
+        data-duration="10"
+        data-track-index="0"
+      ></video>
+      <video
+        id="b6"
+        class="clip vid"
+        src="clips/b6.mp4"
+        muted
+        playsinline
+        data-start="50"
+        data-duration="12"
+        data-track-index="0"
+      ></video>
+      <div class="shade"></div>
+      <div class="flash" id="flash"></div>
+      <div class="chap" id="ch1"><b>01</b><span>THE PRIZE</span></div>
+      <div class="chap" id="ch2"><b>02</b><span>TWO KINGS</span></div>
+      <div class="chap" id="ch3"><b>03</b><span>THE GENERAL</span></div>
+      <div class="chap" id="ch4"><b>04</b><span>EMBABO</span></div>
+      <div class="chap" id="ch5"><b>05</b><span>THE CHARGE</span></div>
+      <div class="chap" id="ch6"><b>06</b><span>THE COST</span></div>
+      <div class="card" id="hook">
+        <div class="ge">እምባቦ · EMBABO</div>
+        <h1>Two kings,<br />one prize</h1>
+        <p>ETHIOPIA · 6 JUNE 1882</p>
+      </div>
+      <div class="card" id="vs">
+        <div id="vsA">
+          <h3>SHEWA</h3>
+          King Menelik<br />Remington rifles<br />Ras Gobena's cavalry
+        </div>
+        <div id="vsB">
+          <h3>GOJJAM</h3>
+          King Tekle Haymanot<br />Rifles and cannon<br />Ras Darasu in command
+        </div>
+      </div>
+      <div class="card tag" id="gobena">
+        <small>RAS GOBENA DACHI</small>Oromo general of Shewa. Died 1889.
+      </div>
+      <div class="card tag" id="battle">
+        <small>THE BATTLE</small>South of the Abay. A full day of rifle and cannon fire.
+      </div>
+      <div class="card tag" id="cost">
+        <small>THE COST</small>About 900 dead on each side, by one count.
+      </div>
+      <div class="card" id="end">
+        <h2>EMBABO</h2>
+        <p>
+          Shewa took the south-west.<small
+            >Source: R. A. Caulk, Journal of Ethiopian Studies, 1975.</small
+          >
+        </p>
+      </div>
+      <div class="cap" id="cap0">
+        <span class="w" id="c0w0">June,</span> <span class="w hot" id="c0w1">1882.</span>
+      </div>
+      <div class="cap" id="cap1">
+        <span class="w" id="c1w0">South</span> <span class="w" id="c1w1">of</span>
+        <span class="w" id="c1w2">the</span> <span class="w" id="c1w3">Abay</span>
+        <span class="w" id="c1w4">lay</span> <span class="w" id="c1w5">a</span>
+        <span class="w" id="c1w6">rich</span> <span class="w" id="c1w7">country:</span>
+      </div>
+      <div class="cap" id="cap2">
+        <span class="w" id="c2w0">gold,</span> <span class="w" id="c2w1">ivory,</span>
+      </div>
+      <div class="cap" id="cap3">
+        <span class="w" id="c3w0">coffee,</span> <span class="w" id="c3w1">and</span>
+        <span class="w" id="c3w2">the</span> <span class="w hot" id="c3w3">Oromo</span>
+        <span class="w" id="c3w4">kingdoms</span> <span class="w" id="c3w5">of</span>
+        <span class="w" id="c3w6">the</span> <span class="w" id="c3w7">Gibe.</span>
+      </div>
+      <div class="cap" id="cap4">
+        <span class="w" id="c4w0">Two</span> <span class="w" id="c4w1">kings</span>
+        <span class="w" id="c4w2">wanted</span> <span class="w" id="c4w3">it.</span>
+        <span class="w hot" id="c4w4">Menelik</span> <span class="w" id="c4w5">of</span>
+        <span class="w hot" id="c4w6">Shewa.</span>
+      </div>
+      <div class="cap" id="cap5">
+        <span class="w hot" id="c5w0">Tekle</span> <span class="w hot" id="c5w1">Haymanot</span>
+        <span class="w" id="c5w2">of</span> <span class="w hot" id="c5w3">Gojjam.</span>
+      </div>
+      <div class="cap" id="cap6">
+        <span class="w" id="c6w0">Both</span> <span class="w" id="c6w1">served</span>
+        <span class="w" id="c6w2">Emperor</span> <span class="w" id="c6w3">Yohannes,</span>
+      </div>
+      <div class="cap" id="cap7">
+        <span class="w" id="c7w0">and</span> <span class="w" id="c7w1">both</span>
+        <span class="w" id="c7w2">had</span> <span class="w" id="c7w3">rifles.</span>
+      </div>
+      <div class="cap" id="cap8">
+        <span class="w hot" id="c8w0">Menelik's</span> <span class="w" id="c8w1">sword</span>
+        <span class="w" id="c8w2">was</span> <span class="w" id="c8w3">Ras</span>
+        <span class="w hot" id="c8w4">Gobena</span> <span class="w hot" id="c8w5">Dachi,</span>
+      </div>
+      <div class="cap" id="cap9">
+        <span class="w" id="c9w0">an</span> <span class="w hot" id="c9w1">Oromo</span>
+        <span class="w hot" id="c9w2">general</span> <span class="w" id="c9w3">whose</span>
+        <span class="w" id="c9w4">horsemen</span> <span class="w" id="c9w5">had</span>
+        <span class="w" id="c9w6">already</span> <span class="w" id="c9w7">ridden</span>
+      </div>
+      <div class="cap" id="cap10">
+        <span class="w" id="c10w0">deep</span> <span class="w" id="c10w1">into</span>
+        <span class="w" id="c10w2">the</span> <span class="w" id="c10w3">south-west.</span>
+      </div>
+      <div class="cap" id="cap11">
+        <span class="w" id="c11w0">At</span> <span class="w hot" id="c11w1">Embabo,</span>
+        <span class="w" id="c11w2">the</span> <span class="w" id="c11w3">armies</span>
+        <span class="w" id="c11w4">met.</span>
+      </div>
+      <div class="cap" id="cap12">
+        <span class="w" id="c12w0">Rifle</span> <span class="w" id="c12w1">volleys.</span>
+        <span class="w" id="c12w2">Cannon.</span> <span class="w hot" id="c12w3">Smoke.</span>
+      </div>
+      <div class="cap" id="cap13">
+        <span class="w" id="c13w0">For</span> <span class="w" id="c13w1">hours,</span>
+        <span class="w" id="c13w2">neither</span> <span class="w" id="c13w3">line</span>
+        <span class="w" id="c13w4">would</span> <span class="w" id="c13w5">break.</span>
+      </div>
+      <div class="cap" id="cap14">
+        <span class="w" id="c14w0">Late</span> <span class="w" id="c14w1">in</span>
+        <span class="w" id="c14w2">the</span> <span class="w" id="c14w3">day,</span>
+      </div>
+      <div class="cap" id="cap15">
+        <span class="w" id="c15w0">the</span> <span class="w hot" id="c15w1">Gojjam</span>
+        <span class="w" id="c15w2">centre</span> <span class="w" id="c15w3">gave</span>
+        <span class="w" id="c15w4">way.</span>
+      </div>
+      <div class="cap" id="cap16">
+        <span class="w hot" id="c16w0">Gobena's</span> <span class="w" id="c16w1">cavalry</span>
+        <span class="w" id="c16w2">charged,</span>
+      </div>
+      <div class="cap" id="cap17">
+        <span class="w" id="c17w0">and</span> <span class="w" id="c17w1">the</span>
+        <span class="w" id="c17w2">wounded</span> <span class="w" id="c17w3">king</span>
+        <span class="w" id="c17w4">was</span> <span class="w hot" id="c17w5">taken.</span>
+      </div>
+      <div class="cap" id="cap18">
+        <span class="w" id="c18w0">Yohannes</span> <span class="w" id="c18w1">forced</span>
+        <span class="w" id="c18w2">a</span> <span class="w" id="c18w3">peace,</span>
+      </div>
+      <div class="cap" id="cap19">
+        <span class="w" id="c19w0">but</span> <span class="w" id="c19w1">the</span>
+        <span class="w" id="c19w2">road</span> <span class="w" id="c19w3">south</span>
+        <span class="w" id="c19w4">lay</span> <span class="w" id="c19w5">open.</span>
+      </div>
+      <div class="cap" id="cap20">
+        <span class="w" id="c20w0">A</span> <span class="w" id="c20w1">great</span>
+        <span class="w hot" id="c20w2">general,</span> <span class="w" id="c20w3">or</span>
+        <span class="w" id="c20w4">a</span> <span class="w hot" id="c20w5">collaborator?</span>
+      </div>
+      <div class="cap" id="cap21">
+        <span class="w hot" id="c21w0">Gobena</span> <span class="w" id="c21w1">is</span>
+        <span class="w" id="c21w2">remembered</span> <span class="w" id="c21w3">both</span>
+        <span class="w" id="c21w4">ways.</span>
+      </div>
+      <svg class="grain" width="1080" height="1920">
+        <filter id="gn">
+          <feTurbulence id="gt" type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="1" />
+        </filter>
+        <rect width="1080" height="1920" filter="url(#gn)" />
+      </svg>
+      <audio
+        id="mix"
+        class="clip"
+        src="assets/audio/embabo-mix.mp3"
+        data-start="0"
+        data-duration="62"
+        data-track-index="2"
+        data-volume="1"
+      ></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      function show(sel, s, e) {
+        tl.fromTo(
+          sel,
+          { opacity: 0, y: 18 },
+          { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" },
+          s,
+        );
+        tl.to(sel, { opacity: 0, duration: 0.1 }, Math.max(s + 0.2, e - 0.1));
+      }
+      function pop(sel, t) {
+        tl.fromTo(
+          sel,
+          { opacity: 1, scale: 1.22 },
+          { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(2)", immediateRender: false },
+          t,
+        );
+      }
+      function chap(sel, t) {
+        tl.fromTo(
+          sel,
+          { opacity: 0, x: -20 },
+          { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" },
+          t,
+        );
+        tl.to(sel, { opacity: 0, x: -30, duration: 0.3 }, t + 3.2);
+      }
+      function card(sel, s, e) {
+        tl.fromTo(
+          sel,
+          { opacity: 0, y: 40 },
+          { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" },
+          s,
+        );
+        tl.to(sel, { opacity: 0, y: -20, duration: 0.3 }, e);
+      }
+      // hook title over the opening, then chapters, cards and captions
+      tl.fromTo(
+        "#hook",
+        { opacity: 0, scale: 1.3 },
+        { opacity: 1, scale: 1, duration: 0.35, ease: "power4.out" },
+        0.05,
+      );
+      tl.to("#hook", { opacity: 0, scale: 0.92, duration: 0.25 }, 2.5);
+      chap("#ch1", 2.6);
+      chap("#ch2", 10.25);
+      chap("#ch3", 20.25);
+      chap("#ch4", 30.25);
+      chap("#ch5", 40.25);
+      chap("#ch6", 50.25);
+      card("#vs", 13.6, 19.6);
+      card("#gobena", 23.4, 29.4);
+      card("#battle", 33.6, 37.8);
+      card("#cost", 46.0, 49.9);
+      card("#end", 55.4, 61.8);
+      tl.set("#flash", { opacity: 0 }, 0);
+      for (const t of [10, 20, 30, 40, 50]) {
+        tl.fromTo(
+          "#flash",
+          { opacity: 0.6 },
+          { opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false },
+          t,
+        );
+      }
+      pop("#c0w0", 0.2);
+      pop("#c0w1", 0.46);
+      show("#cap0", 0.2, 3.64);
+      pop("#c1w0", 3.64);
+      pop("#c1w1", 3.64);
+      pop("#c1w2", 3.82);
+      pop("#c1w3", 3.9);
+      pop("#c1w4", 4.22);
+      pop("#c1w5", 4.44);
+      pop("#c1w6", 4.62);
+      pop("#c1w7", 4.8);
+      show("#cap1", 3.64, 5.96);
+      pop("#c2w0", 5.96);
+      pop("#c2w1", 6.54);
+      show("#cap2", 5.96, 7.34);
+      pop("#c3w0", 7.34);
+      pop("#c3w1", 8.14);
+      pop("#c3w2", 8.16);
+      pop("#c3w3", 8.24);
+      pop("#c3w4", 8.7);
+      pop("#c3w5", 9.06);
+      pop("#c3w6", 9.38);
+      pop("#c3w7", 9.5);
+      show("#cap3", 7.34, 10.35);
+      pop("#c4w0", 10.35);
+      pop("#c4w1", 10.51);
+      pop("#c4w2", 10.75);
+      pop("#c4w3", 11.21);
+      pop("#c4w4", 12.03);
+      pop("#c4w5", 12.33);
+      pop("#c4w6", 12.49);
+      show("#cap4", 10.35, 12.96);
+      pop("#c5w0", 12.96);
+      pop("#c5w1", 13.43);
+      pop("#c5w2", 14.37);
+      pop("#c5w3", 14.51);
+      show("#cap5", 12.96, 15.57);
+      pop("#c6w0", 15.57);
+      pop("#c6w1", 15.83);
+      pop("#c6w2", 16.21);
+      pop("#c6w3", 16.69);
+      show("#cap6", 15.57, 17.53);
+      pop("#c7w0", 17.53);
+      pop("#c7w1", 18.03);
+      pop("#c7w2", 18.27);
+      pop("#c7w3", 18.65);
+      show("#cap7", 17.53, 20.09);
+      pop("#c8w0", 20.5);
+      pop("#c8w1", 21.04);
+      pop("#c8w2", 21.28);
+      pop("#c8w3", 21.64);
+      pop("#c8w4", 22.14);
+      pop("#c8w5", 22.88);
+      show("#cap8", 20.5, 24.06);
+      pop("#c9w0", 24.06);
+      pop("#c9w1", 24.1);
+      pop("#c9w2", 24.58);
+      pop("#c9w3", 24.94);
+      pop("#c9w4", 25.66);
+      pop("#c9w5", 26.22);
+      pop("#c9w6", 26.46);
+      pop("#c9w7", 26.64);
+      show("#cap9", 24.06, 26.98);
+      pop("#c10w0", 26.98);
+      pop("#c10w1", 27.42);
+      pop("#c10w2", 27.76);
+      pop("#c10w3", 27.92);
+      show("#cap10", 26.98, 29.4);
+      pop("#c11w0", 30.6);
+      pop("#c11w1", 30.74);
+      pop("#c11w2", 31.1);
+      pop("#c11w3", 31.54);
+      pop("#c11w4", 31.78);
+      show("#cap11", 30.6, 32.5);
+      pop("#c12w0", 32.5);
+      pop("#c12w1", 32.86);
+      pop("#c12w2", 33.9);
+      pop("#c12w3", 34.62);
+      show("#cap12", 32.5, 35.66);
+      pop("#c13w0", 35.66);
+      pop("#c13w1", 35.68);
+      pop("#c13w2", 35.98);
+      pop("#c13w3", 36.4);
+      pop("#c13w4", 36.86);
+      pop("#c13w5", 37.1);
+      show("#cap13", 35.66, 38.58);
+      pop("#c14w0", 40.6);
+      pop("#c14w1", 40.78);
+      pop("#c14w2", 41.02);
+      pop("#c14w3", 41.12);
+      show("#cap14", 40.6, 41.96);
+      pop("#c15w0", 41.96);
+      pop("#c15w1", 41.96);
+      pop("#c15w2", 42.24);
+      pop("#c15w3", 42.48);
+      pop("#c15w4", 42.86);
+      show("#cap15", 41.96, 44.12);
+      pop("#c16w0", 44.12);
+      pop("#c16w1", 44.6);
+      pop("#c16w2", 44.92);
+      show("#cap16", 44.12, 45.54);
+      pop("#c17w0", 45.54);
+      pop("#c17w1", 46.32);
+      pop("#c17w2", 46.4);
+      pop("#c17w3", 46.6);
+      pop("#c17w4", 46.98);
+      pop("#c17w5", 47.28);
+      show("#cap17", 45.54, 48.84);
+      pop("#c18w0", 50.3);
+      pop("#c18w1", 50.98);
+      pop("#c18w2", 51.32);
+      pop("#c18w3", 51.54);
+      show("#cap18", 50.3, 52.24);
+      pop("#c19w0", 52.24);
+      pop("#c19w1", 52.38);
+      pop("#c19w2", 52.5);
+      pop("#c19w3", 52.68);
+      pop("#c19w4", 53.1);
+      pop("#c19w5", 53.5);
+      show("#cap19", 52.24, 54.58);
+      pop("#c20w0", 54.58);
+      pop("#c20w1", 54.64);
+      pop("#c20w2", 54.86);
+      pop("#c20w3", 55.24);
+      pop("#c20w4", 55.9);
+      pop("#c20w5", 56.04);
+      show("#cap20", 54.58, 56.42);
+      pop("#c21w0", 56.42);
+      pop("#c21w1", 58.06);
+      pop("#c21w2", 58.3);
+      pop("#c21w3", 58.6);
+      pop("#c21w4", 59.04);
+      show("#cap21", 56.42, 61.85);
+      // film grain: a new noise seed each frame (deterministic)
+      const grain = { f: 0 };
+      tl.to(
+        grain,
+        {
+          f: 62 * 24,
+          duration: 62,
+          ease: "none",
+          onUpdate: () =>
+            document.getElementById("gt").setAttribute("seed", String(Math.floor(grain.f) % 97)),
+        },
+        0,
+      );
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

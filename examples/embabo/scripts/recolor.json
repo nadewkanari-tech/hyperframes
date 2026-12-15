@@ -1,0 +1,75 @@
+{
+  "b2": [
+    {
+      "what": "river crossing: every soldier is Gojjam, so red sashes become Gojjam blue",
+      "t": [5.2, 7.8],
+      "box": [0, 0, 720, 1280],
+      "hue": [338, 14],
+      "min_sat": 0.5,
+      "min_val": 0.18,
+      "to_hue": 216,
+      "to_sat": 0.82,
+      "val_gain": 0.75
+    }
+  ],
+  "b5": [
+    {
+      "what": "capture: the right-hand captor's blue sash and trim become Shewan red",
+      "t": [7.95, 10.1],
+      "box": [470, 250, 720, 880],
+      "hue": [195, 238],
+      "min_sat": 0.18,
+      "min_val": 0.1,
+      "to_hue": 354,
+      "to_sat": 1.25,
+      "val_gain": 1.4
+    },
+    {
+      "what": "the wide opening of the shot, before Tekle lifts his head: the whole border",
+      "t": [7.95, 8.8],
+      "box": [380, 550, 720, 960],
+      "hue": [195, 238],
+      "min_sat": 0.18,
+      "min_val": 0.1,
+      "to_hue": 354,
+      "to_sat": 1.25,
+      "val_gain": 1.4
+    },
+    {
+      "what": "the robe stripe that hangs below the sash",
+      "t": [7.95, 10.1],
+      "box": [540, 860, 720, 1040],
+      "hue": [195, 238],
+      "min_sat": 0.18,
+      "min_val": 0.1,
+      "to_hue": 354,
+      "to_sat": 1.25,
+      "val_gain": 1.4
+    },
+    {
+      "what": "the left tip of the same border, beside Tekle's hand",
+      "t": [8.8, 10.1],
+      "box": [436, 640, 474, 780],
+      "hue": [195, 238],
+      "min_sat": 0.18,
+      "min_val": 0.1,
+      "to_hue": 354,
+      "to_sat": 1.25,
+      "val_gain": 1.4
+    }
+  ],
+  "b6": [
+    {
+      "what": "the Oromo farming family wears undyed cotton, not the army's red",
+      "t": [5.1, 7.4],
+      "box": [0, 500, 290, 980],
+      "hue": [338, 14],
+      "min_sat": 0.45,
+      "min_val": 0.15,
+      "to_hue": 38,
+      "to_sat": 0.14,
+      "flat_sat": true,
+      "val_gain": 1.9
+    }
+  ]
+}

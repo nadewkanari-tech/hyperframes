@@ -1,0 +1,50 @@
+[
+  {
+    "id": "v1",
+    "voice": "bm_lewis",
+    "speed": 1.0,
+    "lang": "en-gb",
+    "text": "June, 1882. South of the Abay lay a rich country: gold, ivory, coffee, and the Oromo kingdoms of the Gee-beh.",
+    "caption": "June, 1882. South of the Abay lay a rich country: gold, ivory, coffee, and the Oromo kingdoms of the Gibe."
+  },
+  {
+    "id": "v2",
+    "voice": "bm_lewis",
+    "speed": 0.95,
+    "lang": "en-gb",
+    "text": "Two kings wanted it. Menelik of Shewa. Tekle Haymanot of Gojjam. Both served Emperor Yo-hahn-ness, and both had rifles.",
+    "caption": "Two kings wanted it. Menelik of Shewa. Tekle Haymanot of Gojjam. Both served Emperor Yohannes, and both had rifles."
+  },
+  {
+    "id": "v3",
+    "voice": "bm_lewis",
+    "speed": 0.95,
+    "lang": "en-gb",
+    "text": "Menelik's sword was Ras Go-beh-na Dah-chee, an Oromo general whose horsemen had already ridden deep into the south-west.",
+    "caption": "Menelik's sword was Ras Gobena Dachi, an Oromo general whose horsemen had already ridden deep into the south-west."
+  },
+  {
+    "id": "v4",
+    "voice": "bm_lewis",
+    "speed": 0.95,
+    "lang": "en-gb",
+    "text": "At Em-bah-bo, the armies met. Rifle volleys. Cannon. Smoke. For hours, neither line would break.",
+    "caption": "At Embabo, the armies met. Rifle volleys. Cannon. Smoke. For hours, neither line would break."
+  },
+  {
+    "id": "v5",
+    "voice": "bm_lewis",
+    "speed": 0.95,
+    "lang": "en-gb",
+    "text": "Late in the day, the Gojjam centre gave way. Go-beh-na's cavalry charged, and the wounded king was taken.",
+    "caption": "Late in the day, the Gojjam centre gave way. Gobena's cavalry charged, and the wounded king was taken."
+  },
+  {
+    "id": "v6",
+    "voice": "bm_lewis",
+    "speed": 0.95,
+    "lang": "en-gb",
+    "text": "Yo-hahn-ness forced a peace, but the road south lay open. A great general, or a collaborator? Go-beh-na is remembered both ways.",
+    "caption": "Yohannes forced a peace, but the road south lay open. A great general, or a collaborator? Gobena is remembered both ways."
+  }
+]
