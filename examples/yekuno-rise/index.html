@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Yekuno Amlak</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+    @font-face { font-family: "Noto Serif Ethiopic"; src: url("assets/fonts/noto-serif-ethiopic-700.woff2") format("woff2"); font-weight: 700; font-display: block; }
+    @font-face { font-family: "EB Garamond"; src: url("assets/fonts/EBGaramond-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
+    @font-face { font-family: "EB Garamond"; src: url("assets/fonts/EBGaramond-700.woff2") format("woff2"); font-weight: 700; font-display: block; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; }
+      #root > .clip { position: absolute; inset: 0; }
+      /* subtitles: an overlay on the film, above the phone UI zone */
+      #subs { position: absolute; left: 70px; right: 70px; top: 1410px; height: 150px; z-index: 40; pointer-events: none; }
+      .sub {
+        position: absolute; left: 0; right: 0; top: 0; text-align: center; white-space: pre-line;
+        font-family: "EB Garamond", serif; font-weight: 400; font-size: 52px; line-height: 1.18; color: #fbf3e2;
+        text-shadow: 0 0 10px rgba(0, 0, 0, 0.95), 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 30px rgba(0, 0, 0, 0.85);
+      }
+      #grain { position: absolute; inset: 0; z-index: 50; pointer-events: none; opacity: 0.22; mix-blend-mode: overlay; }
+      #vig { position: absolute; inset: 0; z-index: 51; pointer-events: none; background: radial-gradient(ellipse 85% 70% at 50% 46%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.5) 100%); }
+      #fade { position: absolute; inset: 0; z-index: 60; pointer-events: none; background: #000; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="120" data-width="1080" data-height="1920">
+      <div id="title" class="clip" data-composition-id="title" data-composition-src="compositions/title.html" data-start="0" data-duration="4.6" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="roha" class="clip" data-composition-id="roha" data-composition-src="compositions/roha.html" data-start="4.6" data-duration="4" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="trench" class="clip" data-composition-id="trench" data-composition-src="compositions/trench.html" data-start="8.6" data-duration="4.4" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="king" class="clip" data-composition-id="king" data-composition-src="compositions/king.html" data-start="13" data-duration="5.2" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="lalibela" class="clip" data-composition-id="lalibela" data-composition-src="compositions/lalibela.html" data-start="18.2" data-duration="4.6" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="lake" class="clip" data-composition-id="lake" data-composition-src="compositions/lake.html" data-start="22.8" data-duration="7" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="arrive" class="clip" data-composition-id="arrive" data-composition-src="compositions/arrive.html" data-start="29.8" data-duration="4.2" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="teach" class="clip" data-composition-id="teach" data-composition-src="compositions/teach.html" data-start="34" data-duration="4.9" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="parents" class="clip" data-composition-id="parents" data-composition-src="compositions/parents.html" data-start="38.9" data-duration="3.8" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="scribe" class="clip" data-composition-id="scribe" data-composition-src="compositions/scribe.html" data-start="42.7" data-duration="5.1" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="threat" class="clip" data-composition-id="threat" data-composition-src="compositions/threat.html" data-start="47.8" data-duration="3.1" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="malot" class="clip" data-composition-id="malot" data-composition-src="compositions/malot.html" data-start="50.9" data-duration="5.1" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="council" class="clip" data-composition-id="council" data-composition-src="compositions/council.html" data-start="56" data-duration="4" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="riders" class="clip" data-composition-id="riders" data-composition-src="compositions/riders.html" data-start="60" data-duration="4.4" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="battle" class="clip" data-composition-id="battle" data-composition-src="compositions/battle.html" data-start="64.4" data-duration="4.3" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="sanctuary" class="clip" data-composition-id="sanctuary" data-composition-src="compositions/sanctuary.html" data-start="68.7" data-duration="4.9" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="crowning" class="clip" data-composition-id="crowning" data-composition-src="compositions/crowning.html" data-start="73.6" data-duration="4.4" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="throne" class="clip" data-composition-id="throne" data-composition-src="compositions/throne.html" data-start="78" data-duration="3.5" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="lineage" class="clip" data-composition-id="lineage" data-composition-src="compositions/lineage.html" data-start="81.5" data-duration="10.9" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="kebra" class="clip" data-composition-id="kebra" data-composition-src="compositions/kebra.html" data-start="92.4" data-duration="5" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="claim" class="clip" data-composition-id="claim" data-composition-src="compositions/claim.html" data-start="97.4" data-duration="6.1" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="dynasty" class="clip" data-composition-id="dynasty" data-composition-src="compositions/dynasty.html" data-start="103.5" data-duration="6.5" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="end" class="clip" data-composition-id="end" data-composition-src="compositions/end.html" data-start="110" data-duration="10" data-track-index="1" data-width="1080" data-height="1920"></div>
+
+      <div id="subs" data-layout-allow-caption-zone></div>
+      <svg id="grain" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+        <filter id="film-grain" x="0" y="0" width="100%" height="100%"><feTurbulence id="grain-turb" type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="1" result="g" /><feColorMatrix in="g" type="saturate" values="0" /></filter>
+        <rect width="1080" height="1920" filter="url(#film-grain)" />
+      </svg>
+      <div id="vig" data-layout-ignore></div>
+      <div id="fade" data-layout-ignore></div>
+      <audio id="mix" class="clip" src="assets/audio/yekuno-mix.mp3" data-start="0" data-duration="120" data-track-index="2" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 120 }, 0);
+      window.__timelines["main"] = tl;
+      const turb = document.getElementById("grain-turb");
+      const g = { t: 0 };
+      tl.fromTo(g, { t: 0 }, { t: 120, duration: 120, ease: "none", onUpdate: () => turb.setAttribute("seed", String(1 + (Math.floor(g.t * 24) % 97))) }, 0);
+      // fade in from black, and out at the end
+      const fade = document.getElementById("fade");
+      tl.fromTo(fade, { opacity: 1 }, { opacity: 0, duration: 0.8, ease: "power1.out" }, 0);
+      tl.to(fade, { opacity: 1, duration: 1.0, ease: "power1.in" }, 120 - 1.0);
+      (function () {
+        const SUBS = [{"t": 3, "e": 5.38, "s": "Ethiopia, the 1260s."}, {"t": 5.62, "e": 8.61, "s": "The Zagwe kings ruled\nthe highlands from Roha,"}, {"t": 8.66, "e": 13.15, "s": "where whole churches had been\ncut down into the living rock."}, {"t": 13.2, "e": 16.81, "s": "Their dynasty had held the\nthrone for well over a century."}, {"t": 16.86, "e": 22.06, "s": "Its greatest king, Lalibela, gave\nthat holy city its later name."}, {"t": 23.2, "e": 25.93, "s": "Far to the south, in\nAmhara, by Lake Hayq,"}, {"t": 25.98, "e": 29.78, "s": "an island monastery\nstood: Saint Stephen's."}, {"t": 29.9, "e": 34.05, "s": "Here, tradition says, a young\nlocal lord named Yekuno Amlak"}, {"t": 34.1, "e": 38.63, "s": "was taught by the monks, and\nby the abbot Iyasus Mo'a."}, {"t": 39.3, "e": 42.63, "s": "Who his parents were,\nwe do not truly know."}, {"t": 42.68, "e": 47.95, "s": "Their names appear only in traditions\nwritten down long after him."}, {"t": 48, "e": 50.89, "s": "Tradition says the Zagwe\nking saw a threat in him,"}, {"t": 50.94, "e": 54.23, "s": "and jailed him on a\nmountain called Malot."}, {"t": 54.28, "e": 55.95, "s": "He escaped."}, {"t": 56, "e": 60.01, "s": "He gathered allies: the lords\nof Amhara, the men of Shewa,"}, {"t": 60.06, "e": 64.35, "s": "and even the Muslim sultan\nof Shewa, who sent him help."}, {"t": 64.4, "e": 68.69, "s": "In 1270, at Ansata, his\narmy crushed the Zagwe."}, {"t": 68.74, "e": 73.14, "s": "Their king fled into a\nchurch, and was killed there."}, {"t": 73.6, "e": 76.15, "s": "Yekuno Amlak took the throne."}, {"t": 76.2, "e": 81.13, "s": "But a sword alone could not\nmake a stranger a rightful king."}, {"t": 81.5, "e": 85.71, "s": "So texts written for his\ndynasty gave him a royal past:"}, {"t": 85.76, "e": 87.59, "s": "descent from the old kings of Aksum,"}, {"t": 87.64, "e": 91.24, "s": "and from Solomon and\nthe Queen of Sheba."}, {"t": 92.4, "e": 97.35, "s": "The Kebra Nagast told that story\nsome forty years after his death."}, {"t": 97.4, "e": 99.99, "s": "Historians find no evidence for it."}, {"t": 100.04, "e": 102.84, "s": "It was a claim, not a fact."}, {"t": 103.5, "e": 109.14, "s": "He died in 1285, and his line\nruled Ethiopia until 1974."}, {"t": 110, "e": 114.53, "s": "But where Yekuno Amlak really\ncame from, no one knows."}];
+        const host = document.getElementById("subs");
+        SUBS.forEach((s, i) => {
+          const d = document.createElement("div");
+          d.className = "sub";
+          d.id = "sub" + i;
+          d.textContent = s.s;
+          host.appendChild(d);
+          gsap.set(d, { autoAlpha: 0 });
+          tl.fromTo(d, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.25, ease: "power2.out" }, s.t);
+          tl.to(d, { autoAlpha: 0, duration: 0.2, ease: "power2.in" }, Math.max(s.t + 0.4, s.e - 0.2));
+        });
+      })();
+    </script>
+  </body>
+</html>

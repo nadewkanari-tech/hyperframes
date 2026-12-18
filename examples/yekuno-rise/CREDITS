@@ -1,0 +1,26 @@
+Yekuno Amlak — the rise of a king (cartoon) — credits and licences
+
+Picture
+  Drawn and animated entirely in code: HyperFrames and GSAP, with rough.js (MIT), perfect-freehand (MIT) and flubber (MIT);
+  licence texts in scripts/vendor/LICENSES.txt. No images were generated or taken from elsewhere.
+
+Narration
+  Kokoro TTS (Kokoro-82M, Apache-2.0), voice bm_lewis, recorded locally.
+
+Music and sound
+  Written for this film with the Lemo-Opuscar audio tools and played from CC0 sample libraries:
+  VS Chamber Orchestra: Community Edition and the Versilian Community Sample Library (Versilian Studios).
+  Instruments: harp, violin, violas, cellos, recorder, organ, frame drums, tambourine, timpani, cymbal, tubular bells, glockenspiel, hand chimes.
+  All sound effects are synthesised in code.
+
+Fonts (SIL Open Font License 1.1; licence texts in assets/fonts/)
+  EB Garamond, Noto Serif Ethiopic
+
+Sources for the history
+  Taddesse Tamrat, Church and State in Ethiopia, 1270–1527 (Oxford, 1972).
+  G. W. B. Huntingford, The Glorious Victories of Amda Seyon, King of Ethiopia (Oxford, 1965).
+  Harold G. Marcus, A History of Ethiopia (University of California Press, 1994).
+
+The descent of Yekuno Amlak from the kings of Aksum and from Solomon and the Queen of Sheba is a claim made by later texts
+written for his dynasty (above all the Kebra Nagast, early 14th century). There is no contemporary evidence for it, and his real
+origins are unknown. His schooling, imprisonment on Mount Malot and escape follow later traditions, and are told as such.
