@@ -1,0 +1,1124 @@
+{
+  "articles_and_essays": [
+    {
+      "score": 7.367353,
+      "title": "The Elusive Delta of the Niger River",
+      "url": "https://blogs.loc.gov/maps/2026/05/the-elusive-delta-of-the-niger-river/"
+    }
+  ],
+  "cite_this": {
+    "apa": "Edward Stanford Ltd. (1910) <cite>The Nile Valley: including Egypt, Nubia, Uganda, Abyssinia, British East Africa, and Somali Land</cite>. [London: E. Stanford] [Map] Retrieved from the Library of Congress, https://www.loc.gov/item/2009580104/.",
+    "chicago": "Edward Stanford Ltd. <cite>The Nile Valley: including Egypt, Nubia, Uganda, Abyssinia, British East Africa, and Somali Land</cite>. [London: E. Stanford, 1910] Map. https://www.loc.gov/item/2009580104/.",
+    "mla": "Edward Stanford Ltd. <cite>The Nile Valley: including Egypt, Nubia, Uganda, Abyssinia, British East Africa, and Somali Land</cite>. [London: E. Stanford, 1910] Map. Retrieved from the Library of Congress, &lt;www.loc.gov/item/2009580104/&gt;."
+  },
+  "item": {
+    "_version_": 1863821143010443264,
+    "access_restricted": false,
+    "aka": [
+      "http://lccn.loc.gov/2009580104",
+      "http://www.loc.gov/item/2009580104/",
+      "https://search.catalog.loc.gov/instances/0bb3b2df-8ea7-5355-a271-f6e444ea9b2f",
+      "https://hdl.loc.gov/loc.gmd/g8202n.ct002472",
+      "http://www.loc.gov/resource/g8202n.ct002472/"
+    ],
+    "call_number": ["G8202.N5 1910 .E3"],
+    "campaigns": [],
+    "contributor_names": ["Edward Stanford Ltd"],
+    "contributors": [
+      {
+        "edward stanford ltd": "https://www.loc.gov/search/?fa=contributor:edward+stanford+ltd&fo=json"
+      }
+    ],
+    "control_number": "",
+    "created_published": ["London : E. Stanford, [ca. 1910]"],
+    "date": "1910",
+    "dates": [{ "1910": "https://www.loc.gov/search/?dates=1910/1910&fo=json" }],
+    "description": [
+      "Relief shown by hachures. Available also through the Library of Congress Web site as a raster image."
+    ],
+    "digital_id": ["http://hdl.loc.gov/loc.gmd/g8202n.ct002472"],
+    "digitized": true,
+    "display_offsite": true,
+    "extract_timestamp": "2026-04-29T15:40:48.301Z",
+    "extract_urls": [
+      "http://lccn.loc.gov/2009580104#gmd.mar",
+      "http://lccn.loc.gov/2009580104#catalog-split-13"
+    ],
+    "format": [{ "map": "https://www.loc.gov/search/?fa=original_format:map&fo=json" }],
+    "genre": ["Maps"],
+    "group": ["gmd.mar", "catalog-split-13", "catalog", "general-maps", "main-catalog-split-13"],
+    "hassegments": false,
+    "id": "http://www.loc.gov/item/2009580104/",
+    "iiif_manifest_url": "https://www.loc.gov/item/2009580104/manifest.json",
+    "image_url": [
+      "https://tile.loc.gov/storage-services/service/gmd/gmd8/g8202/g8202n/ct002472.gif",
+      "https://tile.loc.gov/storage-services/service/gmd/gmd8/g8202/g8202n/ct002472.gif#h=201&w=150",
+      "https://tile.loc.gov/image-services/iiif/service:gmd:gmd8:g8202:g8202n:ct002472/full/pct:12.5/0/default.jpg#h=1467&w=1093",
+      "https://tile.loc.gov/image-services/iiif/service:gmd:gmd8:g8202:g8202n:ct002472/full/pct:25/0/default.jpg#h=2934&w=2187"
+    ],
+    "index": 1,
+    "item": {
+      "call_number": ["G8202.N5 1910 .E3"],
+      "contributors": ["Edward Stanford Ltd"],
+      "created_published": ["London : E. Stanford, [ca. 1910]"],
+      "date": "1910",
+      "digital_id": ["http://hdl.loc.gov/loc.gmd/g8202n.ct002472"],
+      "format": ["cartographic"],
+      "genre": ["Maps"],
+      "language": ["eng"],
+      "location": ["Nile River Valley"],
+      "medium": ["1 map : col. ; 69 x 65 cm. on sheet 77 x 57 cm."],
+      "notes": [
+        "Relief shown by hachures.",
+        "Available also through the Library of Congress Web site as a raster image."
+      ],
+      "other_title": ["London atlas map of the Nile Valley"],
+      "repository": [
+        "Library of Congress Geography and Map Division Washington, D.C. 20540-4650 USA dcu"
+      ],
+      "subjects": ["Nile River Valley--Maps", "Nile River Valley"],
+      "title": "The Nile Valley : including Egypt, Nubia, Uganda, Abyssinia, British East Africa, and Somali Land"
+    },
+    "language": ["english"],
+    "languages": [{ "english": "https://www.loc.gov/search/?fa=language:english&fo=json" }],
+    "library_of_congress_control_number": "2009580104",
+    "location": ["nile river valley"],
+    "location_country": ["nile river valley"],
+    "locations": [
+      { "nile river valley": "https://www.loc.gov/search/?fa=location:nile+river+valley&fo=json" }
+    ],
+    "locations_country": [
+      {
+        "nile river valley": "https://www.loc.gov/search/?fa=location_country:nile+river+valley&fo=json"
+      }
+    ],
+    "medium": ["1 map : col. ; 69 x 65 cm. on sheet 77 x 57 cm."],
+    "mime_type": ["image/gif", "image/tiff", "image/jpeg", "image/jp2"],
+    "notes": ["Relief shown by hachures."],
+    "number": ["2025-06-07t03:10:32.400000", "2009580104", "2009-05-11t14:17:43", "sheet"],
+    "number_carrier_type": ["sheet"],
+    "number_lccn": ["2009580104"],
+    "number_source_modified": ["2025-06-07t03:10:32.400000", "2009-05-11t14:17:43"],
+    "online_format": ["image"],
+    "original_format": ["map"],
+    "other_formats": [
+      { "label": "MARCXML Record", "link": "https://lccn.loc.gov/2009580104/marcxml" },
+      { "label": "MODS Record", "link": "https://lccn.loc.gov/2009580104/mods" },
+      { "label": "Dublin Core Record", "link": "https://lccn.loc.gov/2009580104/dc" }
+    ],
+    "other_title": ["London atlas map of the Nile Valley"],
+    "partof": [
+      {
+        "count": 6946,
+        "title": "general maps",
+        "url": "https://www.loc.gov/collections/general-maps/?fo=json"
+      },
+      {
+        "count": 57444,
+        "title": "geography and map division",
+        "url": "https://www.loc.gov/search/?fa=partof:geography+and+map+division&fo=json"
+      },
+      {
+        "count": 1902971,
+        "title": "catalog",
+        "url": "https://www.loc.gov/search/?fa=partof:catalog&fo=json"
+      }
+    ],
+    "repository": [
+      "Library of Congress Geography and Map Division Washington, D.C. 20540-4650 USA dcu"
+    ],
+    "resources": [
+      {
+        "files": 1,
+        "image": "https://tile.loc.gov/storage-services/service/gmd/gmd8/g8202/g8202n/ct002472.gif",
+        "url": "https://www.loc.gov/resource/g8202n.ct002472/"
+      }
+    ],
+    "rights": [
+      "<p><strong>The content of the Library of Congress Geography and Map Division digitized collections is free to use and reuse unless a Rights Advisory statement is present that indicates otherwise.</strong></p>\n<p>Credit Line: Library of Congress, Geography and Map Division.</p>\n<p>More about <a href=\"/legal/\">Copyright and other Restrictions</a>.</p>\n<p>For guidance about compiling full citations consult <a href=\"/programs/teachers/getting-started-with-primary-sources/citing/\">Citing Primary Sources</a>.</p>\n"
+    ],
+    "score": 17.155008,
+    "shard": "01",
+    "shelf_id": "G8202.N5 1910 .E3",
+    "site": ["catalog"],
+    "source_modified": "2000-01-01T12:00:00Z",
+    "subject": ["maps", "nile river valley"],
+    "subject_headings": ["Nile River Valley--Maps", "Nile River Valley"],
+    "subjects": [
+      { "maps": "https://www.loc.gov/search/?fa=subject:maps&fo=json" },
+      { "nile river valley": "https://www.loc.gov/search/?fa=subject:nile+river+valley&fo=json" }
+    ],
+    "timestamp": "2026-04-29T15:59:14.440Z",
+    "title": "The Nile Valley : including Egypt, Nubia, Uganda, Abyssinia, British East Africa, and Somali Land",
+    "type": ["cartographic"],
+    "url": "https://www.loc.gov/item/2009580104/"
+  },
+  "more_like_this": [
+    {
+      "access_restricted": false,
+      "aka": [
+        "http://lccn.loc.gov/2009580103",
+        "http://www.loc.gov/item/2009580103/",
+        "https://search.catalog.loc.gov/instances/4974560f-9c0e-57c4-829d-60c31f79feb6",
+        "https://hdl.loc.gov/loc.gmd/g8301e.ct002473",
+        "http://www.loc.gov/resource/g8301e.ct002473/"
+      ],
+      "campaigns": [],
+      "contributor": ["john bartholomew & co"],
+      "date": "1897",
+      "dates": ["1897"],
+      "description": [
+        "Relief shown by hill shading. Inset: Cairo. Scale 1:150,000. -- Nile valley. Scale 1:5,000,000. -- Alexandria. Scale not given. Shows: railways, roads, routes. Available also through the Library of Congress Web site as a raster image."
+      ],
+      "digitized": true,
+      "extract_timestamp": "2026-04-29T15:40:29.297Z",
+      "group": ["gmd.mar", "catalog-split-12", "catalog", "general-maps", "main-catalog-split-12"],
+      "hassegments": false,
+      "id": "http://www.loc.gov/item/2009580103/",
+      "image_url": [
+        "https://tile.loc.gov/storage-services/service/gmd/gmd8/g8301/g8301e/ct002473.gif",
+        "https://tile.loc.gov/storage-services/service/gmd/gmd8/g8301/g8301e/ct002473.gif#h=150&w=232",
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd8:g8301:g8301e:ct002473/full/pct:12.5/0/default.jpg#h=1118&w=1729",
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd8:g8301:g8301e:ct002473/full/pct:25/0/default.jpg#h=2236&w=3458"
+      ],
+      "index": 1,
+      "language": ["english"],
+      "location": ["egypt", "nile river valley"],
+      "mime_type": ["image/gif", "image/tiff", "image/jpeg", "image/jp2"],
+      "number": ["2025-06-07t03:10:32.300000", "2017-06-22t14:54:48", "sheet", "2009580103"],
+      "online_format": ["image"],
+      "original_format": ["map"],
+      "other_title": [
+        "Tourists' map of Egypt and the Lower Nile",
+        "Panel title: Bartholomew's new map of Egypt",
+        "Bartholomew's new map of Egypt"
+      ],
+      "partof": ["geography and map division", "general maps", "catalog"],
+      "score": 31.037966,
+      "shelf_id": "G8301.E635 1897 .J6",
+      "site": ["catalog"],
+      "subject": ["tourist maps", "maps", "egypt", "nile river valley"],
+      "timestamp": "2026-04-29T15:59:14.440Z",
+      "title": "Bartholomew's tourists' map of Egypt and the Lower Nile : prepared from the latest surveys",
+      "type": ["cartographic"],
+      "url": "https://www.loc.gov/item/2009580103/"
+    },
+    {
+      "access_restricted": false,
+      "aka": [
+        "http://lccn.loc.gov/2012593212",
+        "http://www.loc.gov/item/2012593212/",
+        "https://search.catalog.loc.gov/instances/c04c94b3-3723-5e76-abc9-5e0009ba3594",
+        "https://hdl.loc.gov/loc.gmd/g7432d.ct001047",
+        "http://www.loc.gov/resource/g7432d.ct001047/"
+      ],
+      "campaigns": [],
+      "contributor": ["edward stanford ltd"],
+      "date": "1914",
+      "dates": ["1914"],
+      "description": [
+        "Relief shown by hachures. Also shows \"Forts & batteries\" in red overprint, tidal banks, and anchorages. Includes bar scales for nautical miles, statute miles, and leagues. \"1715.\" LC copy imperfect: Fold-lined between the 2 maps, torn at fold line, annotated in lead pencil in lower margin, taped at upper edge on verso. Available also through the Library of Congress Web site as a raster image."
+      ],
+      "digitized": true,
+      "extract_timestamp": "2026-04-29T15:40:53.912Z",
+      "group": ["gmd.mar", "catalog-split-11", "catalog", "general-maps", "main-catalog-split-11"],
+      "hassegments": false,
+      "id": "http://www.loc.gov/item/2012593212/",
+      "image_url": [
+        "https://tile.loc.gov/storage-services/service/gmd/gmd7/g7432/g7432d/ct001047.gif",
+        "https://tile.loc.gov/storage-services/service/gmd/gmd7/g7432/g7432d/ct001047.gif#h=150&w=203",
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd7:g7432:g7432d:ct001047/full/pct:12.5/0/default.jpg#h=805&w=1088",
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd7:g7432:g7432d:ct001047/full/pct:25/0/default.jpg#h=1610&w=2177"
+      ],
+      "index": 2,
+      "language": ["english"],
+      "location": [
+        "dardanelles strait region",
+        "istanbul region",
+        "turkey",
+        "bosporus region",
+        "bosporus",
+        "troas",
+        "dardanelles strait"
+      ],
+      "mime_type": ["image/gif", "image/tiff", "image/jpeg", "image/jp2"],
+      "number": ["2012593212", "2023-02-14t12:36:41", "2025-06-07t05:22:13.400000", "sheet"],
+      "online_format": ["image"],
+      "original_format": ["map"],
+      "partof": ["geography and map division", "general maps", "catalog"],
+      "score": 17.434069,
+      "shelf_id": "G7432.D3 1914 .E3",
+      "site": ["catalog"],
+      "subject": [
+        "fortification",
+        "dardanelles strait (turkey)",
+        "turkey",
+        "bosporus region (turkey)",
+        "maps",
+        "troas (turkey)",
+        "dardanelles strait region",
+        "bosporus region",
+        "istanbul region",
+        "dardanelles strait region (turkey)",
+        "physical maps",
+        "istanbul region (turkey)",
+        "bosporus",
+        "bosporus (turkey)",
+        "troas",
+        "dardanelles strait"
+      ],
+      "timestamp": "2026-04-29T16:06:46.241Z",
+      "title": "The Dardanelles and The Troad ; The Bosphorus and Constantinople",
+      "type": ["cartographic"],
+      "url": "https://www.loc.gov/item/2012593212/"
+    },
+    {
+      "access_restricted": false,
+      "aka": [
+        "http://lccn.loc.gov/2013593020",
+        "http://www.loc.gov/item/2013593020/",
+        "https://search.catalog.loc.gov/instances/523db3e0-7b5b-5535-9692-919b807d80f8",
+        "https://hdl.loc.gov/loc.gmd/g7420.ct003750",
+        "http://www.loc.gov/resource/g7420.ct003750/"
+      ],
+      "campaigns": [],
+      "contributor": ["edward stanford ltd"],
+      "date": "1949",
+      "dates": ["1949"],
+      "description": [
+        "\"This map shows the routes of two Arabian journeys taken in the late 1870s by Lady Anne Blunt (1837-1917) and her husband, the poet Wilfrid Scawen Blunt (1840-1922). Lady Anne was a skilled equestrienne and horse breeder, who purchased Arabian horses from Bedouin tribesmen, which she then had transported back to England. Her work did much to establish the Arabian breed in Britain. In 1878, Lady Anne journeyed from Beirut, across northern Syria, and south through Mesopotamia to Baghdad. From there she traveled north along the Tigris River and west across the desert to the Mediterranean port of Alexandretta (present-day \u0130skenderun, Turkey). In 1879, she again set out from Beirut, but traveled south through the Emirate of Jabal Shammar, reached its capital of H\u0101'il, across the Arabian Peninsula, and continued to the port of B\u016bshehr (present-day Iran). The map indicates cities and other geographic features, cultural landmarks, pilgrimage and caravan routes, and Bedouin migratory routes. Also shown are the areas where particular tribes settled for the winter months, the location of desert wells, and the boundaries between hostile tribes. Lady Anne later published two books based on her travels, Bedouin Tribes of the Euphrates (1879) and A Pilgrimage to Nejd (1881).\" World Digital Library."
+      ],
+      "digitized": true,
+      "extract_timestamp": "2026-04-29T15:40:24.364Z",
+      "group": ["gmd.mar", "catalog-split-09", "catalog", "general-maps", "main-catalog-split-09"],
+      "hassegments": false,
+      "id": "http://www.loc.gov/item/2013593020/",
+      "image_url": [
+        "https://tile.loc.gov/storage-services/service/gmd/gmd7/g7420/g7420/ct003750.gif",
+        "https://tile.loc.gov/storage-services/service/gmd/gmd7/g7420/g7420/ct003750.gif#h=150&w=177",
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd7:g7420:g7420:ct003750/full/pct:12.5/0/default.jpg#h=553&w=653",
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd7:g7420:g7420:ct003750/full/pct:25/0/default.jpg#h=1106&w=1307"
+      ],
+      "index": 3,
+      "language": ["english"],
+      "location": ["middle east"],
+      "mime_type": ["image/gif", "image/tiff", "image/jpeg", "image/jp2"],
+      "number": ["2022-07-14t11:06:10", "2025-06-07t05:29:27.800000", "sheet", "2013593020"],
+      "online_format": ["image"],
+      "original_format": ["map"],
+      "partof": ["geography and map division", "general maps", "catalog", "world digital library"],
+      "score": 17.434069,
+      "shelf_id": "G7420 1949 .E4",
+      "site": ["catalog"],
+      "subject": ["middle east", "maps"],
+      "timestamp": "2026-04-29T16:07:47.530Z",
+      "title": "Map of northern Arabia : in illustration of Lady Anne Blunt's journeys",
+      "type": ["cartographic"],
+      "url": "https://www.loc.gov/item/2013593020/"
+    },
+    {
+      "access_restricted": false,
+      "aka": [
+        "http://lccn.loc.gov/2013593023",
+        "http://www.loc.gov/item/2013593023/",
+        "https://search.catalog.loc.gov/instances/4007b3b7-831d-5adb-95c1-57e8513e0e90",
+        "https://hdl.loc.gov/loc.gmd/g7420.ct003761",
+        "http://www.loc.gov/resource/g7420.ct003761/"
+      ],
+      "campaigns": [],
+      "contributor": ["edward stanford ltd"],
+      "date": "1885",
+      "dates": ["1885"],
+      "description": [
+        "\"This 1885 map shows the region between Constantinople, capital of the Ottoman Empire, and British India, an area of intense imperial rivalry between the British and Russian Empires in the late-19th century. British possessions are colored in red and include British India, Cyprus, the Aden Protectorate (present-day Yemen), Socotra Island (Yemen), and the northern littoral of the Horn of Africa, which became the protectorate of British Somaliland (present-day Somalia) in 1888. The map shows railroad lines and submarine telegraph cables. The railroad network is at this time more developed in India and the Caucasus region of the Russian Empire than in the other areas shown on the map. Distances between major port cities are indicated in miles (one mile = 1.61 kilometers) on the telegraph lines and in the table showing distances between the Egyptian ports of Alexandria and Suez and the European ports of London, Marseilles, and Brindisi, Italy. The map is by Edward Stanford Ltd., a London map seller and publishing house established in 1853 by Edward Stanford (1827-1904), known for its London shop catering to famous explorers and political figures.\" World Digital Library."
+      ],
+      "digitized": true,
+      "extract_timestamp": "2026-04-29T15:40:26.950Z",
+      "group": ["gmd.mar", "catalog-split-12", "catalog", "general-maps", "main-catalog-split-12"],
+      "hassegments": false,
+      "id": "http://www.loc.gov/item/2013593023/",
+      "image_url": [
+        "https://tile.loc.gov/storage-services/service/gmd/gmd7/g7420/g7420/ct003761.gif",
+        "https://tile.loc.gov/storage-services/service/gmd/gmd7/g7420/g7420/ct003761.gif#h=150&w=204",
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd7:g7420:g7420:ct003761/full/pct:12.5/0/default.jpg#h=1016&w=1381",
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd7:g7420:g7420:ct003761/full/pct:25/0/default.jpg#h=2032&w=2762"
+      ],
+      "index": 4,
+      "language": ["english"],
+      "location": ["south asia", "eastern europe", "middle east"],
+      "mime_type": ["image/gif", "image/tiff", "image/jpeg", "image/jp2"],
+      "number": ["2013593023", "2025-06-07t05:30:23.200000", "sheet", "2022-07-14t11:06:32"],
+      "online_format": ["image"],
+      "original_format": ["map"],
+      "partof": ["geography and map division", "general maps", "catalog", "world digital library"],
+      "score": 17.434069,
+      "shelf_id": "G7420 1885 .E3",
+      "site": ["catalog"],
+      "subject": ["south asia", "maps", "europe, eastern", "eastern europe", "middle east"],
+      "timestamp": "2026-04-29T16:07:47.530Z",
+      "title": "A map of the countries between Constantinople and Calcutta : including Turkey in Asia, Persia, Afghanistan & Turkestan",
+      "type": ["cartographic"],
+      "url": "https://www.loc.gov/item/2013593023/"
+    },
+    {
+      "access_restricted": false,
+      "aka": [
+        "http://lccn.loc.gov/2013593030",
+        "http://www.loc.gov/item/2013593030/",
+        "https://search.catalog.loc.gov/instances/460effcb-b7aa-531f-b480-2d75f36f9263",
+        "https://hdl.loc.gov/loc.gmd/g7420.ct003768",
+        "http://www.loc.gov/resource/g7420.ct003768/"
+      ],
+      "campaigns": [],
+      "contributor": ["edward stanford ltd"],
+      "date": "1885",
+      "dates": ["1885"],
+      "description": [
+        "\"This 1885 map of Western Asia shows the region from the Mediterranean Sea to British India, including the northern part of the Arabian Peninsula. This region was at the time under the rule of the Ottoman Empire in the west, independent Persia (present-day Iran) in the center, and independent Afghanistan in the east, with the Russian Empire to the north. Relief is shown by hachures, and the elevations of lakes and inland seas are given in feet (one foot = 30.48 centimeters) above sea level. The map indicates pilgrimage routes to Mecca from Baghdad, Damascus, and other cities. Also shown are the ruins of ancient cities, including Babylon and Petra, and towns and other sites mentioned in the Bible. In the lower portion of the map can be seen the submarine telegraph cable running from Kurrachee (present-day Karachi, Pakistan) to terminuses in Iran and Iraq. In the late 19th and early 20th centuries, the British authorities in London relied upon a worldwide network of such cables, mainly built and owned by the British government and private interests, to tie together the far-flung empire. The map is by Edward Stanford Ltd., a London map seller and publishing house established in 1853 by Edward Stanford (1827-1904), known for its London shop that catered to famous explorers and political figures.\" World Digital Library."
+      ],
+      "digitized": true,
+      "extract_timestamp": "2026-04-29T15:40:24.899Z",
+      "group": ["gmd.mar", "catalog-split-10", "catalog", "general-maps", "main-catalog-split-10"],
+      "hassegments": false,
+      "id": "http://www.loc.gov/item/2013593030/",
+      "image_url": [
+        "https://tile.loc.gov/storage-services/service/gmd/gmd7/g7420/g7420/ct003768.gif",
+        "https://tile.loc.gov/storage-services/service/gmd/gmd7/g7420/g7420/ct003768.gif#h=150&w=190",
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd7:g7420:g7420:ct003768/full/pct:12.5/0/default.jpg#h=756&w=959",
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd7:g7420:g7420:ct003768/full/pct:25/0/default.jpg#h=1513&w=1919"
+      ],
+      "index": 5,
+      "language": ["english"],
+      "location": ["south asia", "eastern europe", "middle east"],
+      "mime_type": ["image/gif", "image/tiff", "image/jpeg", "image/jp2"],
+      "number": ["2013593030", "2022-07-14t11:06:36", "sheet", "2025-06-07t05:31:12.800000"],
+      "online_format": ["image"],
+      "original_format": ["map"],
+      "partof": ["geography and map division", "general maps", "catalog", "world digital library"],
+      "score": 17.434069,
+      "shelf_id": "G7420 1885 .E31",
+      "site": ["catalog"],
+      "subject": ["south asia", "maps", "europe, eastern", "eastern europe", "middle east"],
+      "timestamp": "2026-04-29T16:07:47.530Z",
+      "title": "Stanford's map of western Asia",
+      "type": ["cartographic"],
+      "url": "https://www.loc.gov/item/2013593030/"
+    },
+    {
+      "access_restricted": false,
+      "aka": [
+        "http://lccn.loc.gov/2013593032",
+        "http://www.loc.gov/item/2013593032/",
+        "https://search.catalog.loc.gov/instances/f6cac7c7-9f18-55fd-b541-b2b39cfe6260",
+        "https://hdl.loc.gov/loc.gmd/g7420.ct003770",
+        "http://www.loc.gov/resource/g7420.ct003770/"
+      ],
+      "campaigns": [],
+      "contributor": ["edward stanford ltd"],
+      "date": "1900",
+      "dates": ["1900"],
+      "description": [
+        "\"This early 20th-century British map depicts the Euphrates Valley, a region that includes parts of present-day Iraq, Iran, Turkey, and Syria. Also shown is the northern part of the Arabian Peninsula. The map indicates railroads, both existing and projected, and the route of submarine telegraph cables. The vilayets (administrative provinces) of the Ottoman Empire in Syria, Mesopotamia, Palestine and southern Anatolia are marked by red lines. A dotted line running across Persia (present-day Iran) from west to east is labeled \"Southern limit of Russian sphere.\" Under the Anglo-Russian Convention of 1907, concluded at a time when the ruling Qajar dynasty was extremely weak, Russia and the British Empire exercised a condominium over Persia, with delimited spheres of influence. Topographical relief is shown by hachures, especially in the top part of the map, which shows the rise in elevation from the Euphrates Valley to the Anatolian Plateau. The map is by Edward Stanford Ltd., a London map seller and publishing house established in 1853 by Edward Stanford (1827-1904), known for its London shop that catered to famous explorers and political figures.\" World Digital Library."
+      ],
+      "digitized": true,
+      "extract_timestamp": "2026-04-29T15:40:28.780Z",
+      "group": ["gmd.mar", "catalog-split-12", "catalog", "general-maps", "main-catalog-split-12"],
+      "hassegments": false,
+      "id": "http://www.loc.gov/item/2013593032/",
+      "image_url": [
+        "https://tile.loc.gov/storage-services/service/gmd/gmd7/g7420/g7420/ct003770.gif",
+        "https://tile.loc.gov/storage-services/service/gmd/gmd7/g7420/g7420/ct003770.gif#h=150&w=240",
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd7:g7420:g7420:ct003770/full/pct:12.5/0/default.jpg#h=683&w=1094",
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd7:g7420:g7420:ct003770/full/pct:25/0/default.jpg#h=1367&w=2188"
+      ],
+      "index": 6,
+      "language": ["english"],
+      "location": ["middle east"],
+      "mime_type": ["image/gif", "image/tiff", "image/jpeg", "image/jp2"],
+      "number": ["2013593032", "sheet", "2025-06-07t05:30:30.200000", "2022-07-14t11:06:25"],
+      "online_format": ["image"],
+      "original_format": ["map"],
+      "partof": ["geography and map division", "general maps", "catalog", "world digital library"],
+      "score": 17.434069,
+      "shelf_id": "G7420 19-- .E3",
+      "site": ["catalog"],
+      "subject": ["middle east", "maps"],
+      "timestamp": "2026-04-29T16:07:47.530Z",
+      "title": "The Euphrates Valley : Syria, Kurdistan, &c",
+      "type": ["cartographic"],
+      "url": "https://www.loc.gov/item/2013593032/"
+    }
+  ],
+  "options": {
+    "access_group": [""],
+    "access_group_raw": "",
+    "all": null,
+    "api_version": "1",
+    "app_context": null,
+    "application_shim": null,
+    "application_version": "$Revision$",
+    "attribute": null,
+    "attribute!": null,
+    "attribute_map": null,
+    "cache_tags": [
+      "gmd.mar",
+      "catalog-split-13",
+      "catalog",
+      "general-maps",
+      "main-catalog-split-13",
+      "catalog-split-12",
+      "main-catalog-split-12",
+      "catalog-split-11",
+      "main-catalog-split-11",
+      "catalog-split-09",
+      "main-catalog-split-09",
+      "catalog-split-10",
+      "main-catalog-split-10",
+      "stereo",
+      "cph",
+      "catalog-split-02",
+      "stereograph-cards",
+      "miscellaneous-items-high-demand",
+      "main-catalog-split-02",
+      "main-catalog",
+      "coll",
+      "catalog-split-15",
+      "groups-of-images",
+      "main-catalog-split-15",
+      "paprika-rbc"
+    ],
+    "callback": null,
+    "clip": null,
+    "clip_image_width": null,
+    "clip_rotation": null,
+    "content_filter": null,
+    "content_replacement": "",
+    "count": null,
+    "dates": null,
+    "default_count": 25,
+    "delimiter": null,
+    "digital_id": null,
+    "display_level": null,
+    "distance": null,
+    "downloadOption": null,
+    "duration": 5.178276300430298,
+    "embed": [],
+    "embed!": [],
+    "error_response_status": null,
+    "excludeTerms": null,
+    "facetLimits": "",
+    "facetPrefix": null,
+    "facet_count": null,
+    "facet_style": null,
+    "field": null,
+    "format": "json",
+    "host": "www.loc.gov",
+    "ical": false,
+    "id": "2009580104/",
+    "iiif": false,
+    "index": null,
+    "inputEncoding": "UTF-8",
+    "item": null,
+    "items": null,
+    "keys": null,
+    "language": null,
+    "latlong": null,
+    "method": "GET",
+    "newSearch": null,
+    "new_clip_url": false,
+    "onsite": false,
+    "operator": null,
+    "outputEncoding": "UTF-8",
+    "page_campaigns": [],
+    "path_info": "/item/2009580104/",
+    "port": "443",
+    "proxypath": null,
+    "query_string": "fo=json",
+    "redirect_proxy": false,
+    "redirect_to_item": null,
+    "referer": "",
+    "region": "",
+    "release_id": 123456789,
+    "request_host": "www.loc.gov",
+    "request_params": { "fo": ["json"] },
+    "request_url": "https://www.loc.gov/item/2009580104/?fo=json",
+    "resource": "",
+    "resource_sequence": null,
+    "scheme": "https",
+    "searchIn": null,
+    "searchTerms": "",
+    "segments": null,
+    "shards": ["01"],
+    "site_id": null,
+    "site_type": null,
+    "solrQuery": "",
+    "sortBy": null,
+    "sortOrder": null,
+    "startPage": null,
+    "style": null,
+    "suggested": null,
+    "target": null,
+    "template": "layouts/item/layout",
+    "timestamp": 1796932032.9375935,
+    "tz_aware": null,
+    "unionFacets": "",
+    "webcast_permalink": null
+  },
+  "related_items": [
+    {
+      "access_restricted": false,
+      "aka": [
+        "https://www.loc.gov/pictures/item/2004672940/",
+        "http://www.loc.gov/item/2004672940/",
+        "http://www.loc.gov/pictures/item/2004672940/",
+        "https://www.loc.gov/pictures/collection/stereo/item/2004672940/",
+        "http://www.loc.gov/pictures/collection/stereo/item/2004672940/",
+        "https://hdl.loc.gov/loc.pnp/ppmsca.05040",
+        "https://hdl.loc.gov/loc.pnp/ppmsca.05040",
+        "http://www.loc.gov/resource/ppmsca.05040/",
+        "https://www.loc.gov/pictures/collection/cph/item/2004672940/",
+        "http://www.loc.gov/pictures/collection/cph/item/2004672940/",
+        "http://lccn.loc.gov/2004672940"
+      ],
+      "campaigns": [],
+      "contributor": ["underwood & underwood"],
+      "date": "1911",
+      "dates": ["1911"],
+      "description": [
+        "1 photographic print: stereograph, unmounted. | Four people in a boat at water's edge, a village and palm trees on the other side."
+      ],
+      "digitized": true,
+      "extract_timestamp": "2023-08-05T12:40:28.990Z",
+      "group": [
+        "stereo",
+        "cph",
+        "catalog-split-02",
+        "catalog",
+        "stereograph-cards",
+        "miscellaneous-items-high-demand",
+        "main-catalog-split-02",
+        "main-catalog"
+      ],
+      "hassegments": false,
+      "id": "http://www.loc.gov/item/2004672940/",
+      "image_url": [
+        "https://tile.loc.gov/storage-services/service/pnp/ppmsca/05000/05040_150px.jpg#h=85&w=150",
+        "https://tile.loc.gov/storage-services/service/pnp/ppmsca/05000/05040t.gif#h=85&w=150",
+        "https://tile.loc.gov/storage-services/service/pnp/ppmsca/05000/05040r.jpg#h=364&w=640",
+        "https://tile.loc.gov/storage-services/service/pnp/ppmsca/05000/05040v.jpg#h=583&w=1024"
+      ],
+      "index": 1,
+      "language": ["english"],
+      "location": ["egypt", "nile river valley"],
+      "mime_type": ["image/gif", "image/jpg", "image/tif"],
+      "number": ["2023-07-31t15:42:09", "2004672940", "http://www.loc.gov/item/13651958"],
+      "online_format": ["image"],
+      "original_format": ["photo, print, drawing"],
+      "partof": [
+        "stereograph cards",
+        "lot 13559",
+        "prints and photographs division",
+        "miscellaneous items in high demand",
+        "catalog",
+        "prints & photographs online catalog (library of congress)"
+      ],
+      "score": 13.795052,
+      "shelf_id": "LOT 13559, no. 55 [P&P]",
+      "site": ["pictures", "catalog"],
+      "subject": [
+        "villages",
+        "boats",
+        "egypt",
+        "photographic prints",
+        "stereographs",
+        "nile river valley"
+      ],
+      "timestamp": "2023-08-05T12:41:29.415Z",
+      "title": "A typical Egyptian village in the Nile Valley",
+      "type": ["still image"],
+      "url": "https://www.loc.gov/item/2004672940/"
+    },
+    {
+      "access_restricted": true,
+      "aka": [
+        "https://www.loc.gov/pictures/item/2006676299/",
+        "http://www.loc.gov/item/2006676299/",
+        "http://www.loc.gov/pictures/item/2006676299/",
+        "https://www.loc.gov/pictures/collection/coll/item/2006676299/",
+        "http://www.loc.gov/pictures/collection/coll/item/2006676299/",
+        "http://lccn.loc.gov/2006676299",
+        "http://lcweb2.loc.gov/pp/cphquery.html"
+      ],
+      "campaigns": [],
+      "contributor": ["american colony (jerusalem). photo department"],
+      "date": "1920",
+      "dates": ["1920"],
+      "description": [
+        "24 photographic prints : gelatin silver ; 17 x 23 cm. | Predominately aerial photographs showing villages, cities, coastlines, rivers, harbors, deserts and other geographic features primarily in Jordan, Iraq, and Egypt.  Also shown are bridges, airports, biplanes, and flying boats (seaplanes).  Locations include the Pyramids at J\u012bzah (Gizeh), the Suez Canal, Alexandria, the Nile Valley, and Cairo in Egypt; the Gaza Aerodome, the Gulf of Akaba (Aqaba), Baghdad, Iraq, and the ancient of city of Petra in Jordan, and Bu\u1e63r\u00e1 al-Sh\u0101m in Syria. Albert I, King of Belgium in an airplane is also shown."
+      ],
+      "digitized": true,
+      "extract_timestamp": "2026-10-31T13:32:06.986Z",
+      "group": ["coll", "catalog-split-15", "catalog", "groups-of-images", "main-catalog-split-15"],
+      "hassegments": false,
+      "id": "http://www.loc.gov/item/2006676299/",
+      "image_url": ["https://www.loc.gov/static/images/original-format/group-of-images.svg"],
+      "index": 2,
+      "language": ["english"],
+      "location": [
+        "ru\u0163bah",
+        "syria",
+        "suez canal",
+        "cairo",
+        "nile river valley",
+        "baghdad",
+        "gaza",
+        "sh\u0101m",
+        "gaza strip",
+        "bu\u1e63r\u00e1 al",
+        "egypt",
+        "amman",
+        "middle east",
+        "jordan",
+        "iraq",
+        "tigris river",
+        "nile river"
+      ],
+      "mime_type": ["image/jpg"],
+      "number": ["http://www.loc.gov/item/14452680", "2006676299", "2013-11-27t19:20:19"],
+      "online_format": ["image"],
+      "original_format": ["photo, print, drawing"],
+      "partof": [
+        "catalog",
+        "groups of images (lots)",
+        "lot 13757",
+        "prints and photographs division"
+      ],
+      "score": 13.795052,
+      "shelf_id": "LOT 13757 (H) [P&P]",
+      "site": ["pictures", "catalog"],
+      "subject": [
+        "pontoon bridges",
+        "baghdad",
+        "rivers",
+        "cairo (egypt)",
+        "deserts",
+        "middle east",
+        "aerial photographs",
+        "pyramids of giza (egypt)",
+        "gaza strip",
+        "biplanes",
+        "iraq",
+        "nile river valley",
+        "cities & towns",
+        "ru\u0163bah (iraq)",
+        "suez canal (egypt)",
+        "bu\u1e63r\u00e1 al-sh\u0101m (syria)",
+        "tigris river",
+        "nile river",
+        "villages",
+        "seaplanes",
+        "mountains",
+        "gaza",
+        "amman (jordan)",
+        "gelatin silver prints"
+      ],
+      "timestamp": "2026-10-31T14:34:26.796Z",
+      "title": "Aerial photographs of the Middle East",
+      "type": ["still image"],
+      "url": "https://www.loc.gov/item/2006676299/"
+    },
+    {
+      "access_restricted": false,
+      "aka": [
+        "http://lccn.loc.gov/48041351",
+        "http://www.loc.gov/item/48041351/",
+        "https://search.catalog.loc.gov/instances/48bde0ad-6c1d-5b5b-9b40-624d4caecc22",
+        "https://hdl.loc.gov/loc.rbc/Rosenwald.0624",
+        "https://hdl.loc.gov/loc.gmd/g3200m.gct00262",
+        "http://www.loc.gov/resource/g3200m.gct00262/",
+        "https://hdl.loc.gov/loc.gmd/g3200.rb000012",
+        "http://www.loc.gov/resource/g3200.rb000012/",
+        "http://www.loc.gov/resource/rbc.2019rosen0624/"
+      ],
+      "campaigns": [],
+      "contributor": [
+        "\u00fcbelin, georg",
+        "ptolemy",
+        "schott, johann",
+        "john boyd thacher collection (library of congress)",
+        "ringmann, matthias",
+        "waldseem\u00fcller, martin",
+        "lessing j. rosenwald collection (library of congress)",
+        "essler, jacob",
+        "d'angelo, jacopo"
+      ],
+      "date": "1513",
+      "dates": ["1513"],
+      "description": [
+        "\"This edition was commenced by ... Martin Waltzem\u00fcller ... about the year 1505 ... Mathias Ringmann ... was also employed on the work. The modern maps were prepared by Waltzem\u00fcller, and most of them--perhaps all--engraved as early as 1507. The completion of the text, however, was delayed; and in 1508 all of the material passed into the hands of Jacobus Eszler and Georgius Ubelin ... who edited and finally published the work in 1513.\"--Sabin. Imprint from colophon (N6b); date precedes printer statement. Signatures: [A]\u00b2 B-L\u2076 M\u2074 N\u2076 a\u2076 b\u2074 c\u2076. Printed in double columns; 47 maps, 45 are double maps and 2 are single maps; the last map is printed in three colors. The first two of the modern maps have interest as Americana. \"The first ... includes an outline of the northeastern part of the South American continent ... the islands Isabella and Spagnola, and another fragmentary coast line ... The other ('Tabvla Terre Nove') is one of the earliest printed maps devoted entirely to the new world.\"--Sabin. Includes index. LC copy lacks final blank leaf; maps are hand colored and hand colored initials in red and blue, with one illuminated initial. Adams P2219 Library of Congress. Lessing J. Rosenwald collection, 624 Rosenwald Collection (1954 ed.) 446 Sabin 66478 List of geographical atlases in the Library of Congress, 359 Thacher, II, p. 38 (Americana) Available also through the Library of Congress Web site as a raster image. Jacopo d'Angelo's Latin translation from the Greek of Ptolemy's Geographia. LAC knj 2019-07-02 no edits (3 cards) LAC ecr 2019-06-21 no edits (3 cards)"
+      ],
+      "digitized": true,
+      "extract_timestamp": "2026-10-13T18:13:03.800Z",
+      "group": [
+        "gmd.mar",
+        "catalog-split-10",
+        "catalog",
+        "paprika-rbc",
+        "general-maps",
+        "main-catalog-split-10"
+      ],
+      "hassegments": true,
+      "id": "http://www.loc.gov/item/48041351/",
+      "image_url": [
+        "https://tile.loc.gov/storage-services/service/gmd/gmd3m/g3200m/g3200m/gct00262/ca000001.gif",
+        "https://tile.loc.gov/storage-services/service/gmd/gmd3m/g3200m/g3200m/gct00262/ca000001.gif#h=214&w=150",
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd3m:g3200m:g3200m:gct00262:ca000001/full/pct:12.5/0/default.jpg#h=928&w=650",
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd3m:g3200m:g3200m:gct00262:ca000001/full/pct:25/0/default.jpg#h=1856&w=1301"
+      ],
+      "index": 3,
+      "language": ["latin"],
+      "location": ["france", "earth", "strasbourg"],
+      "mime_type": ["image/gif", "image/tiff", "image/jpeg", "image/jp2", "application/pdf"],
+      "number": [
+        "http://www.loc.gov/resource/rbc0001.2019rosen0624",
+        "2026-10-09t14:16:02.400000",
+        "48041351"
+      ],
+      "online_format": ["image", "pdf"],
+      "original_format": ["book"],
+      "other_title": [
+        "Geographie opus nouissima traductione e Grecorum archtypis castigatissime pressum, ceteris ante lucubratorum multo prestantius",
+        "Geographie opus novissima traductione e Grecorum archetypis castigatissime pressum, ceteris ante lucubratorum multo prestantius",
+        "Geographi[a]e opus nouissima traductione e Gr[a]ecorum archtypis castigatissime pressum, c[a]eteris ante lucubratorum multo pr[a]estantius"
+      ],
+      "partof": [
+        "lessing j. rosenwald collection",
+        "general maps",
+        "rare book selections",
+        "geography and map division",
+        "catalog",
+        "rare book and special collections division"
+      ],
+      "score": 12.949298,
+      "shelf_id": "G113 .P7 1513 G1005 1513 Thacher A825 Copy 1",
+      "site": ["catalog"],
+      "subject": [
+        "geography",
+        "world atlases",
+        "strasbourg",
+        "early maps",
+        "early works to 1800",
+        "earth",
+        "france"
+      ],
+      "timestamp": "2026-10-13T18:14:10.984Z",
+      "title": "Claudii Ptolemei viri Alexandrini mathematice discipline philosophi doctissimi Geographie opus nouissima traductione e Grecorum archetypis castigatissime pressum, ceteris ante lucubratorum multo prestantius",
+      "type": ["text"],
+      "url": "https://www.loc.gov/item/48041351/"
+    },
+    {
+      "access_restricted": false,
+      "aka": [
+        "http://lccn.loc.gov/02017602",
+        "http://www.loc.gov/item/02017602/",
+        "https://search.catalog.loc.gov/instances/0fa1ee0f-9beb-5c4c-a97d-f12a88217247",
+        "https://hdl.loc.gov/loc.gmd/g3860m.gct00236",
+        "http://www.loc.gov/resource/g3860m.gct00236/",
+        "https://hdl.loc.gov/loc.rbc/Kislak.02017602cp2",
+        "http://www.loc.gov/resource/rbc.2025kislak02017602cp2/"
+      ],
+      "campaigns": [],
+      "contributor": [
+        "latour, ars\u00e8ne lacarri\u00e8re",
+        "jay i. kislak collection (library of congress)"
+      ],
+      "date": "1816",
+      "dates": ["1816"],
+      "description": [
+        "Shaw & Shoemaker 38034, 38035 Available also through the Library of Congress Web site as a raster image. Kislak accession no.: 1995.040.00.0003 gsl card not found 2006-09-28 vj05 LAC tnb 2020-09-24 no edits (1 card)"
+      ],
+      "digitized": true,
+      "extract_timestamp": "2026-10-13T18:10:41.506Z",
+      "group": [
+        "gmd.mar",
+        "catalog-split-02",
+        "catalog",
+        "paprika-rbc",
+        "general-maps",
+        "main-catalog-split-02"
+      ],
+      "hassegments": true,
+      "id": "http://www.loc.gov/item/02017602/",
+      "image_url": [
+        "https://tile.loc.gov/storage-services/service/gmd/gmd386m/g3860m/g3860m/gct00236/ca000001.gif",
+        "https://tile.loc.gov/storage-services/service/gmd/gmd386m/g3860m/g3860m/gct00236/ca000001.gif#h=268&w=150",
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd386m:g3860m:g3860m:gct00236:ca000001/full/pct:12.5/0/default.jpg#h=441&w=246",
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd386m:g3860m:g3860m:gct00236:ca000001/full/pct:25/0/default.jpg#h=882&w=493"
+      ],
+      "index": 4,
+      "language": ["english"],
+      "location": ["southern states", "louisiana", "new orleans", "united states"],
+      "mime_type": [
+        "image/gif",
+        "image/tiff",
+        "image/jpeg",
+        "image/jp2",
+        "text/xml",
+        "application/pdf",
+        "application/json",
+        "text/plain"
+      ],
+      "number": [
+        "2026-10-05t18:11:24.300000",
+        "02017602",
+        "http://www.loc.gov/resource/rbc0001.2025kislak02017602cp2"
+      ],
+      "online_format": ["image", "online text", "pdf"],
+      "original_format": ["book"],
+      "partof": [
+        "jay i. kislak collection",
+        "rare book selections",
+        "military battles and campaigns",
+        "geography and map division",
+        "catalog",
+        "rare book and special collections division"
+      ],
+      "score": 9.972427,
+      "shelf_id": "E355.6 .L35 G1281.S42 L3 1816 E355.6 .L35 Copy 2",
+      "site": ["catalog"],
+      "subject": [
+        "louisiana",
+        "maps",
+        "new orleans, battle of, new orleans, la",
+        "united states",
+        "southern states",
+        "naval operations",
+        "history",
+        "war of 1812",
+        "new orleans"
+      ],
+      "timestamp": "2026-10-13T18:13:50.354Z",
+      "title": "Historical memoir of the war in West Florida and Louisiana in 1814-15 : with an atlas",
+      "type": ["text"],
+      "url": "https://www.loc.gov/item/02017602/"
+    },
+    {
+      "access_restricted": false,
+      "aka": [
+        "http://www.loc.gov/item/81458648/resource/rbc.2025kislak81458648v01-02",
+        "http://www.loc.gov/resource/rbc.2025kislak81458648v01-02/"
+      ],
+      "campaigns": [],
+      "contributor": [
+        "herrera y tordesillas, antonio de",
+        "jay i. kislak collection (library of congress)"
+      ],
+      "date": "1601",
+      "dates": ["1601"],
+      "digitized": true,
+      "extract_timestamp": "2026-12-02T11:54:22.212Z",
+      "group": [
+        "paprika-rbc",
+        "catalog-split-12",
+        "catalog",
+        "gmd.mar",
+        "main-catalog-split-12",
+        "general-maps"
+      ],
+      "hassegments": true,
+      "id": "http://www.loc.gov/item/81458648/resource/rbc.2025kislak81458648v01-02",
+      "image_url": [
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2025kislak81458648v01-02:0006/full/pct:6.25/0/default.jpg",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2025kislak81458648v01-02:0006/full/pct:6.25/0/default.jpg#h=301&w=220",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2025kislak81458648v01-02:0006/full/pct:12.5/0/default.jpg#h=602&w=440",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2025kislak81458648v01-02:0006/full/pct:25.0/0/default.jpg#h=1204&w=881",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2025kislak81458648v01-02:0006/full/pct:50.0/0/default.jpg#h=2408&w=1762",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2025kislak81458648v01-02:0006/full/pct:100.0/0/default.jpg#h=4817&w=3525"
+      ],
+      "index": 5,
+      "language": ["spanish"],
+      "location": ["america", "western hemisphere", "latin america"],
+      "mime_type": [
+        "text/xml",
+        "image/jpeg",
+        "image/jp2",
+        "text/plain",
+        "application/json",
+        "application/pdf",
+        "image/gif",
+        "image/tiff"
+      ],
+      "number": [
+        "81458648",
+        "http://www.loc.gov/resource/rbc0001.2025kislak81458648v01-02",
+        "2026-10-05t18:13:30.500000"
+      ],
+      "numeric_shelf_id": 1,
+      "online_format": ["online text", "image", "pdf"],
+      "original_format": ["book"],
+      "partof": [
+        "jay i. kislak collection",
+        "rare book selections",
+        "southeast asian digital collection",
+        "discovery and exploration",
+        "geography and map division",
+        "catalog",
+        "rare book and special collections division"
+      ],
+      "score": 9.972427,
+      "shelf_id": "F1411 .H6 1601 F1411 .H6 1601 Copy 2. G1100 .H4 1601 Copy 1..1",
+      "site": ["catalog"],
+      "subject": [
+        "to 1600",
+        "maps",
+        "early works to 1800",
+        "latin america",
+        "early accounts to 1600",
+        "western hemisphere",
+        "discovery and exploration",
+        "history",
+        "america",
+        "spanish"
+      ],
+      "timestamp": "2026-12-02T12:11:01.631Z",
+      "title": "[Kislak Collection, copy 2; volume 1-2] Historia general de los hechos de los castellanos en las Islas i Tierra Firme del Mar Oceano,",
+      "type": ["resource"],
+      "url": "https://www.loc.gov/item/81458648/resource/rbc.2025kislak81458648v01-02"
+    },
+    {
+      "access_restricted": false,
+      "aka": [
+        "http://www.loc.gov/item/81458648/resource/rbc.2025kislak81458648v03-04",
+        "http://www.loc.gov/resource/rbc.2025kislak81458648v03-04/"
+      ],
+      "campaigns": [],
+      "contributor": [
+        "herrera y tordesillas, antonio de",
+        "jay i. kislak collection (library of congress)"
+      ],
+      "date": "1601",
+      "dates": ["1601"],
+      "digitized": true,
+      "extract_timestamp": "2026-12-02T11:54:22.212Z",
+      "group": [
+        "paprika-rbc",
+        "catalog-split-12",
+        "catalog",
+        "gmd.mar",
+        "main-catalog-split-12",
+        "general-maps"
+      ],
+      "hassegments": true,
+      "id": "http://www.loc.gov/item/81458648/resource/rbc.2025kislak81458648v03-04",
+      "image_url": [
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2025kislak81458648v03-04:0006/full/pct:6.25/0/default.jpg",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2025kislak81458648v03-04:0006/full/pct:6.25/0/default.jpg#h=301&w=225",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2025kislak81458648v03-04:0006/full/pct:12.5/0/default.jpg#h=602&w=451",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2025kislak81458648v03-04:0006/full/pct:25.0/0/default.jpg#h=1204&w=902",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2025kislak81458648v03-04:0006/full/pct:50.0/0/default.jpg#h=2408&w=1804",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2025kislak81458648v03-04:0006/full/pct:100.0/0/default.jpg#h=4817&w=3609"
+      ],
+      "index": 6,
+      "language": ["spanish"],
+      "location": ["america", "western hemisphere", "latin america"],
+      "mime_type": [
+        "text/xml",
+        "image/jpeg",
+        "image/jp2",
+        "text/plain",
+        "application/json",
+        "application/pdf",
+        "image/gif",
+        "image/tiff"
+      ],
+      "number": [
+        "81458648",
+        "http://www.loc.gov/resource/rbc0001.2025kislak81458648v03-04",
+        "2026-10-05t18:13:30.500000"
+      ],
+      "numeric_shelf_id": 2,
+      "online_format": ["online text", "image", "pdf"],
+      "original_format": ["book"],
+      "partof": [
+        "jay i. kislak collection",
+        "rare book selections",
+        "southeast asian digital collection",
+        "discovery and exploration",
+        "geography and map division",
+        "catalog",
+        "rare book and special collections division"
+      ],
+      "score": 9.972427,
+      "shelf_id": "F1411 .H6 1601 F1411 .H6 1601 Copy 2. G1100 .H4 1601 Copy 1..2",
+      "site": ["catalog"],
+      "subject": [
+        "to 1600",
+        "maps",
+        "early works to 1800",
+        "latin america",
+        "early accounts to 1600",
+        "western hemisphere",
+        "discovery and exploration",
+        "history",
+        "america",
+        "spanish"
+      ],
+      "timestamp": "2026-12-02T12:11:11.394Z",
+      "title": "[Kislak Collection, copy 2; volume 3-4] Historia general de los hechos de los castellanos en las Islas i Tierra Firme del Mar Oceano,",
+      "type": ["resource"],
+      "url": "https://www.loc.gov/item/81458648/resource/rbc.2025kislak81458648v03-04"
+    }
+  ],
+  "resources": [
+    {
+      "download_restricted": false,
+      "files": [
+        [
+          {
+            "height": 1467,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "url": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd8:g8202:g8202n:ct002472/full/pct:12.5/0/default.jpg",
+            "width": 1093
+          },
+          {
+            "height": 2934,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "url": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd8:g8202:g8202n:ct002472/full/pct:25/0/default.jpg",
+            "width": 2187
+          },
+          {
+            "height": 11739,
+            "info": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd8:g8202:g8202n:ct002472/info.json",
+            "levels": 6,
+            "mimetype": "image/jp2",
+            "size": 18610336,
+            "url": "https://tile.loc.gov/storage-services/service/gmd/gmd8/g8202/g8202n/ct002472.jp2",
+            "width": 8749
+          },
+          {
+            "height": 201,
+            "levels": 1,
+            "mimetype": "image/gif",
+            "size": 11549,
+            "url": "https://tile.loc.gov/storage-services/service/gmd/gmd8/g8202/g8202n/ct002472.gif",
+            "width": 150
+          },
+          {
+            "height": null,
+            "levels": 1,
+            "mimetype": "image/tiff",
+            "size": 308141104,
+            "url": "https://tile.loc.gov/storage-services/master/gmd/gmd8/g8202/g8202n/ct002472.tif",
+            "width": null
+          }
+        ]
+      ],
+      "image": "https://tile.loc.gov/storage-services/service/gmd/gmd8/g8202/g8202n/ct002472.gif",
+      "resource_items": false,
+      "url": "https://www.loc.gov/resource/g8202n.ct002472/"
+    }
+  ],
+  "timestamp": 1796932038116
+}

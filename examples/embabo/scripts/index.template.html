@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Embabo 1882</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Noto Serif Ethiopic";
+        src: url("assets/fonts/noto-serif-ethiopic-700.woff2") format("woff2");
+        font-weight: 700;
+      }
+      html,
+      body {
+        margin: 0;
+        background: #000;
+      }
+      #main {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+      .vid {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+      }
+      .shade {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 18%),
+          linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 34%);
+        z-index: 7;
+      }
+      .flash {
+        position: absolute;
+        inset: 0;
+        background: #ffe3b8;
+        opacity: 0;
+        z-index: 8;
+      }
+      .chap {
+        position: absolute;
+        left: 130px;
+        top: 300px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        opacity: 0;
+        z-index: 9;
+        font-family: "Oswald", sans-serif;
+        color: #fff;
+        text-shadow: 0 3px 12px rgba(0, 0, 0, 0.8);
+      }
+      .chap b {
+        font-family: "Archivo Black", sans-serif;
+        font-size: 40px;
+        color: #111;
+        background: #ff8a3d;
+        padding: 4px 14px;
+        transform: skewX(-10deg);
+      }
+      .chap span {
+        background: rgba(10, 8, 6, 0.72);
+        padding: 2px 14px;
+        font-size: 44px;
+        font-weight: 700;
+        letter-spacing: 6px;
+      }
+      .cap {
+        position: absolute;
+        left: 124px;
+        right: 300px;
+        top: 870px;
+        text-align: left;
+        opacity: 0;
+        z-index: 10;
+        font-family: "Archivo Black", sans-serif;
+        font-size: 66px;
+        line-height: 1.08;
+        text-transform: uppercase;
+        color: #fff;
+        -webkit-text-stroke: 10px #000;
+        paint-order: stroke fill;
+        text-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+      }
+      .cap .w {
+        display: inline-block;
+        opacity: 0.4;
+      }
+      .cap .hot {
+        color: #ff8a3d;
+      }
+      .card {
+        position: absolute;
+        left: 124px;
+        right: 196px;
+        opacity: 0;
+        z-index: 9;
+        font-family: "Oswald", sans-serif;
+        color: #fff;
+      }
+      #hook {
+        top: 360px;
+        text-align: center;
+      }
+      #hook .ge {
+        font-family: "Noto Serif Ethiopic", serif;
+        font-size: 54px;
+        color: #ff8a3d;
+        letter-spacing: 4px;
+      }
+      #hook h1 {
+        margin: 10px 0 0;
+        font-family: "Archivo Black", sans-serif;
+        font-size: 78px;
+        line-height: 0.98;
+        text-transform: uppercase;
+        -webkit-text-stroke: 12px #000;
+        paint-order: stroke fill;
+      }
+      #hook p {
+        margin: 22px 0 0;
+        font-size: 44px;
+        letter-spacing: 8px;
+        text-shadow: 0 3px 12px #000;
+      }
+      .tag {
+        top: 400px;
+        background: rgba(10, 8, 6, 0.78);
+        border-left: 10px solid #ff8a3d;
+        padding: 26px 34px;
+        font-size: 46px;
+        line-height: 1.2;
+      }
+      .tag small {
+        display: block;
+        font-size: 30px;
+        letter-spacing: 4px;
+        color: #ff8a3d;
+        margin-bottom: 6px;
+      }
+      #vs {
+        top: 400px;
+        display: flex;
+        gap: 22px;
+      }
+      #vs > div {
+        flex: 1;
+        background: rgba(10, 8, 6, 0.8);
+        padding: 24px 26px;
+        font-size: 38px;
+        line-height: 1.35;
+      }
+      #vs h3 {
+        margin: 0 0 10px;
+        font-family: "Archivo Black", sans-serif;
+        font-size: 44px;
+      }
+      #vsA {
+        border-top: 10px solid #c0392b;
+      }
+      #vsB {
+        border-top: 10px solid #2f6fb5;
+      }
+      #end {
+        /* right of Gobena in the last shot: clear of his head, above the captions, inside the safe area */
+        top: 300px;
+        left: 458px;
+        text-align: left;
+      }
+      #end h2 {
+        margin: 0;
+        font-family: "Archivo Black", sans-serif;
+        font-size: 78px;
+        line-height: 1;
+        color: #ff8a3d;
+        -webkit-text-stroke: 9px #000;
+        paint-order: stroke fill;
+      }
+      #end p {
+        margin: 16px 0 0;
+        padding: 16px 20px;
+        background: rgba(10, 8, 6, 0.8);
+        font-size: 36px;
+        line-height: 1.3;
+      }
+      #end small {
+        display: block;
+        margin-top: 10px;
+        font-size: 28px;
+        color: #e8dccb;
+      }
+      .grain {
+        position: absolute;
+        inset: 0;
+        z-index: 11;
+        opacity: 0.07;
+        mix-blend-mode: overlay;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="main"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="%%DUR%%"
+      data-width="1080"
+      data-height="1920"
+    >
+      %%VIDEOS%%
+      <div class="shade"></div>
+      <div class="flash" id="flash"></div>
+      %%CHAPTERS%%
+      <div class="card" id="hook">
+        <div class="ge">እምባቦ · EMBABO</div>
+        <h1>Two kings,<br />one prize</h1>
+        <p>ETHIOPIA · 6 JUNE 1882</p>
+      </div>
+      <div class="card" id="vs">
+        <div id="vsA">
+          <h3>SHEWA</h3>
+          King Menelik<br />Remington rifles<br />Ras Gobena's cavalry
+        </div>
+        <div id="vsB">
+          <h3>GOJJAM</h3>
+          King Tekle Haymanot<br />Rifles and cannon<br />Ras Darasu in command
+        </div>
+      </div>
+      <div class="card tag" id="gobena">
+        <small>RAS GOBENA DACHI</small>Oromo general of Shewa. Died 1889.
+      </div>
+      <div class="card tag" id="battle">
+        <small>THE BATTLE</small>South of the Abay. A full day of rifle and cannon fire.
+      </div>
+      <div class="card tag" id="cost">
+        <small>THE COST</small>About 900 dead on each side, by one count.
+      </div>
+      <div class="card" id="end">
+        <h2>EMBABO</h2>
+        <p>
+          Shewa took the south-west.<small
+            >Source: R. A. Caulk, Journal of Ethiopian Studies, 1975.</small
+          >
+        </p>
+      </div>
+      %%CAPS%%
+      <svg class="grain" width="1080" height="1920">
+        <filter id="gn">
+          <feTurbulence id="gt" type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="1" />
+        </filter>
+        <rect width="1080" height="1920" filter="url(#gn)" />
+      </svg>
+      <audio
+        id="mix"
+        class="clip"
+        src="assets/audio/embabo-mix.mp3"
+        data-start="0"
+        data-duration="%%DUR%%"
+        data-track-index="2"
+        data-volume="1"
+      ></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      function show(sel, s, e) {
+        tl.fromTo(sel, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, s);
+        tl.to(sel, { opacity: 0, duration: 0.1 }, Math.max(s + 0.2, e - 0.1));
+      }
+      function pop(sel, t) {
+        tl.fromTo(
+          sel,
+          { opacity: 1, scale: 1.22 },
+          { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(2)", immediateRender: false },
+          t,
+        );
+      }
+      function chap(sel, t) {
+        tl.fromTo(sel, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, t);
+        tl.to(sel, { opacity: 0, x: -30, duration: 0.3 }, t + 3.2);
+      }
+      function card(sel, s, e) {
+        tl.fromTo(sel, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, s);
+        tl.to(sel, { opacity: 0, y: -20, duration: 0.3 }, e);
+      }
+      // hook title over the opening, then chapters, cards and captions
+      tl.fromTo("#hook", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.out" }, 0.05);
+      tl.to("#hook", { opacity: 0, scale: 0.92, duration: 0.25 }, 2.5);
+      %%CHAPJS%%
+      card("#vs", 13.6, 19.6);
+      card("#gobena", 23.4, 29.4);
+      card("#battle", 33.6, 37.8);
+      card("#cost", 46.0, 49.9);
+      card("#end", 55.4, 61.8);
+      tl.set("#flash", { opacity: 0 }, 0);
+      for (const t of [10, 20, 30, 40, 50]) {
+        tl.fromTo("#flash", { opacity: 0.6 }, { opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, t);
+      }
+      %%CAPJS%%
+      // film grain: a new noise seed each frame (deterministic)
+      const grain = { f: 0 };
+      tl.to(grain, {
+        f: %%DUR%% * 24,
+        duration: %%DUR%%,
+        ease: "none",
+        onUpdate: () => document.getElementById("gt").setAttribute("seed", String(Math.floor(grain.f) % 97)),
+      }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

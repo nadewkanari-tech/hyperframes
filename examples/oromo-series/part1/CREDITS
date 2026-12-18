@@ -1,0 +1,33 @@
+THE RECORD · PART 1 · THE LADDER — credits and sources
+
+Pictures (scans on the light table)
+- Page images from three works by Deribie Mekonnen Demmeksa (the PDFs supplied for this film), each
+  published under CC BY 4.0. Pages were cropped and dimmed; quotations are lit, nothing in them is altered.
+    Age-sets and Gadaa-grades        "Gadaa System: Heritage of Humanity" (2020)   doi:10.5281/zenodo.18642769
+                                     title page; pp. 3, 6, 8, 9, 47, 48, 52, 55, 80
+    Gadaa Constitution               same book                                       doi:10.5281/zenodo.18642900
+                                     p. 127
+    Gadaa System in Practice         SSRN working paper                              doi:10.2139/ssrn.6085427
+                                     pp. 221, 240, 241
+  Licence: https://creativecommons.org/licenses/by/4.0/
+- Works quoted inside those pages (shown as printed there, credited on screen):
+  James Bruce, Travels to Discover the Source of the Nile (1790), pp. 403–404;
+  Jerónimo Lobo, Itinerário (on his 1620s mission; as cited by Demmeksa);
+  Asmarom Legesse, Oromo Democracy (2006);
+  UNESCO, Intergovernmental Committee for the Safeguarding of the Intangible Cultural Heritage,
+  11th session, Addis Ababa, 28 November–2 December 2016.
+
+Voice
+- Narration synthesised with Kokoro-82M (Apache-2.0), voice bm_george.
+
+Music and sound
+- Score written for this film; samples from VS Chamber Orchestra: Community Edition and the
+  Versilian Community Sample Library (Versilian Studios, CC0), and the FreePats project (CC0).
+- Foley and the light-table hum are synthesised in code (mix.py).
+
+Type
+- IBM Plex Sans and IBM Plex Mono (SIL Open Font License 1.1).
+- Source Serif 4 (SIL Open Font License 1.1). Licence texts are in fonts/.
+
+The person publishing this film is responsible for checking the rights to every material in it
+before publishing, including the supplied PDFs.

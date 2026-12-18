@@ -1,0 +1,122 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0a0c1a; }
+    #r-svg { position: absolute; left: 0; top: 0; }
+  </style>
+  <div id="root" data-composition-id="road" data-width="1080" data-height="1920">
+    <svg id="r-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <defs>
+        <linearGradient id="r-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#070914" />
+          <stop offset="0.55" stop-color="#1a2240" />
+          <stop offset="0.8" stop-color="#3a4668" />
+        </linearGradient>
+        <radialGradient id="r-moon" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#e8ecff" stop-opacity="0.55" />
+          <stop offset="1" stop-color="#8a9ad0" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <g id="r-world" filter="url(#r-boil)">
+        <rect x="-500" y="-500" width="2100" height="2900" fill="url(#r-sky)" />
+        <g id="r-stars"></g>
+        <circle cx="800" cy="760" r="300" fill="url(#r-moon)" />
+        <circle id="r-moonD" cx="800" cy="760" r="62" fill="#dfe4f4" stroke="#22140f" stroke-width="4" />
+        <g id="r-far"></g>
+        <g id="r-mistB"></g>
+        <g id="r-mid"></g>
+        <g id="r-trees"></g>
+        <path fill="#141624" stroke="#22140f" stroke-width="5" d="M-500,2400 L-500,1640 C0,1610 500,1640 1600,1600 L1600,2400 Z" />
+        <path fill="#232638" d="M-500,1700 C0,1670 500,1700 1600,1660 L1600,1760 C500,1800 0,1770 -500,1800 Z" />
+        <path fill="url(#r-hatch)" d="M-500,1860 C0,1840 500,1860 1600,1840 L1600,2400 L-500,2400 Z" />
+        <g id="r-eyes"></g>
+        <g id="r-mule"></g>
+        <path id="r-rope" fill="none" stroke="#8a7a5a" stroke-width="5" stroke-linecap="round" />
+        <g id="r-man"></g>
+        <g id="r-mistF"></g>
+        <g id="r-dark"></g>
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "r";
+      /*@COMMON*/
+      const DUR = 9.5;
+      const tl = gsap.timeline({ paused: true });
+      const svg = document.getElementById("r-svg");
+      stdDefs(svg);
+      gsap.set("#r-world", { svgOrigin: "540 960" });
+      const world = document.getElementById("r-world");
+      const stars = drawStars(document.getElementById("r-stars"), 80, 4, 1100);
+      drawRidge(document.getElementById("r-far"), 1300, "#1a2038", 3, 200);
+      drawRidge(document.getElementById("r-mid"), 1480, "#10142a", 8, 130);
+      const tg = document.getElementById("r-trees");
+      const trees = [[-200, 1640, 1.1], [240, 1630, 0.8], [760, 1625, 1.25], [1250, 1620, 0.9], [1700, 1615, 1.15]].map(([x, y, s]) => ({ T: drawDeadTree(tg, 0, 0, 1, "#0b0c18"), x, y, s }));
+      const mistB = makeMist(document.getElementById("r-mistB"), 9, 3, [-500, 1250, 2200, 260], "#8a96b8", 0.5);
+      const mistF = makeMist(document.getElementById("r-mistF"), 12, 9, [-500, 1500, 2200, 380], "#aab4cc", 0.55);
+      const horse = drawHorse(document.getElementById("r-mule"), 1, "#4a4038", "#3a2a22");
+      // a pack on the mule's back
+      el("path", { d: "M-80,-262 C-80,-330 80,-330 80,-262 L70,-206 L-70,-206 Z", fill: "#6a5236", stroke: OUT, "stroke-width": 4 }, horse.rider);
+      el("path", { d: "M-40,-312 L-40,-206 M30,-314 L30,-206", stroke: OUT, "stroke-width": 4, fill: "none" }, horse.rider);
+      const man = cast(document.getElementById("r-man"), "dawit", 430);
+      const st = staff(man.hand, 380, false);
+      const eg = document.getElementById("r-eyes");
+      const eyes = [[150, 1262, 7], [176, 1258, 5.5]].map(([x, y, r]) => el("ellipse", { cx: x, cy: y, rx: r, ry: r, fill: "#fff6d8", filter: "url(#r-glow)", opacity: 0 }, eg));
+      const pool = lightPool(svg, document.getElementById("r-dark"), 600, 1400, "#04050c");
+      document.getElementById("r-mistB").setAttribute("opacity", 0);
+
+      const clock = { t: 0 };
+      function render(t) {
+        boilTick(t);
+        stars(t, 1 - keys(t, [[2.6, 0], [5, 0.85]]));
+        // the fog comes down
+        const fog = keys(t, [[2.4, 0.15], [5.0, 1]]);
+        document.getElementById("r-mistB").setAttribute("opacity", fog.toFixed(3));
+        document.getElementById("r-mistF").setAttribute("opacity", (fog * 0.9).toFixed(3));
+        mistB(t * 1.4);
+        mistF(t * 2.2);
+        document.getElementById("r-moonD").setAttribute("opacity", (1 - fog * 0.7).toFixed(3));
+        // they walk; the world slides past; then the mule plants its feet
+        const walk = keys(t, [[0, 0], [5.6, 1]]);
+        const stop = keys(t, [[5.3, 0], [5.8, 1]]);
+        const scroll = keys(t, [[0, 0], [5.6, 520], [9.5, 540]]);
+        trees.forEach((tr) => tr.T.setAttribute("transform", `translate(${(tr.x + scroll * 0.9).toFixed(1)},${tr.y}) scale(${tr.s})`));
+        document.getElementById("r-mid").setAttribute("transform", `translate(${(scroll * 0.25).toFixed(1)},0)`);
+        document.getElementById("r-far").setAttribute("transform", `translate(${(scroll * 0.1).toFixed(1)},0)`);
+        const mx = 420;
+        man.P.setAttribute("transform", `translate(${mx},1740)`);
+        walkPose(man, t, 1 - stop, 6.4);
+        const pull = keys(t, [[5.6, 0], [6.3, 1], [8.0, 1], [8.5, 0]]);
+        man.body.setAttribute("transform", `rotate(${(-pull * 9).toFixed(2)},0,${(-man.H * 0.5).toFixed(1)})`);
+        poseArm(man, 24 - pull * 10, -60);
+        upright(st, 24 - pull * 10, -60, pull * 9);
+        poseArm(man, -30 - pull * 46, -20 - pull * 10, 0, true);
+        const look = keys(t, [[7.6, 0], [8.2, 1]]);
+        man.head.setAttribute("transform", `rotate(${(pull * 10 - look * 4).toFixed(2)},${man.nk[0]},${man.nk[1]})`);
+        man.face.set(keys(t, [[2, 0], [2.1, 1], [2.2, 0]]), look > 0.3 ? "fear" : "calm");
+        // the mule: follows, stops, rears back, and is gone
+        const back = keys(t, [[5.9, 0], [6.6, 60], [7.6, 110], [8.9, 900]]);
+        const rear = keys(t, [[5.5, 0], [5.9, 1], [6.5, 0.2], [6.9, 0.9], [7.6, 0]]);
+        const hx = mx + 370 + back;
+        horse.G.setAttribute("transform", `translate(${hx.toFixed(1)},1770) rotate(${(rear * 13).toFixed(2)},120,0) scale(0.78)`);
+        horse.set(t, t < 5.4 ? 1 : back > 110 ? 1.4 : 0.25, t < 5.4 ? 6.4 : 13);
+        const [hx2, hy2] = worldPt(horse.G, -236, -300, world);
+        const [ax, ay] = worldPt(man.handB, 0, 0, world);
+        const slack = (1 - pull) * 60;
+        document.getElementById("r-rope").setAttribute("d", t < 7.7 ? `M${ax.toFixed(1)},${ay.toFixed(1)} Q${((ax + hx2) / 2).toFixed(1)},${((ay + hy2) / 2 + slack).toFixed(1)} ${hx2.toFixed(1)},${hy2.toFixed(1)}` : `M${ax.toFixed(1)},${ay.toFixed(1)} Q${(ax + 40).toFixed(1)},${(ay + 120).toFixed(1)} ${(ax + 30 + (t - 7.7) * 30).toFixed(1)},${Math.min(1745, ay + 60 + (t - 7.7) * 500).toFixed(1)}`);
+        // far off in the fog, something is already watching
+        const eo = keys(t, [[7.5, 0], [7.9, 1]]) * (t > 8.6 && t < 8.72 ? 0 : 1);
+        eyes.forEach((e) => e.setAttribute("opacity", (eo * 0.9).toFixed(3)));
+        pool(1150 - fog * 250, 0.8 + fog * 0.1);
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      stamp(tl, "SEMIEN MOUNTAINS", 0.5, 3.4, 640, 130, 38);
+      tl.fromTo("#r-world", camAt(600, 1300, 1.05, 1060), Object.assign(camAt(540, 1420, 1.3, 1080), { duration: 5.4, ease: "sine.inOut" }), 0);
+      tl.to("#r-world", Object.assign(camAt(520, 1500, 1.55, 1120), { duration: 1.5, ease: "power2.inOut" }), 5.4);
+      tl.to("#r-world", Object.assign(camAt(380, 1420, 1.75, 1100), { duration: 2.4, ease: "power2.inOut" }), 7.1);
+
+      window.__timelines["road"] = tl;
+    })();
+  </script>
+</template>

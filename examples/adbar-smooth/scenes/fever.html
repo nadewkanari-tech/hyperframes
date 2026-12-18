@@ -1,0 +1,116 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #140e1a;
+    }
+    #v2-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="fever" data-width="1080" data-height="1920">
+    <svg id="v2-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <defs>
+        <radialGradient id="x-lamp" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#ffb860" stop-opacity="0.55" />
+          <stop offset="1" stop-color="#ff8a3a" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="x-sick" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#9adf8a" stop-opacity="0.35" />
+          <stop offset="1" stop-color="#5aaf7a" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="x-night" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#2c3466" />
+          <stop offset="1" stop-color="#0d1430" />
+        </radialGradient>
+      </defs>
+      <g id="x-world">
+        <rect x="-200" y="-200" width="1480" height="2400" fill="#1e1624" />
+        <!-- curved mud wall and thatch rafters of the round house -->
+        <path d="M-40,420 C200,300 880,300 1120,420 L1120,1500 L-40,1500 Z" fill="#4a3428" stroke="#2a1a14" stroke-width="4" />
+        <path d="M-40,420 C200,300 880,300 1120,420 L1120,1500 L-40,1500 Z" fill="url(#x-hatch)" />
+        <g fill="none" stroke="#2a1a14" stroke-width="10" stroke-linecap="round">
+          <path d="M540,-100 L-60,440 M540,-100 L200,380 M540,-100 L540,330 M540,-100 L880,380 M540,-100 L1140,440" />
+        </g>
+        <path d="M-40,420 C200,300 880,300 1120,420" fill="none" stroke="#2a1a14" stroke-width="6" />
+        <circle cx="840" cy="760" r="104" fill="#2a1a14" />
+        <circle cx="840" cy="760" r="92" fill="url(#x-night)" />
+        <path d="M760,820 C780,790 800,760 812,700 C820,740 860,700 880,720 C870,760 900,790 930,830 Z" fill="#0a0812" />
+        <g id="x-wineyes"></g>
+        <g id="x-branches" fill="none" stroke="#0a0610" stroke-linecap="round" opacity="0.75"></g>
+        <path d="M-40,1500 L1120,1500 L1120,2000 L-40,2000 Z" fill="#3a2a20" stroke="#2a1a14" stroke-width="4" />
+        <path d="M-40,1500 L1120,1500 L1120,2000 L-40,2000 Z" fill="url(#x-hatch)" />
+        <circle id="x-lampglow" cx="150" cy="1420" r="460" fill="url(#x-lamp)" />
+        <circle id="x-sickglow" cx="460" cy="1360" r="360" fill="url(#x-sick)" />
+        <path d="M180,1420 L800,1420 L820,1470 L160,1470 Z" fill="#8a6a3a" stroke="#2a1a14" stroke-width="3.5" />
+        <path d="M200,1430 L790,1430 M190,1450 L805,1450" stroke="#6a4a2a" stroke-width="3" />
+        <g id="x-people"></g>
+        <g id="x-lampg" transform="translate(110,1490)">
+          <path d="M-30,0 C-30,-20 30,-20 30,0 C30,12 -30,12 -30,0 Z" fill="#8a4a2a" stroke="#2a1a14" stroke-width="3" />
+          <path id="x-flame" d="M14,-12 C6,-20 8,-34 16,-46 C26,-34 26,-20 18,-12 Z" fill="#ffd27a" />
+        </g>
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "x";
+      /*@COMMON*/
+      const DUR = 7.5;
+      const tl = gsap.timeline({ paused: true });
+      stdDefs(document.getElementById("v2-svg"));
+      const pg = document.getElementById("x-people");
+      // the boy, lying on the mat under a blanket, head to the left
+      const boy = drawHuman(pg, { kind: "boy", H: 300, shirt: "#c8403a", shorts: "#2a4a7a" });
+      const blanket = el("path", { d: "M470,1420 C470,1362 540,1348 600,1350 C660,1352 712,1372 726,1420 Z", fill: "#7a3a4a", stroke: OUT, "stroke-width": 3.5 }, pg);
+      tibeb(pg, "M480,1404 C560,1376 650,1378 716,1404", 10);
+      // his mother, kneeling at his head with a damp cloth
+      // kneeling behind the mat: the floor line hides her from the knees down
+      const cp = el("clipPath", { id: "x-floorclip" }, document.querySelector("#v2-svg defs"));
+      el("rect", { x: -300, y: -300, width: 1700, height: 1768 }, cp);
+      const mwrap = el("g", { "clip-path": "url(#x-floorclip)" }, pg);
+      const mother = drawHuman(mwrap, { kind: "woman", H: 400, cloth: "#f2ece0" });
+      const cloth = el("path", { d: "M-14,0 L16,0 L14,18 L-12,18 Z", fill: "#e8f0f0", stroke: OUT, "stroke-width": 2.5 }, mother.hand);
+      const bg = document.getElementById("x-branches");
+      const branches = ["M760,700 C640,640 560,600 420,610 C360,614 300,580 240,520", "M780,820 C660,860 600,900 520,880 C460,866 420,900 380,960", "M800,680 C760,560 700,520 640,440"].map((d, i) => {
+        const p = el("path", { d, "stroke-width": 16 - i * 4 }, bg);
+        const L = p.getTotalLength();
+        p.setAttribute("stroke-dasharray", `${L} ${L}`);
+        return { p, L };
+      });
+      const wEyes = drawBarkEyes(document.getElementById("x-wineyes"), 840, 742, 0.32, { trunk: "#0a0812" });
+      const flame = document.getElementById("x-flame");
+      const sick = document.getElementById("x-sickglow");
+
+      const clock = { t: 0 };
+      function render(t) {
+        boilTick(t);
+        const f12 = Math.floor(t * 12);
+        flame.setAttribute("transform", `translate(16,-12) scale(${(0.9 + 0.2 * hash(f12, 3)).toFixed(3)},${(0.85 + 0.3 * hash(f12, 7)).toFixed(3)}) translate(-16,12)`);
+        // shivering, feverish
+        const shiver = Math.sin(t * 40) * 1.2;
+        boy.P.setAttribute("transform", `translate(720,${(1416 + shiver).toFixed(2)}) rotate(-90) scale(-1.25,1.25)`);
+        boy.face.set(keys(t, [[0, 0.85], [2.6, 0.85], [2.9, 0.4], [3.6, 0.4], [3.9, 0.9]]), "sad");
+        poseArm(boy, 6, -4);
+        mother.P.setAttribute("transform", `translate(190,1600) scale(-1,1)`);
+        const dab = Math.sin(t * 1.6);
+        poseArm(mother, 70 + dab * 6, -40);
+        mother.face.set(keys(t, [[1.5, 0], [1.6, 1], [1.7, 0], [5.0, 0], [5.1, 1], [5.2, 0]]), "sad");
+        mother.head.setAttribute("transform", `rotate(${(14 + keys(t, [[4.3, 0], [4.8, -26]])).toFixed(2)},${mother.nk[0]},${mother.nk[1]})`);
+        sick.setAttribute("opacity", (0.7 + 0.3 * Math.sin(t * 2.2)).toFixed(3));
+        // branches creep across the wall, then her eyes appear at the window
+        branches.forEach((b, i) => b.p.setAttribute("stroke-dashoffset", (b.L * (1 - keys(t, [[1.2 + i * 0.3, 0], [4.4 + i * 0.3, 1]]))).toFixed(1)));
+        setEyes(wEyes, keys(t, [[4.4, 0], [4.9, 1]]), keys(t, [[5.2, 0], [5.6, -1]]));
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      tl.fromTo("#x-world", { scale: 1.0, svgOrigin: "540 1200" }, { scale: 1.08, duration: DUR, ease: "power1.inOut" }, 0);
+
+      window.__timelines["fever"] = tl;
+    })();
+  </script>
+</template>

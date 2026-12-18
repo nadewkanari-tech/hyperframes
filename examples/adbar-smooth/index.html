@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Adbar · The Guardian Tree</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #070b16; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #070b16; }
+      .swrap { position: absolute; inset: 0; }
+      /* captions: short phrases at the top, white with an orange highlight, no card */
+      #caps { position: absolute; left: 110px; right: 170px; top: 300px; height: 260px; z-index: 40; pointer-events: none; }
+      .cg { position: absolute; left: 0; right: 0; top: 0; text-align: center; }
+      .cw {
+        display: inline-block; margin: 0 7px;
+        font-family: "Nunito", sans-serif; font-weight: 800; font-size: 58px; line-height: 1.18;
+        color: #fffaf0;
+        text-shadow: 0 3px 0 rgba(20, 10, 30, 0.55), 0 0 22px rgba(10, 6, 20, 0.65), 0 0 4px rgba(10, 6, 20, 0.8);
+      }
+      .cw.em { color: #ffa24a; }
+      #grain { position: absolute; inset: 0; z-index: 50; pointer-events: none; opacity: 0.16; mix-blend-mode: overlay; }
+      #vig { position: absolute; inset: 0; z-index: 51; pointer-events: none; background: radial-gradient(ellipse 85% 75% at 50% 45%, rgba(0,0,0,0) 55%, rgba(14, 8, 30, 0.55) 100%); }
+      #depth { position: absolute; inset: 0; z-index: 39; pointer-events: none; background: linear-gradient(180deg, rgba(10,6,24,0.28) 0%, rgba(10,6,24,0) 18%, rgba(10,6,24,0) 64%, rgba(10,6,24,0.42) 100%); }
+      #flare { position: absolute; inset: 0; z-index: 45; pointer-events: none; mix-blend-mode: screen; opacity: 0;
+        background: radial-gradient(ellipse 70% 55% at 50% 40%, rgba(255, 236, 196, 0.95) 0%, rgba(255, 190, 120, 0.45) 40%, rgba(255, 160, 90, 0) 75%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="92" data-width="1080" data-height="1920">
+      <div id="w-village" class="swrap">
+        <div id="village" class="clip" data-composition-id="village" data-composition-src="compositions/village.html" data-start="0" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-eyes" class="swrap">
+        <div id="eyes" class="clip" data-composition-id="eyes" data-composition-src="compositions/eyes.html" data-start="8" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-lore" class="swrap">
+        <div id="lore" class="clip" data-composition-id="lore" data-composition-src="compositions/lore.html" data-start="16" data-duration="14" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-offering" class="swrap">
+        <div id="offering" class="clip" data-composition-id="offering" data-composition-src="compositions/offering.html" data-start="30" data-duration="13" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-feast" class="swrap">
+        <div id="feast" class="clip" data-composition-id="feast" data-composition-src="compositions/feast.html" data-start="43" data-duration="10" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-warning" class="swrap">
+        <div id="warning" class="clip" data-composition-id="warning" data-composition-src="compositions/warning.html" data-start="53" data-duration="11" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-fever" class="swrap">
+        <div id="fever" class="clip" data-composition-id="fever" data-composition-src="compositions/fever.html" data-start="64" data-duration="7.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-apology" class="swrap">
+        <div id="apology" class="clip" data-composition-id="apology" data-composition-src="compositions/apology.html" data-start="71.5" data-duration="9.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-reveal" class="swrap">
+        <div id="reveal" class="clip" data-composition-id="reveal" data-composition-src="compositions/reveal.html" data-start="81" data-duration="11" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+
+      <div id="caps" data-layout-allow-caption-zone></div>
+      <div id="depth" data-layout-ignore></div>
+      <div id="flare" data-layout-ignore></div>
+      <svg id="grain" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+        <filter id="film-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" /><feColorMatrix type="saturate" values="0" /></filter>
+        <rect width="1080" height="1920" filter="url(#film-grain)" />
+      </svg>
+      <div id="vig" data-layout-ignore></div>
+
+      <audio id="music" class="clip" src="assets/music/adbar-theme-long.mp3" data-start="0" data-duration="92" data-track-index="2" data-volume="1" data-fade-in="0.8" data-fade-out="2"></audio>
+      <audio id="vo1" class="clip" src="assets/vo/vo1.mp3" data-start="0.8" data-duration="6.11" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo2" class="clip" src="assets/vo/vo2.mp3" data-start="8.5" data-duration="7.47" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-lore" class="clip" src="assets/vo/vo-lore.mp3" data-start="16.6" data-duration="12.51" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo3" class="clip" src="assets/vo/vo3.mp3" data-start="30.6" data-duration="11.46" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-feast" class="clip" src="assets/vo/vo-feast.mp3" data-start="43.8" data-duration="7.81" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo4" class="clip" src="assets/vo/vo4.mp3" data-start="53.4" data-duration="6.26" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-fever" class="clip" src="assets/vo/vo-fever.mp3" data-start="64.6" data-duration="5.64" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-apology" class="clip" src="assets/vo/vo-apology.mp3" data-start="72.2" data-duration="6.68" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-end" class="clip" src="assets/vo/vo-end.mp3" data-start="82.0" data-duration="5.72" data-track-index="3" data-volume="1"></audio>
+      <audio id="amb-night1" class="clip" src="assets/sfx/amb-night.mp3" data-start="0" data-duration="8" data-track-index="4" data-volume="1" data-fade-in="0.5" data-fade-out="0.6"></audio>
+      <audio id="amb-night2" class="clip" src="assets/sfx/amb-night.mp3" data-start="8" data-duration="8" data-track-index="4" data-volume="1" data-fade-in="0.4" data-fade-out="0.6"></audio>
+      <audio id="amb-time" class="clip" src="assets/sfx/amb-time.mp3" data-start="16" data-duration="13" data-track-index="4" data-volume="1" data-fade-in="0.5" data-fade-out="0.8"></audio>
+      <audio id="amb-dawn" class="clip" src="assets/sfx/amb-dawn.mp3" data-start="30" data-duration="11" data-track-index="4" data-volume="1" data-fade-in="0.5" data-fade-out="0.6"></audio>
+      <audio id="amb-feast" class="clip" src="assets/sfx/feast.mp3" data-start="43" data-duration="10" data-track-index="4" data-volume="1" data-fade-in="0.4" data-fade-out="0.6"></audio>
+      <audio id="amb-night3" class="clip" src="assets/sfx/amb-night.mp3" data-start="53" data-duration="8" data-track-index="4" data-volume="1" data-fade-in="0.5" data-fade-out="0.6"></audio>
+      <audio id="amb-fever" class="clip" src="assets/sfx/fever.mp3" data-start="64" data-duration="7.5" data-track-index="4" data-volume="1" data-fade-in="0.3" data-fade-out="0.5"></audio>
+      <audio id="amb-dawn2" class="clip" src="assets/sfx/amb-dawn.mp3" data-start="71.5" data-duration="9.5" data-track-index="4" data-volume="1" data-fade-in="0.5" data-fade-out="0.6"></audio>
+      <audio id="sfx-whoosh1" class="clip" src="assets/sfx/whoosh.mp3" data-start="7.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-eyes" class="clip" src="assets/sfx/eyes-open.mp3" data-start="9.35" data-duration="2.5" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh2" class="clip" src="assets/sfx/whoosh.mp3" data-start="15.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh3" class="clip" src="assets/sfx/whoosh.mp3" data-start="29.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-chime" class="clip" src="assets/sfx/chime.mp3" data-start="38.85" data-duration="2.03" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh4" class="clip" src="assets/sfx/whoosh.mp3" data-start="42.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh5" class="clip" src="assets/sfx/whoosh.mp3" data-start="52.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-axe" class="clip" src="assets/sfx/axe.mp3" data-start="59.45" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh6" class="clip" src="assets/sfx/whoosh.mp3" data-start="63.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh7" class="clip" src="assets/sfx/whoosh.mp3" data-start="71.3" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-forgive" class="clip" src="assets/sfx/forgive.mp3" data-start="78.6" data-duration="2.5" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-boom" class="clip" src="assets/sfx/boom.mp3" data-start="80.15" data-duration="3.03" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-sting" class="clip" src="assets/sfx/sting.mp3" data-start="87.25" data-duration="3.03" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whispers" class="clip" src="assets/sfx/whispers.mp3" data-start="11.0" data-duration="4.04" data-track-index="6" data-volume="1"></audio>
+      <audio id="sfx-roots" class="clip" src="assets/sfx/roots.mp3" data-start="59.6" data-duration="4.04" data-track-index="6" data-volume="1"></audio>
+      <audio id="sfx-run" class="clip" src="assets/sfx/run.mp3" data-start="60.0" data-duration="2.03" data-track-index="7" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 92 }, 0);
+      window.__timelines["main"] = tl;
+
+      // ---- captions: each short phrase eases in whole as it begins, and out as the next one starts
+      (function () {
+        const CAPS = [{"w":[["In",0.8,false],["the",0.979,false],["highlands",1.248,false],["of",2.054,false]],"end":2.233,"out":2.233},{"w":[["Ethiopia,",2.233,true],["every",3.039,false],["village",3.487,false],["has",4.113,false]],"end":4.382,"out":4.382},{"w":[["a",4.382,false],["guardian",4.472,true],["that",5.188,false],["no",5.546,false]],"end":5.725,"out":5.725},{"w":[["one",5.725,false],["speaks",5.994,false],["of.",6.531,false]],"end":6.8,"out":7.5},{"w":[["They",8.5,false],["call",8.972,false],["her",9.445,false],["Adbar,",9.799,true]],"end":10.507,"out":10.507},{"w":[["she",10.507,false],["lives",10.861,false],["inside",11.452,false],["the",12.16,false]],"end":12.514,"out":12.514},{"w":[["oldest",12.514,true],["tree",13.223,false],["and",13.695,false],["she",14.049,false]],"end":14.403,"out":14.403},{"w":[["never",14.403,true],["sleeps.",14.994,true]],"end":15.82,"out":16.52},{"w":[["no",16.6,false],["one",16.751,false],["knows",16.978,false],["how",17.356,false]],"end":17.583,"out":17.583},{"w":[["old",17.583,false],["she",17.81,false],["is.",18.037,false]],"end":18.264,"out":18.264},{"w":[["The",18.264,false],["grandmothers",18.49,true],["say",19.398,false],["she",19.625,false]],"end":19.852,"out":19.852},{"w":[["was",19.852,false],["here",20.078,false],["before",20.381,false],["the",20.835,false]],"end":21.061,"out":21.061},{"w":[["village",21.061,false],["itself.",21.591,false]],"end":22.12,"out":22.68},{"w":[["For",22.68,false],["generations,",22.942,false]],"end":23.991,"out":23.991},{"w":[["the",23.991,false],["elders",24.253,false],["have",24.777,false],["gathered",25.126,false]],"end":25.825,"out":25.825},{"w":[["in",25.825,false],["her",26.0,false],["shade",26.262,false],["to",26.699,false]],"end":26.874,"out":26.874},{"w":[["talk,",26.874,false],["to",27.311,false],["judge,",27.485,false]],"end":28.009,"out":28.009},{"w":[["and",28.009,false],["to",28.272,false],["make",28.446,false],["peace.",28.796,true]],"end":29.32,"out":30.02},{"w":[["At",30.6,false],["dawn",30.814,false],["the",31.241,false],["elders",31.562,false]],"end":32.203,"out":32.203},{"w":[["bring",32.203,false],["her",32.737,false],["gifts,",33.058,false]],"end":33.699,"out":33.699},{"w":[["butter",33.699,true],["on",34.34,false],["her",34.553,false],["bark,",34.874,false]],"end":35.408,"out":35.408},{"w":[["honey,",35.408,true],["cloth",36.049,true],["tied",36.584,false],["in",37.011,false]],"end":37.225,"out":37.225},{"w":[["her",37.225,false],["branches",37.545,false],["and",38.4,false],["in",38.66,false]],"end":38.834,"out":38.834},{"w":[["return",38.834,false],["she",39.355,false],["keeps",39.616,false],["sickness",40.05,true]],"end":40.744,"out":40.744},{"w":[["and",40.744,false],["hunger",41.005,true],["away.",41.526,false]],"end":41.96,"out":42.66},{"w":[["Once",43.8,false],["a",44.131,false],["year,",44.214,false]],"end":44.627,"out":44.627},{"w":[["the",44.627,false],["whole",44.875,false],["village",45.289,false],["feasts",45.868,true]],"end":46.364,"out":46.364},{"w":[["beneath",46.364,false],["her",46.943,false],["branches,",47.191,false]],"end":47.935,"out":47.935},{"w":[["so",47.935,false],["the",48.101,false],["rains",48.349,true],["will",48.762,false]],"end":49.093,"out":49.093},{"w":[["come",49.093,false],["and",49.424,false],["the",49.672,false],["harvest",49.92,false]],"end":50.496,"out":50.496},{"w":[["will",50.496,false],["be",50.824,false],["good.",50.989,false]],"end":51.4,"out":52.1},{"w":[["But",53.4,false],["some",53.681,false],["things",54.055,false],["you",54.616,false]],"end":54.897,"out":54.897},{"w":[["must",54.897,false],["never",55.271,true],["do.",55.738,false]],"end":56.019,"out":56.019},{"w":[["Never",56.019,true],["cut",56.487,false],["her",56.767,false],["branches.",57.048,false]],"end":57.89,"out":57.89},{"w":[["Never",57.89,true],["mock",58.358,false],["her",58.732,false],["name.",59.012,false]],"end":59.48,"out":60.18},{"w":[["That",64.6,false],["night,",65.0,false]],"end":65.6,"out":65.6},{"w":[["a",65.6,false],["fever",65.7,true],["came",66.2,false],["to",66.6,false]],"end":66.8,"out":66.8},{"w":[["the",66.8,false],["boy's",67.1,false],["house,",67.6,false]],"end":68.2,"out":68.2},{"w":[["and",68.2,false],["the",68.5,false],["elders",68.8,false],["knew",69.4,false],["why.",69.8,false]],"end":70.2,"out":70.9},{"w":[["At",72.2,false],["dawn,",72.382,false]],"end":72.838,"out":72.838},{"w":[["he",72.838,false],["walked",73.02,false],["back",73.567,false],["to",73.931,false]],"end":74.113,"out":74.113},{"w":[["the",74.113,false],["tree",74.387,false],["with",74.751,false],["butter",75.116,true]],"end":75.662,"out":75.662},{"w":[["in",75.662,false],["his",75.844,false],["hands",76.118,false],["and",76.573,false]],"end":76.847,"out":76.847},{"w":[["asked",76.847,false],["her",77.302,false],["to",77.576,false],["forgive",77.758,true],["him.",78.396,false]],"end":78.76,"out":79.46},{"w":[["She",82.0,false],["forgave",82.339,true],["him",83.129,false],["this",83.468,false]],"end":83.92,"out":83.92},{"w":[["time,",83.92,false],["because",84.485,false],["Adbar",85.275,true],["is",85.84,false]],"end":86.066,"out":86.066},{"w":[["always",86.066,false],["watching.",86.744,true]],"end":87.76,"out":88.46}];
+        const host = document.getElementById("caps");
+        CAPS.forEach((g, gi) => {
+          const div = document.createElement("div");
+          div.className = "cg";
+          div.id = "cg" + gi;
+          g.w.forEach(([txt, at, em]) => {
+            const s = document.createElement("span");
+            s.className = "cw" + (em ? " em" : "");
+            s.textContent = txt;
+            div.appendChild(s);
+            div.appendChild(document.createTextNode(" "));
+          });
+          host.appendChild(div);
+          gsap.set(div, { autoAlpha: 0 });
+          const t0 = g.w[0][1];
+          tl.fromTo(div, { autoAlpha: 0, y: 14, filter: "blur(6px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.24, ease: "power3.out", immediateRender: false }, t0 - 0.02);
+          tl.to(div, { autoAlpha: 0, y: -8, filter: "blur(4px)", duration: 0.14, ease: "power2.in" }, Math.max(t0 + 0.3, g.out - 0.17));
+        });
+      })();
+
+      // ---- a soft warm bloom washes over every cut, like light through a lens
+      (function () {
+        const CUTS = [8, 16, 30, 43, 53, 64, 71.5, 81];
+        CUTS.forEach((c) => {
+          tl.fromTo("#flare", { opacity: 0 }, { opacity: 0.6, duration: 0.22, ease: "power2.in", immediateRender: false }, c - 0.22);
+          tl.to("#flare", { opacity: 0, duration: 0.55, ease: "power2.out" }, c);
+        });
+      })();
+
+      // <seams:auto> — generated by seam-stamp.mjs from ledger.json; do not hand-edit.
+      // Regenerate: node <motion-doctrine>/scripts/seam-stamp.mjs --ledger ledger.json --write index.html
+      gsap.set("#w-village", { autoAlpha: 1, xPercent: 0, yPercent: 0, scale: 1, filter: "blur(0px)", transformOrigin: "50% 50%" });
+      gsap.set(["#w-lore","#w-offering","#w-feast","#w-warning","#w-fever","#w-apology"], { autoAlpha: 0, xPercent: 0, yPercent: 0, scale: 1, filter: "blur(0px)", transformOrigin: "50% 50%" });
+      gsap.set("#w-eyes", { autoAlpha: 0, scale: 0.78, filter: "blur(18px)", xPercent: 0, yPercent: 0, transformOrigin: "50% 50%" });
+      gsap.set("#w-reveal", { autoAlpha: 0, scale: 0.78, filter: "blur(18px)", xPercent: 0, yPercent: 0, transformOrigin: "50% 50%" });
+      
+      // SEAM — village→eyes : zoom-through (cut @8)
+      tl.to("#w-village", { scale: 1.18, filter: "blur(18px)", duration: 0.21, ease: "power3.in" }, 7.79);
+      tl.to("#w-village", { autoAlpha: 0, duration: 0.21, ease: "none" }, 7.79);
+      tl.set("#w-village", { autoAlpha: 0 }, 8);
+      tl.fromTo("#w-eyes", { autoAlpha: 0.15, scale: 0.78, filter: "blur(18px)" }, { autoAlpha: 1, scale: 1.0, filter: "blur(0px)", duration: 0.5, ease: "expo.out", immediateRender: false }, 8);
+      
+      // SEAM — eyes→lore : cut-the-curve LEFT (cut @16)
+      tl.to("#w-eyes", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 15.66);
+      tl.set("#w-eyes", { autoAlpha: 0 }, 16);
+      tl.fromTo("#w-lore", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 16);
+      
+      // SEAM — lore→offering : cut-the-curve LEFT (cut @30)
+      tl.to("#w-lore", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 29.66);
+      tl.set("#w-lore", { autoAlpha: 0 }, 30);
+      tl.fromTo("#w-offering", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 30);
+      
+      // SEAM — offering→feast : cut-the-curve LEFT (cut @43)
+      tl.to("#w-offering", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 42.66);
+      tl.set("#w-offering", { autoAlpha: 0 }, 43);
+      tl.fromTo("#w-feast", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 43);
+      
+      // SEAM — feast→warning : cut-the-curve LEFT (cut @53)
+      tl.to("#w-feast", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 52.66);
+      tl.set("#w-feast", { autoAlpha: 0 }, 53);
+      tl.fromTo("#w-warning", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 53);
+      
+      // SEAM — warning→fever : cut-the-curve LEFT (cut @64)
+      tl.to("#w-warning", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 63.66);
+      tl.set("#w-warning", { autoAlpha: 0 }, 64);
+      tl.fromTo("#w-fever", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 64);
+      
+      // SEAM — fever→apology : cut-the-curve LEFT (cut @71.5)
+      tl.to("#w-fever", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 71.16);
+      tl.set("#w-fever", { autoAlpha: 0 }, 71.5);
+      tl.fromTo("#w-apology", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 71.5);
+      
+      // SEAM — apology→reveal : zoom-through (cut @81)
+      tl.to("#w-apology", { scale: 1.18, filter: "blur(18px)", duration: 0.21, ease: "power3.in" }, 80.79);
+      tl.to("#w-apology", { autoAlpha: 0, duration: 0.21, ease: "none" }, 80.79);
+      tl.set("#w-apology", { autoAlpha: 0 }, 81);
+      tl.fromTo("#w-reveal", { autoAlpha: 0.15, scale: 0.78, filter: "blur(18px)" }, { autoAlpha: 1, scale: 1.0, filter: "blur(0px)", duration: 0.5, ease: "expo.out", immediateRender: false }, 81);
+      
+      // </seams:auto>
+    </script>
+  </body>
+</html>

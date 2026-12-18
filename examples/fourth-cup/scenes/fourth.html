@@ -1,0 +1,126 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07040a; }
+    #f-svg { position: absolute; left: 0; top: 0; }
+  </style>
+  <div id="root" data-composition-id="fourth" data-width="1080" data-height="1920">
+    <svg id="f-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <defs>
+        <radialGradient id="f-cof" cx="0.5" cy="0.42" r="0.6">
+          <stop offset="0" stop-color="#241008" />
+          <stop offset="1" stop-color="#050203" />
+        </radialGradient>
+      </defs>
+      <g id="f-world" filter="url(#f-boil)">
+        <g id="f-A"></g>
+        <g id="f-B">
+          <rect x="-500" y="-500" width="2100" height="2900" fill="#0a0608" />
+          <ellipse cx="540" cy="1240" rx="470" ry="420" fill="#efe8da" stroke="#22140f" stroke-width="8" />
+          <ellipse cx="540" cy="1240" rx="470" ry="420" fill="url(#f-hatch)" />
+          <ellipse cx="540" cy="1250" rx="410" ry="366" fill="url(#f-cof)" stroke="#22140f" stroke-width="6" />
+          <g id="f-refl"></g>
+          <g id="f-rip" fill="none" stroke="#6a4a3a"></g>
+          <path d="M150,1180 C180,960 380,860 540,856" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" opacity="0.5" />
+        </g>
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "f";
+      /*@COMMON*/
+      const DUR = 13;
+      const C1 = 6.2, C2 = 8.3;
+      const tl = gsap.timeline({ paused: true });
+      const svg = document.getElementById("f-svg");
+      stdDefs(svg);
+      gsap.set("#f-world", { svgOrigin: "540 960" });
+      const world = document.getElementById("f-world");
+      const A = document.getElementById("f-A"), B = document.getElementById("f-B");
+      const S = hutSet(svg, A);
+      const { crone, dawit, cups, FLOOR } = S;
+      // what the coffee shows: a long head, two eyes, leaning in over his shoulder
+      const rg = document.getElementById("f-refl");
+      const head = el("path", { d: "M400,1330 C380,1080 700,1060 690,1320 C684,1470 610,1560 540,1564 C470,1560 408,1470 400,1330 Z", fill: "#000", stroke: "#3c2c44", "stroke-width": 5 }, rg);
+      const rEyes = [[486, 1290, 26], [596, 1284, 21]].map(([x, y, r]) => el("ellipse", { cx: x, cy: y, rx: r, ry: r, fill: "#fff6d8", filter: "url(#f-glowBig)" }, rg));
+      const rip = [0, 1, 2].map(() => el("ellipse", { cx: 540, cy: 1250, "stroke-width": 4 }, document.getElementById("f-rip")));
+      // in the doorway: fingers first, then eyes
+      const top = S.L.top;
+      const cold = el("ellipse", { cx: 880, cy: FLOOR - 250, rx: 260, ry: 380, fill: "#6a7aa8", opacity: 0, filter: "url(#f-soft)" }, top);
+      const fingers = [0, 1, 2, 3].map(() => el("path", { fill: "#06040a", stroke: "#4a3854", "stroke-width": 2.5, "stroke-linejoin": "round" }, top));
+      const dEyes = [[812, FLOOR - 486, 8], [840, FLOOR - 490, 6.5]].map(([x, y, r]) => el("ellipse", { cx: x, cy: y, rx: r, ry: r, fill: "#fff6d8", filter: "url(#f-glow)", opacity: 0 }, top));
+
+      const clock = { t: 0 };
+      function render(t) {
+        boilTick(t);
+        const w1 = keys(t, [[C1 - 0.3, 0], [C1 + 0.3, 1]]), w2 = keys(t, [[C2 - 0.3, 0], [C2 + 0.3, 1]]);
+        A.setAttribute("transform", `translate(${(-w1 * 1500 + w2 * 1500 + (w2 > 0 ? 0 : 0)).toFixed(1)},0)`);
+        if (w2 > 0) A.setAttribute("transform", `translate(${((1 - w2) * 1500).toFixed(1)},0)`);
+        B.setAttribute("transform", `translate(${((1 - w1) * 1500 - w2 * 1500).toFixed(1)},0)`);
+        const showA = w1 < 1 || w2 > 0, showB = w1 > 0 && w2 < 1;
+        A.setAttribute("display", showA ? "inline" : "none");
+        B.setAttribute("display", showB ? "inline" : "none");
+        if (showA) {
+          S.seat();
+          const k = keys(t, [[0, 0.32], [8, 0.26], [12, 0.16]]);
+          S.fire(t, k);
+          const u = keys(t, [[9.8, 0], [10.6, 0.14], [11.3, 0.2], [12.6, 0.8]]);
+          S.hut.open(u);
+          S.pool((560 + 300 * k) * flick(t), 0.94, 560 + w2 * 180, FLOOR - 60);
+          cold.setAttribute("opacity", (u * 0.16).toFixed(3));
+          // she pours the fourth: slow, black, and it does not steam
+          const reach = keys(t, [[0, 0.6], [0.7, 1], [3.4, 1], [4.4, 0]]);
+          const tilt = keys(t, [[0.8, 0], [1.2, 1], [3.1, 1], [3.5, 0]]);
+          S.pour(reach, tilt, 3, world, true);
+          poseArm(crone, 30 + reach * 55, -72 + reach * 50);
+          S.pour(reach, tilt, 3, world, true);
+          poseArm(crone, 20, -40, 0, true);
+          cups.forEach((c, i) => c.set(t, i < 3 ? 1 : keys(t, [[1.2, 0], [3.1, 1]]), i < 3 ? 0.25 : 0));
+          crone.face.set(0, "sly");
+          crone.head.setAttribute("transform", `rotate(${(-keys(t, [[3.4, 0], [4.4, 9]])).toFixed(2)},${crone.nk[0]},${crone.nk[1]})`);
+          // Dawit does not turn around
+          const stiff = keys(t, [[8.6, 0.4], [10, 1]]);
+          poseArm(dawit, 30, -78);
+          poseArm(dawit, 24, -70, 0, true);
+          dawit.head.setAttribute("transform", `rotate(${(8 + Math.sin(t * 41) * stiff).toFixed(2)},${dawit.nk[0]},${dawit.nk[1]})`);
+          dawit.body.setAttribute("transform", `rotate(${(4 + stiff * 3).toFixed(2)},0,${(-dawit.H * 0.49).toFixed(1)})`);
+          dawit.face.set(0, "fear");
+          // long fingers come round the edge of the door
+          const ex = 986 - 212 * (1 - 0.9 * u);
+          fingers.forEach((f, j) => {
+            const g = keys(t, [[10.5 + j * 0.16, 0], [11.2 + j * 0.16, 1]]);
+            const y = FLOOR - 350 + j * 30, L = (74 + (j % 2) * 16) * g;
+            f.setAttribute("d", g > 0 ? `M${(ex + 10).toFixed(1)},${y} L${(ex - L * 0.5).toFixed(1)},${y - 2} L${(ex - L).toFixed(1)},${y + 9 + g * 6} L${(ex - L * 0.5).toFixed(1)},${y + 9} L${(ex + 10).toFixed(1)},${y + 11} Z` : "");
+          });
+          const eo = keys(t, [[12.0, 0], [12.4, 1]]);
+          dEyes.forEach((e) => e.setAttribute("opacity", eo.toFixed(3)));
+        }
+        if (showB) {
+          const a = keys(t, [[6.7, 0], [7.5, 1]]) * (t > 8.0 ? 0.3 : 1);
+          head.setAttribute("opacity", (a * 0.9).toFixed(3));
+          rEyes.forEach((e) => e.setAttribute("opacity", a.toFixed(3)));
+          rg.setAttribute("transform", `translate(0,${((1 - a) * -60 + Math.sin(t * 5) * 4).toFixed(1)})`);
+          rip.forEach((r, i) => {
+            const u = ((t * 0.5 + i / 3) % 1);
+            r.setAttribute("rx", (60 + u * 340).toFixed(1));
+            r.setAttribute("ry", (52 + u * 300).toFixed(1));
+            r.setAttribute("opacity", ((1 - u) * 0.5).toFixed(3));
+          });
+        }
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      stamp(tl, "THE FOURTH CUP", 1.5, 3.4, 640, 130, 40);
+      const cam = (px, py, s, cy, d, at, ease) => tl.to("#f-world", Object.assign(camAt(px, py, s, cy), { duration: d, ease: ease || "power2.inOut" }), at);
+      tl.set("#f-world", camAt(520, 1560, 2.2, 1220), 0);
+      cam(540, 1570, 2.5, 1220, 3.2, 0, "sine.inOut");
+      cam(300, 1380, 2.7, 1150, 1.8, 3.4);
+      cam(540, 1200, 1.0, 1160, 0.6, C1 - 0.3);
+      cam(540, 1250, 1.18, 1160, 1.5, C1 + 0.3, "sine.inOut");
+      cam(820, 1320, 1.5, 1160, 0.6, C2 - 0.3);
+      cam(850, 1250, 1.85, 1150, 4.1, C2 + 0.4, "sine.inOut");
+
+      window.__timelines["fourth"] = tl;
+    })();
+  </script>
+</template>

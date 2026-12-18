@@ -1,0 +1,89 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #b8966c;
+    }
+    #t-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="twig" data-width="1080" data-height="1920">
+    <svg id="t-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <defs>
+        <radialGradient id="t-halo" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#fff2c0" stop-opacity="0.9" />
+          <stop offset="0.45" stop-color="#ffd890" stop-opacity="0.35" />
+          <stop offset="1" stop-color="#ffcf6a" stop-opacity="0" />
+        </radialGradient>
+        <filter id="t-defocus" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="9" /></filter>
+      </defs>
+      <g id="t-world" filter="url(#t-boil)">
+        <g id="t-hall" filter="url(#t-defocus)"></g>
+        <rect x="-300" y="-300" width="1700" height="2600" fill="#2a1a10" opacity="0.28" />
+        <circle id="t-glow" cx="820" cy="900" r="520" fill="url(#t-halo)" opacity="0" />
+        <g id="t-king"></g>
+        <g id="t-motes"></g>
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "t";
+      /*@COMMON*/
+      const DUR = 13;
+      const tl = gsap.timeline({ paused: true });
+      stdDefs(document.getElementById("t-svg"));
+      drawCourt(document.getElementById("t-hall"), 2200);
+      const king = cast(document.getElementById("t-king"), "king", 2100);
+      // a tear, drawn on the king's face in head coordinates
+      const a = king.fa, b = king.fb;
+      const tear = el("path", { d: `M0,${-b * 0.06} C${-a * 0.05},${b * 0.02} ${-a * 0.05},${b * 0.07} 0,${b * 0.08} C${a * 0.05},${b * 0.07} ${a * 0.05},${b * 0.02} 0,${-b * 0.06} Z`, fill: "#dff0ff", stroke: OUT, "stroke-width": 2.4, opacity: 0 }, king.head0);
+      const trail = el("path", { fill: "none", stroke: "#cfe4f0", "stroke-width": 4, "stroke-linecap": "round", opacity: 0 }, king.head0);
+      // the twig, picked up from the floor
+      const twig = el("g", { opacity: 0, transform: "scale(1,-1)" }, king.hand);
+      el("path", { d: "M0,30 C4,-40 -6,-110 6,-190 M2,-60 C20,-80 34,-84 46,-98 M4,-130 C-14,-150 -24,-152 -36,-166", fill: "none", stroke: "#6a4a2a", "stroke-width": 9, "stroke-linecap": "round" }, twig);
+      el("path", { d: "M46,-98 C60,-110 72,-104 70,-92 C60,-86 50,-90 46,-98 Z M-36,-166 C-50,-180 -62,-172 -58,-160 C-48,-154 -40,-158 -36,-166 Z", fill: "#6a8a3a", stroke: OUT, "stroke-width": 2.5 }, twig);
+      const motes = makeMotes(document.getElementById("t-motes"), 24, 23, [560, 600, 500, 600], "#fff0b0");
+      const glow = document.getElementById("t-glow");
+
+      const clock = { t: 0 };
+      function render(t) {
+        boilTick(t);
+        // the king in close-up, facing the Muslims (to the right)
+        king.P.setAttribute("transform", "translate(380,2720) scale(-1,1)");
+        poseArm(king, 26, -64, 0, true);
+        // reach down for the twig, then raise it before him
+        const down = keys(t, [[1.9, 0], [2.8, 1], [3.4, 1], [4.4, 0]]);
+        const raise = keys(t, [[3.8, 0], [5.2, 1]]);
+        const offer = keys(t, [[9.6, 0], [10.6, 1]]);
+        poseArm(king, 8 + raise * (12 + offer * 8) - down * 4, -6 + raise * (146 - offer * 8));
+        twig.setAttribute("opacity", t > 3.3 ? 1 : 0);
+        king.head.setAttribute("transform", `rotate(${(down * -14 + raise * 4).toFixed(2)},${king.nk[0]},${king.nk[1]})`);
+        // he weeps
+        const blink = keys(t, [[0.9, 0], [1.3, 0.55], [6.0, 0.55], [6.4, 0.25]]);
+        king.face.set(blink, t > 9.6 ? "smile" : "sad");
+        const tu = keys(t, [[1.3, 0], [3.0, 1]]);
+        const ex = -a * 0.5, ey = -b * 0.02;
+        tear.setAttribute("transform", `translate(${(ex + tu * a * 0.06).toFixed(2)},${(ey + tu * b * 0.5).toFixed(2)})`);
+        tear.setAttribute("opacity", (keys(t, [[1.2, 0], [1.4, 1], [5.6, 1], [6.4, 0]])).toFixed(3));
+        trail.setAttribute("d", `M${ex},${ey} C${ex + a * 0.02},${ey + b * 0.2 * tu} ${ex + a * 0.05},${ey + b * 0.4 * tu} ${ex + a * 0.06 * tu},${ey + b * 0.5 * tu}`);
+        trail.setAttribute("opacity", (0.6 * keys(t, [[1.3, 0], [1.6, 1], [7, 1], [7.6, 0]])).toFixed(3));
+        // "...differ by no more than this": the twig catches the light
+        glow.setAttribute("opacity", (offer * (0.85 + 0.15 * Math.sin(t * 2.4))).toFixed(3));
+        motes(t, offer);
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      tl.fromTo("#t-world", { scale: 1.04, svgOrigin: "540 800" }, { scale: 1.12, duration: 1.8, ease: "power2.out" }, 0);
+      tl.to("#t-world", { scale: 0.96, duration: 1.6, ease: "power2.inOut" }, 2.0);
+      tl.to("#t-world", { scale: 1.08, duration: 3.2, ease: "power2.inOut" }, 8.6);
+
+      window.__timelines["twig"] = tl;
+    })();
+  </script>
+</template>

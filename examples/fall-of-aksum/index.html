@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>The Fall of Aksum</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #120b0a;
+        --ink: #2b1b12;
+        --paper: #f1e2c0;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      .swrap {
+        position: absolute;
+        inset: 0;
+      }
+      /* Hand-made finish: paper grain + warm vignette over every scene. */
+      #paper {
+        position: absolute;
+        inset: 0;
+        z-index: 50;
+        pointer-events: none;
+        mix-blend-mode: multiply;
+        opacity: 0.55;
+      }
+      #vignette {
+        position: absolute;
+        inset: 0;
+        z-index: 51;
+        pointer-events: none;
+        background: radial-gradient(
+          ellipse 75% 70% at 50% 50%,
+          rgba(0, 0, 0, 0) 55%,
+          rgba(30, 14, 6, 0.42) 100%
+        );
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="64"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div id="w-title" class="swrap">
+        <div
+          id="title"
+          data-composition-id="title"
+          class="clip"
+          data-composition-src="compositions/title.html"
+          data-start="0"
+          data-duration="7"
+          data-track-index="1"
+          data-track-kind="graphics"
+          data-width="1920"
+          data-height="1080"
+        ></div>
+      </div>
+      <div id="w-empire" class="swrap">
+        <div
+          id="empire"
+          data-composition-id="empire"
+          class="clip"
+          data-composition-src="compositions/empire.html"
+          data-start="7"
+          data-duration="10"
+          data-track-index="1"
+          data-track-kind="graphics"
+          data-width="1920"
+          data-height="1080"
+        ></div>
+      </div>
+      <div id="w-trade" class="swrap">
+        <div
+          id="trade"
+          data-composition-id="trade"
+          class="clip"
+          data-composition-src="compositions/trade.html"
+          data-start="17"
+          data-duration="17"
+          data-track-index="1"
+          data-track-kind="graphics"
+          data-width="1920"
+          data-height="1080"
+        ></div>
+      </div>
+      <div id="w-land" class="swrap">
+        <div
+          id="land"
+          data-composition-id="land"
+          class="clip"
+          data-composition-src="compositions/land.html"
+          data-start="34"
+          data-duration="9"
+          data-track-index="1"
+          data-track-kind="graphics"
+          data-width="1920"
+          data-height="1080"
+        ></div>
+      </div>
+      <div id="w-fall" class="swrap">
+        <div
+          id="fall"
+          data-composition-id="fall"
+          class="clip"
+          data-composition-src="compositions/fall.html"
+          data-start="43"
+          data-duration="10"
+          data-track-index="1"
+          data-track-kind="graphics"
+          data-width="1920"
+          data-height="1080"
+        ></div>
+      </div>
+      <div id="w-coda" class="swrap">
+        <div
+          id="coda"
+          data-composition-id="coda"
+          class="clip"
+          data-composition-src="compositions/coda.html"
+          data-start="53"
+          data-duration="11"
+          data-track-index="1"
+          data-track-kind="graphics"
+          data-width="1920"
+          data-height="1080"
+        ></div>
+      </div>
+
+      <audio id="vo1" class="clip" src="assets/vo/vo1.mp3" data-start="0.9" data-duration="5.32" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo2" class="clip" src="assets/vo/vo2.mp3" data-start="7.6" data-duration="9.16" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo3" class="clip" src="assets/vo/vo3.mp3" data-start="17.7" data-duration="7.47" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo4" class="clip" src="assets/vo/vo4.mp3" data-start="25.4" data-duration="8.51" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo5" class="clip" src="assets/vo/vo5.mp3" data-start="34.5" data-duration="8.35" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo6" class="clip" src="assets/vo/vo6.mp3" data-start="43.3" data-duration="5.38" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo7" class="clip" src="assets/vo/vo7.mp3" data-start="50.3" data-duration="3.0" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo8" class="clip" src="assets/vo/vo8.mp3" data-start="54.0" data-duration="6.26" data-track-index="2" data-volume="1"></audio>
+
+      <audio id="amb-night" class="clip" src="assets/sfx/amb-night.mp3" data-start="0" data-duration="7.0" data-track-index="3" data-volume="1" data-fade-in="0.5" data-fade-out="0.6"></audio>
+      <audio id="amb-town" class="clip" src="assets/sfx/amb-town.mp3" data-start="7.0" data-duration="10.0" data-track-index="3" data-volume="1" data-fade-in="0.5" data-fade-out="0.6"></audio>
+      <audio id="amb-sea" class="clip" src="assets/sfx/amb-sea.mp3" data-start="17.0" data-duration="16.0" data-track-index="3" data-volume="1" data-fade-in="0.5" data-fade-out="0.6"></audio>
+      <audio id="amb-drywind" class="clip" src="assets/sfx/amb-drywind.mp3" data-start="36.5" data-duration="6.03" data-track-index="3" data-volume="1" data-fade-in="0.5" data-fade-out="0.6"></audio>
+      <audio id="amb-fire" class="clip" src="assets/sfx/amb-fire.mp3" data-start="43.0" data-duration="10.0" data-track-index="3" data-volume="1" data-fade-in="0.5" data-fade-out="0.6"></audio>
+      <audio id="amb-dawn" class="clip" src="assets/sfx/amb-dawn.mp3" data-start="53.0" data-duration="11.0" data-track-index="3" data-volume="1" data-fade-in="0.5" data-fade-out="0.6"></audio>
+      <audio id="sfx-whoosh1" class="clip" src="assets/sfx/whoosh-push.mp3" data-start="6.73" data-duration="1.22" data-track-index="4" data-volume="1"></audio>
+      <audio id="sfx-coinspin" class="clip" src="assets/sfx/coin-spin.mp3" data-start="11.65" data-duration="2.03" data-track-index="4" data-volume="1"></audio>
+      <audio id="sfx-coinflip" class="clip" src="assets/sfx/coin-flip.mp3" data-start="14.4" data-duration="1.04" data-track-index="4" data-volume="1"></audio>
+      <audio id="sfx-swipe1" class="clip" src="assets/sfx/whoosh-swipe.mp3" data-start="16.83" data-duration="0.8" data-track-index="4" data-volume="1"></audio>
+      <audio id="sfx-quill" class="clip" src="assets/sfx/quill.mp3" data-start="18.6" data-duration="2.5" data-track-index="4" data-volume="1"></audio>
+      <audio id="sfx-swell" class="clip" src="assets/sfx/swell.mp3" data-start="25.37" data-duration="4.04" data-track-index="4" data-volume="1"></audio>
+      <audio id="sfx-lamp" class="clip" src="assets/sfx/lamp-snuff.mp3" data-start="31.25" data-duration="1.51" data-track-index="4" data-volume="1"></audio>
+      <audio id="sfx-swipe2" class="clip" src="assets/sfx/whoosh-swipe.mp3" data-start="33.83" data-duration="0.8" data-track-index="4" data-volume="1"></audio>
+      <audio id="sfx-trees" class="clip" src="assets/sfx/trees-fall.mp3" data-start="34.65" data-duration="4.04" data-track-index="4" data-volume="1"></audio>
+      <audio id="sfx-swipe3" class="clip" src="assets/sfx/whoosh-swipe.mp3" data-start="42.83" data-duration="0.8" data-track-index="4" data-volume="1"></audio>
+      <audio id="sfx-crack" class="clip" src="assets/sfx/stone-crack.mp3" data-start="47.23" data-duration="2.03" data-track-index="4" data-volume="1"></audio>
+      <audio id="sfx-crash" class="clip" src="assets/sfx/stone-crash.mp3" data-start="49.63" data-duration="4.04" data-track-index="4" data-volume="1"></audio>
+      <audio id="sfx-whoosh2" class="clip" src="assets/sfx/whoosh-push.mp3" data-start="52.73" data-duration="1.22" data-track-index="5" data-volume="1"></audio>
+
+      <svg id="paper" width="1920" height="1080" viewBox="0 0 1920 1080" data-layout-ignore>
+        <filter id="paper-grain" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="7" result="g" />
+          <feColorMatrix
+            in="g"
+            type="matrix"
+            values="0 0 0 0 0.62  0 0 0 0 0.52  0 0 0 0 0.40  0 0 0 -1.1 1.05"
+          />
+        </filter>
+        <filter id="paper-fibre" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.004 0.03" numOctaves="2" seed="3" result="f" />
+          <feColorMatrix
+            in="f"
+            type="matrix"
+            values="0 0 0 0 0.80  0 0 0 0 0.70  0 0 0 0 0.56  0 0 0 -0.9 0.95"
+          />
+        </filter>
+        <rect width="1920" height="1080" filter="url(#paper-grain)" />
+        <rect width="1920" height="1080" filter="url(#paper-fibre)" opacity="0.6" />
+      </svg>
+      <div id="vignette" data-layout-ignore></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 64 }, 0);
+      window.__timelines["main"] = tl;
+
+      // <seams:auto> — generated by seam-stamp.mjs from ledger.json; do not hand-edit.
+      // Regenerate: node <motion-doctrine>/scripts/seam-stamp.mjs --ledger ledger.json --write index.html
+      gsap.set("#w-title", { autoAlpha: 1, xPercent: 0, yPercent: 0, scale: 1, filter: "blur(0px)", transformOrigin: "50% 50%" });
+      gsap.set(["#w-trade","#w-land","#w-fall"], { autoAlpha: 0, xPercent: 0, yPercent: 0, scale: 1, filter: "blur(0px)", transformOrigin: "50% 50%" });
+      gsap.set("#w-empire", { autoAlpha: 0, scale: 0.78, filter: "blur(18px)", xPercent: 0, yPercent: 0, transformOrigin: "50% 50%" });
+      gsap.set("#w-coda", { autoAlpha: 0, scale: 1.25, filter: "blur(18px)", xPercent: 0, yPercent: 0, transformOrigin: "50% 50%" });
+      
+      // SEAM — title→empire : zoom-through (push into the city) (cut @7)
+      tl.to("#w-title", { scale: 1.18, filter: "blur(18px)", duration: 0.21, ease: "power3.in" }, 6.79);
+      tl.to("#w-title", { autoAlpha: 0, duration: 0.21, ease: "none" }, 6.79);
+      tl.set("#w-title", { autoAlpha: 0 }, 7);
+      tl.fromTo("#w-empire", { autoAlpha: 0.15, scale: 0.78, filter: "blur(18px)" }, { autoAlpha: 1, scale: 1.0, filter: "blur(0px)", duration: 0.5, ease: "expo.out", immediateRender: false }, 7);
+      
+      // SEAM — empire→trade : cut-the-curve LEFT (cut @17)
+      tl.to("#w-empire", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 16.66);
+      tl.set("#w-empire", { autoAlpha: 0 }, 17);
+      tl.fromTo("#w-trade", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 17);
+      
+      // SEAM — trade→land : cut-the-curve LEFT (cut @34)
+      tl.to("#w-trade", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 33.66);
+      tl.set("#w-trade", { autoAlpha: 0 }, 34);
+      tl.fromTo("#w-land", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 34);
+      
+      // SEAM — land→fall : cut-the-curve LEFT (cut @43)
+      tl.to("#w-land", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 42.66);
+      tl.set("#w-land", { autoAlpha: 0 }, 43);
+      tl.fromTo("#w-fall", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 43);
+      
+      // SEAM — fall→coda : inverse zoom-through (arrival at dawn) (cut @53)
+      tl.to("#w-fall", { scale: 0.8, filter: "blur(18px)", duration: 0.21, ease: "power3.in" }, 52.79);
+      tl.to("#w-fall", { autoAlpha: 0, duration: 0.21, ease: "none" }, 52.79);
+      tl.set("#w-fall", { autoAlpha: 0 }, 53);
+      tl.fromTo("#w-coda", { autoAlpha: 0.15, scale: 1.25, filter: "blur(18px)" }, { autoAlpha: 1, scale: 1.0, filter: "blur(0px)", duration: 0.5, ease: "expo.out", immediateRender: false }, 53);
+      
+      // </seams:auto>
+    </script>
+  </body>
+</html>

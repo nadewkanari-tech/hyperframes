@@ -1,0 +1,31 @@
+[
+  { "id": "o1", "voice": "am_fenrir", "speed": 0.9, "text": "Is it on? Okay." },
+  {
+    "id": "p1",
+    "voice": "af_nicole",
+    "speed": 0.86,
+    "text": "Night staff. The third floor is closed. Please confirm that every room is empty."
+  },
+  {
+    "id": "o2",
+    "voice": "am_fenrir",
+    "speed": 0.9,
+    "text": "Three oh one. Empty.",
+    "asr": "301. Empty."
+  },
+  { "id": "o3", "voice": "am_fenrir", "speed": 0.9, "text": "Three oh two.", "asr": "302." },
+  {
+    "id": "p2",
+    "voice": "af_nicole",
+    "speed": 0.84,
+    "text": "Thank you. Room three oh three is empty.",
+    "asr": "Thank you. Room 303 is empty."
+  },
+  { "id": "o4", "voice": "am_fenrir", "speed": 0.86, "text": "No, it isn't." },
+  {
+    "id": "p3",
+    "voice": "af_nicole",
+    "speed": 0.8,
+    "text": "Good morning. Your round is complete. Please leave the camera where it is."
+  }
+]

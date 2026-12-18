@@ -1,0 +1,163 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #9ccad6;
+    }
+    #p-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="peace" data-width="1080" data-height="1920">
+    <svg id="p-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <defs>
+        <linearGradient id="p-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#7ab4c8" />
+          <stop offset="0.55" stop-color="#f6e2b0" />
+        </linearGradient>
+        <linearGradient id="p-sea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#4aa0a8" />
+          <stop offset="1" stop-color="#2a6a80" />
+        </linearGradient>
+        <radialGradient id="p-warm" cx="0.5" cy="0.4" r="0.6">
+          <stop offset="0" stop-color="#fff0c0" stop-opacity="0.6" />
+          <stop offset="1" stop-color="#ffcf6a" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <g id="p-world" filter="url(#p-boil)">
+        <g id="p-A">
+          <rect x="-600" y="-600" width="2400" height="3200" fill="url(#p-sky)" />
+          <rect x="-600" y="1100" width="2400" height="1600" fill="url(#p-sea)" />
+          <g id="p-waves" fill="none" stroke="#d8f0f0" stroke-linecap="round"></g>
+          <g id="p-island"></g>
+          <g transform="translate(250,0)">
+          <path fill="#a88a5a" stroke="#22140f" stroke-width="5" stroke-linejoin="round" d="M-600,2600 L-600,1100 C-300,1080 -100,1060 0,1100 C80,1180 120,1400 180,1600 C240,1760 200,1900 160,2600 Z" />
+          <g id="p-hl"></g>
+          <path fill="url(#p-hatch)" d="M0,1100 C80,1180 120,1400 180,1600 C240,1760 200,1900 160,2600 L-100,2600 L-60,1200 Z" />
+          <g id="p-Aflag"></g>
+          </g>
+        </g>
+        <g id="p-B">
+          <g id="p-hall"></g>
+          <g id="p-back"></g>
+          <g id="p-gifts"></g>
+          <g id="p-front"></g>
+          <rect id="p-warmth" x="-300" y="-300" width="1700" height="2600" fill="url(#p-warm)" opacity="0" />
+        </g>
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "p";
+      /*@COMMON*/
+      const DUR = 12;
+      const CUT = 5.0;
+      const FLOOR = 1600;
+      const tl = gsap.timeline({ paused: true });
+      stdDefs(document.getElementById("p-svg"));
+      const R = rng(101);
+      const A = document.getElementById("p-A"), B = document.getElementById("p-B");
+      // ---- set A: the island of Massawa, the last Ottoman foothold
+      const wg = document.getElementById("p-waves");
+      const waves = [];
+      for (let i = 0; i < 50; i++) waves.push({ p: el("path", { "stroke-width": (2 + R() * 3).toFixed(1), opacity: 0.6 }, wg), x: -400 + R() * 2000, y: 1130 + R() * 1200, w: 20 + R() * 40, ph: R() * 6 });
+      const isl = document.getElementById("p-island");
+      el("path", { d: "M520,1320 C560,1280 820,1270 900,1310 C940,1340 900,1360 860,1366 L560,1366 C510,1360 500,1340 520,1320 Z", fill: "#d8c098", stroke: OUT, "stroke-width": 4 }, isl);
+      [[560, 1330, 50, 46], [620, 1320, 70, 60], [840, 1330, 46, 40]].forEach(([x, y, w, h]) => el("path", { d: `M${x},${y} L${x},${y - h} L${x + w},${y - h} L${x + w},${y} Z`, fill: "#f4efe2", stroke: OUT, "stroke-width": 3 }, isl));
+      const fortA = drawFort(isl, 760, 1330, 0.3, "ottoman");
+      const hl = document.getElementById("p-hl");
+      const cp = el("clipPath", { id: "p-hlclip" }, hl);
+      el("path", { d: "M-600,-600 L120,-600 L120,1104 C60,1090 -100,1060 -600,1100 Z" }, cp);
+      drawAmbas(el("g", { "clip-path": "url(#p-hlclip)" }, hl), 1100, ["#8a7a6a"], 2);
+      const fl = banner(document.getElementById("p-Aflag"), 460, "eth");
+      // ---- set B: the emperor receives the gifts
+      drawCourt(document.getElementById("p-hall"), FLOOR);
+      const back = document.getElementById("p-back"), front = document.getElementById("p-front");
+      const sarsa = cast(back, "sarsa", 470);
+      staff(sarsa.handB, 360, true);
+      const guard = cast(back, "warrior", 430);
+      const gSpear = spear(guard.hand, 400);
+      const envA = cast(front, "kedwart", 440);
+      const envB = cast(front, "jan2", 420);
+      const gifts = document.getElementById("p-gifts");
+      const giftA = el("g", {}, envA.hand), giftB = el("g", {}, envB.hand);
+      const chest = (g, c) => {
+        el("path", { d: "M-50,0 L50,0 L50,-56 L-50,-56 Z", fill: c, stroke: OUT, "stroke-width": 3.5 }, g);
+        el("path", { d: "M-50,-56 C-50,-86 50,-86 50,-56 Z M-50,-28 L50,-28", fill: "#8a5a32", stroke: "#e0b84a", "stroke-width": 4 }, g);
+      };
+      chest(giftA, "#7a4a2a");
+      el("path", { d: "M-70,-20 C-72,-40 70,-40 72,-20 L72,20 C70,40 -72,40 -70,20 Z", fill: "#5a2a6a", stroke: OUT, "stroke-width": 3.5 }, giftB);
+      el("path", { d: "M-40,-34 L-40,34 M30,-34 L30,34", stroke: "#e0b84a", "stroke-width": 6 }, giftB);
+      const laid = [el("g", {}, gifts), el("g", {}, gifts)];
+      chest(laid[0], "#7a4a2a");
+      el("path", { d: "M-70,-20 C-72,-40 70,-40 72,-20 L72,20 C70,40 -72,40 -70,20 Z", fill: "#5a2a6a", stroke: OUT, "stroke-width": 3.5 }, laid[1]);
+      const warmth = document.getElementById("p-warmth");
+
+      const clock = { t: 0 };
+      function render(t) {
+        boilTick(t);
+        const w = keys(t, [[CUT - 0.3, 0], [CUT + 0.3, 1]]);
+        A.setAttribute("transform", `translate(${(-w * 1400).toFixed(1)},0)`);
+        B.setAttribute("transform", `translate(${((1 - w) * 1400).toFixed(1)},0)`);
+        A.setAttribute("display", w < 1 ? "inline" : "none");
+        B.setAttribute("display", w > 0 ? "inline" : "none");
+        if (w < 1) {
+          waves.forEach((v) => {
+            const x = v.x + Math.sin(t * 1.1 + v.ph) * 12 + t * 8;
+            v.p.setAttribute("d", `M${(x - v.w).toFixed(1)},${v.y.toFixed(1)} Q${x.toFixed(1)},${(v.y - 6).toFixed(1)} ${(x + v.w).toFixed(1)},${v.y.toFixed(1)}`);
+          });
+          if (fortA.wave) fortA.wave(t);
+          document.getElementById("p-Aflag").setAttribute("transform", "translate(60,1240)");
+          fl(t);
+        }
+        if (w > 0) {
+          sarsa.P.setAttribute("transform", `translate(250,${FLOOR}) scale(-1,1)`);
+          guard.P.setAttribute("transform", `translate(70,${FLOOR - 10}) scale(-0.95,0.95)`);
+          poseArm(guard, 16, -70);
+          upright(gSpear, 16, -70);
+          poseArm(sarsa, 26, -64, 0, true);
+          // the envoys come, bow, and lay the gifts down
+          const come = keys(t, [[CUT + 0.2, 0], [7.0, 1]]);
+          const lay = keys(t, [[7.0, 0], [7.6, 1]]);
+          const bow = keys(t, [[7.0, 0], [7.6, 1], [8.6, 1], [9.2, 0.2]]);
+          [[envA, 640, 0], [envB, 830, 0.3]].forEach(([e, x0, ph]) => {
+            e.P.setAttribute("transform", `translate(${(x0 + (1 - come) * 600).toFixed(1)},${FLOOR + 40})`);
+            walkPose(e, t + ph, come > 0 && come < 1 ? 1 : 0, 6);
+            e.body.setAttribute("transform", `rotate(${(-bow * 22).toFixed(2)},0,${(-e.H * 0.49).toFixed(1)})`);
+            e.head.setAttribute("transform", `rotate(${(-bow * 14).toFixed(2)},${e.nk[0]},${e.nk[1]})`);
+            poseArm(e, 40 - lay * 26, -80 + lay * 50);
+            poseArm(e, 30, -70, 0, true);
+            e.face.set(bow * 0.4, "calm");
+          });
+          giftA.setAttribute("opacity", lay < 1 ? 1 : 0);
+          giftB.setAttribute("opacity", lay < 1 ? 1 : 0);
+          laid[0].setAttribute("transform", `translate(520,${FLOOR + 80})`);
+          laid[1].setAttribute("transform", `translate(700,${FLOOR + 90})`);
+          laid.forEach((g) => g.setAttribute("opacity", lay >= 1 ? 1 : 0));
+          // the emperor accepts: a raised hand, and peace
+          const acc = keys(t, [[7.6, 0], [8.3, 1]]);
+          poseArm(sarsa, 14 + acc * 76, -20 + acc * 6);
+          sarsa.face.set(keys(t, [[6.4, 0], [6.5, 1], [6.6, 0]]), acc > 0.4 ? "smile" : "calm");
+          warmth.setAttribute("opacity", keys(t, [[7.7, 0], [9.0, 1]]).toFixed(3));
+        }
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      stamp(tl, "1589", 0.2, 2.6);
+      stamp(tl, "MASSAWA ISLAND", 3.8, 4.8);
+      stamp(tl, "GIFTS FROM KEDWART PASHA", 5.5, 8.4, 640, 60, 38);
+      stamp(tl, "PEACE", 8.6, 11.6);
+      // camera: close on the island, pull back to show how small it is; then the hall
+      tl.fromTo("#p-world", { scale: 2.6, x: -340, y: 300, svgOrigin: "540 1300" }, { scale: 1.0, x: 0, y: 0, duration: 4.4, ease: "power2.inOut" }, 0);
+      tl.to("#p-world", { scale: 1.12, svgOrigin: "540 1300", duration: 0.6, ease: "power2.inOut" }, CUT - 0.3);
+      tl.to("#p-world", { scale: 1.22, x: 40, duration: 6.4, ease: "sine.inOut" }, 5.4);
+
+      window.__timelines["peace"] = tl;
+    })();
+  </script>
+</template>

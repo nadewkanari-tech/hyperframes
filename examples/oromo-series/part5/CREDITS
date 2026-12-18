@@ -1,0 +1,49 @@
+THE RECORD · PART 5 · KINGDOMS AND CONQUEST — credits and sources
+
+Pictures (scans on the light table)
+- Page images from three works by Deribie Mekonnen Demmeksa, all published under CC BY 4.0.
+  Pages were cropped and dimmed; quotations are lit, nothing in them is altered. Page numbers are as printed.
+    Duula Galaa: Liberation and Resettlement, in "New Order in East Africa" (2018)    doi:10.5281/zenodo.18436246
+      title record; pp. 335, 344, 359
+    Gadaa System in Practice: Past and Present (SSRN Electronic Journal)               doi:10.2139/ssrn.6085427
+      pp. 228, 229, 237, 238, 241
+    Background to Self-determination: International and Local, in "The Ethiopian Federation:
+    Formation, Features, and Challenges" (2018)                                          doi:10.5281/zenodo.18289923
+      pp. 7, 8, 20
+  Licence: https://creativecommons.org/licenses/by/4.0/
+- Works quoted inside those pages (shown as printed there): James Bruce (travels, 1790); Mohammed Hassen (1990);
+  Lemmu Baissa; and the earlier historians the author cites for the rifle figures.
+- Items marked "general history" on screen (Iyoas, the Yejju regents, the Gibe kingdoms' names, Ras Gobana Dacche,
+  Jimma and the Leeqaa states, the famine of 1888–1892, Adwa) are not from the author's chapters.
+
+Archive prints (laid on the table beside the pages)
+- Library of Congress (no known restrictions):
+    James Bruce, frontispiece, 1830                 https://www.loc.gov/item/2004679936/
+    engraving from H. A. Stern, 1869               https://www.loc.gov/item/2004679754/
+      (the archive's title uses an old exonym; the caption on screen reads "A Wallo queen, her son and a
+       Muslim cleric", and the picture was cropped below its printed title)
+- Library of Congress: William Simpson, watercolours from the Abyssinian expedition, 1868
+    Tewodros II   https://www.loc.gov/item/2021670467/
+    ploughing     https://www.loc.gov/item/2021670486/
+- Cleveland Museum of Art, Open Access (CC0): The Twelve Apostles, diptych, Gondar c. 1700
+    https://openaccess-api.clevelandart.org/api/artworks/535124
+  Prints were resized and cropped; the files are in assets/prints/ and are not part of the repository.
+
+Map
+- The map sheet is drawn in code. Coastline from Natural Earth (public domain), via the world-atlas
+  package (ISC licence), simplified. It is schematic: places, borders and arrows are approximate.
+
+Voice
+- Narration synthesised with Kokoro-82M (Apache-2.0), voice bm_george.
+
+Music and sound
+- Score written for this film; samples from VS Chamber Orchestra: Community Edition and the
+  Versilian Community Sample Library (Versilian Studios, CC0), and the FreePats project (CC0).
+- Foley and the light-table hum are synthesised in code (mix.py).
+
+Type
+- IBM Plex Sans and IBM Plex Mono (SIL Open Font License 1.1).
+- Source Serif 4 (SIL Open Font License 1.1). Licence texts are in fonts/.
+
+The person publishing this film is responsible for checking the rights to every material in it
+before publishing, including the supplied PDFs.

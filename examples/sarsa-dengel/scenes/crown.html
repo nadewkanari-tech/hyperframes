@@ -1,0 +1,174 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #3a2a24;
+    }
+    #c-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="crown" data-width="1080" data-height="1920">
+    <svg id="c-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <defs>
+        <radialGradient id="c-halo" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#fff2c0" stop-opacity="0.95" />
+          <stop offset="0.4" stop-color="#ffd890" stop-opacity="0.4" />
+          <stop offset="1" stop-color="#ffcf6a" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="c-candle" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#ffd890" stop-opacity="0.6" />
+          <stop offset="1" stop-color="#ffb060" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <g id="c-world" filter="url(#c-boil)">
+        <g id="c-church"></g>
+        <g id="c-candles"></g>
+        <g id="c-back"></g>
+        <g id="c-altar"></g>
+        <g id="c-mid"></g>
+        <g id="c-crownfly"></g>
+        <g id="c-incense"></g>
+        <circle id="c-glow" cx="580" cy="1320" r="520" fill="url(#c-halo)" opacity="0" />
+        <g id="c-motes"></g>
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "c";
+      /*@COMMON*/
+      const DUR = 11;
+      const FLOOR = 1700;
+      const tl = gsap.timeline({ paused: true });
+      stdDefs(document.getElementById("c-svg"));
+      const R = rng(13);
+      // the church: painted walls, a curtained sanctuary door, hanging lamps
+      const ch = document.getElementById("c-church");
+      el("rect", { x: -300, y: -300, width: 1700, height: FLOOR + 300, fill: "#c89a5a" }, ch);
+      el("rect", { x: -300, y: -300, width: 1700, height: FLOOR + 300, fill: `url(#${FX}-hatch)`, opacity: 0.4 }, ch);
+      // painted panels: rows of saints in the old style, drawn simply
+      for (let row = 0; row < 2; row++)
+        for (let i = 0; i < 9; i++) {
+          const x = -160 + i * 160, y = 560 + row * 330;
+          el("path", { d: `M${x},${y + 280} L${x},${y + 40} Q${x + 65},${y - 20} ${x + 130},${y + 40} L${x + 130},${y + 280} Z`, fill: ["#8a2438", "#2f5a8a", "#2f6a3a"][(i + row) % 3], stroke: OUT, "stroke-width": 4 }, ch);
+          el("circle", { cx: x + 65, cy: y + 100, r: 34, fill: "#e0b84a", stroke: OUT, "stroke-width": 3 }, ch);
+          el("circle", { cx: x + 65, cy: y + 104, r: 22, fill: "#7a4a30", stroke: OUT, "stroke-width": 2.5 }, ch);
+          el("path", { d: `M${x + 30},${y + 280} L${x + 40},${y + 150} Q${x + 65},${y + 130} ${x + 90},${y + 150} L${x + 100},${y + 280} Z`, fill: "#f2e6cc", stroke: OUT, "stroke-width": 2.5 }, ch);
+        }
+      // the sanctuary curtain and its arch
+      el("path", { d: `M330,${FLOOR} L330,820 Q540,600 750,820 L750,${FLOOR} Z`, fill: "#5a2a2a", stroke: OUT, "stroke-width": 6 }, ch);
+      el("path", { d: `M360,${FLOOR} L360,840 Q540,660 720,840 L720,${FLOOR} Z`, fill: "#b8322a", stroke: OUT, "stroke-width": 4 }, ch);
+      el("path", { d: `M540,700 L540,${FLOOR}`, stroke: "#7a1a1a", "stroke-width": 4 }, ch);
+      el("path", { d: "M540,860 L540,1020 M490,920 L590,920", stroke: "#e0b84a", "stroke-width": 16, "stroke-linecap": "round" }, ch);
+      el("path", { d: `M-300,${FLOOR} L1400,${FLOOR} L1400,2300 L-300,2300 Z`, fill: "#6a4a32", stroke: OUT, "stroke-width": 5 }, ch);
+      el("path", { d: `M200,${FLOOR + 6} L880,${FLOOR + 6} L1000,2200 L80,2200 Z`, fill: "#9a2a3a", stroke: OUT, "stroke-width": 4 }, ch);
+      // tall candle stands
+      const cg = document.getElementById("c-candles");
+      const flames = [];
+      [[120, 1300], [260, 1380], [820, 1380], [960, 1300]].forEach(([x, y], i) => {
+        el("path", { d: `M${x},${FLOOR} L${x},${y} M${x - 40},${FLOOR} L${x + 40},${FLOOR} M${x - 34},${y} L${x + 34},${y}`, stroke: "#b8823a", "stroke-width": 8, "stroke-linecap": "round" }, cg);
+        [-24, 0, 24].forEach((dx) => {
+          el("rect", { x: x + dx - 7, y: y - 60, width: 14, height: 60, fill: "#f8f0d8", stroke: OUT, "stroke-width": 2.5 }, cg);
+          flames.push({ p: el("path", { fill: "#ffd860", stroke: "#c8602a", "stroke-width": 2 }, cg), x: x + dx, y: y - 60, ph: R() * 6 });
+        });
+        el("circle", { cx: x, cy: y - 90, r: 140, fill: "url(#c-candle)" }, cg);
+      });
+      // the altar with the crown on its cushion
+      const al = document.getElementById("c-altar");
+      el("path", { d: "M440,1520 L640,1520 L650,1600 L430,1600 Z", fill: "#e8dcc4", stroke: OUT, "stroke-width": 4 }, al);
+      el("path", { d: "M440,1520 L640,1520 L650,1600 L430,1600 Z", fill: `url(#${FX}-hatch)`, opacity: 0.4 }, al);
+      el("path", { d: "M450,1600 L450,1700 M630,1600 L630,1700", stroke: "#7a4a2a", "stroke-width": 10 }, al);
+      el("path", { d: "M480,1520 C470,1490 610,1490 600,1520 Z", fill: "#8a2438", stroke: OUT, "stroke-width": 3.5 }, al);
+      // the people: priests with umbrellas behind, the crowning priest and the boy in front
+      const back = document.getElementById("c-back");
+      const ub = [cast(back, "priest2", 400), cast(back, "priest2", 400)];
+      const umbs = [umbrella(ub[0].hand, 520, "#b8322a"), umbrella(ub[1].hand, 520, "#2f6a3a")];
+      const mid = document.getElementById("c-mid");
+      const priest = cast(mid, "priest", 430);
+      const cross = handCross(priest.handB, 70);
+      const boy = cast(mid, "sarsaBoyBare", 300);
+      const onHead = crownFor(boy);
+      const fly = el("g", {}, document.getElementById("c-crownfly"));
+      const flyInner = el("g", {}, fly);
+      crownFor({ fa: boy.fa, fb: boy.fb, head0: flyInner });
+      // incense wisps
+      const ig = document.getElementById("c-incense");
+      const wisps = [];
+      for (let i = 0; i < 14; i++) wisps.push({ e: el("ellipse", { fill: "#f6efe0", opacity: 0.3, filter: `url(#${FX}-soft)` }, ig), ph: i / 14, x: 200 + R() * 680 });
+      const motes = makeMotes(document.getElementById("c-motes"), 30, 41, [300, 900, 560, 700], "#fff0b0");
+      const glow = document.getElementById("c-glow");
+      const BX = 600, HEADY = FLOOR - boy.H + boy.fb;
+
+      const clock = { t: 0 };
+      function render(t) {
+        boilTick(t);
+        flames.forEach((f) => {
+          const h = 22 + Math.sin(t * 13 + f.ph) * 4 + Math.sin(t * 23 + f.ph) * 2;
+          f.p.setAttribute("d", `M${f.x},${f.y} C${f.x - 8},${f.y - 4} ${f.x - 6},${(f.y - h * 0.6).toFixed(1)} ${f.x},${(f.y - h).toFixed(1)} C${f.x + 6},${(f.y - h * 0.6).toFixed(1)} ${f.x + 8},${f.y - 4} ${f.x},${f.y} Z`);
+        });
+        wisps.forEach((w) => {
+          const u = (t * 0.12 + w.ph) % 1;
+          w.e.setAttribute("cx", (w.x + Math.sin(u * 6 + w.ph * 9) * 60).toFixed(1));
+          w.e.setAttribute("cy", (1600 - u * 1100).toFixed(1));
+          w.e.setAttribute("rx", (60 + u * 160).toFixed(1));
+          w.e.setAttribute("ry", (30 + u * 60).toFixed(1));
+          w.e.setAttribute("opacity", (0.18 * Math.sin(u * Math.PI)).toFixed(3));
+        });
+        // umbrella bearers sway, turning the umbrellas
+        ub.forEach((u, i) => {
+          u.P.setAttribute("transform", `translate(${i ? 900 : 180},${FLOOR - 40}) scale(${i ? 0.9 : -0.9},0.9)`);
+          const sd = 40 + Math.sin(t * 1.4 + i * 2) * 4, eb = -80;
+          poseArm(u, sd, eb);
+          upright(umbs[i], sd, eb, Math.sin(t * 1.4 + i * 2) * 3);
+          poseArm(u, 20, -40, 0, true);
+          u.face.set(keys(t, [[2.5, 0], [2.6, 1], [2.7, 0]]), "calm");
+          u.head.setAttribute("transform", `rotate(${(-keys(t, [[2.4, 0], [3.0, 10], [4.0, 10], [4.6, 0]])).toFixed(2)},${u.nk[0]},${u.nk[1]})`);
+        });
+        // the boy walks in from the right and stops before the priest
+        const walk = keys(t, [[3.3, 0], [4.9, 1]]);
+        boy.P.setAttribute("transform", `translate(${(1240 - walk * (1240 - BX)).toFixed(1)},${FLOOR + 10})`);
+        walkPose(boy, t, walk > 0 && walk < 1 ? 1 : 0, 6.5);
+        poseArm(boy, 6, -10);
+        poseArm(boy, 6, -10, 0, true);
+        // the crown leaves the altar and settles on his head on "crowned"
+        const lift = keys(t, [[4.7, 0], [5.25, 1]]);
+        const down = keys(t, [[5.25, 0], [5.8, 1]]);
+        const fx = 540 + (BX - 540) * lift, fy = 1490 - lift * 340 + down * (HEADY - 1150) + (1 - lift) * 0;
+        fly.setAttribute("transform", `translate(${fx.toFixed(1)},${fy.toFixed(1)})`);
+        fly.setAttribute("opacity", t < 5.8 ? 1 : 0);
+        onHead.setAttribute("opacity", t >= 5.8 ? 1 : 0);
+        // the priest lifts it and blesses him with the cross
+        priest.P.setAttribute("transform", `translate(420,${FLOOR}) scale(-1,1)`);
+        const arms = lift * (1 - down * 0.6);
+        poseArm(priest, 20 + arms * 120, -30 + arms * 10);
+        const bless = keys(t, [[6.0, 0], [6.6, 1]]);
+        poseArm(priest, 20 + bless * 70, -60 + bless * 20, 0, true);
+        upright(cross, 20 + bless * 70, -60 + bless * 20);
+        priest.face.set(keys(t, [[1.2, 0], [1.3, 1], [1.4, 0], [8.4, 0], [8.5, 1], [8.6, 0]]), t > 6 ? "smile" : "calm");
+        boy.head.setAttribute("transform", `rotate(${(walk >= 1 ? -6 + bless * 10 : 0).toFixed(2)},${boy.nk[0]},${boy.nk[1]})`);
+        boy.face.set(keys(t, [[7.6, 0], [7.7, 1], [7.8, 0]]), t > 9.2 ? "smile" : "calm");
+        const g = keys(t, [[5.6, 0], [6.0, 1], [9, 0.7]]);
+        glow.setAttribute("cx", BX);
+        glow.setAttribute("cy", HEADY);
+        glow.setAttribute("opacity", (g * (0.85 + 0.15 * Math.sin(t * 3))).toFixed(3));
+        motes(t, g);
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      stamp(tl, "1563", 0.3, 3.2);
+      stamp(tl, "SARSA DENGEL", 4.0, 7.0);
+      stamp(tl, "CROWNED AT ABOUT 13", 7.2, 10.6);
+      // camera: wide on the church, then close on the boy as the crown lands
+      tl.fromTo("#c-world", { scale: 1.1, svgOrigin: "540 1400" }, { scale: 1.22, duration: 4.6, ease: "sine.inOut" }, 0);
+      tl.to("#c-world", { scale: 1.9, x: -(BX - 540) * 1.9, y: 1280 - 1400 - (HEADY - 1400) * 1.9, duration: 3.2, ease: "power2.inOut" }, 6.0);
+      tl.to("#c-world", { scale: 2.0, duration: 1.8, ease: "sine.inOut" }, 9.2);
+
+      window.__timelines["crown"] = tl;
+    })();
+  </script>
+</template>

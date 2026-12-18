@@ -1,0 +1,69 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #151a26; }
+    #r-svg { position: absolute; left: 0; top: 0; }
+  </style>
+  <div id="root" data-composition-id="rases" data-width="1080" data-height="1920">
+    <svg id="r-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <g id="r-l0"></g><g id="r-l1"></g><g id="r-l2"></g><g id="r-l3"></g><g id="r-l4"></g><g id="r-ui"></g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "r";
+      /*@COMMON*/
+      const DUR = 13.5;
+      const tl = gsap.timeline({ paused: true });
+      const svg = document.getElementById("r-svg");
+      stdDefs(svg);
+      const L = [0, 1, 2, 3, 4].map((i) => document.getElementById("r-l" + i));
+      const ui = document.getElementById("r-ui");
+      const cam = camRig([[L[0], 0.05], [L[1], 0.3], [L[2], 0.6], [L[3], 1], [L[4], 1.35]]);
+      el("rect", { x: -6000, y: -6000, width: 16000, height: 14000, fill: grad(svg, "r-sky", [[0, "#1d2740"], [0.42, "#3d4868"], [0.5, "#b0785a"], [0.53, "#e0a25c"]]) }, L[0]);
+      ridge(L[1], 1120, 31, "#4a4a66", 300, 260, -3000, 7000);
+      ridge(L[2], 1260, 32, "#343850", 220, 220, -3000, 7000);
+      const W = L[3];
+      el("rect", { x: -6000, y: 1500, width: 16000, height: 8000, fill: "#1c2030" }, W);
+      ridge(W, 1520, 33, "#232840", 90, 240, -3000, 7000);
+      const camp = (x, n, seed, who, name, side, extra) => {
+        amba(W, x + 60, 1530, 520, 330, "#2c3350", "#4a5478");
+        const m = mob(W, n, seed, [x - 330, x + 420, 1560, 60], { h: 150, colors: [PAL.white, "#d9cfb8", "#c9bea4"], pole: 110 });
+        const fl = flame(el("g", { transform: `translate(${x - 250},1640)` }, W), 0.42);
+        const fg = el("g", {}, W), flag = drawFlag(fg, ETH, 130, 60);
+        fg.setAttribute("transform", `translate(${x + 250},1560)`);
+        const f = cast(W, who, extra);
+        return { x, m, fl, flag, f, name: plate(ui, name, 130, 1420, { size: 34 }), side: plate(ui, side, 130, 1500, { size: 26, bar: "#2f7a3c" }) };
+      };
+      const imru = camp(300, 16, 81, "rasYoung", "RAS IMRU", "THE WEST  ·  SHIRE");
+      const kassa = camp(1400, 14, 82, "ras", "RAS KASSA  ·  RAS SEYUM", "THE CENTRE  ·  TEMBIEN");
+      const seyum = cast(W, "ras", { hatColor: "#8a5a22", beard: "#3a3028", sash: PAL.gold });
+      const mulu = camp(2500, 16, 83, "ras", "RAS MULUGETA", "THE EAST  ·  AMBA ARADOM", { beard: "#f3ecda", sash: "#2f7a3c" });
+      // the gaps between them
+      const gaps = [880, 1980].map((a) => el("path", { d: `M${a},700 L${a},2000`, stroke: PAL.red, "stroke-width": 22, "stroke-dasharray": "60 44", opacity: 0 }, W));
+      const fgT = [acacia(L[4], -300, 2100, 3.2, "#0a0c13"), acacia(L[4], 1900, 2150, 3.4, "#0a0c13"), acacia(L[4], 3600, 2100, 3, "#0a0c13")];
+      const p0 = plate(ui, "THE NORTHERN FRONT  ·  1936", 130, 640, { size: 30 });
+
+      const clock = { t: 0 };
+      function render(t) {
+        [imru, kassa, mulu].forEach((c, i) => { c.m(t, 0.08, 0, 3); c.fl(t + i); c.flag.wave(t + i); });
+        imru.f.stand(t, 0).pose({ armF: [70 + Math.sin(t * 1.5) * 6, 30] }).at(300, 1520 - 330, 0.9, false);
+        kassa.f.stand(t, 1).pose({ armF: [20, 80] }).at(1360, 1520 - 330, 0.9, false);
+        seyum.stand(t, 2).pose({ armF: [10, 20], head: 6 }).at(1530, 1520 - 330, 0.88, true);
+        mulu.f.stand(t, 3).pose({ armF: [84, 10], head: -6 }).at(2560, 1520 - 330, 0.92, true);
+        const a = [keys(t, [[3.0, 0], [3.6, 1], [4.9, 1], [5.3, 0]]), keys(t, [[5.5, 0], [6.1, 1], [7.5, 1], [7.9, 0]]), keys(t, [[8.0, 0], [8.6, 1], [9.9, 1], [10.3, 0]])];
+        [imru, kassa, mulu].forEach((c, i) => { c.name(a[i]); c.side(a[i]); });
+        p0(keys(t, [[0.5, 0], [1.1, 1], [2.6, 1], [3.0, 0]]));
+        const g = keys(t, [[10.6, 0], [11.6, 1]]);
+        gaps.forEach((p) => { p.setAttribute("opacity", g.toFixed(3)); p.setAttribute("stroke-dashoffset", (-t * 40).toFixed(1)); });
+        cam(
+          spl(t, [[0, -520], [2.8, -300], [4.9, -200], [5.9, 860], [7.5, 940], [8.5, 1960], [10, 2040], [11.4, 900], [13.5, 900]]),
+          spl(t, [[0, 80], [2.8, 150], [10, 150], [11.4, 300], [13.5, 320]]),
+          spl(t, [[0, 0.8], [2.8, 1.16], [4.9, 1.22], [5.4, 1.02], [5.9, 1.16], [7.5, 1.22], [8.0, 1.02], [8.5, 1.16], [10, 1.22], [11.4, 0.44], [13.5, 0.41]]),
+        );
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      window.__timelines["rases"] = tl;
+    })();
+  </script>
+</template>

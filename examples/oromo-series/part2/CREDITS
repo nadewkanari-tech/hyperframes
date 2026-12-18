@@ -1,0 +1,29 @@
+THE RECORD · PART 2 · THE LAW — credits and sources
+
+Pictures (scans on the light table)
+- Page images from two chapters by Deribie Mekonnen Demmeksa, both from his book
+  "Gadaa System: Heritage of Humanity" (independently published, 2020), each published under CC BY 4.0.
+  Pages were cropped and dimmed; quotations are lit, nothing in them is altered.
+    Gadaa Constitution                         doi:10.5281/zenodo.18642900   title record; pp. 91, 93, 94, 96, 97, 99
+    Gadaa System: Republican and Federal       doi:10.5281/zenodo.18643066   pp. 138, 139, 140, 142, 147, 170, 171, 202
+  Licence: https://creativecommons.org/licenses/by/4.0/
+- Works quoted inside those pages (shown as printed there, credited on screen):
+  Asmarom Legesse, Oromo Democracy: An Indigenous African Political System (2006);
+  Atsme Giyorgis, as edited by Bairu Tafla (1987);
+  Teso, Hamado and Chalenka (2016), on the Arsi assemblies;
+  Bassi (2005), the basis of Figure 3.5.
+
+Voice
+- Narration synthesised with Kokoro-82M (Apache-2.0), voice bm_george.
+
+Music and sound
+- Score written for this film; samples from VS Chamber Orchestra: Community Edition and the
+  Versilian Community Sample Library (Versilian Studios, CC0), and the FreePats project (CC0).
+- Foley and the light-table hum are synthesised in code (mix.py).
+
+Type
+- IBM Plex Sans and IBM Plex Mono (SIL Open Font License 1.1).
+- Source Serif 4 (SIL Open Font License 1.1). Licence texts are in fonts/.
+
+The person publishing this film is responsible for checking the rights to every material in it
+before publishing, including the supplied PDFs.

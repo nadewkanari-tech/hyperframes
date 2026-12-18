@@ -1,0 +1,149 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #a8c0c8;
+    }
+    #k-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="cousins" data-width="1080" data-height="1920">
+    <svg id="k-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <defs>
+        <linearGradient id="k-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#6a8ab0" />
+          <stop offset="0.5" stop-color="#c8d4c8" />
+          <stop offset="0.65" stop-color="#f0dca8" />
+        </linearGradient>
+        <radialGradient id="k-warm" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#fff0c0" stop-opacity="0.6" />
+          <stop offset="1" stop-color="#ffcf6a" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <g id="k-world" filter="url(#k-boil)">
+        <rect x="-600" y="-300" width="2400" height="2600" fill="url(#k-sky)" />
+        <g id="k-clouds" fill="#f6f0e4" stroke="#22140f" stroke-width="4"></g>
+        <g id="k-far"></g>
+        <path fill="#8a9a5a" stroke="#22140f" stroke-width="5" d="M-600,2300 L-600,1480 C-200,1450 300,1470 700,1450 C1100,1430 1500,1460 1800,1450 L1800,2300 Z" />
+        <path fill="url(#k-hatch)" d="M-600,1900 C0,1880 800,1900 1800,1880 L1800,2300 L-600,2300 Z" />
+        <g id="k-grass" fill="none" stroke="#22140f" stroke-width="3" stroke-linecap="round"></g>
+        <g id="k-rebels"></g>
+        <g id="k-lords"></g>
+        <g id="k-horse"></g>
+        <circle id="k-warm" cx="560" cy="1450" r="520" fill="url(#k-warm)" opacity="0" />
+        <g id="k-dust"></g>
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "k";
+      /*@COMMON*/
+      const DUR = 12;
+      const G = 1720;
+      const tl = gsap.timeline({ paused: true });
+      stdDefs(document.getElementById("k-svg"));
+      const R = rng(71);
+      const cl = document.getElementById("k-clouds");
+      const clouds = [[100, 560, 1], [760, 470, 0.8], [1300, 640, 1.1]].map(([x, y, s]) => {
+        const c = el("g", {}, cl);
+        el("path", { d: "M-120,0 C-130,-50 -70,-70 -40,-50 C-30,-100 50,-100 60,-50 C100,-70 150,-30 120,0 Z", transform: `scale(${s})` }, c);
+        return { c, x, y };
+      });
+      drawAmbas(document.getElementById("k-far"), 1380, ["#8a9ab0", "#6a7a8a"], 33);
+      const gg = document.getElementById("k-grass");
+      const grass = [];
+      for (let i = 0; i < 40; i++) grass.push({ p: el("path", {}, gg), x: -500 + R() * 2200, y: 1760 + R() * 260, h: 20 + R() * 24, ph: R() * 6 });
+      // the rebel cousins and their men
+      const rb = document.getElementById("k-rebels");
+      const bandH = army(rb, { who: ["warrior", "warrior2"], rows: 1, cols: 3, x: 40, y: 1650, dx: 110, H: 280, seed: 2, weapon: "spear", shields: true, facing: "right" });
+      const bandF = army(rb, { who: ["warrior2", "warrior"], rows: 1, cols: 3, x: 520, y: 1640, dx: 110, H: 280, seed: 9, weapon: "spear", shields: true, facing: "right" });
+      const lg = document.getElementById("k-lords");
+      const ham = cast(lg, "hamalmal", 400);
+      const fas = cast(lg, "fasil", 400);
+      const hFlag = el("g", {}, ham.handB), fFlag = el("g", {}, fas.handB);
+      const hw = banner(hFlag, 420, "eth"), fw = banner(fFlag, 420, "eth");
+      // the young emperor on horseback
+      const horse = drawHorse(document.getElementById("k-horse"), 1, "#e8e0d0", "#7a1f3a");
+      const sarsa = mount(horse, "sarsaTeen", 310);
+      const sword = scimitar(sarsa.hand, 130);
+      const dust = makeMist(document.getElementById("k-dust"), 8, 5, [-200, 1700, 1500, 120], "#e8d8b0", 0.5);
+      const warm = document.getElementById("k-warm");
+
+      const clock = { t: 0 };
+      function render(t) {
+        boilTick(t);
+        clouds.forEach((c) => c.c.setAttribute("transform", `translate(${(c.x - t * 10).toFixed(1)},${c.y})`));
+        grass.forEach((g) => {
+          const w = Math.sin(t * 2.2 + g.ph) * 6 + 4;
+          g.p.setAttribute("d", `M${g.x},${g.y} q${(w * 0.4).toFixed(1)},${(-g.h * 0.5).toFixed(1)} ${w.toFixed(1)},${-g.h}`);
+        });
+        // phase 1: the cousins rise and march
+        const march = keys(t, [[0.4, 0], [4.6, 1]]);
+        const charge = keys(t, [[4.4, 0], [7.4, 1]]);
+        // Fasil and his men break and flee left
+        const flee = keys(t, [[6.4, 0], [9.0, 1]]);
+        bandH.pose(t, march > 0 && march < 1 ? 1 : 0, march * 120 - keys(t, [[6.2, 0], [8.0, 700]]));
+        bandF.men.forEach((m) => m.r.P.setAttribute("opacity", (1 - keys(t, [[8.0, 0], [8.8, 1]])).toFixed(3)));
+        bandF.pose(t, (march > 0 && march < 1) || flee > 0 ? 1 : 0, march * 120 - flee * 1500, 0);
+        if (flee > 0) bandF.men.forEach((m) => m.r.P.setAttribute("transform", m.r.P.getAttribute("transform").replace("scale(-1,1)", "scale(1,1)")));
+        bandH.men.forEach((m) => {
+          if (t > 6.2) m.r.P.setAttribute("transform", m.r.P.getAttribute("transform").replace("scale(-1,1)", "scale(1,1)"));
+          m.r.P.setAttribute("opacity", (1 - keys(t, [[7.4, 0], [8.2, 1]])).toFixed(3));
+        });
+        // Fasil
+        const fx = 760 + march * 120 - flee * 1400;
+        fas.P.setAttribute("transform", `translate(${fx.toFixed(1)},${G}) scale(${flee > 0 ? 1 : -1},1)`);
+        walkPose(fas, t, (march > 0 && march < 1) || (flee > 0 && flee < 1) ? 1 : 0, flee > 0 ? 9 : 6);
+        const fDrop = keys(t, [[6.6, 0], [7.3, 1]]);
+        poseArm(fas, 20, -40);
+        poseArm(fas, 30 - fDrop * 10, -50, 0, true);
+        upright(fFlag, 30 - fDrop * 10, -50, fDrop * 80);
+        fas.face.set(0, flee > 0 ? "fear" : "sly");
+        // Hamalmal: stands, loses his banner, then begs for mercy
+        const beg = keys(t, [[7.6, 0], [8.6, 1], [10.2, 1], [10.9, 0]]);
+        const hDrop = keys(t, [[5.8, 0], [6.5, 1]]);
+        ham.P.setAttribute("transform", `translate(${(330 + march * 120).toFixed(1)},${(G + beg * 24).toFixed(1)}) scale(-1,1)`);
+        walkPose(ham, t, march > 0 && march < 1 ? 1 : 0, 6);
+        ham.body.setAttribute("transform", `rotate(${(-beg * 28).toFixed(2)},0,${(-ham.H * 0.49).toFixed(1)})`);
+        ham.head.setAttribute("transform", `rotate(${(-beg * 18).toFixed(2)},${ham.nk[0]},${ham.nk[1]})`);
+        poseArm(ham, 20 + beg * 70, -40 - beg * 50);
+        poseArm(ham, 30 - hDrop * 10 + beg * 60, -50 - beg * 30, 0, true);
+        upright(hFlag, 30 - hDrop * 10, -50, hDrop * 95);
+        hFlag.setAttribute("opacity", (1 - keys(t, [[7.0, 0], [7.4, 1]])).toFixed(3));
+        ham.face.set(beg * 0.4, beg > 0.3 ? "sad" : hDrop > 0.5 ? "fear" : "sly");
+        hw(t);
+        fw(t + 1);
+        // the emperor charges in from the right, then reins in before Hamalmal
+        const hx = 1500 - charge * 620;
+        horse.G.setAttribute("transform", `translate(${hx.toFixed(1)},1830) scale(0.95)`);
+        horse.set(t, charge > 0 && charge < 1 ? 1 : 0.1, 10);
+        const mercy = keys(t, [[9.6, 0], [10.4, 1]]);
+        poseArm(sarsa, 130 - mercy * 110, -30 + mercy * 10);
+        upright(sword, 0, 0, 0);
+        sword.setAttribute("transform", `rotate(${(-40 + mercy * 140).toFixed(2)})`);
+        poseArm(sarsa, 20 + mercy * 60, -40 + mercy * 30, 0, true);
+        sarsa.face.set(keys(t, [[8.8, 0], [8.9, 1], [9.0, 0]]), mercy > 0.5 ? "smile" : "calm");
+        sarsa.head.setAttribute("transform", `rotate(${(mercy * 8).toFixed(2)},${sarsa.nk[0]},${sarsa.nk[1]})`);
+        warm.setAttribute("opacity", mercy.toFixed(3));
+        dust(t * (charge > 0 && charge < 1 ? 6 : 1));
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      stamp(tl, "HAMALMAL", 2.7, 6.0, 640, 60);
+      stamp(tl, "FASIL", 3.9, 6.6, 720, 560);
+      stamp(tl, "THE EMPEROR'S MERCY", 9.8, 11.7);
+      // camera: wide on the rebels, ride with the charge, close on the mercy
+      tl.fromTo("#k-world", { scale: 1.55, x: 40, svgOrigin: "540 1700" }, { scale: 1.42, x: 0, duration: 4.4, ease: "sine.inOut" }, 0);
+      tl.to("#k-world", { scale: 1.32, x: -60, duration: 3, ease: "power2.inOut" }, 4.4);
+      tl.to("#k-world", { scale: 1.75, x: -150, y: 40, duration: 3, ease: "power2.inOut" }, 7.6);
+
+      window.__timelines["cousins"] = tl;
+    })();
+  </script>
+</template>

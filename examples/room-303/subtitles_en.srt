@@ -1,0 +1,67 @@
+1
+00:00:00,300 --> 00:00:02,400
+[KEYS JINGLE] Is it on? Okay.
+
+2
+00:00:03,100 --> 00:00:08,470
+[PA] Night staff. The third floor is closed.
+
+3
+00:00:08,470 --> 00:00:12,220
+Please confirm that every room is empty.
+
+4
+00:00:21,350 --> 00:00:22,600
+[KNOCK KNOCK]
+
+5
+00:00:22,600 --> 00:00:24,400
+301. Empty.
+
+6
+00:00:24,400 --> 00:00:26,400
+[RADIO THROUGH WALL]
+
+7
+00:00:28,400 --> 00:00:30,300
+302.
+
+8
+00:00:31,550 --> 00:00:32,750
+[KNOCK KNOCK]
+
+9
+00:00:32,750 --> 00:00:34,800
+[KNOCKING FROM INSIDE]
+
+10
+00:00:35,800 --> 00:00:37,750
+[SILENCE]
+
+11
+00:00:38,200 --> 00:00:42,350
+[PA] Thank you. Room 303 is empty.
+
+12
+00:00:42,350 --> 00:00:44,250
+(whispering) No, it isn't.
+
+13
+00:00:45,200 --> 00:00:46,600
+[LIGHTS SHUT OFF]
+
+14
+00:00:46,600 --> 00:00:48,500
+[TAPE NOISE]
+
+15
+00:00:50,800 --> 00:00:52,700
+[CAMERA FALLS]
+
+16
+00:00:54,300 --> 00:00:59,190
+[PA] Good morning. Your round is complete.
+
+17
+00:00:59,190 --> 00:01:02,966
+Please leave the camera where it is.

@@ -1,0 +1,95 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #151a26; }
+    #w-svg { position: absolute; left: 0; top: 0; }
+  </style>
+  <div id="root" data-composition-id="walwal" data-width="1080" data-height="1920">
+    <svg id="w-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <g id="w-l0"></g><g id="w-l1"></g><g id="w-l2"></g><g id="w-l3"></g><g id="w-l4"></g><g id="w-ui"></g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "w";
+      /*@COMMON*/
+      const DUR = 12;
+      const tl = gsap.timeline({ paused: true });
+      const svg = document.getElementById("w-svg");
+      stdDefs(svg);
+      const L = [0, 1, 2, 3, 4].map((i) => document.getElementById("w-l" + i));
+      const ui = document.getElementById("w-ui");
+      const cam = camRig([[L[0], 0.05], [L[1], 0.3], [L[2], 0.6], [L[3], 1], [L[4], 1.35]]);
+      // a desk, the book, and inside it the map
+      el("rect", { x: -900, y: -900, width: 2900, height: 3800, fill: grad(svg, "w-bg", [[0, "#1a2030"], [1, "#0e1119"]]) }, L[0]);
+      const deskGlow = el("circle", { cx: 540, cy: 1000, r: 900, fill: radial(svg, "w-lg", [[0, "#e9b860", 0.22], [1, "#e9b860", 0]]) }, L[1]);
+      const mapG = el("g", {}, L[3]);
+      const M = drawHorn(mapG, 50, 40, 450);
+      const grid = el("g", { opacity: 0.12 }, mapG);
+      for (let i = 0; i < 9; i++) el("path", { d: `M${-200 + i * 180},-300 L${-200 + i * 180},2300 M-400,${200 + i * 180} L1500,${200 + i * 180}`, stroke: "#eadfc6", "stroke-width": 2 }, grid);
+      const lab = (txt, lon, lat, size, fill, sp) => { const [x, y] = M.pt(lon, lat); const t = el("text", { x, y, "text-anchor": "middle", "font-family": "'EB Garamond', serif", "font-weight": 700, "font-size": size, "letter-spacing": sp || "0.2em", fill, opacity: 0.85 }, mapG); t.textContent = txt; return t; };
+      lab("ETHIOPIA", 39.2, 8.2, 40, "#4a3618");
+      lab("ERITREA", 38.6, 15.6, 20, "#232a1c", "0.1em");
+      lab("ITALIAN", 45.6, 3.4, 20, "#232a1c", "0.1em");
+      lab("SOMALILAND", 45.4, 2.8, 20, "#232a1c", "0.1em");
+      const addis = pin(mapG, ...M.pt(38.75, 9.03), "ADDIS ABABA", { color: "#2a1c12", size: 22, left: true });
+      const [wx, wy] = M.pt(45.4, 7.05);
+      const clash = el("circle", { cx: wx, cy: wy, r: 0, fill: "#d8452c", opacity: 0, filter: "url(#w-soft)" }, mapG);
+      const wal = pin(mapG, wx, wy, "WALWAL", { size: 30, left: true });
+      const wells = el("g", { transform: `translate(${wx + 40},${wy - 46})`, opacity: 0 }, mapG);
+      [0, 34].forEach((x) => { el("ellipse", { cx: x, cy: 0, rx: 13, ry: 6, fill: "#1d2c40", stroke: "#4a3618", "stroke-width": 3 }, wells); });
+      // the shadow falling across the map
+      const shadow = el("path", { fill: "#0a0c12", opacity: 0 }, L[3]);
+      const duceG = el("g", {}, L[4]);
+      const duce = cast(duceG, "duce", { shadow: false });
+      // the book cover that opens the scene
+      const book = el("g", {}, ui);
+      el("rect", { x: -200, y: -200, width: 1500, height: 2400, fill: "#0e1119" }, book);
+      const cover = el("g", { filter: "url(#w-sh)" }, book);
+      el("path", { d: "M170,560 h720 v900 h-720 Z", fill: "#7a2418" }, cover);
+      el("path", { d: "M170,560 h44 v900 h-44 Z", fill: "#56180f" }, cover);
+      el("path", { d: "M250,640 h580 v740 h-580 Z", fill: "none", stroke: PAL.gold, "stroke-width": 4 }, cover);
+      const ct = (txt, y, size, fill, extra) => { const t = el("text", Object.assign({ x: 540, y, "text-anchor": "middle", "font-family": "'Playfair Display', serif", "font-weight": 700, "font-size": size, fill, "letter-spacing": "0.05em" }, extra || {}), cover); t.textContent = txt; };
+      ct("A HISTORY OF", 820, 54, PAL.paper);
+      ct("MODERN", 910, 84, PAL.paper);
+      ct("ETHIOPIA", 1010, 84, PAL.paper);
+      ct("1855 – 1991", 1090, 38, PAL.gold);
+      el("path", { d: "M440,1150 h200", stroke: PAL.gold, "stroke-width": 3 }, cover);
+      ct("BAHRU ZEWDE", 1250, 50, PAL.gold, { "letter-spacing": "0.16em" });
+      const date = plate(ui, "5 DECEMBER 1934", 130, 640, { size: 34 });
+      const who = plate(ui, "MUSSOLINI", 130, 1500, { size: 34, bar: PAL.red });
+
+      const clock = { t: 0 };
+      function render(t) {
+        const open = keys(t, [[3.7, 0], [4.7, 1]]);
+        book.setAttribute("opacity", (1 - open).toFixed(3));
+        book.setAttribute("display", open < 1 ? "inline" : "none");
+        const bz = 0.92 + keys(t, [[0, 0], [4.7, 1]]) * 0.2 + open * 0.5;
+        cover.setAttribute("transform", `translate(540,1000) rotate(${(-3 + t * 0.5).toFixed(2)}) scale(${bz.toFixed(4)}) translate(-540,-1000)`);
+        addis(keys(t, [[4.6, 0], [5.2, 1], [7.4, 1], [8, 0.5]]), 0);
+        const hit = keys(t, [[7.1, 0], [7.5, 1]]);
+        wal(hit, t);
+        wells.setAttribute("opacity", hit.toFixed(3));
+        clash.setAttribute("r", (hit * (70 + 14 * Math.sin(t * 9))).toFixed(1));
+        clash.setAttribute("opacity", (hit * 0.55).toFixed(3));
+        date(keys(t, [[4.9, 0], [5.5, 1], [8.6, 1], [9.2, 0]]));
+        // Mussolini steps into frame; his shadow lands on Ethiopia
+        const d = keys(t, [[8.6, 0], [10.0, 1]]);
+        duce.pose({ armF: [70 + 26 * keys(t, [[9.8, 0], [10.6, 1]]), 14], armB: [-10, 20], legF: [6, 0], legB: [-6, 0], head: -4, lean: 4 });
+        duce.at(1500 - d * 520, 2180, 2.5, true);
+        duceG.setAttribute("opacity", "1");
+        const sx = 1400 - d * 760;
+        shadow.setAttribute("d", `M1500,2400 L${sx},1750 L${sx - 190 * d},${1750 - 760 * d} L${sx + 60},${1750 - 900 * d} L1500,1300 Z`);
+        shadow.setAttribute("opacity", (d * 0.42).toFixed(3));
+        who(keys(t, [[9.2, 0], [9.8, 1], [11.6, 1], [12, 0.6]]));
+        cam(
+          spl(t, [[4.4, -110], [7.2, 80], [9.4, 150], [12, 60]]),
+          spl(t, [[4.4, -90], [7.2, 60], [9.4, 150], [12, 190]]),
+          spl(t, [[4.4, 1.0], [7.4, 1.75], [9.4, 1.5], [12, 1.22]]),
+        );
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      window.__timelines["walwal"] = tl;
+    })();
+  </script>
+</template>

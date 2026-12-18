@@ -1,0 +1,19 @@
+Pagume 6 — a liminal found-footage film (fiction)
+
+Everything you see and hear is made by the code in this folder: the hotel lobby, stairwell and fourth floor (three.js), the camcorder
+and VHS look, the on-screen display, the rule sheet, the ledger, the woman, the captions, all sound effects and the radio tune.
+The hotel, the night clerk, the old woman, the names in the ledger and the events are invented. No third-party footage, images or
+recordings are used. Pagume 6 is real: the leap day of the Ethiopian calendar, at the end of the thirteenth month, once in four
+years (Pagume 6, 1987 E.C. fell on 11 September 1995). The story built on it is not folklore; it is made up for this film.
+
+Fonts
+- IBM Plex Sans, IBM Plex Sans Condensed, IBM Plex Mono — © IBM Corp., SIL Open Font License 1.1 (fonts/OFL-IBMPlex.txt)
+- Noto Sans Ethiopic — © Google, SIL Open Font License 1.1 (fonts/OFL-NotoSansEthiopic.txt)
+- Caveat — © The Caveat Project Authors, SIL Open Font License 1.1 (fonts/OFL-Caveat.txt), the handwriting in the ledger
+
+Voices
+- Kokoro TTS (kokoro-v1.0, Apache-2.0), voices am_michael (the night clerk) and bf_isabella (the old woman)
+
+Code
+- three.js (MIT) for the 3D hotel
+- The post chain, the render, voice and audio tools come from the Lemo-Opuscar library (MIT)

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Adbar · The Guardian Tree</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #070b16; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #070b16; }
+      .swrap { position: absolute; inset: 0; }
+      /* captions: short phrases at the top, white with an orange highlight, no card */
+      #caps { position: absolute; left: 110px; right: 170px; top: 300px; height: 260px; z-index: 40; pointer-events: none; }
+      .cg { position: absolute; left: 0; right: 0; top: 0; text-align: center; }
+      .cw {
+        display: inline-block; margin: 0 7px;
+        font-family: "Nunito", sans-serif; font-weight: 800; font-size: 58px; line-height: 1.18;
+        color: #fffaf0;
+        text-shadow: 0 3px 0 rgba(20, 10, 30, 0.55), 0 0 22px rgba(10, 6, 20, 0.65), 0 0 4px rgba(10, 6, 20, 0.8);
+      }
+      .cw.em { color: #ffa24a; }
+      #grain { position: absolute; inset: 0; z-index: 50; pointer-events: none; opacity: 0.16; mix-blend-mode: overlay; }
+      #vig { position: absolute; inset: 0; z-index: 51; pointer-events: none; background: radial-gradient(ellipse 85% 75% at 50% 45%, rgba(0,0,0,0) 55%, rgba(14, 8, 30, 0.55) 100%); }
+      #depth { position: absolute; inset: 0; z-index: 39; pointer-events: none; background: linear-gradient(180deg, rgba(10,6,24,0.28) 0%, rgba(10,6,24,0) 18%, rgba(10,6,24,0) 64%, rgba(10,6,24,0.42) 100%); }
+      #flare { position: absolute; inset: 0; z-index: 45; pointer-events: none; mix-blend-mode: screen; opacity: 0;
+        background: radial-gradient(ellipse 70% 55% at 50% 40%, rgba(255, 236, 196, 0.95) 0%, rgba(255, 190, 120, 0.45) 40%, rgba(255, 160, 90, 0) 75%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="/*@TOTAL*/" data-width="1080" data-height="1920">
+<!--@HOSTS-->
+      <div id="caps" data-layout-allow-caption-zone></div>
+      <div id="depth" data-layout-ignore></div>
+      <div id="flare" data-layout-ignore></div>
+      <svg id="grain" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+        <filter id="film-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" /><feColorMatrix type="saturate" values="0" /></filter>
+        <rect width="1080" height="1920" filter="url(#film-grain)" />
+      </svg>
+      <div id="vig" data-layout-ignore></div>
+
+<!--@AUDIO-->
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: /*@TOTAL*/ }, 0);
+      window.__timelines["main"] = tl;
+
+      // ---- captions: each short phrase eases in whole as it begins, and out as the next one starts
+      (function () {
+        const CAPS = /*@CAPS*/[];
+        const host = document.getElementById("caps");
+        CAPS.forEach((g, gi) => {
+          const div = document.createElement("div");
+          div.className = "cg";
+          div.id = "cg" + gi;
+          g.w.forEach(([txt, at, em]) => {
+            const s = document.createElement("span");
+            s.className = "cw" + (em ? " em" : "");
+            s.textContent = txt;
+            div.appendChild(s);
+            div.appendChild(document.createTextNode(" "));
+          });
+          host.appendChild(div);
+          gsap.set(div, { autoAlpha: 0 });
+          const t0 = g.w[0][1];
+          tl.fromTo(div, { autoAlpha: 0, y: 14, filter: "blur(6px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.24, ease: "power3.out", immediateRender: false }, t0 - 0.02);
+          tl.to(div, { autoAlpha: 0, y: -8, filter: "blur(4px)", duration: 0.14, ease: "power2.in" }, Math.max(t0 + 0.3, g.out - 0.17));
+        });
+      })();
+
+      // ---- a soft warm bloom washes over every cut, like light through a lens
+      (function () {
+        const CUTS = /*@CUTS*/[];
+        CUTS.forEach((c) => {
+          tl.fromTo("#flare", { opacity: 0 }, { opacity: 0.6, duration: 0.22, ease: "power2.in", immediateRender: false }, c - 0.22);
+          tl.to("#flare", { opacity: 0, duration: 0.55, ease: "power2.out" }, c);
+        });
+      })();
+
+      // <seams:auto>
+      // </seams:auto>
+    </script>
+  </body>
+</html>

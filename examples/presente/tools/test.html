@@ -1,0 +1,27 @@
+<!doctype html><html><body style="margin:0;background:#000">
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../scripts/cast.js"></script>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+const q=new URLSearchParams(location.search), who=q.get('who')||'dawit';
+const bg=new Image(); bg.src=q.get('bg')||'../art/e04_night.png';
+bg.onload=()=>{
+ x.drawImage(bg,0,0,1080,1920); x.fillStyle='rgba(0,0,10,0.45)'; x.fillRect(0,0,1080,1920);
+ const t=1.3;
+ if(who==='dawit'){
+  const pose={lean:4, neck:6, head:-2, shN:34, elN:96, shF:-6, elF:18, hipN:4, knN:4, hipF:-6, knF:6};
+  const s=1.7, at=[420,2250];
+  const J=CAST.skel(pose), g=[at[0]+J.gripN[0]*s, at[1]+J.gripN[1]*s];
+  const L={x:g[0], y:g[1]+50*s, z:90, col:[1.0,0.62,0.32], power:300*s, amb:[0.05,0.06,0.1], rim:[0.35,0.45,0.65], rimDir:[-1,-0.5], rimA:0.8};
+  drawFigure(x, CAST.dawit, {pose, t, ex:{eye:1, brow:3}}, at, s, L);
+  lanternAt(x, g[0], g[1]-12*s, s, 1, t);
+ } else if(who==='gebre'){
+  const pg={lean:12, neck:12, head:4, shN:30, elN:30};
+  const s=1.25, at=[560,1880];
+  drawFigure(x, CAST.gebre, {pose:pg, t, flip:true}, at, s, {x:at[0]-420, y:at[1]-900, z:260, col:[1,0.66,0.38], power:700, amb:[0.06,0.07,0.1], rim:[0.4,0.45,0.6], rimDir:[1,-1]});
+ } else {
+  for(let i=0;i<5;i++){ const ad=[160+i*190,1500+(i%2)*40]; drawFigure(x, CAST.dead, {view:'front', t, seed:i*7+3, fog:0.15}, ad, 0.85, {x:ad[0], y:ad[1]-1300, z:-300, col:[0.3,0.34,0.42], power:300, amb:[0.05,0.055,0.07], rim:[0.75,0.82,0.95], rimDir:[0,-1], rimA:1.3}); }
+ }
+ document.title='done';
+};
+</script></body></html>
