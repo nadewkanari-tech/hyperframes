@@ -1,0 +1,150 @@
+[
+  {
+    "id": "v1",
+    "voice": "bm_lewis",
+    "speed": 1.0,
+    "lang": "en-gb",
+    "text": "Ethiopia, the twelve sixties. The Zag-way kings ruled the highlands from Roha, where whole churches had been cut down into the living rock.",
+    "caption": "Ethiopia, the 1260s. The Zagwe kings ruled the highlands from Roha, where whole churches had been cut down into the living rock.",
+    "cues": [
+      "Ethiopia, the 1260s.",
+      "The Zagwe kings ruled the highlands from Roha,",
+      "where whole churches had been cut down into the living rock."
+    ]
+  },
+  {
+    "id": "v2",
+    "voice": "bm_lewis",
+    "speed": 0.95,
+    "lang": "en-gb",
+    "text": "Their dynasty had held the throne for well over a century. Its greatest king, Lah-lee-beh-la, gave that holy city its later name.",
+    "caption": "Their dynasty had held the throne for well over a century. Its greatest king, Lalibela, gave that holy city its later name.",
+    "cues": [
+      "Their dynasty had held the throne for well over a century.",
+      "Its greatest king, Lalibela, gave that holy city its later name."
+    ]
+  },
+  {
+    "id": "v3",
+    "voice": "bm_lewis",
+    "speed": 0.95,
+    "lang": "en-gb",
+    "text": "Far to the south, in Amhara, by Lake Hike, an island monastery stood: Saint Stephen's.",
+    "caption": "Far to the south, in Amhara, by Lake Hayq, an island monastery stood: Saint Stephen's.",
+    "cues": [
+      "Far to the south, in Amhara, by Lake Hayq,",
+      "an island monastery stood: Saint Stephen's."
+    ]
+  },
+  {
+    "id": "v4",
+    "voice": "bm_lewis",
+    "speed": 0.95,
+    "lang": "en-gb",
+    "text": "Here, tradition says, a young local lord named Yeh-koo-no Am-lak was taught by the monks, and by the abbot Ee-yah-soos Moh-ah.",
+    "caption": "Here, tradition says, a young local lord named Yekuno Amlak was taught by the monks, and by the abbot Iyasus Mo'a.",
+    "cues": [
+      "Here, tradition says, a young local lord named Yekuno Amlak",
+      "was taught by the monks, and by the abbot Iyasus Mo'a."
+    ]
+  },
+  {
+    "id": "v5",
+    "voice": "bm_lewis",
+    "speed": 0.93,
+    "lang": "en-gb",
+    "text": "Who his parents were, we do not truly know. Their names appear only in traditions written down long after him.",
+    "caption": "Who his parents were, we do not truly know. Their names appear only in traditions written down long after him.",
+    "cues": [
+      "Who his parents were, we do not truly know.",
+      "Their names appear only in traditions written down long after him."
+    ]
+  },
+  {
+    "id": "v6",
+    "voice": "bm_lewis",
+    "speed": 0.95,
+    "lang": "en-gb",
+    "text": "Tradition says the Zag-way king saw a threat in him, and jailed him on a mountain called Mah-loht. He escaped.",
+    "caption": "Tradition says the Zagwe king saw a threat in him, and jailed him on a mountain called Malot. He escaped.",
+    "cues": [
+      "Tradition says the Zagwe king saw a threat in him,",
+      "and jailed him on a mountain called Malot.",
+      "He escaped."
+    ]
+  },
+  {
+    "id": "v7",
+    "voice": "bm_lewis",
+    "speed": 0.95,
+    "lang": "en-gb",
+    "text": "He gathered allies: the lords of Amhara, the men of Shewa, and even the Muslim sultan of Shewa, who sent him help.",
+    "caption": "He gathered allies: the lords of Amhara, the men of Shewa, and even the Muslim sultan of Shewa, who sent him help.",
+    "cues": [
+      "He gathered allies: the lords of Amhara, the men of Shewa,",
+      "and even the Muslim sultan of Shewa, who sent him help."
+    ]
+  },
+  {
+    "id": "v8",
+    "voice": "bm_lewis",
+    "speed": 0.95,
+    "lang": "en-gb",
+    "text": "In twelve seventy, at An-sah-ta, his army crushed the Zag-way. Their king fled into a church, and was killed there.",
+    "caption": "In 1270, at Ansata, his army crushed the Zagwe. Their king fled into a church, and was killed there.",
+    "cues": [
+      "In 1270, at Ansata, his army crushed the Zagwe.",
+      "Their king fled into a church, and was killed there."
+    ]
+  },
+  {
+    "id": "v9",
+    "voice": "bm_lewis",
+    "speed": 0.95,
+    "lang": "en-gb",
+    "text": "Yeh-koo-no Am-lak took the throne. But a sword alone could not make a stranger a rightful king.",
+    "caption": "Yekuno Amlak took the throne. But a sword alone could not make a stranger a rightful king.",
+    "cues": [
+      "Yekuno Amlak took the throne.",
+      "But a sword alone could not make a stranger a rightful king."
+    ]
+  },
+  {
+    "id": "v10",
+    "voice": "bm_lewis",
+    "speed": 0.95,
+    "lang": "en-gb",
+    "text": "So texts written for his dynasty gave him a royal past: descent from the old kings of Ak-soom, and from Solomon and the Queen of Sheba.",
+    "caption": "So texts written for his dynasty gave him a royal past: descent from the old kings of Aksum, and from Solomon and the Queen of Sheba.",
+    "cues": [
+      "So texts written for his dynasty gave him a royal past:",
+      "descent from the old kings of Aksum,",
+      "and from Solomon and the Queen of Sheba."
+    ]
+  },
+  {
+    "id": "v11",
+    "voice": "bm_lewis",
+    "speed": 0.93,
+    "lang": "en-gb",
+    "text": "The Keb-rah Nah-gast told that story some forty years after his death. Historians find no evidence for it. It was a claim, not a fact.",
+    "caption": "The Kebra Nagast told that story some forty years after his death. Historians find no evidence for it. It was a claim, not a fact.",
+    "cues": [
+      "The Kebra Nagast told that story some forty years after his death.",
+      "Historians find no evidence for it.",
+      "It was a claim, not a fact."
+    ]
+  },
+  {
+    "id": "v12",
+    "voice": "bm_lewis",
+    "speed": 0.92,
+    "lang": "en-gb",
+    "text": "He died in twelve eighty-five, and his line ruled Ethiopia until nineteen seventy-four. But where Yeh-koo-no Am-lak really came from, no one knows.",
+    "caption": "He died in 1285, and his line ruled Ethiopia until 1974. But where Yekuno Amlak really came from, no one knows.",
+    "cues": [
+      "He died in 1285, and his line ruled Ethiopia until 1974.",
+      "But where Yekuno Amlak really came from, no one knows."
+    ]
+  }
+]
