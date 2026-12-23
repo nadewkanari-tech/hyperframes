@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Sarsa Dengel</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #070b16; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #070b16; }
+      .swrap { position: absolute; inset: 0; }
+      /* TikTok-style captions: an overlay on the film, word by word */
+      #caps { position: absolute; left: 120px; right: 180px; top: 330px; height: 240px; z-index: 40; pointer-events: none; }
+      .cg { position: absolute; left: 0; right: 0; top: 0; text-align: center; }
+      .cgi { position: relative; display: inline-block; padding: 14px 34px 20px; }
+      .cgi .plate { position: absolute; inset: 0; background: #f3e4c3; filter: url(#cap-rough); box-shadow: 0 14px 30px rgba(20, 8, 4, 0.5); }
+      .cw {
+        position: relative; display: inline-block; margin: 0 8px;
+        font-family: "EB Garamond", serif; font-weight: 700; font-size: 66px; line-height: 1.12;
+        color: #2b1b12;
+      }
+      .cw.em { color: #8f3519; font-style: italic; }
+      #grain { position: absolute; inset: 0; z-index: 50; pointer-events: none; opacity: 0.5; mix-blend-mode: multiply; }
+      #vig { position: absolute; inset: 0; z-index: 51; pointer-events: none; background: radial-gradient(ellipse 80% 72% at 50% 46%, rgba(0,0,0,0) 52%, rgba(30, 14, 6, 0.5) 100%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="156" data-width="1080" data-height="1920">
+      <div id="w-hook" class="swrap">
+        <div id="hook" class="clip" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="10" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-landing" class="swrap">
+        <div id="landing" class="clip" data-composition-id="landing" data-composition-src="compositions/landing.html" data-start="10" data-duration="10" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-map" class="swrap">
+        <div id="map" class="clip" data-composition-id="map" data-composition-src="compositions/map.html" data-start="20" data-duration="10" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-pashadies" class="swrap">
+        <div id="pashadies" class="clip" data-composition-id="pashadies" data-composition-src="compositions/pashadies.html" data-start="30" data-duration="10" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-betrayal" class="swrap">
+        <div id="betrayal" class="clip" data-composition-id="betrayal" data-composition-src="compositions/betrayal.html" data-start="40" data-duration="15" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-crown" class="swrap">
+        <div id="crown" class="clip" data-composition-id="crown" data-composition-src="compositions/crown.html" data-start="55" data-duration="11" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-cousins" class="swrap">
+        <div id="cousins" class="clip" data-composition-id="cousins" data-composition-src="compositions/cousins.html" data-start="66" data-duration="12" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-webi" class="swrap">
+        <div id="webi" class="clip" data-composition-id="webi" data-composition-src="compositions/webi.html" data-start="78" data-duration="15" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-addiqarro" class="swrap">
+        <div id="addiqarro" class="clip" data-composition-id="addiqarro" data-composition-src="compositions/addiqarro.html" data-start="93" data-duration="13" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-debarwa" class="swrap">
+        <div id="debarwa" class="clip" data-composition-id="debarwa" data-composition-src="compositions/debarwa.html" data-start="106" data-duration="9" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-oromo" class="swrap">
+        <div id="oromo" class="clip" data-composition-id="oromo" data-composition-src="compositions/oromo.html" data-start="115" data-duration="10" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-peace" class="swrap">
+        <div id="peace" class="clip" data-composition-id="peace" data-composition-src="compositions/peace.html" data-start="125" data-duration="12" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-ending" class="swrap">
+        <div id="ending" class="clip" data-composition-id="ending" data-composition-src="compositions/ending.html" data-start="137" data-duration="19" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+
+      <div id="caps" data-layout-allow-caption-zone></div>
+      <svg id="grain" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+        <filter id="cap-rough" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="4" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="12" xChannelSelector="R" yChannelSelector="G" /></filter>
+        <filter id="paper-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="7" result="g" /><feColorMatrix in="g" type="matrix" values="0 0 0 0 0.62  0 0 0 0 0.52  0 0 0 0 0.40  0 0 0 -1.1 1.05" /></filter>
+        <filter id="paper-fibre" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.03" numOctaves="2" seed="3" result="f" /><feColorMatrix in="f" type="matrix" values="0 0 0 0 0.80  0 0 0 0 0.70  0 0 0 0 0.56  0 0 0 -0.9 0.95" /></filter>
+        <rect width="1080" height="1920" filter="url(#paper-grain)" />
+        <rect width="1080" height="1920" filter="url(#paper-fibre)" opacity="0.6" />
+      </svg>
+      <div id="vig" data-layout-ignore></div>
+
+      <audio id="music" class="clip" src="assets/music/sarsa-theme.mp3" data-start="0" data-duration="156" data-track-index="2" data-volume="1" data-fade-in="0.6" data-fade-out="3.0"></audio>
+      <audio id="vo01" class="clip" src="assets/vo/vo01.mp3" data-start="0.6" data-duration="8.8" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo02" class="clip" src="assets/vo/vo02.mp3" data-start="10.6" data-duration="8.28" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo03" class="clip" src="assets/vo/vo03.mp3" data-start="20.6" data-duration="8.22" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo04" class="clip" src="assets/vo/vo04.mp3" data-start="30.8" data-duration="8.04" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo05" class="clip" src="assets/vo/vo05.mp3" data-start="40.8" data-duration="13.27" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo06" class="clip" src="assets/vo/vo06.mp3" data-start="55.8" data-duration="9.06" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo07" class="clip" src="assets/vo/vo07.mp3" data-start="66.8" data-duration="10.81" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo08" class="clip" src="assets/vo/vo08.mp3" data-start="78.8" data-duration="13.58" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo09" class="clip" src="assets/vo/vo09.mp3" data-start="93.6" data-duration="11.57" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo10" class="clip" src="assets/vo/vo10.mp3" data-start="106.6" data-duration="7.44" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo11" class="clip" src="assets/vo/vo11.mp3" data-start="115.6" data-duration="8.17" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo12" class="clip" src="assets/vo/vo12.mp3" data-start="125.6" data-duration="10.89" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo13" class="clip" src="assets/vo/vo13.mp3" data-start="137.8" data-duration="10.89" data-track-index="3" data-volume="1"></audio>
+      <audio id="amb-harbour" class="clip" src="assets/sfx/harbour.mp3" data-start="10" data-duration="10" data-track-index="4" data-volume="1" data-fade-in="0.5" data-fade-out="1.0"></audio>
+      <audio id="amb-march" class="clip" src="assets/sfx/march.mp3" data-start="20" data-duration="8" data-track-index="4" data-volume="1" data-fade-in="0.4" data-fade-out="1.0"></audio>
+      <audio id="amb-night" class="clip" src="assets/sfx/night.mp3" data-start="30" data-duration="9" data-track-index="4" data-volume="1" data-fade-in="0.5" data-fade-out="1.0"></audio>
+      <audio id="amb-church" class="clip" src="assets/sfx/church.mp3" data-start="55" data-duration="11" data-track-index="4" data-volume="1" data-fade-in="0.6" data-fade-out="1.2"></audio>
+      <audio id="amb-march2" class="clip" src="assets/sfx/march.mp3" data-start="93" data-duration="5.3" data-track-index="4" data-volume="1" data-fade-in="0.4" data-fade-out="1.0"></audio>
+      <audio id="amb-harbour2" class="clip" src="assets/sfx/harbour.mp3" data-start="125" data-duration="5.2" data-track-index="4" data-volume="1" data-fade-in="0.5" data-fade-out="1.0"></audio>
+      <audio id="sfx-whoosh1" class="clip" src="assets/sfx/whoosh.mp3" data-start="9.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-cannon1" class="clip" src="assets/sfx/cannon.mp3" data-start="17.6" data-duration="2.5" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh2" class="clip" src="assets/sfx/whoosh.mp3" data-start="19.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh3" class="clip" src="assets/sfx/whoosh.mp3" data-start="29.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh4" class="clip" src="assets/sfx/whoosh.mp3" data-start="39.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh5" class="clip" src="assets/sfx/whoosh.mp3" data-start="46.3" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-horn1" class="clip" src="assets/sfx/horn.mp3" data-start="47.0" data-duration="4.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-musket1" class="clip" src="assets/sfx/musket.mp3" data-start="49.0" data-duration="2.03" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-cannon2" class="clip" src="assets/sfx/cannon.mp3" data-start="49.35" data-duration="2.5" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-battle1" class="clip" src="assets/sfx/battle.mp3" data-start="50.2" data-duration="9.03" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh6" class="clip" src="assets/sfx/whoosh.mp3" data-start="54.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh7" class="clip" src="assets/sfx/whoosh.mp3" data-start="65.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-horn2" class="clip" src="assets/sfx/horn.mp3" data-start="70.4" data-duration="4.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-battle2" class="clip" src="assets/sfx/battle.mp3" data-start="71.0" data-duration="9.03" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh8" class="clip" src="assets/sfx/whoosh.mp3" data-start="77.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-march3" class="clip" src="assets/sfx/march.mp3" data-start="78.0" data-duration="8.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh9" class="clip" src="assets/sfx/whoosh.mp3" data-start="83.3" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-horn3" class="clip" src="assets/sfx/horn.mp3" data-start="84.0" data-duration="4.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-battle3" class="clip" src="assets/sfx/battle.mp3" data-start="85.0" data-duration="9.03" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-cheer1" class="clip" src="assets/sfx/cheer.mp3" data-start="89.6" data-duration="4.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh10" class="clip" src="assets/sfx/whoosh.mp3" data-start="92.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh11" class="clip" src="assets/sfx/whoosh.mp3" data-start="98.0" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-horn4" class="clip" src="assets/sfx/horn.mp3" data-start="98.6" data-duration="4.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-battle4" class="clip" src="assets/sfx/battle.mp3" data-start="100.2" data-duration="9.03" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-cheer2" class="clip" src="assets/sfx/cheer.mp3" data-start="104.4" data-duration="4.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh12" class="clip" src="assets/sfx/whoosh.mp3" data-start="105.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-coins" class="clip" src="assets/sfx/coins.mp3" data-start="108.6" data-duration="2.03" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-collapse" class="clip" src="assets/sfx/collapse.mp3" data-start="111.6" data-duration="3.52" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh13" class="clip" src="assets/sfx/whoosh.mp3" data-start="114.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-battle5" class="clip" src="assets/sfx/battle.mp3" data-start="116.0" data-duration="9.03" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh14" class="clip" src="assets/sfx/whoosh.mp3" data-start="119.2" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh15" class="clip" src="assets/sfx/whoosh.mp3" data-start="124.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh16" class="clip" src="assets/sfx/whoosh.mp3" data-start="129.7" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-whoosh17" class="clip" src="assets/sfx/whoosh.mp3" data-start="136.8" data-duration="1.04" data-track-index="5" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 156 }, 0);
+      window.__timelines["main"] = tl;
+
+      // ---- captions: groups of up to three words, each word pops on its spoken time
+      (function () {
+        const CAPS = [{"w":[["IN",0.6,false],["THE",0.77,false],["1500S",1.03,true]],"end":2.34,"out":2.34},{"w":[["THE",2.34,false],["MIGHTIEST",2.56,false],["EMPIRE",3.22,true],["ON",3.66,false]],"end":3.75,"out":3.83},{"w":[["EARTH",3.83,false],["REACHED",4.2,false],["FOR",4.7,false],["THE",4.95,false]],"end":5.17,"out":5.22},{"w":[["MOUNTAINS",5.22,false],["OF",5.99,false],["ETHIOPIA",6.11,true]],"end":6.83,"out":6.83},{"w":[["AND",6.83,false],["STANDING",6.9,false],["IN",7.71,false],["ITS",7.9,false]],"end":8.21,"out":8.21},{"w":[["WAY",8.21,false],["WAS",8.64,false],["A",8.81,false],["BOY",8.91,true]],"end":9.26,"out":9.96},{"w":[["IN",10.6,false],["1557",10.82,true]],"end":12.36,"out":12.39},{"w":[["THE",12.39,false],["OTTOMAN",12.55,true],["GOVERNOR",12.93,false]],"end":13.49,"out":13.58},{"w":[["\u00d6ZDEMIR",13.58,true],["PASHA",15.68,true]],"end":15.79,"out":15.79},{"w":[["LANDED",15.79,false],["AT",15.86,false],["MASSAWA",15.96,true],["WITH",16.24,false]],"end":16.45,"out":16.45},{"w":[["SOLDIERS",16.45,false],["MUSKETS",17.27,false],["AND",17.84,false],["CANNON",18.12,false]],"end":18.62,"out":19.32},{"w":[["HE",20.62,false],["TOOK",20.78,false],["THE",21.14,false],["PORT",21.45,false]],"end":21.94,"out":21.95},{"w":[["THEN",21.95,false],["ARQIQO",22.31,true]],"end":23.16,"out":23.16},{"w":[["THEN",23.16,false],["MARCHED",23.42,false],["INLAND",23.88,false],["TO",24.32,false]],"end":24.43,"out":24.44},{"w":[["DEBARWA",24.44,true],["THE",25.66,false],["OTTOMANS",25.84,true],["NAMED",26.41,false]],"end":26.65,"out":26.9},{"w":[["THEIR",26.9,false],["NEW",27.11,false],["PROVINCE",27.31,false],["HABESH",28.18,true]],"end":28.7,"out":29.4},{"w":[["BUT",30.8,false],["IN",31.04,false],["1560",31.2,true]],"end":32.36,"out":32.46},{"w":[["THE",32.46,false],["PASHA",32.66,true],["FELL",33.15,true],["ILL",33.55,false]],"end":33.81,"out":33.85},{"w":[["AT",33.85,false],["DEBARWA",34.04,true],["AND",34.76,false],["DIED",34.99,false]],"end":35.27,"out":35.27},{"w":[["THERE",35.27,false],["HIS",35.8,false],["SON",36.12,false],["OSMAN",36.53,false]],"end":36.95,"out":36.95},{"w":[["PASHA",36.95,true],["TOOK",37.49,false],["HIS",37.91,false],["PLACE",38.31,false]],"end":38.8,"out":39.5},{"w":[["THEN",40.8,false],["CAME",41.29,false],["BETRAYAL",41.8,true]],"end":42.8,"out":42.8},{"w":[["YESHAQ",42.8,true],["LORD",43.44,false],["OF",43.77,false],["THE",43.93,false]],"end":44.15,"out":44.15},{"w":[["NORTHERN",44.15,false],["COAST",44.89,false]],"end":45.36,"out":45.45},{"w":[["JOINED",45.45,false],["THE",45.94,false],["OTTOMANS",46.19,true]],"end":46.88,"out":46.88},{"w":[["IN",46.88,false],["1562",47.07,true]],"end":48.39,"out":48.39},{"w":[["WITH",48.39,false],["OTTOMAN",48.97,true],["GUNS",49.2,false],["BEHIND",49.53,false]],"end":49.93,"out":49.93},{"w":[["HIM",49.93,false],["HE",50.32,false],["DEFEATED",50.5,false],["EMPEROR",51.23,false]],"end":51.79,"out":51.86},{"w":[["MENAS",51.86,true],["SARSA",52.48,true],["DENGEL'S",52.912,true],["FATHER",53.48,false]],"end":54.0,"out":54.7},{"w":[["IN",55.81,false],["1563",56.06,true],["MENAS",57.78,true],["DIED",58.27,false]],"end":59.3,"out":59.31},{"w":[["HIS",59.31,false],["SON",59.56,false],["SARSA",59.82,true],["DENGEL",60.247,true]],"end":60.77,"out":60.77},{"w":[["WAS",60.77,false],["CROWNED",61.28,true],["EMPEROR",61.65,false]],"end":62.62,"out":62.63},{"w":[["HE",62.63,false],["WAS",62.76,false],["ONLY",62.97,false],["ABOUT",63.26,false]],"end":63.58,"out":63.62},{"w":[["13",63.62,true],["YEARS",64.05,false],["OLD",64.6,false]],"end":64.7,"out":65.4},{"w":[["HIS",66.81,false],["OWN",67.09,false],["COUSINS",67.3,false],["ROSE",67.89,false]],"end":68.22,"out":68.22},{"w":[["AGAINST",68.22,false],["HIM",68.81,false]],"end":69.22,"out":69.36},{"w":[["FIRST",69.36,false],["HAMALMAL",69.63,true]],"end":70.42,"out":70.42},{"w":[["THEN",70.42,false],["FASIL",70.77,true]],"end":71.27,"out":71.27},{"w":[["ONE",71.27,false],["BY",71.69,false],["ONE",71.71,false]],"end":72.14,"out":72.14},{"w":[["THE",72.14,false],["YOUNG",72.4,false],["EMPEROR",72.83,false],["BEAT",73.44,false]],"end":73.71,"out":73.79},{"w":[["THEM",73.79,false],["AND",74.31,false],["WHEN",74.51,false],["HAMALMAL",74.77,true]],"end":75.32,"out":75.32},{"w":[["BEGGED",75.32,false],["FOR",75.73,false],["MERCY",75.91,true]],"end":76.41,"out":76.48},{"w":[["HE",76.48,false],["GAVE",76.71,false],["IT",77.24,false]],"end":77.52,"out":78.22},{"w":[["IN",78.8,false],["1576",79.05,true]],"end":80.5,"out":80.62},{"w":[["THE",80.62,false],["SULTAN",80.79,true],["OF",81.34,false],["HARAR",81.52,true]],"end":82.12,"out":82.12},{"w":[["MUHAMMAD",82.12,false],["IBN",82.62,false],["NASIR",82.8,false]],"end":83.35,"out":83.35},{"w":[["MARCHED",83.35,false],["AGAINST",83.87,false],["HIM",84.64,false]],"end":84.72,"out":84.72},{"w":[["AT",84.72,false],["THE",84.97,false],["WEBI",85.19,true],["RIVER",85.56,false]],"end":86.15,"out":86.15},{"w":[["SARSA",86.15,true],["DENGEL",86.56,true],["CRUSHED",87.14,true],["HIS",87.81,false]],"end":87.99,"out":87.99},{"w":[["ARMY",87.99,false],["THE",88.44,false],["SULTAN",88.69,true],["WAS",89.21,false]],"end":89.44,"out":89.44},{"w":[["CAPTURED",89.44,true],["AND",90.2,false],["HARAR'S",90.36,false],["POWER",90.93,false]],"end":91.28,"out":91.33},{"w":[["WAS",91.33,false],["BROKEN",91.56,true]],"end":92.32,"out":93.02},{"w":[["THEN",93.7,false],["YESHAQ",93.96,true],["REBELLED",94.45,false],["AGAIN",95.13,false]],"end":95.64,"out":95.7},{"w":[["THIS",95.7,false],["TIME",96.03,false],["WITH",96.34,false],["AHMAD",96.54,true]],"end":96.93,"out":96.93},{"w":[["PASHA",96.93,true],["AND",97.32,false],["HIS",97.55,false],["OTTOMAN",97.78,true]],"end":98.3,"out":98.31},{"w":[["TROOPS",98.31,false],["AT",99.05,false],["ADDI",99.12,true],["QARRO",99.36,true]],"end":99.92,"out":99.92},{"w":[["THE",99.92,false],["EMPEROR",100.17,false],["MET",100.76,false],["THEM",101.06,false]],"end":101.34,"out":101.34},{"w":[["HEADON",101.34,false],["THE",102.28,false],["PASHA",102.53,true],["FELL",103.11,true]],"end":103.68,"out":103.77},{"w":[["AND",103.77,false],["SO",103.88,false],["DID",103.95,false],["THE",104.21,false],["TRAITOR",104.37,true]],"end":104.96,"out":105.66},{"w":[["SARSA",106.62,true],["DENGEL",107.075,true],["RODE",107.63,false],["INTO",108.0,false]],"end":108.39,"out":108.39},{"w":[["DEBARWA",108.39,true],["SEIZED",109.14,false],["THE",109.47,false],["TREASURE",109.66,true]],"end":110.12,"out":110.12},{"w":[["THE",110.12,false],["OTTOMANS",110.29,true],["HAD",110.68,false],["STORED",110.93,false]],"end":111.44,"out":111.44},{"w":[["THERE",111.44,false],["AND",111.99,false],["TORE",112.22,false],["DOWN",112.51,false]],"end":112.84,"out":112.84},{"w":[["THEIR",112.84,false],["FORTRESS",113.25,true]],"end":113.98,"out":114.68},{"w":[["HE",115.62,false],["ALSO",115.83,false],["FOUGHT",116.09,false],["OROMO",116.62,true]],"end":116.99,"out":116.99},{"w":[["GROUPS",116.99,false],["WHO",117.52,false],["WERE",117.7,false],["MOVING",117.94,false]],"end":118.31,"out":118.31},{"w":[["NORTH",118.31,true],["INTO",118.63,false],["THE",118.88,false],["HIGHLANDS",119.06,false]],"end":120.36,"out":120.38},{"w":[["OVER",120.38,false],["THE",120.61,false],["YEARS",120.8,false]],"end":121.23,"out":121.23},{"w":[["THE",121.23,false],["HEART",121.42,false],["OF",121.73,false],["HIS",121.85,false]],"end":122.04,"out":122.04},{"w":[["EMPIRE",122.04,true],["SHIFTED",122.42,false],["NORTH",122.86,true]],"end":123.42,"out":124.12},{"w":[["BY",125.6,false],["1589",125.84,true]],"end":127.3,"out":127.3},{"w":[["THE",127.3,false],["OTTOMANS",127.49,true],["HELD",128.0,true],["LITTLE",128.26,false]],"end":128.65,"out":128.65},{"w":[["MORE",128.65,false],["THAN",128.96,false],["THE",129.28,false],["ISLAND",129.52,true]],"end":129.99,"out":129.99},{"w":[["OF",129.99,false],["MASSAWA",130.15,true]],"end":130.8,"out":130.8},{"w":[["THEIR",130.8,false],["COMMANDER",131.12,false],["SENT",131.69,false],["GIFTS",131.94,true]],"end":132.23,"out":132.23},{"w":[["TO",132.23,false],["THE",132.49,false],["EMPEROR",132.57,false],["AND",133.04,false]],"end":133.31,"out":133.31},{"w":[["PEACE",133.31,true],["WAS",133.76,false],["MADE",134.03,false]],"end":134.68,"out":134.68},{"w":[["THE",134.68,false],["HIGHLANDS",134.92,false],["HAD",135.57,false],["HELD",135.78,true]],"end":136.23,"out":136.93},{"w":[["SARSA",137.83,true],["DENGEL",138.32,true],["DIED",138.93,false],["IN",139.34,false]],"end":139.56,"out":139.64},{"w":[["1597",139.64,true],["AFTER",140.88,false],["MORE",141.26,false],["THAN",141.78,false]],"end":141.9,"out":141.9},{"w":[["30",141.9,false],["YEARS",142.38,false],["ON",142.78,false],["THE",142.94,false]],"end":143.17,"out":143.18},{"w":[["THRONE",143.18,false],["THE",143.87,false],["BOY",144.09,true],["WHO",144.34,false]],"end":144.59,"out":144.59},{"w":[["STOOD",144.59,false],["AGAINST",145.01,false],["AN",145.68,false],["EMPIRE",145.77,true]],"end":146.27,"out":146.27},{"w":[["IS",146.27,false],["REMEMBERED",146.44,false],["AS",147.28,false],["SARSA",147.45,true]],"end":147.86,"out":147.86},{"w":[["THE",147.86,false],["GREAT",148.11,true]],"end":148.6,"out":99}];
+        const host = document.getElementById("caps");
+        CAPS.forEach((g, gi) => {
+          const div = document.createElement("div");
+          div.className = "cg";
+          div.id = "cg" + gi;
+          const box = document.createElement("div");
+          box.className = "cgi";
+          const plate = document.createElement("div");
+          plate.className = "plate";
+          box.appendChild(plate);
+          div.appendChild(box);
+          g.w.forEach(([txt, at, em], wi) => {
+            const s = document.createElement("span");
+            s.className = "cw" + (em ? " em" : "");
+            s.id = "cg" + gi + "w" + wi;
+            s.textContent = txt;
+            box.appendChild(s);
+            box.appendChild(document.createTextNode(" "));
+          });
+          host.appendChild(div);
+          gsap.set(div, { autoAlpha: 0 });
+          tl.set(div, { autoAlpha: 1 }, g.w[0][1]);
+          tl.fromTo(plate, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.22, ease: "power3.out" }, g.w[0][1] - 0.05);
+          tl.set(div, { autoAlpha: 0 }, g.out);
+          g.w.forEach(([txt, at, em], wi) => {
+            tl.fromTo("#cg" + gi + "w" + wi, { opacity: 0, filter: "blur(6px)", y: 6 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.18, ease: "power2.out" }, at);
+          });
+        });
+      })();
+
+      // <seams:auto> — generated by seam-stamp.mjs from ledger.json; do not hand-edit.
+      // Regenerate: node <motion-doctrine>/scripts/seam-stamp.mjs --ledger ledger.json --write index.html
+      gsap.set("#w-hook", { autoAlpha: 1, xPercent: 0, yPercent: 0, scale: 1, filter: "blur(0px)", transformOrigin: "50% 50%" });
+      gsap.set(["#w-map","#w-pashadies","#w-betrayal","#w-cousins","#w-webi","#w-addiqarro","#w-oromo","#w-peace"], { autoAlpha: 0, xPercent: 0, yPercent: 0, scale: 1, filter: "blur(0px)", transformOrigin: "50% 50%" });
+      gsap.set("#w-landing", { autoAlpha: 0, scale: 0.78, filter: "blur(18px)", xPercent: 0, yPercent: 0, transformOrigin: "50% 50%" });
+      gsap.set("#w-crown", { autoAlpha: 0, scale: 0.78, filter: "blur(18px)", xPercent: 0, yPercent: 0, transformOrigin: "50% 50%" });
+      gsap.set("#w-debarwa", { autoAlpha: 0, scale: 0.78, filter: "blur(18px)", xPercent: 0, yPercent: 0, transformOrigin: "50% 50%" });
+      gsap.set("#w-ending", { autoAlpha: 0, scale: 0.78, filter: "blur(18px)", xPercent: 0, yPercent: 0, transformOrigin: "50% 50%" });
+      
+      // SEAM — hook→landing : zoom-through (cut @10)
+      tl.to("#w-hook", { scale: 1.18, filter: "blur(18px)", duration: 0.21, ease: "power3.in" }, 9.79);
+      tl.to("#w-hook", { autoAlpha: 0, duration: 0.21, ease: "none" }, 9.79);
+      tl.set("#w-hook", { autoAlpha: 0 }, 10);
+      tl.fromTo("#w-landing", { autoAlpha: 0.15, scale: 0.78, filter: "blur(18px)" }, { autoAlpha: 1, scale: 1.0, filter: "blur(0px)", duration: 0.5, ease: "expo.out", immediateRender: false }, 10);
+      
+      // SEAM — landing→map : cut-the-curve LEFT (cut @20)
+      tl.to("#w-landing", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 19.66);
+      tl.set("#w-landing", { autoAlpha: 0 }, 20);
+      tl.fromTo("#w-map", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 20);
+      
+      // SEAM — map→pashadies : cut-the-curve LEFT (cut @30)
+      tl.to("#w-map", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 29.66);
+      tl.set("#w-map", { autoAlpha: 0 }, 30);
+      tl.fromTo("#w-pashadies", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 30);
+      
+      // SEAM — pashadies→betrayal : cut-the-curve LEFT (cut @40)
+      tl.to("#w-pashadies", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 39.66);
+      tl.set("#w-pashadies", { autoAlpha: 0 }, 40);
+      tl.fromTo("#w-betrayal", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 40);
+      
+      // SEAM — betrayal→crown : zoom-through (cut @55)
+      tl.to("#w-betrayal", { scale: 1.18, filter: "blur(18px)", duration: 0.21, ease: "power3.in" }, 54.79);
+      tl.to("#w-betrayal", { autoAlpha: 0, duration: 0.21, ease: "none" }, 54.79);
+      tl.set("#w-betrayal", { autoAlpha: 0 }, 55);
+      tl.fromTo("#w-crown", { autoAlpha: 0.15, scale: 0.78, filter: "blur(18px)" }, { autoAlpha: 1, scale: 1.0, filter: "blur(0px)", duration: 0.5, ease: "expo.out", immediateRender: false }, 55);
+      
+      // SEAM — crown→cousins : cut-the-curve LEFT (cut @66)
+      tl.to("#w-crown", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 65.66);
+      tl.set("#w-crown", { autoAlpha: 0 }, 66);
+      tl.fromTo("#w-cousins", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 66);
+      
+      // SEAM — cousins→webi : cut-the-curve LEFT (cut @78)
+      tl.to("#w-cousins", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 77.66);
+      tl.set("#w-cousins", { autoAlpha: 0 }, 78);
+      tl.fromTo("#w-webi", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 78);
+      
+      // SEAM — webi→addiqarro : cut-the-curve LEFT (cut @93)
+      tl.to("#w-webi", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 92.66);
+      tl.set("#w-webi", { autoAlpha: 0 }, 93);
+      tl.fromTo("#w-addiqarro", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 93);
+      
+      // SEAM — addiqarro→debarwa : zoom-through (cut @106)
+      tl.to("#w-addiqarro", { scale: 1.18, filter: "blur(18px)", duration: 0.21, ease: "power3.in" }, 105.79);
+      tl.to("#w-addiqarro", { autoAlpha: 0, duration: 0.21, ease: "none" }, 105.79);
+      tl.set("#w-addiqarro", { autoAlpha: 0 }, 106);
+      tl.fromTo("#w-debarwa", { autoAlpha: 0.15, scale: 0.78, filter: "blur(18px)" }, { autoAlpha: 1, scale: 1.0, filter: "blur(0px)", duration: 0.5, ease: "expo.out", immediateRender: false }, 106);
+      
+      // SEAM — debarwa→oromo : cut-the-curve LEFT (cut @115)
+      tl.to("#w-debarwa", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 114.66);
+      tl.set("#w-debarwa", { autoAlpha: 0 }, 115);
+      tl.fromTo("#w-oromo", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 115);
+      
+      // SEAM — oromo→peace : cut-the-curve LEFT (cut @125)
+      tl.to("#w-oromo", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 124.66);
+      tl.set("#w-oromo", { autoAlpha: 0 }, 125);
+      tl.fromTo("#w-peace", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 125);
+      
+      // SEAM — peace→ending : zoom-through (cut @137)
+      tl.to("#w-peace", { scale: 1.18, filter: "blur(18px)", duration: 0.21, ease: "power3.in" }, 136.79);
+      tl.to("#w-peace", { autoAlpha: 0, duration: 0.21, ease: "none" }, 136.79);
+      tl.set("#w-peace", { autoAlpha: 0 }, 137);
+      tl.fromTo("#w-ending", { autoAlpha: 0.15, scale: 0.78, filter: "blur(18px)" }, { autoAlpha: 1, scale: 1.0, filter: "blur(0px)", duration: 0.5, ease: "expo.out", immediateRender: false }, 137);
+      
+      // </seams:auto>
+    </script>
+  </body>
+</html>

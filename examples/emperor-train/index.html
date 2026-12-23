@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>The Emperor's Train</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #070b16; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #070b16; }
+      .swrap { position: absolute; inset: 0; }
+      /* TikTok-style captions: an overlay on the film, word by word */
+      #caps { position: absolute; left: 120px; right: 180px; top: 330px; height: 240px; z-index: 40; pointer-events: none; }
+      .cg { position: absolute; left: 0; right: 0; top: 0; text-align: center; }
+      .cgi { position: relative; display: inline-block; padding: 14px 34px 20px; }
+      .cgi .plate { position: absolute; inset: 0; background: #131824; filter: url(#cap-rough); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.7); }
+      .cw {
+        position: relative; display: inline-block; margin: 0 8px;
+        font-family: "EB Garamond", serif; font-weight: 700; font-size: 66px; line-height: 1.12;
+        color: #f3ecda;
+      }
+      .cw.em { color: #e9b24a; font-style: italic; }
+      #grain { position: absolute; inset: 0; z-index: 50; pointer-events: none; opacity: 0.38; mix-blend-mode: multiply; }
+      #vig { position: absolute; inset: 0; z-index: 51; pointer-events: none; background: radial-gradient(ellipse 80% 72% at 50% 46%, rgba(0,0,0,0) 40%, rgba(6, 8, 14, 0.6) 100%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="169.5" data-width="1080" data-height="1920">
+      <div id="w-hook" class="swrap">
+        <div id="hook" class="clip" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="13.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-walwal" class="swrap">
+        <div id="walwal" class="clip" data-composition-id="walwal" data-composition-src="compositions/walwal.html" data-start="13.5" data-duration="12" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-league" class="swrap">
+        <div id="league" class="clip" data-composition-id="league" data-composition-src="compositions/league.html" data-start="25.5" data-duration="14" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-invasion" class="swrap">
+        <div id="invasion" class="clip" data-composition-id="invasion" data-composition-src="compositions/invasion.html" data-start="39.5" data-duration="13" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-rases" class="swrap">
+        <div id="rases" class="clip" data-composition-id="rases" data-composition-src="compositions/rases.html" data-start="52.5" data-duration="13.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-aradom" class="swrap">
+        <div id="aradom" class="clip" data-composition-id="aradom" data-composition-src="compositions/aradom.html" data-start="66" data-duration="10.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-maychew" class="swrap">
+        <div id="maychew" class="clip" data-composition-id="maychew" data-composition-src="compositions/maychew.html" data-start="76.5" data-duration="15" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-verdict" class="swrap">
+        <div id="verdict" class="clip" data-composition-id="verdict" data-composition-src="compositions/verdict.html" data-start="91.5" data-duration="11.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-council" class="swrap">
+        <div id="council" class="clip" data-composition-id="council" data-composition-src="compositions/council.html" data-start="103" data-duration="13" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-flight" class="swrap">
+        <div id="flight" class="clip" data-composition-id="flight" data-composition-src="compositions/flight.html" data-start="116" data-duration="11" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-bath" class="swrap">
+        <div id="bath" class="clip" data-composition-id="bath" data-composition-src="compositions/bath.html" data-start="127" data-duration="13" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-return" class="swrap">
+        <div id="return" class="clip" data-composition-id="return" data-composition-src="compositions/return.html" data-start="140" data-duration="13.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <div id="w-takkala" class="swrap">
+        <div id="takkala" class="clip" data-composition-id="takkala" data-composition-src="compositions/takkala.html" data-start="153.5" data-duration="16" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+
+      <div id="caps" data-layout-allow-caption-zone></div>
+      <svg id="grain" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+        <filter id="cap-rough" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="4" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="12" xChannelSelector="R" yChannelSelector="G" /></filter>
+        <filter id="paper-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="7" result="g" /><feColorMatrix in="g" type="matrix" values="0 0 0 0 0.62  0 0 0 0 0.52  0 0 0 0 0.40  0 0 0 -1.1 1.05" /></filter>
+        <filter id="paper-fibre" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.03" numOctaves="2" seed="3" result="f" /><feColorMatrix in="f" type="matrix" values="0 0 0 0 0.80  0 0 0 0 0.70  0 0 0 0 0.56  0 0 0 -0.9 0.95" /></filter>
+        <rect width="1080" height="1920" filter="url(#paper-grain)" />
+        <rect width="1080" height="1920" filter="url(#paper-fibre)" opacity="0.6" />
+      </svg>
+      <div id="vig" data-layout-ignore></div>
+
+      <audio id="music" class="clip" src="assets/music/train-theme.mp3" data-start="0" data-duration="169.5" data-track-index="2" data-volume="1" data-fade-in="0.6" data-fade-out="3.0"></audio>
+      <audio id="vo01" class="clip" src="assets/vo/vo01.mp3" data-start="0.5" data-duration="12.43" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo02" class="clip" src="assets/vo/vo02.mp3" data-start="14.0" data-duration="10.84" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo03" class="clip" src="assets/vo/vo03.mp3" data-start="26.0" data-duration="12.74" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo04" class="clip" src="assets/vo/vo04.mp3" data-start="40.0" data-duration="11.96" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo05" class="clip" src="assets/vo/vo05.mp3" data-start="53.0" data-duration="12.12" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo06" class="clip" src="assets/vo/vo06.mp3" data-start="66.5" data-duration="9.24" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo07" class="clip" src="assets/vo/vo07.mp3" data-start="77.0" data-duration="13.63" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo08" class="clip" src="assets/vo/vo08.mp3" data-start="92.0" data-duration="10.37" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo09" class="clip" src="assets/vo/vo09.mp3" data-start="103.5" data-duration="11.96" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo10" class="clip" src="assets/vo/vo10.mp3" data-start="116.5" data-duration="9.79" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo11" class="clip" src="assets/vo/vo11.mp3" data-start="127.5" data-duration="11.88" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo12" class="clip" src="assets/vo/vo12.mp3" data-start="140.5" data-duration="12.27" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo13" class="clip" src="assets/vo/vo13.mp3" data-start="154.0" data-duration="11.46" data-track-index="3" data-volume="1"></audio>
+      <audio id="amb0-wind" class="clip" src="assets/sfx/wind.mp3" data-start="0" data-duration="6.4" data-track-index="4" data-volume="1" data-fade-in="0.5" data-fade-out="0.9"></audio>
+      <audio id="amb1-train" class="clip" src="assets/sfx/train.mp3" data-start="6.4" data-duration="7" data-track-index="5" data-volume="1" data-fade-in="0.5" data-fade-out="0.9"></audio>
+      <audio id="amb2-wind" class="clip" src="assets/sfx/wind.mp3" data-start="20.5" data-duration="4.8" data-track-index="4" data-volume="1" data-fade-in="0.5" data-fade-out="0.9"></audio>
+      <audio id="amb3-hall" class="clip" src="assets/sfx/hall.mp3" data-start="25.7" data-duration="3.6" data-track-index="5" data-volume="1" data-fade-in="0.5" data-fade-out="0.9"></audio>
+      <audio id="amb4-march" class="clip" src="assets/sfx/march.mp3" data-start="30.0" data-duration="5.2" data-track-index="4" data-volume="1" data-fade-in="0.5" data-fade-out="0.9"></audio>
+      <audio id="amb5-march" class="clip" src="assets/sfx/march.mp3" data-start="39.6" data-duration="5.0" data-track-index="5" data-volume="1" data-fade-in="0.5" data-fade-out="0.9"></audio>
+      <audio id="amb6-planes" class="clip" src="assets/sfx/planes.mp3" data-start="44.6" data-duration="6.0" data-track-index="4" data-volume="1" data-fade-in="0.5" data-fade-out="0.9"></audio>
+      <audio id="amb7-gas" class="clip" src="assets/sfx/gas.mp3" data-start="50.0" data-duration="2.4" data-track-index="5" data-volume="1" data-fade-in="0.5" data-fade-out="0.9"></audio>
+      <audio id="amb8-wind" class="clip" src="assets/sfx/wind.mp3" data-start="52.5" data-duration="9" data-track-index="4" data-volume="1" data-fade-in="0.5" data-fade-out="0.9"></audio>
+      <audio id="amb9-wind" class="clip" src="assets/sfx/wind.mp3" data-start="61.5" data-duration="4.4" data-track-index="5" data-volume="1" data-fade-in="0.5" data-fade-out="0.9"></audio>
+      <audio id="amb10-planes" class="clip" src="assets/sfx/planes.mp3" data-start="66.2" data-duration="5.2" data-track-index="4" data-volume="1" data-fade-in="0.5" data-fade-out="0.9"></audio>
+      <audio id="amb11-battle" class="clip" src="assets/sfx/battle.mp3" data-start="68.2" data-duration="5.2" data-track-index="5" data-volume="1" data-fade-in="0.5" data-fade-out="0.9"></audio>
+      <audio id="amb12-wind" class="clip" src="assets/sfx/wind.mp3" data-start="73.6" data-duration="2.8" data-track-index="4" data-volume="1" data-fade-in="0.5" data-fade-out="0.9"></audio>
+      <audio id="amb13-wind" class="clip" src="assets/sfx/wind.mp3" data-start="76.5" data-duration="9" data-track-index="5" data-volume="1" data-fade-in="0.5" data-fade-out="0.9"></audio>
+      <audio id="amb14-battle" class="clip" src="assets/sfx/battle.mp3" data-start="87.7" data-duration="3.7" data-track-index="4" data-volume="1" data-fade-in="0.5" data-fade-out="0.9"></audio>
+      <audio id="amb15-train" class="clip" src="assets/sfx/train.mp3" data-start="116.1" data-duration="3.4" data-track-index="5" data-volume="1" data-fade-in="0.5" data-fade-out="0.9"></audio>
+      <audio id="amb16-riot" class="clip" src="assets/sfx/riot.mp3" data-start="118.8" data-duration="5.2" data-track-index="4" data-volume="1" data-fade-in="0.5" data-fade-out="0.9"></audio>
+      <audio id="amb17-march" class="clip" src="assets/sfx/march.mp3" data-start="122.8" data-duration="4.1" data-track-index="5" data-volume="1" data-fade-in="0.5" data-fade-out="0.9"></audio>
+      <audio id="amb18-rain" class="clip" src="assets/sfx/rain.mp3" data-start="127.0" data-duration="4.4" data-track-index="4" data-volume="1" data-fade-in="0.5" data-fade-out="0.9"></audio>
+      <audio id="amb19-wind" class="clip" src="assets/sfx/wind.mp3" data-start="131.4" data-duration="8.4" data-track-index="5" data-volume="1" data-fade-in="0.5" data-fade-out="0.9"></audio>
+      <audio id="amb20-march" class="clip" src="assets/sfx/march.mp3" data-start="140.1" data-duration="5.2" data-track-index="4" data-volume="1" data-fade-in="0.5" data-fade-out="0.9"></audio>
+      <audio id="amb21-hall" class="clip" src="assets/sfx/hall.mp3" data-start="145.6" data-duration="3.8" data-track-index="5" data-volume="1" data-fade-in="0.5" data-fade-out="0.9"></audio>
+      <audio id="amb22-wind" class="clip" src="assets/sfx/wind.mp3" data-start="149.8" data-duration="3.6" data-track-index="4" data-volume="1" data-fade-in="0.5" data-fade-out="0.9"></audio>
+      <audio id="amb23-shots" class="clip" src="assets/sfx/shots.mp3" data-start="160.55" data-duration="3" data-track-index="5" data-volume="1"></audio>
+      <audio id="amb24-shots" class="clip" src="assets/sfx/shots.mp3" data-start="161.75" data-duration="3" data-track-index="4" data-volume="1"></audio>
+      <audio id="amb25-wind" class="clip" src="assets/sfx/wind.mp3" data-start="163.6" data-duration="5.6" data-track-index="5" data-volume="1" data-fade-in="0.5" data-fade-out="0.9"></audio>
+      <audio id="whoosh0" class="clip" src="assets/sfx/whoosh.mp3" data-start="13.3" data-duration="1.04" data-track-index="6" data-volume="1"></audio>
+      <audio id="whoosh1" class="clip" src="assets/sfx/whoosh.mp3" data-start="25.3" data-duration="1.04" data-track-index="6" data-volume="1"></audio>
+      <audio id="whoosh2" class="clip" src="assets/sfx/whoosh.mp3" data-start="29.3" data-duration="1.04" data-track-index="6" data-volume="1"></audio>
+      <audio id="whoosh3" class="clip" src="assets/sfx/whoosh.mp3" data-start="35.0" data-duration="1.04" data-track-index="6" data-volume="1"></audio>
+      <audio id="whoosh4" class="clip" src="assets/sfx/whoosh.mp3" data-start="39.3" data-duration="1.04" data-track-index="6" data-volume="1"></audio>
+      <audio id="whoosh5" class="clip" src="assets/sfx/whoosh.mp3" data-start="52.3" data-duration="1.04" data-track-index="6" data-volume="1"></audio>
+      <audio id="whoosh6" class="clip" src="assets/sfx/whoosh.mp3" data-start="57.9" data-duration="1.04" data-track-index="6" data-volume="1"></audio>
+      <audio id="whoosh7" class="clip" src="assets/sfx/whoosh.mp3" data-start="60.6" data-duration="1.04" data-track-index="6" data-volume="1"></audio>
+      <audio id="whoosh8" class="clip" src="assets/sfx/whoosh.mp3" data-start="65.8" data-duration="1.04" data-track-index="6" data-volume="1"></audio>
+      <audio id="whoosh9" class="clip" src="assets/sfx/whoosh.mp3" data-start="73.6" data-duration="1.04" data-track-index="6" data-volume="1"></audio>
+      <audio id="whoosh10" class="clip" src="assets/sfx/whoosh.mp3" data-start="76.3" data-duration="1.04" data-track-index="6" data-volume="1"></audio>
+      <audio id="whoosh11" class="clip" src="assets/sfx/whoosh.mp3" data-start="81.6" data-duration="1.04" data-track-index="6" data-volume="1"></audio>
+      <audio id="whoosh12" class="clip" src="assets/sfx/whoosh.mp3" data-start="86.0" data-duration="1.04" data-track-index="6" data-volume="1"></audio>
+      <audio id="whoosh13" class="clip" src="assets/sfx/whoosh.mp3" data-start="91.3" data-duration="1.04" data-track-index="6" data-volume="1"></audio>
+      <audio id="whoosh14" class="clip" src="assets/sfx/whoosh.mp3" data-start="102.8" data-duration="1.04" data-track-index="6" data-volume="1"></audio>
+      <audio id="whoosh15" class="clip" src="assets/sfx/whoosh.mp3" data-start="115.8" data-duration="1.04" data-track-index="6" data-volume="1"></audio>
+      <audio id="whoosh16" class="clip" src="assets/sfx/whoosh.mp3" data-start="126.8" data-duration="1.04" data-track-index="6" data-volume="1"></audio>
+      <audio id="whoosh17" class="clip" src="assets/sfx/whoosh.mp3" data-start="131.0" data-duration="1.04" data-track-index="6" data-volume="1"></audio>
+      <audio id="whoosh18" class="clip" src="assets/sfx/whoosh.mp3" data-start="139.8" data-duration="1.04" data-track-index="6" data-volume="1"></audio>
+      <audio id="whoosh19" class="clip" src="assets/sfx/whoosh.mp3" data-start="145.0" data-duration="1.04" data-track-index="6" data-volume="1"></audio>
+      <audio id="whoosh20" class="clip" src="assets/sfx/whoosh.mp3" data-start="149.4" data-duration="1.04" data-track-index="6" data-volume="1"></audio>
+      <audio id="whoosh21" class="clip" src="assets/sfx/whoosh.mp3" data-start="153.3" data-duration="1.04" data-track-index="6" data-volume="1"></audio>
+      <audio id="whoosh22" class="clip" src="assets/sfx/whoosh.mp3" data-start="159.6" data-duration="1.04" data-track-index="6" data-volume="1"></audio>
+      <audio id="whoosh23" class="clip" src="assets/sfx/whoosh.mp3" data-start="163.3" data-duration="1.04" data-track-index="6" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 169.5 }, 0);
+      window.__timelines["main"] = tl;
+
+      // ---- captions: groups of up to three words, each word pops on its spoken time
+      (function () {
+        const CAPS = [{"w":[["IN",0.66,false],["MAY",0.82,false],["1936",1.14,true]],"end":2.66,"out":2.74},{"w":[["THE",2.74,false],["EMPEROR",2.9,true],["OF",3.3,false],["ETHIOPIA",3.46,false]],"end":4.1,"out":4.18},{"w":[["BOARDED",4.18,false],["A",4.58,false],["TRAIN",4.86,true],["OUT",5.14,false]],"end":5.22,"out":5.26},{"w":[["OF",5.26,false],["HIS",5.38,false],["OWN",5.58,false],["COUNTRY",5.94,false]],"end":6.82,"out":7.02},{"w":[["BEHIND",7.02,false],["HIM",7.3,false]],"end":7.7,"out":7.78},{"w":[["HIS",7.78,false],["PEOPLE",7.94,false],["WERE",8.34,false],["STILL",8.66,false]],"end":8.82,"out":8.9},{"w":[["FIGHTING",8.9,false],["ONE",9.94,false],["HISTORIAN",10.22,false],["HAS",10.74,false]],"end":10.82,"out":10.86},{"w":[["A",10.86,false],["WORD",10.98,false],["FOR",11.22,false],["IT",11.46,false],["DESERTION",12.1,true]],"end":12.98,"out":13.68},{"w":[["THIS",14.24,false],["IS",14.48,false],["THE",14.64,false],["STORY",14.8,false]],"end":15.2,"out":15.28},{"w":[["AS",15.28,false],["THE",15.44,false],["HISTORIAN",15.72,false],["BAHRU",16.24,true]],"end":16.56,"out":16.64},{"w":[["ZEWDE",16.64,true],["TELLS",17.08,false],["IT",17.36,false]],"end":17.92,"out":18.32},{"w":[["DECEMBER",18.32,false],["1934",18.96,true]],"end":20.32,"out":20.56},{"w":[["A",20.56,false],["CLASH",20.72,false],["AT",21.08,false],["THE",21.2,false]],"end":21.28,"out":21.36},{"w":[["WELLS",21.36,false],["OF",21.68,false],["WALWAL",21.88,true],["GIVES",22.4,false]],"end":22.56,"out":22.64},{"w":[["MUSSOLINI",22.64,true],["THE",23.28,false],["EXCUSE",23.44,false],["HE",24.0,false],["WANTED",24.24,false]],"end":24.88,"out":25.58},{"w":[["HAILE",26.08,false],["SELASSIE",26.52,false],["TAKES",27.16,true],["HIS",27.4,false]],"end":27.52,"out":27.68},{"w":[["CASE",27.68,false],["TO",27.88,false],["THE",28.0,false],["LEAGUE",28.08,true]],"end":28.24,"out":28.32},{"w":[["OF",28.32,false],["NATIONS",28.48,true]],"end":29.32,"out":29.6},{"w":[["ITALY",29.6,false],["PREPARES",30.0,false],["FOR",30.48,false],["WAR",30.64,false]],"end":30.88,"out":30.96},{"w":[["WITH",30.96,false],["METHOD",31.28,true],["AND",31.8,false],["ENERGY",32.0,true]],"end":32.76,"out":33.04},{"w":[["ETHIOPIA",33.04,false],["MUCH",34.0,false],["LESS",34.24,true]],"end":34.92,"out":35.2},{"w":[["AND",35.2,false],["BRITAIN",35.36,false],["AND",35.76,false],["FRANCE",36.0,false]],"end":36.4,"out":36.52},{"w":[["ARE",36.52,false],["QUIETLY",36.72,false],["READY",37.28,false],["TO",37.6,false]],"end":37.68,"out":37.76},{"w":[["SACRIFICE",37.76,true],["HER",38.4,false]],"end":38.8,"out":39.5},{"w":[["OCTOBER",40.08,false],["1935",40.64,true]],"end":42.12,"out":42.4},{"w":[["THE",42.4,false],["ITALIANS",42.56,true],["CROSS",43.12,false],["THE",43.4,false]],"end":43.44,"out":43.52},{"w":[["MAREB",43.52,true],["RIVER",43.92,false]],"end":44.56,"out":44.88},{"w":[["THREE",44.88,true],["HUNDRED",45.2,true],["AIRCRAFT",45.52,false],["OWN",46.16,false]],"end":46.32,"out":46.4},{"w":[["THE",46.4,false],["NORTHERN",46.48,false],["SKY",46.88,false]],"end":47.6,"out":47.92},{"w":[["ETHIOPIA",47.92,false],["HAS",48.64,false],["ELEVEN",48.92,true]],"end":49.64,"out":50.0},{"w":[["THEN",50.0,false],["COMES",50.48,false],["THE",50.76,false],["MUSTARD",50.88,true],["GAS",51.28,true]],"end":52.0,"out":52.7},{"w":[["THE",53.08,false],["FIGHTING",53.32,false],["FALLS",53.88,false],["TO",54.12,false]],"end":54.2,"out":54.28},{"w":[["THE",54.28,false],["GREAT",54.48,false],["LORDS",54.68,false]],"end":55.44,"out":55.72},{"w":[["RAS",55.72,false],["IMRU",56.04,true],["IN",56.44,false],["THE",56.56,false]],"end":56.6,"out":56.68},{"w":[["WEST",56.68,false],["RAS",57.48,false],["KASSA",57.72,true],["AND",58.28,false]],"end":58.36,"out":58.4},{"w":[["RAS",58.4,false],["SEYUM",58.64,true],["IN",59.04,false],["THE",59.16,false]],"end":59.24,"out":59.32},{"w":[["CENTRE",59.32,false],["RAS",60.2,false],["MULUGETA",60.44,true],["IN",61.16,false]],"end":61.24,"out":61.28},{"w":[["THE",61.28,false],["EAST",61.4,false]],"end":62.28,"out":62.36},{"w":[["BRAVE",62.36,false],["MEN",62.76,false]],"end":63.4,"out":63.48},{"w":[["WHO",63.48,false],["BARELY",63.64,true],["WORK",64.12,false],["TOGETHER",64.28,false]],"end":65.08,"out":65.78},{"w":[["AT",66.66,false],["AMBA",66.9,false],["ARADOM",67.3,true]],"end":68.1,"out":68.18},{"w":[["MULUGETA'S",68.18,false],["ARMY",68.94,false],["IS",69.26,false],["SHATTERED",69.42,true]],"end":70.26,"out":70.3},{"w":[["AND",70.3,false],["THE",70.42,false],["OLD",70.58,false],["WAR",70.82,false]],"end":70.98,"out":71.06},{"w":[["MINISTER",71.06,false],["IS",71.58,false],["KILLED",71.78,true],["IN",72.06,false]],"end":72.1,"out":72.18},{"w":[["THE",72.18,false],["RETREAT",72.26,false]],"end":73.38,"out":73.54},{"w":[["ONLY",73.54,false],["IMRU",73.78,true],["KEEPS",74.26,false],["HIS",74.58,false]],"end":74.66,"out":74.74},{"w":[["ARMY",74.74,false],["TOGETHER",75.06,false]],"end":75.78,"out":76.48},{"w":[["THE",77.08,false],["EMPEROR",77.32,true],["HIMSELF",77.8,false],["COMMANDS",78.52,false]],"end":78.92,"out":78.96},{"w":[["THE",78.96,false],["LAST",79.08,false],["BATTLE",79.4,false]],"end":79.88,"out":79.96},{"w":[["AT",79.96,false],["MAYCHEW",80.2,true]],"end":81.24,"out":81.32},{"w":[["HE",81.32,false],["POSTPONES",81.52,true],["THE",81.96,false],["ATTACK",82.04,false]],"end":82.36,"out":82.52},{"w":[["AGAIN",82.52,true],["AND",83.2,false],["AGAIN",83.32,true]],"end":84.04,"out":84.16},{"w":[["AND",84.16,false],["THROWS",84.44,false],["AWAY",84.72,false],["HIS",84.92,false]],"end":85.16,"out":85.24},{"w":[["ONLY",85.24,false],["ADVANTAGE",85.6,false]],"end":86.6,"out":86.68},{"w":[["SURPRISE",86.68,true],["THIRTEEN",87.76,false],["HOURS",88.28,false],["LATER",88.6,false]],"end":89.08,"out":89.2},{"w":[["HIS",89.2,false],["ARMY",89.44,false],["IS",89.72,false],["ROUTED",89.96,true]],"end":90.68,"out":91.38},{"w":[["BAHRU'S",92.24,false],["VERDICT",92.88,true],["IS",93.28,false],["SHARP",93.52,false]],"end":94.24,"out":94.56},{"w":[["WAR",94.56,false],["WAS",94.96,false],["A",95.2,false],["BURDEN",95.31,true]],"end":95.6,"out":95.68},{"w":[["HE",95.68,false],["CARRIED",95.84,false],["UNEASILY",96.36,true]],"end":97.48,"out":97.52},{"w":[["HE",97.52,false],["TRUSTED",97.88,false],["ETHIOPIA'S",98.16,false],["FATE",98.96,false]],"end":99.12,"out":99.2},{"w":[["TO",99.2,false],["AN",99.32,false],["ILLUSION",99.44,true]],"end":100.32,"out":100.48},{"w":[["CALLED",100.48,false],["COLLECTIVE",100.8,true],["SECURITY",101.44,true]],"end":102.4,"out":103.1},{"w":[["BACK",103.72,false],["IN",103.78,false],["THE",103.9,false],["CAPITAL",104.18,false]],"end":104.58,"out":104.78},{"w":[["MEN",104.78,false],["LIKE",105.02,false],["TAKKALA",105.26,true],["WALDAHAWARYAT",105.66,false]],"end":106.38,"out":106.46},{"w":[["STRONGLY",106.46,false],["OPPOSE",106.94,false],["HIS",107.34,false],["LEAVING",107.46,false]],"end":108.18,"out":108.22},{"w":[["STAY",108.22,true],["AND",108.94,false],["FIGHT",109.18,true]],"end":109.82,"out":109.9},{"w":[["BUT",109.9,false],["HE",110.06,false],["IS",110.22,false],["THE",110.42,false]],"end":110.54,"out":110.7},{"w":[["FIRST",110.7,false],["EMPEROR",110.94,true],["IN",111.34,false],["ETHIOPIAN",111.62,false]],"end":112.14,"out":112.34},{"w":[["HISTORY",112.34,false],["WITH",112.62,false],["THE",112.78,false],["OPTION",112.94,false]],"end":113.18,"out":113.26},{"w":[["OF",113.26,false],["EXILE",113.5,true]],"end":114.35,"out":114.41},{"w":[["AND",114.41,false],["HE",114.54,false],["TAKES",114.7,true],["IT",115.02,false]],"end":115.42,"out":116.12},{"w":[["HE",116.74,false],["LEAVES",116.98,false],["BY",117.42,false],["TRAIN",117.62,true]],"end":118.5,"out":118.9},{"w":[["FOR",118.9,false],["THREE",119.3,true],["DAYS",119.66,false]],"end":120.02,"out":120.1},{"w":[["ADDIS",120.1,false],["ABABA",120.42,false],["BURNS",120.9,true],["AND",121.38,false]],"end":121.46,"out":121.54},{"w":[["LOOTS",121.54,true],["ITSELF",121.86,false]],"end":122.9,"out":123.06},{"w":[["THEN",123.06,false],["ON",123.5,false],["THE",123.62,false],["FIFTH",123.86,false]],"end":124.02,"out":124.06},{"w":[["OF",124.06,false],["MAY",124.26,false]],"end":124.82,"out":124.9},{"w":[["THE",124.9,false],["ITALIANS",124.98,true],["MARCH",125.62,false],["IN",125.94,false]],"end":126.34,"out":127.04},{"w":[["FOR",127.58,false],["FIVE",127.82,false],["YEARS",128.22,false],["HE",128.62,false]],"end":128.7,"out":128.78},{"w":[["LIVES",128.78,false],["IN",129.02,false],["BATH",129.18,true]],"end":129.7,"out":129.82},{"w":[["IN",129.82,false],["ENGLAND",129.98,true]],"end":130.78,"out":131.1},{"w":[["AT",131.1,false],["HOME",131.34,false]],"end":131.9,"out":131.98},{"w":[["THE",131.98,false],["PATRIOTS",132.17,true],["FIGHT",132.62,true],["ON",132.94,false]],"end":133.02,"out":133.1},{"w":[["IN",133.1,false],["THE",133.22,false],["HILLS",133.34,false]],"end":133.9,"out":134.02},{"w":[["WITH",134.02,false],["NO",134.22,false],["ONE",134.46,false],["TO",134.7,false]],"end":134.78,"out":134.86},{"w":[["UNITE",134.86,true],["THEM",135.18,false]],"end":135.98,"out":136.1},{"w":[["HIS",136.1,false],["FLIGHT",136.3,false]],"end":136.78,"out":136.9},{"w":[["BAHRU",136.9,true],["WRITES",137.18,false]],"end":137.82,"out":137.9},{"w":[["LEFT",137.9,false],["A",138.14,false],["SERIOUS",138.38,false],["GAP",138.86,true]],"end":139.42,"out":140.12},{"w":[["IN",140.58,false],["1941",140.82,true]],"end":142.26,"out":142.5},{"w":[["BRITISH",142.5,true],["ARMS",142.9,false],["CARRY",143.3,false],["HIM",143.66,false]],"end":143.78,"out":143.86},{"w":[["BACK",143.86,false],["TO",144.1,false],["HIS",144.3,false],["THRONE",144.5,false]],"end":145.3,"out":145.38},{"w":[["THE",145.38,false],["PATRIOTS",145.54,true],["WATCH",146.14,false],["EXILES",146.34,false]],"end":146.98,"out":147.06},{"w":[["AND",147.06,false],["EVEN",147.26,false],["COLLABORATORS",147.54,true]],"end":148.22,"out":148.26},{"w":[["TAKE",148.26,false],["THE",148.5,false],["HONOURS",148.66,true]],"end":149.5,"out":149.54},{"w":[["BELAY",149.54,true],["ZELEKE",149.9,true]],"end":150.66,"out":150.82},{"w":[["HERO",150.82,false],["OF",151.06,false],["GOJJAM",151.26,false]],"end":151.94,"out":152.02},{"w":[["IS",152.02,false],["HANGED",152.18,true]],"end":152.82,"out":153.52},{"w":[["AND",154.08,false],["TAKKALA",154.32,true]],"end":155.2,"out":155.28},{"w":[["ONCE",155.28,false],["HIS",155.52,false],["LOYAL",155.76,false],["SERVANT",156.16,false]],"end":156.8,"out":156.88},{"w":[["SPENDS",156.88,false],["THIRTY",157.36,true],["YEARS",157.76,false],["TRYING",158.2,false]],"end":158.32,"out":158.36},{"w":[["TO",158.36,false],["BRING",158.48,false],["HIM",158.64,false],["DOWN",158.96,false]],"end":159.76,"out":159.84},{"w":[["HE",159.84,false],["DIES",159.96,false],["IN",160.24,false],["A",160.4,false]],"end":160.48,"out":160.56},{"w":[["SHOOTOUT",160.56,false],["WITH",160.88,false],["POLICE",161.04,false]],"end":161.6,"out":161.68},{"w":[["IN",161.68,false],["1969",161.8,true]],"end":163.52,"out":163.6},{"w":[["SOME",163.6,false],["NEVER",164.0,true],["FORGAVE",164.32,true],["THE",164.72,false],["TRAIN",165.0,true]],"end":165.52,"out":166.22}];
+        const host = document.getElementById("caps");
+        CAPS.forEach((g, gi) => {
+          const div = document.createElement("div");
+          div.className = "cg";
+          div.id = "cg" + gi;
+          const box = document.createElement("div");
+          box.className = "cgi";
+          const plate = document.createElement("div");
+          plate.className = "plate";
+          box.appendChild(plate);
+          div.appendChild(box);
+          g.w.forEach(([txt, at, em], wi) => {
+            const s = document.createElement("span");
+            s.className = "cw" + (em ? " em" : "");
+            s.id = "cg" + gi + "w" + wi;
+            s.textContent = txt;
+            box.appendChild(s);
+            box.appendChild(document.createTextNode(" "));
+          });
+          host.appendChild(div);
+          gsap.set(div, { autoAlpha: 0 });
+          tl.set(div, { autoAlpha: 1 }, g.w[0][1]);
+          tl.fromTo(plate, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.22, ease: "power3.out" }, g.w[0][1] - 0.05);
+          tl.set(div, { autoAlpha: 0 }, g.out);
+          g.w.forEach(([txt, at, em], wi) => {
+            tl.fromTo("#cg" + gi + "w" + wi, { opacity: 0, filter: "blur(6px)", y: 6 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.18, ease: "power2.out" }, at);
+          });
+        });
+      })();
+
+      // <seams:auto> — generated by seam-stamp.mjs from ledger.json; do not hand-edit.
+      // Regenerate: node <motion-doctrine>/scripts/seam-stamp.mjs --ledger ledger.json --write index.html
+      gsap.set("#w-hook", { autoAlpha: 1, xPercent: 0, yPercent: 0, scale: 1, filter: "blur(0px)", transformOrigin: "50% 50%" });
+      gsap.set(["#w-league","#w-invasion","#w-rases","#w-aradom","#w-maychew","#w-verdict","#w-flight","#w-bath","#w-return"], { autoAlpha: 0, xPercent: 0, yPercent: 0, scale: 1, filter: "blur(0px)", transformOrigin: "50% 50%" });
+      gsap.set("#w-walwal", { autoAlpha: 0, scale: 0.78, filter: "blur(18px)", xPercent: 0, yPercent: 0, transformOrigin: "50% 50%" });
+      gsap.set("#w-council", { autoAlpha: 0, scale: 0.78, filter: "blur(18px)", xPercent: 0, yPercent: 0, transformOrigin: "50% 50%" });
+      gsap.set("#w-takkala", { autoAlpha: 0, scale: 0.78, filter: "blur(18px)", xPercent: 0, yPercent: 0, transformOrigin: "50% 50%" });
+      
+      // SEAM — hook→walwal : zoom-through (cut @13.5)
+      tl.to("#w-hook", { scale: 1.18, filter: "blur(18px)", duration: 0.21, ease: "power3.in" }, 13.29);
+      tl.to("#w-hook", { autoAlpha: 0, duration: 0.21, ease: "none" }, 13.29);
+      tl.set("#w-hook", { autoAlpha: 0 }, 13.5);
+      tl.fromTo("#w-walwal", { autoAlpha: 0.15, scale: 0.78, filter: "blur(18px)" }, { autoAlpha: 1, scale: 1.0, filter: "blur(0px)", duration: 0.5, ease: "expo.out", immediateRender: false }, 13.5);
+      
+      // SEAM — walwal→league : cut-the-curve LEFT (cut @25.5)
+      tl.to("#w-walwal", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 25.16);
+      tl.set("#w-walwal", { autoAlpha: 0 }, 25.5);
+      tl.fromTo("#w-league", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 25.5);
+      
+      // SEAM — league→invasion : cut-the-curve LEFT (cut @39.5)
+      tl.to("#w-league", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 39.16);
+      tl.set("#w-league", { autoAlpha: 0 }, 39.5);
+      tl.fromTo("#w-invasion", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 39.5);
+      
+      // SEAM — invasion→rases : cut-the-curve LEFT (cut @52.5)
+      tl.to("#w-invasion", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 52.16);
+      tl.set("#w-invasion", { autoAlpha: 0 }, 52.5);
+      tl.fromTo("#w-rases", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 52.5);
+      
+      // SEAM — rases→aradom : cut-the-curve LEFT (cut @66)
+      tl.to("#w-rases", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 65.66);
+      tl.set("#w-rases", { autoAlpha: 0 }, 66);
+      tl.fromTo("#w-aradom", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 66);
+      
+      // SEAM — aradom→maychew : cut-the-curve LEFT (cut @76.5)
+      tl.to("#w-aradom", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 76.16);
+      tl.set("#w-aradom", { autoAlpha: 0 }, 76.5);
+      tl.fromTo("#w-maychew", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 76.5);
+      
+      // SEAM — maychew→verdict : cut-the-curve LEFT (cut @91.5)
+      tl.to("#w-maychew", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 91.16);
+      tl.set("#w-maychew", { autoAlpha: 0 }, 91.5);
+      tl.fromTo("#w-verdict", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 91.5);
+      
+      // SEAM — verdict→council : zoom-through (cut @103)
+      tl.to("#w-verdict", { scale: 1.18, filter: "blur(18px)", duration: 0.21, ease: "power3.in" }, 102.79);
+      tl.to("#w-verdict", { autoAlpha: 0, duration: 0.21, ease: "none" }, 102.79);
+      tl.set("#w-verdict", { autoAlpha: 0 }, 103);
+      tl.fromTo("#w-council", { autoAlpha: 0.15, scale: 0.78, filter: "blur(18px)" }, { autoAlpha: 1, scale: 1.0, filter: "blur(0px)", duration: 0.5, ease: "expo.out", immediateRender: false }, 103);
+      
+      // SEAM — council→flight : cut-the-curve LEFT (cut @116)
+      tl.to("#w-council", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 115.66);
+      tl.set("#w-council", { autoAlpha: 0 }, 116);
+      tl.fromTo("#w-flight", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 116);
+      
+      // SEAM — flight→bath : cut-the-curve LEFT (cut @127)
+      tl.to("#w-flight", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 126.66);
+      tl.set("#w-flight", { autoAlpha: 0 }, 127);
+      tl.fromTo("#w-bath", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 127);
+      
+      // SEAM — bath→return : cut-the-curve LEFT (cut @140)
+      tl.to("#w-bath", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 139.66);
+      tl.set("#w-bath", { autoAlpha: 0 }, 140);
+      tl.fromTo("#w-return", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 140);
+      
+      // SEAM — return→takkala : zoom-through (cut @153.5)
+      tl.to("#w-return", { scale: 1.18, filter: "blur(18px)", duration: 0.21, ease: "power3.in" }, 153.29);
+      tl.to("#w-return", { autoAlpha: 0, duration: 0.21, ease: "none" }, 153.29);
+      tl.set("#w-return", { autoAlpha: 0 }, 153.5);
+      tl.fromTo("#w-takkala", { autoAlpha: 0.15, scale: 0.78, filter: "blur(18px)" }, { autoAlpha: 1, scale: 1.0, filter: "blur(0px)", duration: 0.5, ease: "expo.out", immediateRender: false }, 153.5);
+      
+      // </seams:auto>
+    </script>
+  </body>
+</html>

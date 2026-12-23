@@ -1,0 +1,95 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #151a26; }
+    #n-svg { position: absolute; left: 0; top: 0; }
+  </style>
+  <div id="root" data-composition-id="return" data-width="1080" data-height="1920">
+    <svg id="n-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <g id="n-l0"></g><g id="n-l1"></g><g id="n-l2"></g><g id="n-l3"></g><g id="n-l4"></g><g id="n-ui"></g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "n";
+      /*@COMMON*/
+      const DUR = 13.5;
+      const tl = gsap.timeline({ paused: true });
+      const svg = document.getElementById("n-svg");
+      stdDefs(svg);
+      const L = [0, 1, 2, 3, 4].map((i) => document.getElementById("n-l" + i));
+      const ui = document.getElementById("n-ui");
+      const cam = camRig([[L[0], 0.05], [L[1], 0.3], [L[2], 0.6], [L[3], 1], [L[4], 1.35]]);
+      el("rect", { x: -3000, y: -3000, width: 14000, height: 9000, fill: grad(svg, "n-sky", [[0, "#3d5a80"], [0.44, "#a9bdc8"], [0.52, "#e9d9b0"]]) }, L[0]);
+      const dusk = el("rect", { x: -3000, y: -3000, width: 14000, height: 9000, opacity: 0, fill: grad(svg, "n-dusk", [[0, "#1a1c30"], [0.44, "#5a3a4a"], [0.52, "#c8642c"]]) }, L[0]);
+      ridge(L[1], 1150, 81, "#8a94a0", 260, 240, -2000, 8000);
+      ridge(L[2], 1320, 82, "#5d6a68", 180, 220, -2000, 8000);
+      const W = L[3];
+      el("rect", { x: -3000, y: 1640, width: 14000, height: 4000, fill: "#4a4636" }, W);
+      el("path", { d: "M-3000,1640 h14000 v16 h-14000 Z", fill: "#6a6448" }, W);
+      // --- A: the return, behind British arms
+      const colB = mob(W, 18, 151, [-1500, 150, 1700, 50], { h: 200, colors: ["#a8996a", "#978a5e"], heads: [PAL.pale, PAL.skin, PAL.skinD], hat: "#8a7a52", pole: 120 });
+      const brit1 = cast(W, "british"), brit2 = cast(W, "british", { tache: false, skin: "#e0b596" });
+      const emp = cast(W, "emperorPith");
+      const eg = el("g", {}, W), efl = drawFlag(eg, ETH, 150, 70);
+      const ug = el("g", {}, W), ufl = drawFlag(ug, ["#1f3a7a", "#b3261c", "#1f3a7a"], 150, 70);
+      // --- B: the honours (x 2200..3400)
+      const B = el("g", { transform: "translate(2300,0)" }, W);
+      el("path", { d: "M-200,1660 L-140,1560 L700,1560 L760,1660 Z", fill: "#7a2418" }, B);
+      el("path", { d: "M-140,1560 h840 v-18 h-840 Z", fill: PAL.gold }, B);
+      [-100, 250, 600].forEach((x) => el("path", { d: `M${x},1542 L${x + 10},700 L${x + 80},700 L${x + 90},1542 Z`, fill: "#d9cfb8" }, B));
+      el("path", { d: "M-160,700 h880 v-70 h-880 Z M-120,630 L280,480 L680,630 Z", fill: "#c9bea4" }, B);
+      const emp2 = cast(B, "emperor");
+      const exile = cast(B, "diplomat", { skin: PAL.skin, hat: false, tache: "#15100c" });
+      const banda = cast(B, "askari", { hat: "cap", hatColor: PAL.italD, band: "#15100c" });
+      const medal = el("circle", { r: 9, fill: PAL.gold, stroke: PAL.red, "stroke-width": 4 }, B);
+      const pats = [0, 1, 2].map((i) => { const c = cast(B, "patriot", i === 1 ? { beard: "#3a3028" } : {}); rifle(c.armF.hand, 150); return c; });
+      // --- C: Belay Zeleke
+      const C = el("g", { transform: "translate(4700,0)" }, W);
+      el("path", { d: "M-900,1900 L-900,1560 Q200,1300 540,1300 Q900,1300 2000,1560 L2000,1900 Z", fill: "#14121c" }, C);
+      el("path", { d: "M420,1310 L420,640 L760,640 M420,760 L540,640", stroke: "#0a090f", "stroke-width": 26, fill: "none", "stroke-linecap": "square" }, C);
+      const rope = el("path", { stroke: "#b9a070", "stroke-width": 7, fill: "none", "stroke-linecap": "round" }, C);
+      const cloth = el("path", { fill: "#cfc4aa" }, C);
+      const crowd = mob(C, 16, 155, [-300, 1400, 1640, 60], { h: 200, colors: ["#0a090f"], heads: ["#0a090f"] });
+      const p1 = plate(ui, "5 MAY 1941  ·  ADDIS ABABA", 130, 640, { size: 30 });
+      const p2 = plate(ui, "HONOURS FOR EXILES AND COLLABORATORS", 130, 640, { size: 24 });
+      const p3 = plate(ui, "THE PATRIOTS", 130, 1500, { size: 30, bar: "#2f7a3c" });
+      const p4 = plate(ui, "BELAY ZELEKE  ·  HANGED, 1945", 130, 1560, { size: 28, bar: PAL.red });
+
+      const clock = { t: 0 };
+      function render(t) {
+        const x = -200 + t * 90;
+        colB(t, 1, t * 90, 6.4);
+        brit1.at(x + 300, 1730, 1.0, false, 0, brit1.walk(t, 1, 5.6));
+        brit2.at(x + 470, 1750, 1.0, false, 0, brit2.walk(t + 0.5, 1, 5.6));
+        emp.at(x + 110, 1740, 0.98, false, 0, emp.walk(t + 0.2, 0.9, 5.6, 0.6));
+        eg.setAttribute("transform", `translate(${(x - 170).toFixed(1)},1730)`); efl.wave(t);
+        ug.setAttribute("transform", `translate(${(x + 600).toFixed(1)},1750)`); ufl.wave(t + 1);
+        // the honours
+        const pin1 = keys(t, [[6.2, 0], [7.2, 1], [7.8, 0.2], [8.2, 0]]), pin2 = keys(t, [[8.0, 0], [8.8, 1]]);
+        emp2.stand(t, 0).pose({ armF: [70 * Math.max(pin1, pin2), 30 * Math.max(pin1, pin2)] }).at(190, 1560, 0.98, false);
+        exile.stand(t, 1).pose({ lean: 6 * pin1 }).at(350, 1560, 0.98, true);
+        banda.stand(t, 2).pose({ lean: 5 * pin2 }).at(500, 1566, 0.98, true);
+        medal.setAttribute("cx", pin2 > 0.6 ? 492 : 338); medal.setAttribute("cy", 1560 - 300); medal.setAttribute("opacity", Math.max(keys(t, [[6.9, 0], [7.2, 1]]), 0).toFixed(2));
+        pats.forEach((c, i) => c.stand(t, i).pose({ armF: [28, 100], head: keys(t, [[7.6, 0], [8.8, 12 + i * 3]]), lean: -2 }).at(940 + i * 130, 1700 + i * 16, 0.98, true));
+        // the gallows
+        dusk.setAttribute("opacity", keys(t, [[8.9, 0], [10.2, 1]]).toFixed(3));
+        const sw = Math.sin(t * 1.6) * 16;
+        rope.setAttribute("d", `M760,640 Q${(760 + sw * 0.5).toFixed(1)},800 ${(760 + sw).toFixed(1)},930 a34,44 0 1 0 0.1,0`);
+        cloth.setAttribute("d", `M640,1300 Q700,${(1262 + Math.sin(t * 2) * 4).toFixed(1)} 800,1296 Q860,1290 900,1316 L640,1320 Z`);
+        crowd(t, 0.05, 0, 3);
+        p1(keys(t, [[0.5, 0], [1.1, 1], [4.6, 1], [5.0, 0]]));
+        p2(keys(t, [[5.9, 0], [6.5, 1], [9.0, 1], [9.3, 0]]));
+        p3(keys(t, [[7.2, 0], [7.8, 1], [9.0, 1], [9.3, 0]]));
+        p4(keys(t, [[10.4, 0], [11.0, 1], [13.5, 1]]));
+        cam(
+          spl(t, [[0, -260], [4.8, 180], [6.0, 2140], [7.4, 2240], [9.2, 2560], [10.4, 4840], [13.5, 4920]]),
+          spl(t, [[0, 440], [4.8, 420], [6.0, 300], [9.2, 330], [10.4, 60], [13.5, -20]]),
+          spl(t, [[0, 0.95], [4.8, 1.12], [5.4, 0.92], [6.0, 1.05], [9.2, 1.12], [9.8, 0.92], [10.4, 1.0], [13.5, 1.16]]),
+        );
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      window.__timelines["return"] = tl;
+    })();
+  </script>
+</template>

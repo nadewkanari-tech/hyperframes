@@ -1,0 +1,189 @@
+{
+  "fps": 30,
+  "seams": [
+    {
+      "id": "hook\u2192landing",
+      "cut": 10,
+      "technique": "zoom-through",
+      "exit": {
+        "selector": "#w-hook",
+        "axis": "z",
+        "dir": 1
+      },
+      "entry": {
+        "selector": "#w-landing",
+        "axis": "z",
+        "dir": 1,
+        "scanRoot": "#w-landing"
+      }
+    },
+    {
+      "id": "landing\u2192map",
+      "cut": 20,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-landing",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-map",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "map\u2192pashadies",
+      "cut": 30,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-map",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-pashadies",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "pashadies\u2192betrayal",
+      "cut": 40,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-pashadies",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-betrayal",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "betrayal\u2192crown",
+      "cut": 55,
+      "technique": "zoom-through",
+      "exit": {
+        "selector": "#w-betrayal",
+        "axis": "z",
+        "dir": 1
+      },
+      "entry": {
+        "selector": "#w-crown",
+        "axis": "z",
+        "dir": 1,
+        "scanRoot": "#w-crown"
+      }
+    },
+    {
+      "id": "crown\u2192cousins",
+      "cut": 66,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-crown",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-cousins",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "cousins\u2192webi",
+      "cut": 78,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-cousins",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-webi",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "webi\u2192addiqarro",
+      "cut": 93,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-webi",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-addiqarro",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "addiqarro\u2192debarwa",
+      "cut": 106,
+      "technique": "zoom-through",
+      "exit": {
+        "selector": "#w-addiqarro",
+        "axis": "z",
+        "dir": 1
+      },
+      "entry": {
+        "selector": "#w-debarwa",
+        "axis": "z",
+        "dir": 1,
+        "scanRoot": "#w-debarwa"
+      }
+    },
+    {
+      "id": "debarwa\u2192oromo",
+      "cut": 115,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-debarwa",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-oromo",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "oromo\u2192peace",
+      "cut": 125,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-oromo",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-peace",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "peace\u2192ending",
+      "cut": 137,
+      "technique": "zoom-through",
+      "exit": {
+        "selector": "#w-peace",
+        "axis": "z",
+        "dir": 1
+      },
+      "entry": {
+        "selector": "#w-ending",
+        "axis": "z",
+        "dir": 1,
+        "scanRoot": "#w-ending"
+      }
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #120c22;
+    }
+    #f-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="feast" data-width="1080" data-height="1920">
+    <svg id="f-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <defs>
+        <linearGradient id="f-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0b0a20" />
+          <stop offset="0.6" stop-color="#2a1a3e" />
+          <stop offset="0.75" stop-color="#4a2436" />
+        </linearGradient>
+        <radialGradient id="f-fireglow" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#ffb04a" stop-opacity="0.7" />
+          <stop offset="1" stop-color="#ff7a2a" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="f-flame" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="#fff0a8" />
+          <stop offset="0.35" stop-color="#ffb43c" />
+          <stop offset="0.75" stop-color="#e0521e" />
+          <stop offset="1" stop-color="#9a2412" stop-opacity="0.6" />
+        </linearGradient>
+      </defs>
+      <g id="f-world">
+        <rect x="-200" y="-200" width="1480" height="2400" fill="url(#f-sky)" />
+        <g id="f-stars"></g>
+        <path fill="#22183a" stroke="#2a1a14" stroke-width="4" d="M-60,1260 L-60,1130 C60,1120 100,1080 160,1074 L330,1070 C370,1076 390,1116 460,1126 C560,1138 600,1100 680,1090 L860,1086 C900,1092 920,1130 990,1140 L1140,1144 L1140,1260 Z" />
+        <circle cx="680" cy="1300" r="620" fill="url(#f-fireglow)" />
+        <g id="f-tree"></g>
+        <g id="f-eyes"></g>
+        <g id="f-people"></g>
+        <path fill="#2a1e22" stroke="#2a1a14" stroke-width="4" d="M-60,2000 L-60,1390 C200,1370 500,1384 760,1378 C900,1374 1000,1366 1140,1370 L1140,2000 Z" />
+        <path fill="url(#f-hatch)" d="M-60,2000 L-60,1500 C300,1480 700,1500 1140,1480 L1140,2000 Z" />
+        <g id="f-fire" transform="translate(680,1420)">
+          <path d="M-90,10 L90,-10 M-80,-14 L84,14 M-20,-24 L30,20" stroke="#4a2a1a" stroke-width="16" stroke-linecap="round" />
+          <g id="f-flames"></g>
+        </g>
+        <g id="f-jebena" transform="translate(860,1440)">
+          <path d="M-30,0 C-42,-26 -36,-54 -12,-62 L-9,-92 L9,-92 L12,-62 C36,-54 42,-26 30,0 Z" fill="#3a2418" stroke="#2a1a14" stroke-width="3.5" stroke-linejoin="round" />
+          <path d="M-32,-26 C-54,-36 -62,-54 -66,-72" fill="none" stroke="#3a2418" stroke-width="9" stroke-linecap="round" />
+          <path id="f-steam" d="M-62,-90 C-72,-120 -52,-140 -64,-170" fill="none" stroke="#fff8e8" stroke-width="5" stroke-linecap="round" opacity="0.5" />
+        </g>
+        <g id="f-embers"></g>
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "f";
+      /*@COMMON*/
+      const DUR = 10;
+      const tl = gsap.timeline({ paused: true });
+      stdDefs(document.getElementById("f-svg"));
+      fgPlants(document.getElementById("f-svg"), "#0c0810");
+      const GROUND = 1384;
+      const tree = drawWarka(document.getElementById("f-tree"), 300, GROUND, 0.9, {
+        trunk: "#5a3a3a",
+        trunkLight: "#a0603a",
+        trunkDark: "#3a2230",
+        leaf: "#2e4434",
+        leafLight: "#6a6a34",
+        leafDark: "#1e2a26",
+        ribbon: ["#c8403a", "#f2c14e", "#2f8a4a"],
+      }, { seed: 11 });
+      const eyes = drawBarkEyes(document.getElementById("f-eyes"), 300, 1010, 0.6, { trunk: "#5a3a3a" });
+      const R = rng(4);
+      const st = document.getElementById("f-stars");
+      for (let i = 0; i < 60; i++) el("circle", { cx: (R() * 1080).toFixed(1), cy: (R() * 900).toFixed(1), r: (1 + R() * 2).toFixed(1), fill: "#fff6dc", opacity: (0.3 + R() * 0.6).toFixed(2) }, st);
+      // villagers: a drummer, two dancers, a girl clapping
+      const pg = document.getElementById("f-people");
+      const drummer = drawHuman(pg, { kind: "man", H: 400, skin: "#6e4230" });
+      const drum = el("g", {}, pg);
+      el("path", { d: "M-40,-70 C-56,-30 -56,30 -40,70 L40,70 C56,30 56,-30 40,-70 Z", fill: "#8a4a2a", stroke: OUT, "stroke-width": 3.5 }, drum);
+      el("ellipse", { cx: 0, cy: -70, rx: 40, ry: 12, fill: "#e8d8b0", stroke: OUT, "stroke-width": 3.5 }, drum);
+      el("path", { d: "M-46,-30 L46,30 M-46,30 L46,-30", stroke: "#3a2418", "stroke-width": 3 }, drum);
+      const dancerM = drawHuman(pg, { kind: "man", H: 420, skin: "#82503a" });
+      const dancerW = drawHuman(pg, { kind: "woman", H: 400, cloth: "#f8f2e4" });
+      const girl = drawHuman(pg, { kind: "girl", H: 290, dress: "#f2c14e" });
+      // flames + embers
+      const fg = document.getElementById("f-flames");
+      const flames = [[-40, 1.1], [0, 1.5], [40, 1.2], [-15, 0.9], [22, 1.0]].map(([x, s], i) => {
+        const g = el("g", { transform: `translate(${x},-10)` }, fg);
+        return { f: el("path", { d: "M0,0 C-30,-6 -34,-46 -10,-90 C-8,-60 6,-56 10,-52 C12,-82 4,-112 16,-140 C40,-96 46,-40 30,-6 C22,2 8,2 0,0 Z", fill: "url(#f-flame)" }, g), s, i };
+      });
+      const eg = document.getElementById("f-embers");
+      const Re = rng(13);
+      const embers = [];
+      for (let i = 0; i < 40; i++) embers.push({ c: el("circle", { r: (1.5 + Re() * 3).toFixed(1), fill: Re() > 0.4 ? "#ffcf6a" : "#ff8a3a" }, eg), x0: 620 + Re() * 120, v: 60 + Re() * 90, ph: Re() * 6.28, sw: 10 + Re() * 30, off: Re() * 900 });
+      const steam = document.getElementById("f-steam");
+
+      const clock = { t: 0 };
+      function render(t) {
+        boilTick(t);
+        const f12 = Math.floor(t * 12);
+        tree.sway(t, 0.5);
+        flames.forEach(({ f, s, i }) => f.setAttribute("transform", `scale(${(s * (0.85 + 0.25 * hash(f12 + 99, i))).toFixed(3)},${(s * (0.8 + 0.4 * hash(f12, i))).toFixed(3)})`));
+        embers.forEach((e) => {
+          const H = 900, y = 1380 - ((t * e.v + e.off) % H);
+          e.c.setAttribute("cx", (e.x0 + Math.sin(t * 1.3 + e.ph) * e.sw).toFixed(1));
+          e.c.setAttribute("cy", y.toFixed(1));
+          e.c.setAttribute("opacity", Math.min(1, (1380 - y) / 120, (y - 480) / 300).toFixed(2));
+        });
+        steam.setAttribute("transform", `translate(${Math.sin(t * 2) * 6},0)`);
+        // the tree watches, half-lidded and content
+        setEyes(eyes, keys(t, [[0, 0.35], [5.4, 0.35], [5.9, 0.6], [9, 0.55]]), Math.sin(t * 0.7) * 0.4);
+        // drummer: two-hand beats on the kebero
+        drummer.P.setAttribute("transform", `translate(160,${GROUND})`);
+        drum.setAttribute("transform", `translate(104,${GROUND - 196}) rotate(-78) scale(0.72)`);
+        const beat = (t * 2.4) % 1;
+        poseArm(drummer, 50 + (beat < 0.5 ? 30 : 0) * (1 - (beat % 0.5) * 2), -60);
+        poseArm(drummer, 30 + (beat >= 0.5 ? 30 : 0) * (1 - (beat % 0.5) * 2), -60, 0, true);
+        // eskista: the shoulders bounce, the head stays level
+        const sh = (p, x, flip, ph) => {
+          const b = Math.abs(Math.sin(t * 9 + ph)) * -9;
+          p.P.setAttribute("transform", `translate(${x},${GROUND}) scale(${flip},1)`);
+          p.body.setAttribute("transform", `translate(0,${b.toFixed(2)})`);
+          poseArm(p, 22 + Math.sin(t * 9 + ph) * 10, -70, b);
+          poseArm(p, 18 - Math.sin(t * 9 + ph) * 10, -70, b, true);
+          poseLeg(p, 0, Math.sin(t * 4.5 + ph) * 8, -4);
+        };
+        sh(dancerM, 540, 1, 0);
+        sh(dancerW, 820, -1, 1.2);
+        girl.P.setAttribute("transform", `translate(990,${GROUND}) scale(-1,1)`);
+        const clap = Math.abs(Math.sin(t * 4.8));
+        poseArm(girl, 60 + clap * 25, -80);
+        poseArm(girl, 50 + clap * 25, -80, 0, true);
+        [drummer, dancerM, dancerW, girl].forEach((p, i) => p.face.set(keys(t, [[1 + i * 1.7, 0], [1.1 + i * 1.7, 1], [1.2 + i * 1.7, 0]]), "smile"));
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      tl.fromTo("#f-world", { scale: 1.1, svgOrigin: "560 1200" }, { scale: 1, duration: DUR, ease: "power1.out" }, 0);
+
+      window.__timelines["feast"] = tl;
+    })();
+  </script>
+</template>

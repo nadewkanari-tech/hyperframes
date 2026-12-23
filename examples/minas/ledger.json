@@ -1,0 +1,202 @@
+{
+  "fps": 30,
+  "seams": [
+    {
+      "id": "hook\u2192captive",
+      "cut": 13,
+      "technique": "zoom-through",
+      "exit": {
+        "selector": "#w-hook",
+        "axis": "z",
+        "dir": 1
+      },
+      "entry": {
+        "selector": "#w-captive",
+        "axis": "z",
+        "dir": 1,
+        "scanRoot": "#w-captive"
+      }
+    },
+    {
+      "id": "captive\u2192sea",
+      "cut": 25,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-captive",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-sea",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "sea\u2192exchange",
+      "cut": 35,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-sea",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-exchange",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "exchange\u2192temper",
+      "cut": 45,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-exchange",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-temper",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "temper\u2192semien",
+      "cut": 55,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-temper",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-semien",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "semien\u2192purge",
+      "cut": 64.5,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-semien",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-purge",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "purge\u2192jesuits",
+      "cut": 75.5,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-purge",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-jesuits",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "jesuits\u2192revolt",
+      "cut": 86.5,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-jesuits",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-revolt",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "revolt\u2192tazkaro",
+      "cut": 99,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-revolt",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-tazkaro",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "tazkaro\u2192turks",
+      "cut": 110,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-tazkaro",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-turks",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "turks\u2192enderta",
+      "cut": 120,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-turks",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-enderta",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "enderta\u2192verdict",
+      "cut": 130.5,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#w-enderta",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#w-verdict",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "verdict\u2192end",
+      "cut": 140,
+      "technique": "zoom-through",
+      "exit": {
+        "selector": "#w-verdict",
+        "axis": "z",
+        "dir": 1
+      },
+      "entry": {
+        "selector": "#w-end",
+        "axis": "z",
+        "dir": 1,
+        "scanRoot": "#w-end"
+      }
+    }
+  ]
+}

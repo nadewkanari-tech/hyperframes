@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>The First Hijra</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #070b16; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #070b16; }
+      .swrap { position: absolute; inset: 0; }
+      /* TikTok-style captions: an overlay on the film, word by word */
+      #caps { position: absolute; left: 120px; right: 180px; top: 330px; height: 240px; z-index: 40; pointer-events: none; }
+      .cg { position: absolute; left: 0; right: 0; top: 0; text-align: center; }
+      .cgi { position: relative; display: inline-block; padding: 14px 34px 20px; }
+      .cgi .plate { position: absolute; inset: 0; background: #f3e4c3; filter: url(#cap-rough); box-shadow: 0 14px 30px rgba(20, 8, 4, 0.5); }
+      .cw {
+        position: relative; display: inline-block; margin: 0 8px;
+        font-family: "EB Garamond", serif; font-weight: 700; font-size: 66px; line-height: 1.12;
+        color: #2b1b12;
+      }
+      .cw.em { color: #8f3519; font-style: italic; }
+      #grain { position: absolute; inset: 0; z-index: 50; pointer-events: none; opacity: 0.5; mix-blend-mode: multiply; }
+      #vig { position: absolute; inset: 0; z-index: 51; pointer-events: none; background: radial-gradient(ellipse 80% 72% at 50% 46%, rgba(0,0,0,0) 52%, rgba(30, 14, 6, 0.5) 100%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="/*@TOTAL*/" data-width="1080" data-height="1920">
+<!--@HOSTS-->
+      <div id="caps" data-layout-allow-caption-zone></div>
+      <svg id="grain" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+        <filter id="cap-rough" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="4" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="12" xChannelSelector="R" yChannelSelector="G" /></filter>
+        <filter id="paper-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="7" result="g" /><feColorMatrix in="g" type="matrix" values="0 0 0 0 0.62  0 0 0 0 0.52  0 0 0 0 0.40  0 0 0 -1.1 1.05" /></filter>
+        <filter id="paper-fibre" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.03" numOctaves="2" seed="3" result="f" /><feColorMatrix in="f" type="matrix" values="0 0 0 0 0.80  0 0 0 0 0.70  0 0 0 0 0.56  0 0 0 -0.9 0.95" /></filter>
+        <rect width="1080" height="1920" filter="url(#paper-grain)" />
+        <rect width="1080" height="1920" filter="url(#paper-fibre)" opacity="0.6" />
+      </svg>
+      <div id="vig" data-layout-ignore></div>
+
+<!--@AUDIO-->
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: /*@TOTAL*/ }, 0);
+      window.__timelines["main"] = tl;
+
+      // ---- captions: groups of up to three words, each word pops on its spoken time
+      (function () {
+        const CAPS = /*@CAPS*/[];
+        const host = document.getElementById("caps");
+        CAPS.forEach((g, gi) => {
+          const div = document.createElement("div");
+          div.className = "cg";
+          div.id = "cg" + gi;
+          const box = document.createElement("div");
+          box.className = "cgi";
+          const plate = document.createElement("div");
+          plate.className = "plate";
+          box.appendChild(plate);
+          div.appendChild(box);
+          g.w.forEach(([txt, at, em], wi) => {
+            const s = document.createElement("span");
+            s.className = "cw" + (em ? " em" : "");
+            s.id = "cg" + gi + "w" + wi;
+            s.textContent = txt;
+            box.appendChild(s);
+            box.appendChild(document.createTextNode(" "));
+          });
+          host.appendChild(div);
+          gsap.set(div, { autoAlpha: 0 });
+          tl.set(div, { autoAlpha: 1 }, g.w[0][1]);
+          tl.fromTo(plate, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.22, ease: "power3.out" }, g.w[0][1] - 0.05);
+          tl.set(div, { autoAlpha: 0 }, g.out);
+          g.w.forEach(([txt, at, em], wi) => {
+            tl.fromTo("#cg" + gi + "w" + wi, { opacity: 0, filter: "blur(6px)", y: 6 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.18, ease: "power2.out" }, at);
+          });
+        });
+      })();
+
+      // <seams:auto>
+      // </seams:auto>
+    </script>
+  </body>
+</html>

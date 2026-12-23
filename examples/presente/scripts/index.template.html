@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Presente</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Fell"; src: url("assets/fonts/im-fell-english-latin-400-normal.woff2") format("woff2"); font-display: block; }
+      @font-face { font-family: "Fell"; font-style: italic; src: url("assets/fonts/im-fell-english-latin-400-italic.woff2") format("woff2"); font-display: block; }
+      @font-face { font-family: "Hand"; src: url("assets/fonts/homemade-apple-latin-400-normal.woff2") format("woff2"); font-display: block; }
+      @font-face { font-family: "EB Garamond"; src: url("assets/fonts/EBGaramond-400.woff2") format("woff2"); font-display: block; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; }
+      #film, #cast, #front, #rain { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      #imgs { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
+      #ledger { position: absolute; left: 0; top: 0; width: 760px; height: 1000px; transform-origin: 0 0; z-index: 10; opacity: 0; }
+      .row { position: absolute; left: 0; right: 0; height: 60px; font-family: "Hand", cursive; font-size: 25px; color: rgba(38, 26, 18, 0.86); white-space: nowrap; }
+      .row span { position: absolute; top: 0; }
+      .row .no { left: 8px; width: 70px; text-align: right; } .row .nm { left: 100px; } .row .dt { left: 450px; } .row .st { left: 600px; color: rgba(110, 26, 16, 0.9); }
+      .row.fresh { color: rgba(8, 6, 6, 0.97); } .row.fresh .st { color: rgba(8, 6, 6, 0.97); }
+      .head { position: absolute; left: 0; right: 0; top: 0; text-align: center; font-family: "Fell", serif; font-style: italic; font-size: 30px; color: rgba(40, 28, 20, 0.8); letter-spacing: 2px; }
+      #title, #end { position: absolute; left: 0; right: 0; text-align: center; z-index: 30; color: #ece4d6; text-shadow: 0 0 24px rgba(0, 0, 0, 0.9), 0 0 6px rgba(0, 0, 0, 0.9); }
+      #title { top: 760px; } #end { top: 800px; }
+      .big { font-family: "Fell", serif; font-size: 124px; letter-spacing: 10px; line-height: 1; }
+      .big span { display: inline-block; }
+      .small { font-family: "Fell", serif; font-style: italic; font-size: 46px; letter-spacing: 3px; margin-top: 30px; color: #c9bfae; }
+      #subs { position: absolute; left: 90px; right: 90px; top: 1290px; height: 150px; z-index: 40; pointer-events: none; }
+      .sub {
+        position: absolute; left: 0; right: 0; top: 0; text-align: center; white-space: pre-line;
+        font-family: "EB Garamond", serif; font-weight: 400; font-size: 52px; line-height: 1.18; color: #f1ebe0;
+        text-shadow: 0 0 10px rgba(0, 0, 0, 0.95), 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 30px rgba(0, 0, 0, 0.85);
+      }
+      .sub.i { font-family: "Fell", serif; font-style: italic; font-size: 60px; color: #d9d2c4; letter-spacing: 2px; }
+      #grain { position: absolute; inset: 0; z-index: 50; pointer-events: none; opacity: 0.3; mix-blend-mode: overlay; }
+      #vig { position: absolute; inset: 0; z-index: 51; pointer-events: none; background: radial-gradient(ellipse 80% 62% at 50% 45%, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.72) 100%); }
+      #fade { position: absolute; inset: 0; z-index: 60; pointer-events: none; background: #000; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="/*@TOTAL*/" data-width="1080" data-height="1920">
+      <div id="imgs" data-layout-ignore>
+<!--@IMGS-->
+      </div>
+      <canvas id="film" class="clip" width="1080" height="1920" data-start="0" data-duration="/*@TOTAL*/" data-track-index="0"></canvas>
+      <canvas id="cast" width="1080" height="1920" data-layout-ignore></canvas>
+      <canvas id="front" width="1080" height="1920" data-layout-ignore></canvas>
+      <canvas id="rain" width="1080" height="1920" data-layout-ignore></canvas>
+      <div id="ledger" data-layout-ignore><div class="head">Registro dei lavoratori &middot; Strada Dur Amba</div></div>
+      <div id="title"><div class="big" id="tword"></div><div class="small">Ethiopia, 1945</div></div>
+      <div id="end"><div class="big">PRESENTE</div><div class="small">an original ghost story</div></div>
+      <div id="subs" data-layout-allow-caption-zone></div>
+      <svg id="grain" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+        <filter id="film-grain" x="0" y="0" width="100%" height="100%"><feTurbulence id="grain-turb" type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="1" result="g" /><feColorMatrix in="g" type="saturate" values="0" /></filter>
+        <rect width="1080" height="1920" filter="url(#film-grain)" />
+      </svg>
+      <div id="vig" data-layout-ignore></div>
+      <div id="fade" data-layout-ignore></div>
+      <audio id="mix" class="clip" src="assets/audio/presente-mix.mp3" data-start="0" data-duration="/*@TOTAL*/" data-track-index="2" data-volume="1"></audio>
+    </div>
+    <script>
+/*@PLATEJS*/
+    </script>
+    <script>
+/*@CASTJS*/
+    </script>
+    <script>
+/*@SCENESJS*/
+    </script>
+    <script>
+      const TOTAL = /*@TOTAL*/;
+      const SHOTS = /*@SHOTS*/[];
+      const FX = /*@FX*/{};
+      const ANCH = /*@ANCH*/{};
+      const cctx = document.getElementById("cast").getContext("2d");
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: TOTAL }, 0);
+      window.__timelines["main"] = tl;
+
+      const imgs = {};
+      document.querySelectorAll("#imgs img").forEach((im) => (imgs[im.id.slice(2)] = im));
+      const plates = window.makePlates(document.getElementById("film"), imgs);
+      const fronts = window.makePlates(document.getElementById("front"), imgs, { alpha: true });
+      const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+      const lerp = (a, b, u) => a + (b - a) * u;
+      const ease = (u) => 0.45 * u + 0.55 * (0.5 - 0.5 * Math.cos(Math.PI * u));
+      const flick = (t) => Math.sin(t * 7.3) * 0.5 + Math.sin(t * 13.1 + 1.3) * 0.3 + Math.sin(t * 23.7 + 0.4) * 0.2;
+      function lightning(t) {
+        let k = 0;
+        for (const L of FX.lightning) {
+          const d = t - L;
+          if (d >= 0 && d < 1.5) k += Math.exp(-d * 11) * 1.3 + (d > 0.2 ? Math.exp(-(d - 0.2) * 6) * 0.9 : 0);
+        }
+        return k;
+      }
+      function shake(t) {
+        let x = 0, y = 0;
+        for (const K of FX.knocks) {
+          const d = t - K;
+          if (d >= 0 && d < 0.6) { const a = Math.exp(-d * 11) * 0.007; x += a * Math.sin(d * 97); y += a * Math.cos(d * 73); }
+        }
+        return [x, y];
+      }
+      function cam(s, t) {
+        const u = ease(clamp((t - s.t) / (s.e - s.t), 0, 1));
+        return {
+          zoom: lerp(s.z[0], s.z[1], u),
+          pan: [lerp(s.pan[0][0], s.pan[1][0], u), lerp(s.pan[0][1], s.pan[1][1], u)],
+          par: [lerp(s.par[0][0], s.par[1][0], u), lerp(s.par[0][1], s.par[1][1], u)],
+        };
+      }
+      // rain: two layers of streaks from a seeded generator
+      const rc = document.getElementById("rain").getContext("2d");
+      let seed = 7;
+      const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      const drops = Array.from({ length: 360 }, (_, i) => ({ x: rnd() * 1400, y: rnd() * 2100, v: 1700 + rnd() * 900, l: 24 + rnd() * 60, w: i % 6 === 0 ? 2.6 : 1.2, a: 0.18 + rnd() * 0.3 }));
+      function rain(t, amt) {
+        rc.clearRect(0, 0, 1080, 1920);
+        if (amt < 0.02) return;
+        rc.lineCap = "round";
+        for (const d of drops) {
+          const y = ((d.y + d.v * t) % 2100) - 100, x = ((d.x - 0.16 * d.v * t) % 1400 + 1400) % 1400 - 160;
+          rc.strokeStyle = `rgba(205,212,222,${d.a * amt})`; rc.lineWidth = d.w;
+          rc.beginPath(); rc.moveTo(x, y); rc.lineTo(x + 0.16 * d.l, y - d.l); rc.stroke();
+        }
+      }
+      // the ledger: rows written in the clerk's hand, pinned to the page in the painting
+      const LEDGER = { x0: 0.2, y0: 0.24, x1: 0.8, y1: 0.78 };
+      function ledgerBox(id) {
+        const A = ANCH[id];
+        if (A && A.tl && A.br) { LEDGER.x0 = A.tl[0]; LEDGER.y0 = A.tl[1]; LEDGER.x1 = A.br[0]; LEDGER.y1 = A.br[1]; }
+      }
+      const led = document.getElementById("ledger");
+      function rows(mode) {
+        led.querySelectorAll(".row").forEach((r) => r.remove());
+        const list = mode === "names"
+          ? FX.names.map((n, i) => [i + 1, n, FX.dates[i], "morto"])
+          : [[409, "Ayele Birru", "2.II.41", "morto"], [410, "Wolde Tekle", "2.II.41", "morto"], [411, "Mesfin Gudeta", "14.II.41", "morto"], [412, "Fikre Selassie", "14.II.41", "morto"], [413, "Dawit Haile", "1945", "presente"]];
+        list.forEach((r, i) => {
+          const d = document.createElement("div");
+          d.className = "row" + (r[0] === 413 ? " fresh" : "");
+          d.style.top = (70 + i * (mode === "names" ? 64 : 92)) + "px";
+          d.innerHTML = `<span class="no">${r[0]}.</span><span class="nm">${r[1]}</span><span class="dt">${r[2]}</span><span class="st">${r[3]}</span>`;
+          led.appendChild(d);
+        });
+      }
+      let ledMode = "";
+      function ledger(s, c, alpha, t) {
+        if (!s || !s.ledger) { led.style.opacity = 0; return; }
+        if (ledMode !== s.ledger) { rows(s.ledger); ledMode = s.ledger; ledgerBox(s.img); }
+        const sx = (1080 / 1920) / (1152 / 2016);
+        const q = (bx, by) => [(0.5 + (bx - 0.5 - c.pan[0]) * c.zoom / sx) * 1080, (0.5 + (by - 0.5 - c.pan[1]) * c.zoom) * 1920];
+        const [ax, ay] = q(LEDGER.x0, LEDGER.y0), [bx, by] = q(LEDGER.x1, LEDGER.y1);
+        led.style.transform = `translate(${ax}px,${ay}px) scale(${(bx - ax) / 760},${(by - ay) / 1000})`;
+        led.style.opacity = alpha;
+        if (s.ledger === "names") {
+          // "Morto": the dead column darkens as the word is spoken
+          const k = clamp((t - 59.0) / 0.6, 0, 1);
+          led.querySelectorAll(".st").forEach((e) => (e.style.opacity = 0.35 + 0.65 * k));
+        } else {
+          const fresh = led.querySelector(".fresh");
+          const nm = clamp((t - 103.2) / 2.0, 0, 1), st = clamp((t - 107.0) / 0.9, 0, 1);
+          fresh.querySelector(".no").style.clipPath = `inset(0 ${100 - 100 * clamp(nm * 4, 0, 1)}% 0 0)`;
+          fresh.querySelector(".nm").style.clipPath = `inset(0 ${100 - 100 * nm}% 0 0)`;
+          fresh.querySelector(".dt").style.clipPath = `inset(0 ${100 - 100 * clamp(nm * 1.5 - 0.5, 0, 1)}% 0 0)`;
+          fresh.querySelector(".st").style.clipPath = `inset(0 ${100 - 100 * st}% 0 0)`;
+        }
+      }
+      // plate coordinates (u, v in 0..1, depth d) -> screen px, the inverse of the plate shader's camera
+      function projector(s, zoom, pan, par, sh) {
+        const im = imgs[s.img], ia = im && im.naturalWidth ? im.naturalWidth / im.naturalHeight : 1152 / 2016, sa = 1080 / 1920;
+        const sx = sa < ia ? sa / ia : 1, sy = sa < ia ? 1 : ia / sa;
+        const P = (u, v, d = 0.5) => {
+          const bx = u - (d - 0.5) * par[0], by = v - (d - 0.5) * par[1];
+          return [(0.5 + ((bx - 0.5 - pan[0] - sh[0]) * zoom) / sx) * 1080, (0.5 + ((by - 0.5 - pan[1] - sh[1]) * zoom) / sy) * 1920];
+        };
+        const A = ANCH[s.img] || {};
+        // an anchor: where it is on screen (moved dx metres right and dy metres up, in the anchor's plane), and the
+        // figure scale for someone h metres tall standing there
+        const at = (name, dx = 0, dy = 0, h = 1.75) => {
+          const a = A[name] || [0.5, 0.9, 400, 0.5], H = A.H || 2016, W = A.W || 1152;
+          return { p: P(a[0] + (dx * a[2]) / W, a[1] - (dy * a[2]) / H, a[3]), s: (h * a[2] * 1920 * zoom) / (H * sy * 1000), d: a[3], ppm: (a[2] * 1920 * zoom) / (H * sy) };
+        };
+        return { P, at, names: Object.keys(A).filter((n) => n !== "H" && n !== "W"), A };
+      }
+      function render(t) {
+        plates.clear(); fronts.clear();
+        cctx.clearRect(0, 0, 1080, 1920);
+        let rainAmt = 0, top = null, topC = null, topA = 0;
+        for (const s of SHOTS) {
+          if (t < s.t || t >= s.e || s.img === "end") continue;
+          const a = s.xin > 0 ? clamp((t - s.t) / s.xin, 0, 1) : 1;
+          const c = cam(s, t);
+          let exp = (s.exp || 1) * (1 + (s.flick || 0) * flick(t)) * (1 + lightning(t));
+          let zoom = c.zoom;
+          for (const ch of FX.chorus || []) { const d = t - ch; if (d >= 0 && d < 0.8) { exp *= 1 + 0.9 * Math.exp(-d * 9); zoom *= 1 + 0.05 * Math.exp(-d * 5); } }
+          const mix = s.mix ? clamp((t - s.mix[0]) / (s.mix[1] - s.mix[0]), 0, 1) : 0;
+          const sh = shake(t);
+          const outA = s.o !== undefined && s.e > s.o ? 1 - clamp((t - s.o) / (s.e - s.o), 0, 1) : 1;
+          const look = { img: s.img, alt: s.alt, mix, zoom, pan: c.pan, par: c.par, focus: 0.5, exp, fog: s.fog || 0, warm: s.warm || 0, sat: s.sat ?? 0.85, alpha: a, shake: sh, t };
+          plates.draw(look);
+          if (imgs[s.img + "_fg"]) fronts.draw(Object.assign({}, look, { img: s.img + "_fg", alt: s.img + "_fg", dep: s.img + "_d", fog: 0, alpha: a * outA }));
+          const scene = window.SCENES[s.scene || s.img];
+          if (scene) {
+            const pj = projector(s, zoom, c.pan, c.par, sh);
+            cctx.save();
+            scene(cctx, { t, lt: t - s.t, u: clamp((t - s.t) / (s.e - s.t), 0, 1), P: pj.P, at: pj.at, names: pj.names, raw: pj.A, zoom, alpha: a * outA, flick: 1 + 0.12 * flick(t) * (1 + lightning(t)), exp });
+            cctx.restore();
+          }
+          rainAmt = lerp(rainAmt, s.rain || 0, a);
+          if (s.ledger || (top && top.ledger)) { if (s.ledger) { top = s; topC = { zoom, pan: c.pan }; topA = a; } else topA = Math.min(topA, 1 - a); }
+        }
+        rain(t, rainAmt);
+        ledger(top, topC, topA, t);
+      }
+      const clock = { t: 0 };
+      tl.fromTo(clock, { t: 0 }, { t: TOTAL, duration: TOTAL, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      Object.values(imgs).forEach((im) => im.addEventListener("load", () => render(clock.t)));
+
+      // title and end card
+      const tw = document.getElementById("tword");
+      "PRESENTE".split("").forEach((ch) => { const s = document.createElement("span"); s.textContent = ch; tw.appendChild(s); });
+      gsap.set("#title, #end", { autoAlpha: 0 });
+      tl.set("#title", { autoAlpha: 1 }, 0.9);
+      tl.fromTo("#tword span", { autoAlpha: 0, y: 14, filter: "blur(8px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.9, stagger: 0.12, ease: "power2.out" }, 0.9);
+      tl.fromTo("#title .small", { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.0 }, 2.2);
+      tl.to("#title", { autoAlpha: 0, duration: 0.8, ease: "power1.in" }, 4.4);
+      tl.fromTo("#end", { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.4, ease: "power1.out" }, 119.8);
+
+      const turb = document.getElementById("grain-turb");
+      const g = { t: 0 };
+      tl.fromTo(g, { t: 0 }, { t: TOTAL, duration: TOTAL, ease: "none", onUpdate: () => turb.setAttribute("seed", String(1 + (Math.floor(g.t * 24) % 97))) }, 0);
+      const fade = document.getElementById("fade");
+      tl.fromTo(fade, { opacity: 1 }, { opacity: 0, duration: 1.2, ease: "power1.out" }, 0);
+      tl.to(fade, { opacity: 1, duration: 0.05 }, 119.05);
+      tl.to(fade, { opacity: 0, duration: 0.6 }, 119.3);
+      tl.to(fade, { opacity: 1, duration: 1.2, ease: "power1.in" }, TOTAL - 1.2);
+      (function () {
+        const SUBS = /*@CAPS*/[];
+        const host = document.getElementById("subs");
+        SUBS.forEach((s, i) => {
+          const d = document.createElement("div");
+          d.className = "sub" + (s.i ? " i" : "");
+          d.id = "sub" + i;
+          d.textContent = s.s;
+          host.appendChild(d);
+          gsap.set(d, { autoAlpha: 0 });
+          tl.fromTo(d, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.25, ease: "power2.out" }, s.t);
+          tl.to(d, { autoAlpha: 0, duration: 0.2, ease: "power2.in" }, Math.max(s.t + 0.4, s.e - 0.2));
+        });
+      })();
+    </script>
+  </body>
+</html>

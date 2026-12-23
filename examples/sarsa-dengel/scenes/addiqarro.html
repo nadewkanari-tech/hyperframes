@@ -1,0 +1,172 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #5a3040;
+    }
+    #a-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="addiqarro" data-width="1080" data-height="1920">
+    <svg id="a-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <defs>
+        <linearGradient id="a-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3a2a4a" />
+          <stop offset="0.5" stop-color="#a04a4a" />
+          <stop offset="0.66" stop-color="#f0a060" />
+        </linearGradient>
+        <linearGradient id="a-sky2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#5a6a8a" />
+          <stop offset="0.6" stop-color="#e8b880" />
+        </linearGradient>
+        <radialGradient id="a-burst" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#fff2c0" stop-opacity="0.9" />
+          <stop offset="1" stop-color="#ffb060" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <g id="a-shake">
+        <g id="a-world" filter="url(#a-boil)">
+          <g id="a-A">
+            <rect x="-300" y="-300" width="1680" height="2600" fill="url(#a-sky)" />
+            <g id="a-Afar"></g>
+            <path fill="#7a5a4a" stroke="#22140f" stroke-width="5" d="M-300,2300 L-300,1500 C200,1480 700,1500 1400,1480 L1400,2300 Z" />
+            <path fill="url(#a-hatch)" d="M-300,1880 C200,1860 700,1880 1400,1860 L1400,2300 L-300,2300 Z" />
+            <g id="a-Aarmy"></g>
+            <g id="a-Alead"></g>
+          </g>
+          <g id="a-B">
+            <rect x="-300" y="-300" width="1680" height="2600" fill="url(#a-sky2)" />
+            <g id="a-Bfar"></g>
+            <path fill="#a8905a" stroke="#22140f" stroke-width="5" d="M-300,2300 L-300,1500 C200,1480 700,1500 1400,1480 L1400,2300 Z" />
+            <path fill="url(#a-hatch)" d="M-300,1900 C200,1880 700,1900 1400,1880 L1400,2300 L-300,2300 Z" />
+            <g id="a-ott"></g>
+            <g id="a-leaders"></g>
+            <g id="a-eth"></g>
+            <g id="a-horse"></g>
+            <circle id="a-burstC" cx="560" cy="1520" r="420" fill="url(#a-burst)" opacity="0" />
+            <g id="a-dust"></g>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "a";
+      /*@COMMON*/
+      const DUR = 13;
+      const CUT = 5.3;
+      const tl = gsap.timeline({ paused: true });
+      stdDefs(document.getElementById("a-svg"));
+      const A = document.getElementById("a-A"), B = document.getElementById("a-B");
+      // ---- set A: the rebels march with the Pasha
+      drawAmbas(document.getElementById("a-Afar"), 1400, ["#6a4a5a", "#4e3a4a"], 17);
+      const armA = army(document.getElementById("a-Aarmy"), { who: ["jan", "jan2"], rows: 2, cols: 4, x: -420, y: 1700, dx: 120, H: 330, rowDy: 70, rowDx: 50, seed: 19, weapon: "musket", facing: "right" });
+      const la = document.getElementById("a-Alead");
+      const ahmadA = cast(la, "ahmad", 440);
+      const yeshaqA = cast(la, "yeshaq", 430);
+      const fA = banner(yeshaqA.handB, 460, "ottoman");
+      // ---- set B: Addi Qarro
+      drawAmbas(document.getElementById("a-Bfar"), 1400, ["#9a8a8a", "#7a6a6a"], 27);
+      const ott = army(document.getElementById("a-ott"), { who: ["jan", "jan2"], rows: 2, cols: 3, x: -260, y: 1700, dx: 120, H: 330, rowDy: 70, rowDx: 50, seed: 23, weapon: "musket", facing: "right" });
+      const lb = document.getElementById("a-leaders");
+      const ahmad = cast(lb, "ahmad", 430);
+      const sAhmad = scimitar(ahmad.hand, 130);
+      const yeshaq = cast(lb, "yeshaq", 420);
+      const yFlag = el("g", {}, yeshaq.handB);
+      const fB = banner(yFlag, 460, "ottoman");
+      const eth = army(document.getElementById("a-eth"), { who: ["warrior", "warrior2"], rows: 2, cols: 3, x: 1260, y: 1720, dx: 120, H: 340, rowDy: 70, rowDx: 50, seed: 29, weapon: "spear", shields: true });
+      const horse = drawHorse(document.getElementById("a-horse"), 1, "#e8e0d0", "#7a1f3a");
+      const sarsa = mount(horse, "sarsa", 310);
+      const sword = scimitar(sarsa.hand, 130);
+      const eFlag = el("g", {}, sarsa.handB);
+      const eW = banner(eFlag, 380, "eth");
+      const dust = makeMist(document.getElementById("a-dust"), 10, 4, [-200, 1560, 1500, 160], "#e8d8b0", 0.35);
+      const burst = document.getElementById("a-burstC");
+      const shake = document.getElementById("a-shake");
+
+      const clock = { t: 0 };
+      function render(t) {
+        boilTick(t);
+        const w = keys(t, [[CUT - 0.3, 0], [CUT + 0.3, 1]]);
+        A.setAttribute("transform", `translate(${(-w * 1400).toFixed(1)},0)`);
+        B.setAttribute("transform", `translate(${((1 - w) * 1400).toFixed(1)},0)`);
+        A.setAttribute("display", w < 1 ? "inline" : "none");
+        B.setAttribute("display", w > 0 ? "inline" : "none");
+        if (w < 1) {
+          const m = keys(t, [[0, 0], [5.6, 1]]);
+          armA.pose(t, 1, m * 360);
+          ahmadA.P.setAttribute("transform", `translate(${(500 + m * 260).toFixed(1)},1740) scale(-1,1)`);
+          yeshaqA.P.setAttribute("transform", `translate(${(260 + m * 260).toFixed(1)},1720) scale(-1,1)`);
+          walkPose(ahmadA, t, 1, 6);
+          walkPose(yeshaqA, t + 0.5, 1, 6);
+          poseArm(ahmadA, 40 + Math.sin(t * 2) * 6, -50);
+          poseArm(ahmadA, 20, -30, 0, true);
+          poseArm(yeshaqA, 20, -40);
+          poseArm(yeshaqA, 30, -50, 0, true);
+          ahmadA.face.set(keys(t, [[2, 0], [2.1, 1], [2.2, 0]]), "sly");
+          yeshaqA.face.set(0, "sly");
+          fA(t);
+        }
+        if (w > 0) {
+          // the two lines run at each other and meet "head-on"
+          const run = keys(t, [[CUT + 0.2, 0], [7.7, 1]]);
+          ott.pose(t, run > 0 && run < 1 ? 1 : 0, run * 300, keys(t, [[6.0, 0], [6.6, 1]]));
+          eth.pose(t, run > 0 && run < 1 ? 1 : 0, -run * 520, keys(t, [[6.4, 0], [7.0, 1], [11.2, 1], [11.6, 0.2], [12, 1]]));
+          horse.G.setAttribute("transform", `translate(${(1400 - run * 560).toFixed(1)},1840) scale(0.95)`);
+          horse.set(t, run > 0 && run < 1 ? 1 : 0.15, 10);
+          const swing = t > 7.5 && t < 9.4 ? Math.max(0, Math.sin((t - 7.5) * 7)) : 0;
+          poseArm(sarsa, 120 - swing * 70, -30);
+          sword.setAttribute("transform", "rotate(-40)");
+          poseArm(sarsa, 40, -60, 0, true);
+          upright(eFlag, 40, -60);
+          eW(t);
+          sarsa.face.set(0, "calm");
+          // the Pasha falls, then the traitor
+          const pf = keys(t, [[8.8, 0], [9.5, 1]]);
+          const yf = keys(t, [[10.1, 0], [10.8, 1]]);
+          const ax = 330 + run * 220, yx = 150 + run * 220;
+          if (pf > 0) fallPose(ahmad, ax, 1730, pf, 1, true);
+          else ahmad.P.setAttribute("transform", `translate(${ax.toFixed(1)},1730) scale(-1,1)`);
+          if (yf > 0) fallPose(yeshaq, yx, 1710, yf, 1, true);
+          else yeshaq.P.setAttribute("transform", `translate(${yx.toFixed(1)},1710) scale(-1,1)`);
+          walkPose(ahmad, t, run > 0 && run < 1 ? 1 : 0, 7);
+          walkPose(yeshaq, t + 0.4, run > 0 && run < 1 ? 1 : 0, 7);
+          poseArm(ahmad, 110 - pf * 60, -30);
+          sAhmad.setAttribute("transform", "rotate(-40)");
+          poseArm(ahmad, 20, -40, 0, true);
+          poseArm(yeshaq, 20 + yf * 60, -40);
+          poseArm(yeshaq, 30, -50, 0, true);
+          upright(yFlag, 30, -50, yf * 60);
+          ahmad.face.set(pf, pf > 0 ? "fear" : "sly");
+          yeshaq.face.set(yf, yf > 0 || pf > 0.5 ? "fear" : "sly");
+          fB(t);
+          // the Ottoman line breaks and fades back
+          ott.men.forEach((m) => m.r.P.setAttribute("opacity", (1 - keys(t, [[10.6, 0], [11.6, 1]])).toFixed(3)));
+          const clash = t - 7.7;
+          burst.setAttribute("opacity", (clash > 0 ? Math.max(0, 1 - clash * 1.4) : 0).toFixed(3));
+          const sh = clash > 0 ? Math.exp(-clash * 4) * 18 : 0;
+          shake.setAttribute("transform", `translate(${(Math.sin(t * 70) * sh).toFixed(2)},${(Math.cos(t * 53) * sh).toFixed(2)})`);
+          dust(t * (clash > -0.6 && clash < 2.4 ? 6 : 1));
+        }
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      stamp(tl, "YESHAQ REBELS AGAIN", 0.4, 2.7);
+      stamp(tl, "AHMAD PASHA", 2.9, 5.0);
+      stamp(tl, "ADDI QARRO · 1578", 5.6, 12.6);
+      tl.fromTo("#a-world", { scale: 1.36, x: 0, svgOrigin: "540 1700" }, { scale: 1.46, x: -80, duration: 5, ease: "sine.inOut" }, 0);
+      tl.to("#a-world", { scale: 1.3, x: 0, duration: 0.6, ease: "power2.inOut" }, CUT - 0.3);
+      tl.to("#a-world", { scale: 1.4, duration: 2.2, ease: "power2.in" }, 5.6);
+      tl.to("#a-world", { scale: 1.7, x: 240, y: 10, duration: 2.2, ease: "power2.inOut" }, 8.4);
+      tl.to("#a-world", { scale: 1.45, x: 80, duration: 2.0, ease: "power2.inOut" }, 11.0);
+
+      window.__timelines["addiqarro"] = tl;
+    })();
+  </script>
+</template>

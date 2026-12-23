@@ -1,0 +1,121 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #e8d8b0;
+    }
+    #a-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="aksum" data-width="1080" data-height="1920">
+    <svg id="a-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <defs>
+        <linearGradient id="a-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8fb4c8" />
+          <stop offset="0.45" stop-color="#e8e0c0" />
+          <stop offset="0.65" stop-color="#f4d8a0" />
+        </linearGradient>
+      </defs>
+      <g id="a-world" filter="url(#a-boil)">
+        <rect x="-300" y="-300" width="1680" height="2600" fill="url(#a-sky)" />
+        <g fill="#fbf4e2" stroke="#6f5a48" stroke-width="3" stroke-opacity="0.6">
+          <path d="M120,360 C130,330 180,322 204,340 C220,310 284,306 304,338 C334,330 372,342 372,366 L136,366 C112,364 108,352 120,360 Z" />
+          <path d="M700,240 C712,214 752,206 772,222 C788,196 840,196 856,222 C882,214 912,226 912,248 L712,248 C690,246 686,234 700,240 Z" />
+        </g>
+        <path fill="#a9a998" stroke="#4f4a44" stroke-width="3" d="M-60,1200 L-60,980 C20,976 60,940 110,932 L260,928 C300,934 320,976 380,984 C460,990 500,958 560,950 L740,946 C780,952 800,990 870,996 C950,1002 1000,970 1060,962 L1140,960 L1140,1200 Z" />
+        <path fill="#a49a5a" stroke="#3d3622" stroke-width="3" d="M-60,1400 L-60,1100 C120,1074 260,1050 420,1056 C560,1062 640,1100 780,1098 C920,1096 1020,1060 1140,1056 L1140,1400 Z" />
+        <g id="a-stelae"></g>
+        <g id="a-palace"></g>
+        <path fill="#c9a56b" stroke="#22140f" stroke-width="4" d="M-60,2000 L-60,1480 C200,1470 420,1462 640,1466 C860,1470 1000,1460 1140,1464 L1140,2000 Z" />
+        <path fill="url(#a-hatch)" d="M-60,2000 L-60,1640 C400,1620 800,1640 1140,1620 L1140,2000 Z" />
+        <path fill="none" stroke="#a8844a" stroke-width="60" stroke-linecap="round" stroke-opacity="0.5" d="M1200,1560 C900,1540 600,1560 300,1520" />
+        <g id="a-people"></g>
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "a";
+      /*@COMMON*/
+      const DUR = 9.5;
+      const tl = gsap.timeline({ paused: true });
+      stdDefs(document.getElementById("a-svg"));
+      // carved stelae: false door, storeys of windows, round head
+      const sg = document.getElementById("a-stelae");
+      function stele(x, y, w, h) {
+        const r = w / 2;
+        el("path", { d: `M${x - r},${y} L${x - r},${y - h + r} Q${x - r},${y - h} ${x},${y - h} Q${x + r},${y - h} ${x + r},${y - h + r} L${x + r},${y} Z`, fill: "#b39577", stroke: OUT, "stroke-width": 3 }, sg);
+        el("path", { d: `M${x + r * 0.45},${y} L${x + r * 0.45},${y - h + r} L${x + r},${y - h + r} L${x + r},${y} Z`, fill: `url(#${FX}-hatch)` }, sg);
+        const n = Math.max(3, Math.round(h / 80));
+        for (let i = 0; i < n; i++) {
+          const yy = y - h * 0.12 - (i * (h * 0.72)) / n;
+          el("rect", { x: x - r * 0.9, y: yy - 8, width: w * 0.9, height: 8, fill: "#8e7258", stroke: OUT, "stroke-width": 1.5 }, sg);
+          el("rect", { x: x - w * 0.22, y: yy - (h * 0.72) / n + 10, width: w * 0.44, height: (h * 0.72) / n - 24, fill: "#6d5440", stroke: OUT, "stroke-width": 1.5 }, sg);
+        }
+        el("rect", { x: x - w * 0.2, y: y - h * 0.1, width: w * 0.4, height: h * 0.08, fill: "#5b4331", stroke: OUT, "stroke-width": 2 }, sg);
+      }
+      [[760, 1300, 50, 330], [870, 1290, 74, 560], [990, 1296, 56, 400], [1070, 1300, 40, 260]].forEach(([x, y, w, h]) => stele(x, y, w, h));
+      // the palace: stepped, timber-laced stone
+      const pal = document.getElementById("a-palace");
+      el("path", { d: "M40,1480 L40,1440 L80,1440 L80,1400 L620,1400 L620,1440 L660,1440 L660,1480 Z", fill: "#bfa27a", stroke: OUT, "stroke-width": 3.5 }, pal);
+      el("path", { d: "M120,1400 L120,1100 L170,1100 L170,1080 L530,1080 L530,1100 L580,1100 L580,1400 Z", fill: "#c9ad86", stroke: OUT, "stroke-width": 3.5 }, pal);
+      el("path", { d: "M230,1080 L230,980 L470,980 L470,1080 Z", fill: "#c2a47c", stroke: OUT, "stroke-width": 3.5 }, pal);
+      el("path", { d: "M470,980 L470,1080 L530,1080 L530,1100 L580,1100 L580,1400 L530,1400 L530,1130 L490,1110 Z", fill: `url(#${FX}-hatch)` }, pal);
+      [1170, 1250, 1330].forEach((yy) => {
+        el("rect", { x: 120, y: yy - 10, width: 460, height: 12, fill: "#6b4226", stroke: OUT, "stroke-width": 1.5 }, pal);
+        for (let k = 0; k < 18; k++) el("circle", { cx: 132 + k * 25.5, cy: yy - 4, r: 5, fill: "#8a5a34", stroke: OUT, "stroke-width": 1.2 }, pal);
+      });
+      for (let row = 0; row < 3; row++) for (let k = 0; k < 7; k++) el("rect", { x: 150 + k * 60, y: 1110 + row * 80, width: 26, height: 40, fill: "#5b4331", stroke: OUT, "stroke-width": 2 }, pal);
+      el("path", { d: "M300,1400 L300,1300 Q350,1260 400,1300 L400,1400 Z", fill: "#3a2818", stroke: OUT, "stroke-width": 3 }, pal);
+      // people
+      const pg = document.getElementById("a-people");
+      const guardL = cast(pg, "guard", 430);
+      const guardR = cast(pg, "guard", 425);
+      const king = cast(pg, "king", 470);
+      staff(king.handB, 360, true);
+      staff(guardL.hand, 380, false);
+      staff(guardR.hand, 380, false);
+      const travellers = ["jafar", "husband", "wife", "widow", "child"].map((w, i) => ({ r: cast(pg, w, w === "child" ? 280 : 420 - (i % 2) * 18), i }));
+
+      const clock = { t: 0 };
+      function render(t) {
+        boilTick(t);
+        // the king and his guards at the palace steps (facing right, toward the arrivals)
+        const step = keys(t, [[4.4, 0], [5.4, 1]]);
+        king.P.setAttribute("transform", `translate(${(350 + step * 70).toFixed(1)},1488) scale(-1,1)`);
+        guardL.P.setAttribute("transform", "translate(150,1490) scale(-1,1)");
+        guardR.P.setAttribute("transform", "translate(560,1494) scale(-1,1)");
+        poseArm(guardL, 14, -60);
+        poseArm(guardR, 14, -60);
+        walkPose(king, t, t > 4.4 && t < 5.4 ? 1 : 0, 5);
+        const welcome = keys(t, [[6.2, 0], [7.0, 1]]);
+        poseArm(king, 10 + welcome * 95, -10 - welcome * 20);
+        poseArm(king, 20 + welcome * 40, -60 + welcome * 30, 0, true);
+        king.face.set(keys(t, [[2.0, 0], [2.1, 1], [2.2, 0], [8.0, 0], [8.1, 1], [8.2, 0]]), t > 6.2 ? "smile" : "calm");
+        [guardL, guardR].forEach((g, i) => g.face.set(keys(t, [[3 + i, 0], [3.1 + i, 1], [3.2 + i, 0]]), "calm"));
+        // the travellers walk in from the road, stop, and bow
+        travellers.forEach(({ r, i }) => {
+          const u = keys(t, [[0.2 + i * 0.12, 0], [3.4 + i * 0.12, 1]]);
+          const x = 1280 + i * 70 - u * (560 - i * 10);
+          r.P.setAttribute("transform", `translate(${x.toFixed(1)},${(1560 + (i % 2) * 24).toFixed(1)})`);
+          const w = u > 0 && u < 1 ? 1 : 0;
+          const b = walkPose(r, t + i * 0.5, w, 6);
+          const bow = keys(t, [[6.6 + i * 0.08, 0], [7.4 + i * 0.08, 1], [8.8, 1], [9.4, 0.4]]);
+          r.body.setAttribute("transform", `translate(0,${b.toFixed(2)}) rotate(${(-bow * 14).toFixed(2)},0,${(-r.H * 0.5).toFixed(1)})`);
+          r.head.setAttribute("transform", `rotate(${(-bow * 22).toFixed(2)},${r.nk[0]},${(-r.H * 0.5).toFixed(1)})`);
+          poseArm(r, bow * 30, -40 - bow * 40, b);
+        });
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      tl.fromTo("#a-world", { x: -60, scale: 1.05, svgOrigin: "540 1300" }, { x: 20, scale: 1, duration: DUR, ease: "sine.inOut" }, 0);
+
+      window.__timelines["aksum"] = tl;
+    })();
+  </script>
+</template>

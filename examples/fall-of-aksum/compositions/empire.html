@@ -1,0 +1,455 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #efe0bd;
+    }
+    #root .layer {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 1080px;
+    }
+    .cap {
+      position: absolute;
+      left: 210px;
+      bottom: 140px;
+      max-width: 980px;
+      padding: 26px 44px 30px;
+      color: #2b1b12;
+    }
+    .cap .plate {
+      position: absolute;
+      inset: 0;
+      background: #f3e4c3;
+      box-shadow: 0 14px 34px rgba(40, 20, 8, 0.35);
+    }
+    .cap .date {
+      position: relative;
+      font-family: "EB Garamond", serif;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 0.3em;
+      color: #8f3519;
+    }
+    .cap .line {
+      position: relative;
+      font-family: "EB Garamond", serif;
+      font-weight: 500;
+      font-size: 44px;
+      line-height: 1.16;
+      margin-top: 6px;
+    }
+    .cap .sub {
+      position: relative;
+      font-family: "EB Garamond", serif;
+      font-style: italic;
+      font-size: 30px;
+      color: #4a3322;
+      margin-top: 8px;
+    }
+    .cap .w {
+      display: inline-block;
+    }
+    #e-coinstage {
+      position: absolute;
+      left: 1270px;
+      top: 170px;
+      width: 420px;
+      height: 420px;
+      perspective: 1300px;
+    }
+    #e-coin {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+    }
+    #e-coin .disc {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      backface-visibility: hidden;
+    }
+    #e-coin .edge {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, #c08a2c, #7a5216);
+    }
+    #e-coinshadow {
+      position: absolute;
+      left: 1300px;
+      top: 640px;
+      width: 360px;
+      height: 46px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(50, 26, 8, 0.45), rgba(50, 26, 8, 0) 70%);
+    }
+    #e-glint {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    #e-glint div {
+      position: absolute;
+      top: -20%;
+      left: 0;
+      width: 30%;
+      height: 140%;
+      background: linear-gradient(90deg, rgba(255, 248, 220, 0), rgba(255, 248, 220, 0.75), rgba(255, 248, 220, 0));
+    }
+  </style>
+  <div id="root" data-composition-id="empire" data-width="1920" data-height="1080">
+    <svg width="0" height="0" style="position: absolute" data-layout-ignore>
+      <defs>
+        <filter id="e-boil" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence id="e-turb" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="e-rough" x="-5%" y="-10%" width="110%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="4" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="12" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="e-wash" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="3" seed="9" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="30" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <pattern id="e-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+          <line x1="0" y1="0" x2="0" y2="9" stroke="#2b1b12" stroke-width="1.6" stroke-opacity="0.32" />
+        </pattern>
+        <linearGradient id="e-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#b9d3cf" />
+          <stop offset="0.45" stop-color="#e6e2c4" />
+          <stop offset="0.72" stop-color="#f4dfae" />
+        </linearGradient>
+        <linearGradient id="e-gold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffe39a" />
+          <stop offset="0.45" stop-color="#e0a83e" />
+          <stop offset="1" stop-color="#9c6a1c" />
+        </linearGradient>
+        <path id="e-ring" d="M180,180 m-138,0 a138,138 0 1,1 276,0 a138,138 0 1,1 -276,0" />
+      </defs>
+    </svg>
+
+    <svg class="layer" id="e-skyl" width="1920" viewBox="0 0 1920 1080" data-layout-ignore>
+      <rect width="1920" height="1080" fill="url(#e-sky)" />
+      <circle cx="1560" cy="190" r="70" fill="#fff3cf" opacity="0.9" />
+      <circle cx="1560" cy="190" r="140" fill="#fff3cf" opacity="0.25" />
+    </svg>
+    <svg class="layer" id="e-clouds" width="2300" viewBox="0 0 2300 1080" data-layout-ignore>
+      <g filter="url(#e-boil)" fill="#fbf4e2" stroke="#6f5a48" stroke-width="2.5" stroke-opacity="0.5">
+        <path d="M140,250 C150,215 200,205 225,222 C240,190 300,185 322,215 C350,200 392,212 396,242 C420,244 430,268 410,278 L150,278 C128,276 124,258 140,250 Z" />
+        <path d="M820,170 C832,140 876,130 900,148 C915,118 975,114 996,142 C1026,128 1070,140 1072,170 C1096,172 1104,196 1084,204 L832,204 C810,202 806,180 820,170 Z" />
+        <path d="M1480,300 C1490,276 1526,268 1546,282 C1560,258 1606,256 1622,278 C1648,268 1680,278 1680,300 C1700,302 1706,320 1690,326 L1490,326 C1472,324 1468,308 1480,300 Z" />
+        <path d="M1980,210 C1990,184 2030,176 2050,192 C2066,166 2116,164 2134,188 C2160,176 2196,188 2198,212 C2220,214 2226,234 2208,240 L1990,240 C1970,238 1966,220 1980,210 Z" />
+      </g>
+    </svg>
+    <svg class="layer" id="e-far" width="2200" viewBox="0 0 2200 1080" data-layout-ignore>
+      <g filter="url(#e-boil)">
+        <path
+          fill="#a9a998"
+          stroke="#4f4a44"
+          stroke-width="2.5"
+          stroke-opacity="0.5"
+          d="M-20,1100 L-20,600 C40,596 70,560 110,548 L260,544 C300,550 320,590 380,598 C460,604 500,572 560,560 L740,556 C780,562 800,600 870,606 C950,612 990,580 1050,570 C1100,562 1140,520 1200,512 L1380,510 C1420,516 1440,560 1500,570 C1580,580 1620,556 1680,552 L1860,548 C1900,556 1920,590 1990,598 C2060,604 2120,590 2220,588 L2220,1100 Z"
+        />
+        <path fill="url(#e-hatch)" d="M1200,512 L1380,510 C1420,516 1440,560 1500,570 L1460,640 L1300,600 Z" />
+        <path fill="url(#e-hatch)" d="M110,548 L260,544 C300,550 320,590 380,598 L340,650 L200,620 Z" />
+      </g>
+    </svg>
+    <svg class="layer" id="e-mid" width="2500" viewBox="0 0 2500 1080" data-layout-ignore>
+      <g filter="url(#e-boil)">
+        <path
+          fill="#a49a5a"
+          stroke="#3d3622"
+          stroke-width="2.5"
+          stroke-opacity="0.55"
+          d="M-20,1100 L-20,690 C120,664 260,640 420,646 C560,652 640,690 780,688 C920,686 1020,640 1180,636 C1340,632 1420,676 1580,680 C1740,684 1860,644 2020,640 C2180,636 2300,664 2520,676 L2520,1100 Z"
+        />
+        <g stroke="#5d5530" stroke-width="2" stroke-opacity="0.45" fill="none">
+          <path d="M60,700 C200,684 320,672 460,678" />
+          <path d="M40,724 C200,706 340,700 500,706" />
+          <path d="M900,690 C1040,664 1160,660 1300,668" />
+          <path d="M880,716 C1040,690 1180,688 1340,696" />
+          <path d="M1700,690 C1840,664 1960,660 2100,668" />
+          <path d="M1680,716 C1840,690 1980,688 2140,696" />
+        </g>
+        <g id="e-midtrees"></g>
+      </g>
+    </svg>
+    <svg class="layer" id="e-city" width="2800" viewBox="0 0 2800 1080" data-layout-ignore>
+      <g filter="url(#e-boil)">
+        <path
+          fill="#c9a56b"
+          stroke="#2b1b12"
+          stroke-width="3"
+          d="M-20,1100 L-20,770 C200,760 420,752 640,756 C900,760 1200,748 1500,752 C1800,756 2100,750 2400,758 C2560,762 2700,766 2820,770 L2820,1100 Z"
+        />
+        <path fill="url(#e-hatch)" d="M-20,1100 L-20,880 C600,860 1400,870 2820,860 L2820,1100 Z" />
+        <path fill="none" stroke="#8c6a3c" stroke-width="40" stroke-linecap="round" stroke-opacity="0.55" d="M-40,850 C400,830 900,856 1400,840 C1900,824 2300,846 2840,836" />
+        <g id="e-palace"></g>
+        <g id="e-houses"></g>
+        <g id="e-stelae"></g>
+        <g id="e-trees"></g>
+      </g>
+      <g id="e-walkers"></g>
+    </svg>
+    <svg class="layer" id="e-fg" width="3200" viewBox="0 0 3200 1080" data-layout-ignore>
+      <g filter="url(#e-boil)">
+        <path fill="#6f6a33" stroke="#2b1b12" stroke-width="3" d="M-20,1100 L-20,980 C200,960 420,972 600,1000 C700,1016 760,1050 800,1100 Z" />
+        <path fill="#6f6a33" stroke="#2b1b12" stroke-width="3" d="M1500,1100 C1600,1020 1800,990 2000,986 C2200,982 2400,1010 2500,1100 Z" />
+        <path fill="#6f6a33" stroke="#2b1b12" stroke-width="3" d="M2900,1100 C2960,1030 3080,1000 3220,996 L3220,1100 Z" />
+        <g stroke="#3f3c18" stroke-width="4" stroke-linecap="round" fill="none">
+          <path d="M120,990 l-10,-60 M140,990 l6,-74 M160,992 l18,-56 M560,1010 l-8,-50 M580,1012 l10,-62 M1820,1000 l-6,-58 M1840,1000 l8,-70 M1860,1002 l20,-50 M3000,1010 l-6,-56 M3020,1010 l10,-66" />
+        </g>
+        <path fill="#8e7b5c" stroke="#2b1b12" stroke-width="3" d="M2080,1000 C2090,960 2150,944 2200,956 C2250,966 2270,994 2260,1010 Z" />
+      </g>
+    </svg>
+
+    <div id="e-coinshadow"></div>
+    <div id="e-coinstage">
+      <div id="e-coin">
+        <div class="edge" style="transform: translateZ(-9px)"></div>
+        <div class="edge" style="transform: translateZ(-7px)"></div>
+        <div class="edge" style="transform: translateZ(-5px)"></div>
+        <div class="edge" style="transform: translateZ(-3px)"></div>
+        <div class="edge" style="transform: translateZ(-1px)"></div>
+        <div class="edge" style="transform: translateZ(1px)"></div>
+        <div class="edge" style="transform: translateZ(3px)"></div>
+        <div class="edge" style="transform: translateZ(5px)"></div>
+        <div class="edge" style="transform: translateZ(7px)"></div>
+        <div class="edge" style="transform: translateZ(9px)"></div>
+        <svg class="disc" style="transform: translateZ(10px)" viewBox="0 0 360 360" data-layout-ignore>
+          <circle cx="180" cy="180" r="176" fill="url(#e-gold)" stroke="#7a5216" stroke-width="5" />
+          <circle cx="180" cy="180" r="160" fill="none" stroke="#8a5e1a" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" />
+          <text font-family="EB Garamond, serif" font-weight="700" font-size="25" letter-spacing="5" fill="#7a4f14">
+            <textPath href="#e-ring" startOffset="2%">ΒΑϹΙΛΕΥϹ · ΗΖΑΝΑϹ · ΑΞΩΜΙΤΩΝ ·</textPath>
+          </text>
+          <g fill="#c99036" stroke="#6e4610" stroke-width="3" stroke-linejoin="round">
+            <path d="M150,112 C170,97 205,102 215,127 L222,152 L234,162 L223,168 L225,182 L219,188 L221,198 C215,214 197,220 183,216 L179,238 C201,242 231,252 249,282 L111,282 C119,252 144,240 159,236 L157,214 C139,202 131,172 135,147 C137,130 141,120 150,112 Z" />
+            <path d="M136,124 L142,86 L156,108 L168,78 L181,106 L195,80 L205,108 L216,90 L220,126 C190,118 160,118 136,124 Z" fill="#e8b85a" />
+            <path d="M190,150 C196,148 202,150 206,154" fill="none" />
+            <path d="M118,282 C116,262 122,246 134,238" fill="none" stroke-width="2" />
+          </g>
+          <g fill="none" stroke="#6e4610" stroke-width="3" stroke-linecap="round">
+            <path d="M88,262 C92,220 96,180 108,140" />
+            <path d="M96,226 l-14,-10 M99,206 l-14,-10 M102,186 l-14,-10 M105,166 l-14,-10 M100,226 l12,-12 M103,206 l12,-12 M106,186 l12,-12" />
+            <path d="M272,262 C268,220 264,180 252,140" />
+            <path d="M264,226 l14,-10 M261,206 l14,-10 M258,186 l14,-10 M255,166 l14,-10 M260,226 l-12,-12 M257,206 l-12,-12 M254,186 l-12,-12" />
+          </g>
+        </svg>
+        <svg class="disc" style="transform: rotateY(180deg) translateZ(10px)" viewBox="0 0 360 360" data-layout-ignore>
+          <circle cx="180" cy="180" r="176" fill="url(#e-gold)" stroke="#7a5216" stroke-width="5" />
+          <circle cx="180" cy="180" r="160" fill="none" stroke="#8a5e1a" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" />
+          <text font-family="EB Garamond, serif" font-weight="700" font-size="25" letter-spacing="5" fill="#7a4f14">
+            <textPath href="#e-ring" startOffset="2%">ΤΟΥΤΟ · ΑΡΕϹΗ · ΤΗ · ΧΩΡΑ ·</textPath>
+          </text>
+          <circle cx="180" cy="180" r="98" fill="none" stroke="#6e4610" stroke-width="3" />
+          <path
+            d="M162,98 L198,98 L192,160 L262,154 L262,206 L192,200 L198,262 L162,262 L168,200 L98,206 L98,154 L168,160 Z"
+            fill="#f0c86a"
+            stroke="#6e4610"
+            stroke-width="4"
+            stroke-linejoin="round"
+          />
+          <circle cx="180" cy="180" r="12" fill="#c99036" stroke="#6e4610" stroke-width="3" />
+        </svg>
+      </div>
+      <div id="e-glint"><div id="e-glintbar"></div></div>
+    </div>
+
+    <div class="cap" id="e-cap1">
+      <div class="plate" style="filter: url(#e-rough)"></div>
+      <div class="date">C. 350 AD</div>
+      <div class="line">Aksum: one of the four great kingdoms of the world.</div>
+      <div class="sub">Its rivals were Rome, Persia and China.</div>
+    </div>
+    <div class="cap" id="e-cap2">
+      <div class="plate" style="filter: url(#e-rough)"></div>
+      <div class="date">KING EZANA</div>
+      <div class="line">It struck its own coins in gold, and made Christianity its faith.</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const DUR = 10;
+      const tl = gsap.timeline({ paused: true });
+      const NS = "http://www.w3.org/2000/svg";
+      function rng(seed) {
+        let s = seed >>> 0;
+        return () => {
+          s = (s * 1664525 + 1013904223) >>> 0;
+          return s / 4294967296;
+        };
+      }
+      function el(tag, attrs, parent) {
+        const e = document.createElementNS(NS, tag);
+        for (const k in attrs) e.setAttribute(k, attrs[k]);
+        if (parent) parent.appendChild(e);
+        return e;
+      }
+      const INK = "#2b1b12";
+
+      // ---- a carved Aksumite stele: false door, storeys of windows, beam ends, round head
+      function facade(g, x, y, w, h) {
+        const r = w / 2;
+        el("path", { d: `M${x - r},${y} L${x - r},${y - h + r} Q${x - r},${y - h} ${x},${y - h} Q${x + r},${y - h} ${x + r},${y - h + r} L${x + r},${y} Z`, fill: "#b39577", stroke: INK, "stroke-width": 3 }, g);
+        el("path", { d: `M${x + r * 0.45},${y} L${x + r * 0.45},${y - h + r * 0.9} Q${x + r * 0.7},${y - h + r * 0.25} ${x + r},${y - h + r} L${x + r},${y} Z`, fill: "url(#e-hatch)" }, g);
+        const dw = w * 0.42, dh = h * 0.09;
+        el("rect", { x: x - dw / 2, y: y - dh - h * 0.01, width: dw, height: dh, fill: "#6d5440", stroke: INK, "stroke-width": 2 }, g);
+        el("circle", { cx: x + dw * 0.22, cy: y - dh * 0.55, r: 2.5, fill: "#e2c48a" }, g);
+        const top = y - h + r * 1.4, bot = y - h * 0.14;
+        const n = Math.max(3, Math.round(h / 70));
+        const st = (bot - top) / n;
+        for (let i = 0; i < n; i++) {
+          const yy = bot - i * st;
+          el("rect", { x: x - r * 0.92, y: yy - st * 0.16, width: w * 0.92, height: st * 0.16, fill: "#8e7258", stroke: INK, "stroke-width": 1.6 }, g);
+          const heads = Math.max(2, Math.round(w / 22));
+          for (let k = 0; k < heads; k++) {
+            el("circle", { cx: x - r * 0.75 + (k * (w * 0.75)) / (heads - 1), cy: yy - st * 0.08, r: Math.max(2, w * 0.035), fill: "#d2b48c", stroke: INK, "stroke-width": 1.2 }, g);
+          }
+          const nw = w > 60 ? 3 : 2;
+          for (let k = 0; k < nw; k++) {
+            const ww = (w * 0.6) / nw - 4;
+            el("rect", { x: x - w * 0.3 + k * (ww + 4) + 2, y: yy - st * 0.8, width: ww, height: st * 0.5, fill: "#6d5440", stroke: INK, "stroke-width": 1.5 }, g);
+          }
+        }
+      }
+
+      // ---- palace (stepped, timber-laced stone)
+      const pal = document.getElementById("e-palace");
+      el("path", { d: "M520,770 L520,738 L560,738 L560,710 L1100,710 L1100,738 L1140,738 L1140,770 Z", fill: "#bfa27a", stroke: INK, "stroke-width": 3 }, pal);
+      el("path", { d: "M610,710 L610,470 L660,470 L660,450 L1000,450 L1000,470 L1050,470 L1050,710 Z", fill: "#c9ad86", stroke: INK, "stroke-width": 3 }, pal);
+      el("path", { d: "M720,450 L720,360 L940,360 L940,450 Z", fill: "#c2a47c", stroke: INK, "stroke-width": 3 }, pal);
+      el("path", { d: "M940,360 L940,450 L1000,450 L1000,470 L1050,470 L1050,710 L1000,710 L1000,500 L960,480 Z", fill: "url(#e-hatch)" }, pal);
+      [540, 620, 690].forEach((yy) => {
+        el("rect", { x: 610, y: yy - 10, width: 440, height: 12, fill: "#6b4226", stroke: INK, "stroke-width": 1.5 }, pal);
+        for (let k = 0; k < 18; k++) el("circle", { cx: 622 + k * 24.5, cy: yy - 4, r: 5, fill: "#8a5a34", stroke: INK, "stroke-width": 1.2 }, pal);
+      });
+      for (let row = 0; row < 3; row++) {
+        for (let k = 0; k < 7; k++) {
+          el("rect", { x: 640 + k * 58, y: 484 + row * 80, width: 26, height: 36, fill: "#5b4331", stroke: INK, "stroke-width": 2 }, pal);
+        }
+      }
+      for (let k = 0; k < 4; k++) el("rect", { x: 744 + k * 46, y: 382, width: 22, height: 40, fill: "#5b4331", stroke: INK, "stroke-width": 2 }, pal);
+      el("rect", { x: 802, y: 640, width: 56, height: 70, fill: "#4a3424", stroke: INK, "stroke-width": 2.5 }, pal);
+      el("path", { d: "M700,738 L960,738 L960,726 L700,726 Z", fill: "#a88a66", stroke: INK, "stroke-width": 1.5 }, pal);
+
+      // ---- houses + round thatched tukuls
+      const hs = document.getElementById("e-houses");
+      [[1170, 768, 120, 90], [1300, 772, 90, 70], [80, 772, 110, 80], [2500, 772, 120, 86]].forEach(([x, y, w, h]) => {
+        el("rect", { x: x, y: y - h, width: w, height: h, fill: "#cdb08a", stroke: INK, "stroke-width": 2.5 }, hs);
+        el("rect", { x: x - 6, y: y - h - 10, width: w + 12, height: 12, fill: "#6b4226", stroke: INK, "stroke-width": 2 }, hs);
+        el("rect", { x: x + w * 0.4, y: y - h * 0.55, width: w * 0.2, height: h * 0.55, fill: "#5b4331", stroke: INK, "stroke-width": 2 }, hs);
+      });
+      [[1440, 774, 70], [1110, 774, 56], [300, 776, 64], [400, 778, 52], [2380, 776, 66], [2640, 778, 54]].forEach(([x, y, s]) => {
+        el("rect", { x: x - s / 2, y: y - s * 0.7, width: s, height: s * 0.7, fill: "#d8bf96", stroke: INK, "stroke-width": 2.5 }, hs);
+        el("path", { d: `M${x - s * 0.66},${y - s * 0.62} L${x},${y - s * 1.45} L${x + s * 0.66},${y - s * 0.62} Z`, fill: "#a1793f", stroke: INK, "stroke-width": 2.5, "stroke-linejoin": "round" }, hs);
+        el("path", { d: `M${x - s * 0.4},${y - s * 0.8} L${x},${y - s * 1.3} M${x + s * 0.4},${y - s * 0.8} L${x},${y - s * 1.3}`, stroke: "#6b4e22", "stroke-width": 1.5 }, hs);
+        el("rect", { x: x - s * 0.12, y: y - s * 0.4, width: s * 0.24, height: s * 0.4, fill: "#5b4331" }, hs);
+      });
+
+      // ---- stelae field
+      const sg = document.getElementById("e-stelae");
+      [[1600, 760, 46, 260], [1720, 758, 62, 380], [1880, 756, 92, 600], [2050, 758, 70, 440], [2190, 760, 50, 300], [2290, 762, 36, 190]].forEach(([x, y, w, h]) => facade(sg, x, y, w, h));
+      el("path", { d: "M1540,770 L2340,770 L2330,758 L1550,758 Z", fill: "#a88a66", stroke: INK, "stroke-width": 2 }, sg);
+
+      // ---- trees: acacias + junipers
+      function acacia(g, x, y, s) {
+        el("path", { d: `M${x},${y} C${x + 2 * s},${y - 40 * s} ${x - 6 * s},${y - 70 * s} ${x + 4 * s},${y - 96 * s} M${x + 2 * s},${y - 60 * s} C${x + 20 * s},${y - 80 * s} ${x + 34 * s},${y - 90 * s} ${x + 40 * s},${y - 100 * s}`, stroke: "#4a3324", "stroke-width": 6 * s, fill: "none", "stroke-linecap": "round" }, g);
+        el("path", { d: `M${x - 70 * s},${y - 96 * s} C${x - 40 * s},${y - 124 * s} ${x + 60 * s},${y - 128 * s} ${x + 96 * s},${y - 104 * s} C${x + 104 * s},${y - 96 * s} ${x + 90 * s},${y - 90 * s} ${x + 60 * s},${y - 92 * s} C${x + 20 * s},${y - 88 * s} ${x - 40 * s},${y - 86 * s} ${x - 66 * s},${y - 88 * s} C${x - 80 * s},${y - 90 * s} ${x - 80 * s},${y - 92 * s} ${x - 70 * s},${y - 96 * s} Z`, fill: "#5e6b2c", stroke: INK, "stroke-width": 2.5 }, g);
+      }
+      function juniper(g, x, y, s) {
+        el("path", { d: `M${x},${y} L${x},${y - 20 * s}`, stroke: "#4a3324", "stroke-width": 5 * s }, g);
+        el("path", { d: `M${x - 22 * s},${y - 16 * s} C${x - 26 * s},${y - 60 * s} ${x - 10 * s},${y - 100 * s} ${x},${y - 120 * s} C${x + 10 * s},${y - 100 * s} ${x + 26 * s},${y - 60 * s} ${x + 22 * s},${y - 16 * s} Z`, fill: "#43562a", stroke: INK, "stroke-width": 2.5 }, g);
+      }
+      const tg = document.getElementById("e-trees");
+      acacia(tg, 220, 772, 1.1);
+      acacia(tg, 1500, 770, 0.9);
+      acacia(tg, 2600, 772, 1.2);
+      [[470, 774, 0.8], [520, 776, 0.65], [1240, 770, 0.6], [2440, 774, 0.75], [2720, 776, 0.7], [1080, 772, 0.55]].forEach(([x, y, s]) => juniper(tg, x, y, s));
+      const mt = document.getElementById("e-midtrees");
+      const Rt = rng(5);
+      for (let i = 0; i < 26; i++) {
+        const x = 40 + i * 95 + Rt() * 40;
+        const y = 690 - Math.sin(i * 0.7) * 20 + Rt() * 10;
+        el("path", { d: `M${x - 10},${y} C${x - 12},${y - 26} ${x - 4},${y - 44} ${x},${y - 52} C${x + 4},${y - 44} ${x + 12},${y - 26} ${x + 10},${y} Z`, fill: "#55602e", stroke: "#2b1b12", "stroke-width": 1.5, "stroke-opacity": 0.6 }, mt);
+      }
+
+      // ---- people walking on the road (procedural, deterministic)
+      const wk = document.getElementById("e-walkers");
+      const walkers = [];
+      [[900, 852, 1, 0], [960, 848, 0.95, 1.7], [1350, 846, 1.05, 0.6], [1990, 842, 1, 2.4], [2050, 846, 0.9, 0.9], [2560, 840, 1, 1.2], [520, 854, 1, 2.9]].forEach(([x, y, s, ph], i) => {
+        const g = el("g", {}, wk);
+        const legA = el("path", { d: "M0,0 L0,26", stroke: "#3a2618", "stroke-width": 4, "stroke-linecap": "round" }, g);
+        const legB = el("path", { d: "M0,0 L0,26", stroke: "#3a2618", "stroke-width": 4, "stroke-linecap": "round" }, g);
+        el("path", { d: "M-11,2 L-6,-38 C-4,-44 4,-44 6,-38 L11,2 Z", fill: i % 3 === 1 ? "#e8d9b8" : "#f6efdf", stroke: INK, "stroke-width": 2 }, g);
+        el("path", { d: "M-6,-36 C-14,-26 -12,-12 -9,-4", stroke: "#cfb98f", "stroke-width": 3, fill: "none" }, g);
+        el("circle", { cx: 0, cy: -50, r: 8, fill: "#4a2e1c", stroke: INK, "stroke-width": 1.5 }, g);
+        if (i % 3 === 0) el("path", { d: "M-12,-60 L12,-60 L9,-70 L-9,-70 Z", fill: "#a1793f", stroke: INK, "stroke-width": 1.5 }, g);
+        walkers.push({ g, legA, legB, x, y, s, ph, v: 34 + (i % 3) * 6 });
+      });
+
+      // ---- procedural clock: boil + walkers
+      const turb = document.getElementById("e-turb");
+      const clock = { t: 0 };
+      function render(t) {
+        turb.setAttribute("seed", 1 + (Math.floor(t * 12) % 6));
+        walkers.forEach((w) => {
+          const x = w.x - w.v * t;
+          const bob = Math.abs(Math.sin(t * 6 + w.ph)) * -3;
+          w.g.setAttribute("transform", `translate(${x.toFixed(1)},${(w.y + bob).toFixed(1)}) scale(${w.s})`);
+          const a = Math.sin(t * 6 + w.ph) * 22;
+          w.legA.setAttribute("transform", `rotate(${a.toFixed(1)})`);
+          w.legB.setAttribute("transform", `rotate(${(-a).toFixed(1)})`);
+        });
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+
+      // ---- camera trucks LEFT across the city (parallax by depth)
+      const cam = (sel, dx) => tl.fromTo(sel, { x: 0 }, { x: dx, duration: DUR, ease: "sine.in" }, 0);
+      cam("#e-clouds", -120);
+      cam("#e-far", -180);
+      cam("#e-mid", -420);
+      cam("#e-city", -880);
+      cam("#e-fg", -1300);
+
+      // ---- captions (parchment plates)
+      function cap(id, tIn, tOut) {
+        const root = document.getElementById(id);
+        const plate = root.querySelector(".plate");
+        root.querySelectorAll(".date,.line,.sub").forEach((p) => {
+          p.innerHTML = p.textContent
+            .trim()
+            .split(/\s+/)
+            .map((w) => '<span class="w">' + w + "</span>")
+            .join(" ");
+        });
+        const ws = root.querySelectorAll(".w");
+        tl.fromTo(plate, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: "power3.out" }, tIn);
+        tl.fromTo(ws, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, stagger: 0.03, ease: "power2.out" }, tIn + 0.15);
+        tl.to(ws, { opacity: 0, filter: "blur(6px)", duration: 0.2, stagger: 0.01, ease: "power2.in" }, tOut);
+        tl.to(plate, { clipPath: "inset(0% 0% 0% 100%)", duration: 0.3, ease: "power3.in" }, tOut + 0.12);
+      }
+      cap("e-cap1", 0.7, 4.3);
+      cap("e-cap2", 5.4, 9.3);
+
+      // ---- the coin: spins in from the right, lands, then flips to the cross
+      tl.fromTo("#e-coinstage", { x: 760, y: -40, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 1.3, ease: "power3.out" }, 4.6);
+      tl.fromTo("#e-coin", { rotationY: -900, rotationX: 8 }, { rotationY: 0, rotationX: 0, duration: 1.5, ease: "power3.out" }, 4.6);
+      tl.fromTo("#e-coinshadow", { opacity: 0, x: 760, scaleX: 0.5 }, { opacity: 1, x: 0, scaleX: 1, duration: 1.3, ease: "power3.out" }, 4.6);
+      tl.fromTo("#e-glintbar", { x: -160 }, { x: 520, duration: 0.6, ease: "power2.inOut" }, 6.0);
+      // the flip lands on "Christianity"
+      tl.to("#e-coin", { rotationY: 180, duration: 0.8, ease: "power3.inOut" }, 7.2);
+      tl.to("#e-coinshadow", { scaleX: 0.35, duration: 0.4, ease: "power2.in", yoyo: true, repeat: 1 }, 7.2);
+      tl.fromTo("#e-glintbar", { x: -160 }, { x: 520, duration: 0.5, ease: "power2.inOut" }, 8.0);
+
+      window.__timelines["empire"] = tl;
+    })();
+  </script>
+</template>

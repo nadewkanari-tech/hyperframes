@@ -1,0 +1,257 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Serif Ethiopic";
+      src: url("assets/fonts/noto-serif-ethiopic-700.woff2") format("woff2");
+      font-weight: 700;
+      font-display: block;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #141a33;
+    }
+    #root .layer {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    #t-titleblock {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 120px;
+      text-align: center;
+      color: #f6ead2;
+    }
+    #t-kicker {
+      font-family: "EB Garamond", serif;
+      font-weight: 600;
+      font-size: 40px;
+      letter-spacing: 0.55em;
+      color: #f0c27a;
+      text-indent: 0.55em;
+    }
+    #t-name {
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      font-size: 196px;
+      line-height: 1;
+      letter-spacing: 0.14em;
+      text-indent: 0.14em;
+      margin-top: 14px;
+      text-shadow: 0 6px 40px rgba(20, 8, 20, 0.55);
+    }
+    #t-name span {
+      display: inline-block;
+    }
+    #t-geez {
+      font-family: "Noto Serif Ethiopic", serif;
+      font-weight: 700;
+      font-size: 46px;
+      color: #f0c27a;
+      margin-top: 18px;
+      letter-spacing: 0.12em;
+    }
+    #t-dates {
+      font-family: "EB Garamond", serif;
+      font-size: 30px;
+      font-style: italic;
+      color: #ecd9b6;
+      margin-top: 12px;
+      letter-spacing: 0.06em;
+    }
+    #t-black {
+      position: absolute;
+      inset: 0;
+      background: #07040a;
+    }
+  </style>
+  <div id="root" data-composition-id="title" data-width="1920" data-height="1080">
+    <svg class="layer" id="t-sky" viewBox="0 0 1920 1080" data-layout-ignore>
+      <defs>
+        <linearGradient id="t-skygrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#121733" />
+          <stop offset="0.38" stop-color="#2f2a52" />
+          <stop offset="0.62" stop-color="#8a4a57" />
+          <stop offset="0.78" stop-color="#d27a4c" />
+          <stop offset="0.9" stop-color="#f3b469" />
+        </linearGradient>
+        <radialGradient id="t-sunglow" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#ffe2a0" stop-opacity="0.95" />
+          <stop offset="0.35" stop-color="#f7b864" stop-opacity="0.55" />
+          <stop offset="1" stop-color="#f08a4a" stop-opacity="0" />
+        </radialGradient>
+        <filter id="t-boil" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence id="t-turb" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="t-wash" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence id="t-turb2" type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="2" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G" result="d" />
+          <feGaussianBlur in="d" stdDeviation="1.2" />
+        </filter>
+      </defs>
+      <rect width="1920" height="1080" fill="url(#t-skygrad)" />
+      <g id="t-stars"></g>
+      <g filter="url(#t-wash)" opacity="0.5">
+        <path d="M-40,520 C300,500 600,540 900,520 C1200,500 1500,530 1960,510 L1960,548 C1500,566 1200,540 900,560 C600,578 300,546 -40,560 Z" fill="#e79a6a" />
+        <path d="M-40,600 C500,588 800,612 1100,596 C1350,584 1600,604 1960,596 L1960,612 C1600,628 1350,610 1100,624 C800,640 500,616 -40,622 Z" fill="#f4bf7c" opacity="0.7" />
+        <path d="M-40,430 C400,410 700,440 1000,424 C1300,410 1600,436 1960,420 L1960,440 C1600,456 1300,432 1000,446 C700,462 400,434 -40,452 Z" fill="#9a5a6c" opacity="0.8" />
+      </g>
+    </svg>
+    <svg class="layer" id="t-sun" viewBox="0 0 1920 1080" data-layout-ignore>
+      <circle cx="960" cy="700" r="330" fill="url(#t-sunglow)" />
+      <circle cx="960" cy="700" r="150" fill="#fbd38a" filter="url(#t-boil)" />
+    </svg>
+    <svg class="layer" id="t-far" viewBox="0 0 1920 1080" data-layout-ignore>
+      <path
+        filter="url(#t-boil)"
+        fill="#6b4058"
+        d="M-20,1100 L-20,700 C60,690 90,652 140,650 L270,648 C310,652 330,694 370,702 C430,708 460,672 510,664 L650,660 C690,664 710,704 770,712 C830,718 870,694 910,690 C970,684 1010,644 1070,634 L1210,632 C1250,636 1270,680 1330,694 C1390,704 1430,672 1490,668 L1610,666 C1660,672 1680,704 1740,710 C1810,714 1860,684 1940,680 L1940,1100 Z"
+      />
+    </svg>
+    <svg class="layer" id="t-mid" viewBox="0 0 1920 1080" data-layout-ignore>
+      <path
+        filter="url(#t-boil)"
+        fill="#3f2840"
+        stroke="#e2965e"
+        stroke-opacity="0.35"
+        stroke-width="2.5"
+        d="M-20,1100 L-20,800 C80,792 130,760 210,752 L340,748 C390,754 410,796 480,808 C570,822 630,786 710,780 C810,772 850,800 930,804 C1010,808 1060,770 1140,764 L1300,760 C1350,766 1370,800 1440,812 C1530,826 1600,790 1690,784 C1780,778 1850,800 1940,806 L1940,1100 Z"
+      />
+    </svg>
+    <svg class="layer" id="t-ridge" viewBox="0 0 1920 1080" data-layout-ignore>
+      <g id="t-stelae" filter="url(#t-boil)"></g>
+      <path
+        filter="url(#t-boil)"
+        fill="#24162a"
+        stroke="#f0a862"
+        stroke-opacity="0.45"
+        stroke-width="3"
+        d="M-20,1100 L-20,900 C200,872 500,852 700,846 C850,840 1100,840 1250,848 C1450,860 1700,882 1940,892 L1940,1100 Z"
+      />
+    </svg>
+    <svg class="layer" id="t-fg" viewBox="0 0 1920 1080" data-layout-ignore>
+      <g filter="url(#t-boil)" fill="#140c16">
+        <path d="M-20,1100 L-20,960 C120,940 260,950 380,972 C520,996 640,1000 760,1030 L800,1100 Z" />
+        <path d="M1100,1100 C1220,1040 1380,1010 1540,996 C1700,984 1820,990 1940,1000 L1940,1100 Z" />
+        <path d="M232,980 C236,930 246,880 262,840 C270,820 280,804 300,790 L306,796 C290,812 282,830 276,850 C300,830 330,812 368,800 L370,808 C336,822 304,842 282,866 C272,900 262,940 258,984 Z" />
+        <path d="M96,792 C140,760 230,748 300,750 C380,752 470,760 520,778 C540,786 530,796 500,798 C430,802 350,794 290,796 C220,798 150,806 104,806 C84,806 80,800 96,792 Z" />
+        <path d="M160,776 C200,756 260,748 320,752 C280,762 220,766 160,776 Z" fill="#2b1a26" />
+        <path d="M1700,1000 l6,-40 l5,40 M1716,1002 l12,-52 l4,52 M1732,1004 l-8,-34 l12,30 M1600,998 l4,-30 l6,30 M1612,996 l10,-40 l2,42" stroke="#140c16" stroke-width="5" fill="none" />
+      </g>
+    </svg>
+
+    <div id="t-titleblock">
+      <div id="t-kicker">THE FALL OF</div>
+      <div id="t-name"><span>A</span><span>K</span><span>S</span><span>U</span><span>M</span></div>
+      <div id="t-geez">የአክሱም ውድቀት</div>
+      <div id="t-dates">An empire of stone, gold and trade</div>
+    </div>
+    <div id="t-black"></div>
+  </div>
+  <script>
+    (function () {
+      const DUR = 7;
+      const tl = gsap.timeline({ paused: true });
+      function rng(seed) {
+        let s = seed >>> 0;
+        return () => {
+          s = (s * 1664525 + 1013904223) >>> 0;
+          return s / 4294967296;
+        };
+      }
+      const NS = "http://www.w3.org/2000/svg";
+      function stele(x, y, w, h, fill) {
+        const p = document.createElementNS(NS, "path");
+        const r = w * 0.5;
+        p.setAttribute(
+          "d",
+          `M${x - r},${y} L${x - r},${y - h + r} Q${x - r},${y - h} ${x},${y - h} Q${x + r},${y - h} ${x + r},${y - h + r} L${x + r},${y} Z`,
+        );
+        p.setAttribute("fill", fill);
+        p.setAttribute("stroke", "#f2b064");
+        p.setAttribute("stroke-opacity", "0.55");
+        p.setAttribute("stroke-width", "2.5");
+        return p;
+      }
+      // stars (seeded)
+      const R = rng(11);
+      const stars = document.getElementById("t-stars");
+      for (let i = 0; i < 110; i++) {
+        const c = document.createElementNS(NS, "circle");
+        c.setAttribute("cx", (R() * 1920).toFixed(1));
+        c.setAttribute("cy", (R() * 520).toFixed(1));
+        c.setAttribute("r", (0.8 + R() * 1.8).toFixed(2));
+        c.setAttribute("fill", "#fff3d6");
+        c.setAttribute("opacity", (0.25 + R() * 0.7).toFixed(2));
+        stars.appendChild(c);
+      }
+      // stelae on the ridge, silhouetted against the setting sun
+      const g = document.getElementById("t-stelae");
+      [
+        [700, 852, 28, 120],
+        [784, 848, 38, 170],
+        [866, 845, 50, 232],
+        [962, 844, 66, 290],
+        [1068, 845, 54, 252],
+        [1160, 848, 42, 180],
+        [1236, 852, 30, 126],
+      ].forEach(([x, y, w, h]) => {
+        g.appendChild(stele(x, y, w, h, "#1e1224"));
+        // carved storey bands catching the last light
+        const n = Math.max(3, Math.round(h / 46));
+        for (let i = 1; i <= n; i++) {
+          const yy = y - h * 0.14 - (i - 1) * ((h * 0.72) / n);
+          const l = document.createElementNS(NS, "path");
+          l.setAttribute("d", `M${x - w * 0.42},${yy} L${x + w * 0.42},${yy}`);
+          l.setAttribute("stroke", "#f2b064");
+          l.setAttribute("stroke-opacity", "0.28");
+          l.setAttribute("stroke-width", "2");
+          g.appendChild(l);
+        }
+        const d = document.createElementNS(NS, "rect");
+        d.setAttribute("x", x - w * 0.18); d.setAttribute("y", y - h * 0.11);
+        d.setAttribute("width", w * 0.36); d.setAttribute("height", h * 0.09);
+        d.setAttribute("fill", "none"); d.setAttribute("stroke", "#f2b064");
+        d.setAttribute("stroke-opacity", "0.3"); d.setAttribute("stroke-width", "2");
+        g.appendChild(d);
+      });
+
+      // procedural clock: 12 fps line boil
+      const turbs = [document.getElementById("t-turb")];
+      const clock = { t: 0 };
+      function render(t) {
+        const s = 1 + (Math.floor(t * 12) % 6);
+        turbs.forEach((el) => el.setAttribute("seed", s));
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+
+      // camera: the ridge and its stelae rise into frame (crane up), sun sinks
+      tl.fromTo("#t-black", { opacity: 1 }, { opacity: 0, duration: 1.4, ease: "power1.inOut" }, 0);
+      tl.fromTo("#t-fg", { y: 300 }, { y: 0, duration: 7.0, ease: "power2.out" }, 0);
+      tl.fromTo("#t-ridge", { y: 210 }, { y: 0, duration: 7.0, ease: "power2.out" }, 0);
+      tl.fromTo("#t-mid", { y: 110 }, { y: 0, duration: 7.0, ease: "power2.out" }, 0);
+      tl.fromTo("#t-far", { y: 50 }, { y: 0, duration: 7.0, ease: "power2.out" }, 0);
+      tl.fromTo("#t-sun", { y: -40 }, { y: 70, duration: DUR, ease: "none" }, 0);
+      tl.fromTo("#t-stars", { y: 30 }, { y: 0, duration: 7.0, ease: "power2.out" }, 0);
+
+      // title: kicker words, then the name letter by letter, then Ge'ez + line
+      tl.fromTo("#t-kicker", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "power2.out" }, 0.9);
+      tl.fromTo(
+        "#t-name span",
+        { opacity: 0, filter: "blur(14px)", y: 18 },
+        { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.7, ease: "expo.out", stagger: 0.1 },
+        1.3,
+      );
+      tl.fromTo("#t-geez", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "power2.out" }, 2.3);
+      tl.fromTo("#t-dates", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "power2.out" }, 2.7);
+
+      window.__timelines["title"] = tl;
+    })();
+  </script>
+</template>

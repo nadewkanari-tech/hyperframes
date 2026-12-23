@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Lord of the Sea</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "EB Garamond"; font-weight: 400; src: url("assets/fonts/EBGaramond-400.woff2") format("woff2"); font-display: block; }
+      @font-face { font-family: "EB Garamond"; font-weight: 700; src: url("assets/fonts/EBGaramond-700.woff2") format("woff2"); font-display: block; }
+      @font-face { font-family: "Noto Serif Ethiopic"; font-weight: 700; src: url("assets/fonts/noto-serif-ethiopic-700.woff2") format("woff2"); font-display: block; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #06040a; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #06040a; font-family: "EB Garamond", serif; }
+      #film { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      #title, #end, .label { position: absolute; left: 90px; right: 90px; text-align: center; color: #fff6e4; z-index: 30; text-shadow: 0 2px 10px rgba(20, 8, 24, 0.7), 0 0 44px rgba(20, 8, 24, 0.65); }
+      #title { top: 300px; } #end { top: 330px; } .label { top: 270px; }
+      .label::before, #title::before, #end::before { content: ""; position: absolute; left: -90px; right: -90px; top: -270px; height: 760px; z-index: -1; background: linear-gradient(rgba(18, 10, 26, 0.62) 0%, rgba(18, 10, 26, 0.5) 55%, rgba(18, 10, 26, 0) 100%); }
+      .geez { font-family: "Noto Serif Ethiopic", serif; font-weight: 700; font-size: 52px; color: #ffd78a; margin-bottom: 14px; }
+      .big { font-weight: 700; font-size: 150px; letter-spacing: 12px; line-height: 1; white-space: nowrap; }
+      .big span { display: inline-block; }
+      .small { font-size: 50px; margin-top: 20px; }
+      .label b { display: block; font-weight: 700; font-size: 80px; line-height: 1.05; }
+      .label i { display: block; font-style: normal; font-size: 50px; margin-top: 8px; color: #ffe2a8; }
+      #title::before { top: -300px; } #end::before { top: -330px; }
+      .sub::before { content: ""; position: absolute; left: -90px; right: -90px; top: -70px; bottom: -70px; z-index: -1; background: radial-gradient(closest-side, rgba(14, 7, 20, 0.46), rgba(14, 7, 20, 0.3) 55%, rgba(14, 7, 20, 0)); }
+      #subs { position: absolute; left: 90px; right: 90px; top: 1262px; height: 140px; z-index: 40; }
+      .sub { position: absolute; left: 0; right: 0; top: 0; text-align: center; white-space: pre-line; font-size: 53px; line-height: 1.18; color: #fff8ea; text-shadow: 0 0 10px rgba(10, 4, 16, 0.95), 0 2px 4px rgba(10, 4, 16, 0.95), 0 0 30px rgba(10, 4, 16, 0.85); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="/*@TOTAL*/" data-width="1080" data-height="1920">
+      <canvas id="film" class="clip" width="1080" height="1920" data-start="0" data-duration="/*@TOTAL*/" data-track-index="0"></canvas>
+      <div id="title"><div class="geez">ባሕረ ነጋሽ</div><div class="big">YESHAQ</div><div class="small">Bahr Negus, lord of the sea</div></div>
+      <div id="labels"></div>
+      <div id="end"><div class="big">YESHAQ</div><div class="small">Bahr Negus, died 1578</div></div>
+      <div id="subs" data-layout-allow-caption-zone></div>
+      <audio id="mix" class="clip" src="assets/audio/yeshaq-mix.mp3" data-start="0" data-duration="/*@TOTAL*/" data-track-index="2" data-volume="1"></audio>
+    </div>
+    <script>
+/*@ENGINE*/
+    </script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const TOTAL = /*@TOTAL*/, tl = gsap.timeline({ paused: true }), g = document.getElementById("film").getContext("2d");
+      window.__timelines["main"] = tl;
+      const clock = { t: 0 };
+      tl.fromTo(clock, { t: 0 }, { t: TOTAL, duration: TOTAL, ease: "none", onUpdate: () => FILM.film(g, Math.min(clock.t, TOTAL - 0.001)) }, 0);
+      FILM.film(g, 0);
+      const split = (el) => { const s = el.textContent; el.textContent = ""; for (const ch of s) { const d = document.createElement("span"); d.textContent = ch; el.appendChild(d); } };
+      document.querySelectorAll(".big").forEach(split);
+      const card = (sel, t0, t1) => {
+        gsap.set(sel, { autoAlpha: 0 });
+        tl.set(sel, { autoAlpha: 1 }, t0);
+        tl.fromTo(sel + " .big span", { autoAlpha: 0, y: 46, rotation: 4 }, { autoAlpha: 1, y: 0, rotation: 0, duration: 0.8, stagger: 0.07, ease: "power3.out" }, t0);
+        tl.fromTo(sel + " .small", { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: "power2.out" }, t0 + 0.8);
+        if (t1) tl.to(sel, { autoAlpha: 0, duration: 0.6, ease: "power1.in" }, t1);
+      };
+      card("#title", 9.9, 14.3);
+      tl.fromTo("#title .geez", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8 }, 10.3);
+      card("#end", 121.6, 0);
+      /*@LABELS*/[].forEach(([a, b, x, y], i) => {
+        const d = document.createElement("div"); d.className = "label"; d.id = "label" + i;
+        const h = document.createElement("b"); h.textContent = x; d.appendChild(h);
+        if (y) { const s = document.createElement("i"); s.textContent = y; d.appendChild(s); }
+        document.getElementById("labels").appendChild(d); gsap.set(d, { autoAlpha: 0 });
+        tl.fromTo(d, { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: "power3.out" }, a);
+        tl.to(d, { autoAlpha: 0, duration: 0.4, ease: "power1.in" }, b - 0.4);
+      });
+      /*@SUBS*/[].forEach((s, i) => {
+        const d = document.createElement("div"); d.className = "sub"; d.id = "sub" + i; d.textContent = s.s;
+        document.getElementById("subs").appendChild(d); gsap.set(d, { autoAlpha: 0 });
+        tl.fromTo(d, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.22, ease: "power2.out" }, s.t);
+        tl.to(d, { autoAlpha: 0, duration: 0.18, ease: "power2.in" }, Math.max(s.t + 0.4, s.e - 0.18));
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,154 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #2a1414;
+    }
+    #d-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="pashadies" data-width="1080" data-height="1920">
+    <svg id="d-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <defs>
+        <radialGradient id="d-lamp" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#ffd890" stop-opacity="0.8" />
+          <stop offset="0.5" stop-color="#ff9a4a" stop-opacity="0.25" />
+          <stop offset="1" stop-color="#ff7a2a" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="d-dawn" x1="1" y1="0" x2="0" y2="0">
+          <stop offset="0" stop-color="#ffe2a8" stop-opacity="0.85" />
+          <stop offset="1" stop-color="#ffe2a8" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <g id="d-world" filter="url(#d-boil)">
+        <g id="d-tent"></g>
+        <g id="d-flap"></g>
+        <rect id="d-dawnlight" x="560" y="300" width="700" height="1700" fill="url(#d-dawn)" opacity="0" />
+        <g id="d-cot"></g>
+        <g id="d-props"></g>
+        <g id="d-people"></g>
+        <rect id="d-dark" x="-300" y="-300" width="1700" height="2600" fill="#0a0612" opacity="0" />
+        <circle id="d-glow" cx="70" cy="1380" r="560" fill="url(#d-lamp)" />
+        <g id="d-lampG"></g>
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "d";
+      /*@COMMON*/
+      const DUR = 10;
+      const tl = gsap.timeline({ paused: true });
+      stdDefs(document.getElementById("d-svg"));
+      // the pavilion: striped red and cream panels under a sloping roof
+      const tent = document.getElementById("d-tent");
+      el("rect", { x: -300, y: -300, width: 1700, height: 2600, fill: "#5a2224" }, tent);
+      for (let i = 0; i < 16; i++) {
+        const x = -300 + i * 110;
+        el("path", { d: `M${x},${300 + Math.abs(i - 7.5) * 30} L${x + 55},${300 + Math.abs(i - 7) * 30} L${x + 55},1560 L${x},1560 Z`, fill: i % 2 ? "#8a2a2a" : "#d8c49a", stroke: OUT, "stroke-width": 3 }, tent);
+      }
+      el("path", { d: "M-300,-300 L1400,-300 L1400,320 C900,240 700,80 540,60 C380,80 180,240 -300,320 Z", fill: "#6a2a2a", stroke: OUT, "stroke-width": 5 }, tent);
+      el("path", { d: "M-300,330 C180,250 380,90 540,70 C700,90 900,250 1400,330", fill: "none", stroke: "#e0b84a", "stroke-width": 10 }, tent);
+      el("rect", { x: -300, y: -300, width: 1700, height: 1860, fill: `url(#${FX}-hatch)`, opacity: 0.45 }, tent);
+      el("path", { d: "M530,60 L530,1560 L550,1560 L550,60 Z", fill: "#6a4a2a", stroke: OUT, "stroke-width": 4 }, tent);
+      el("path", { d: "M-300,1560 L1400,1560 L1400,2300 L-300,2300 Z", fill: "#7a3a2a", stroke: OUT, "stroke-width": 5 }, tent);
+      el("path", { d: "M-100,1600 L1180,1600 L1280,1900 L-200,1900 Z", fill: "#9a2a3a", stroke: OUT, "stroke-width": 4 }, tent);
+      el("path", { d: "M-70,1620 L1150,1620 L1240,1880 L-170,1880 Z", fill: "none", stroke: "#e0b84a", "stroke-width": 6 }, tent);
+      // the entrance flap on the right: opens to the dawn
+      const flapG = document.getElementById("d-flap");
+      el("path", { d: "M820,1560 L860,620 L1060,620 L1100,1560 Z", fill: "#1a1020" }, flapG);
+      const flapOpen = el("path", { d: "M820,1560 L860,620 L1060,620 L1100,1560 Z", fill: "#ffd8a0", opacity: 0 }, flapG);
+      const flap = el("path", { fill: "#d8c49a", stroke: OUT, "stroke-width": 4 }, flapG);
+      // the cot and the dying Pasha
+      const cot = document.getElementById("d-cot");
+      el("path", { d: "M120,1440 L760,1440 L760,1480 L120,1480 Z M140,1480 L140,1560 M740,1480 L740,1560", fill: "#7a4a2a", stroke: OUT, "stroke-width": 5 }, cot);
+      el("path", { d: "M680,1390 C720,1380 770,1396 770,1440 L670,1440 Z", fill: "#f2e6cc", stroke: OUT, "stroke-width": 3.5 }, cot);
+      const pasha = cast(cot, "ozdemirSick", 520);
+      pasha.P.setAttribute("transform", "translate(196,1414) rotate(90)");
+      poseArm(pasha, 6, -4);
+      poseArm(pasha, 6, -4, 0, true);
+      const blanket = el("path", { fill: "#b8322a", stroke: OUT, "stroke-width": 4, "stroke-linejoin": "round" }, cot);
+      
+      // the kavuk on its stand, the banner leaning by the bed
+      const props = document.getElementById("d-props");
+      el("path", { d: "M850,1560 L850,1360 M800,1560 L900,1560", stroke: "#6a4a2a", "stroke-width": 8, "stroke-linecap": "round" }, props);
+      const stand = el("g", { transform: "translate(850,1340)" }, props);
+      kavuk({ fa: 40, fb: 50, head0: stand }, "#f6f1e6");
+      const flagHold = el("g", {}, props);
+      const wave = banner(flagHold, 520, "ottoman");
+      // the lamp
+      const lg = document.getElementById("d-lampG");
+      lg.setAttribute("transform", "translate(-190,120)");
+      el("path", { d: "M220,1300 C200,1300 196,1330 230,1334 L290,1334 C320,1330 318,1300 296,1300 Z M250,1334 L250,1440 M210,1440 L290,1440", fill: "#b8823a", stroke: OUT, "stroke-width": 4 }, lg);
+      const flame = el("path", { fill: "#ffd860", stroke: "#c8602a", "stroke-width": 2.5 }, lg);
+      // Osman Pasha and a janissary guard
+      const pg = document.getElementById("d-people");
+      const guard = cast(pg, "jan", 420);
+      musket(guard.hand, 260);
+      const osman = cast(pg, "osman", 450);
+      const glow = document.getElementById("d-glow");
+
+      const clock = { t: 0 };
+      function render(t) {
+        boilTick(t);
+        // breathing, then stillness
+        const alive = 1 - keys(t, [[3.9, 0], [4.5, 1]]);
+        const br = Math.sin(t * 2.2) * 7 * alive;
+        blanket.setAttribute("d", `M118,1486 C124,${(1380 - br * 0.4).toFixed(1)} 300,${(1350 - br).toFixed(1)} 470,${(1348 - br).toFixed(1)} C560,${(1346 - br).toFixed(1)} 640,${(1360 - br * 0.6).toFixed(1)} 660,1486 Z`);
+        pasha.head.setAttribute("transform", `rotate(${(-6 * alive + 4).toFixed(2)},${pasha.nk[0]},${pasha.nk[1]})`);
+        pasha.face.set(1 - alive * keys(t, [[0, 0.6], [1.6, 0.2], [2.4, 0.7], [3.4, 0.4]]), "sad");
+        // the lamp gutters and goes out on "died"
+        const lit = 1 - keys(t, [[4.0, 0], [4.6, 1]]);
+        const fl = 1 + Math.sin(t * 17) * 0.12 + Math.sin(t * 29) * 0.08;
+        const fh = 46 * lit * fl;
+        flame.setAttribute("d", lit > 0.02 ? `M258,1300 C240,1290 244,${(1300 - fh * 0.6).toFixed(1)} 258,${(1300 - fh).toFixed(1)} C272,${(1300 - fh * 0.6).toFixed(1)} 276,1290 258,1300 Z` : "");
+        glow.setAttribute("opacity", (lit * (0.85 + 0.15 * fl)).toFixed(3));
+        const dawn = keys(t, [[5.0, 0], [6.2, 1]]);
+        document.getElementById("d-dark").setAttribute("opacity", ((1 - lit) * 0.5 * (1 - dawn * 0.6)).toFixed(3));
+        // the flap opens: dawn and the son
+        flap.setAttribute("d", `M820,1560 L860,620 L1060,620 L${(1100 - dawn * 40).toFixed(1)},1560 C${(1000 - dawn * 120).toFixed(1)},1300 ${(960 - dawn * 80).toFixed(1)},900 ${(1060 - dawn * 160).toFixed(1)},${(620 + dawn * 10).toFixed(1)} Z`);
+        flapOpen.setAttribute("opacity", (dawn * 0.9).toFixed(3));
+        document.getElementById("d-dawnlight").setAttribute("opacity", (dawn * 0.7).toFixed(3));
+        const walk = keys(t, [[5.4, 0], [7.0, 1]]);
+        osman.P.setAttribute("transform", `translate(${(1180 - walk * 380).toFixed(1)},1640)`);
+        osman.P.setAttribute("opacity", t > 5.2 ? 1 : 0);
+        walkPose(osman, t, walk > 0 && walk < 1 ? 1 : 0, 6);
+        // he takes up his father's banner
+        const take = keys(t, [[7.1, 0], [7.8, 1]]);
+        poseArm(osman, 14 + take * 40, -30 - take * 50);
+        poseArm(osman, 20, -30, 0, true);
+        osman.head.setAttribute("transform", `rotate(${(walk > 0.9 ? -4 : 0).toFixed(2)},${osman.nk[0]},${osman.nk[1]})`);
+        osman.face.set(keys(t, [[8.4, 0], [8.5, 1], [8.6, 0]]), "calm");
+        if (take < 0.5) {
+          if (flagHold.parentNode !== props) props.appendChild(flagHold);
+          flagHold.setAttribute("transform", "translate(950,1400) rotate(-8)");
+        } else {
+          if (flagHold.parentNode !== osman.hand) osman.hand.appendChild(flagHold);
+          upright(flagHold, 14 + take * 40, -30 - take * 50, 0);
+        }
+        wave(t);
+        // the guard bows his head
+        guard.P.setAttribute("transform", "translate(1000,1600) scale(0.94)");
+        poseArm(guard, 18, -70);
+        const bow = keys(t, [[4.6, 0], [5.4, 1]]);
+        guard.head.setAttribute("transform", `rotate(${(-bow * 16).toFixed(2)},${guard.nk[0]},${guard.nk[1]})`);
+        guard.face.set(bow * 0.8, "sad");
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      stamp(tl, "DEBARWA · 1560", 0.3, 4.6);
+      stamp(tl, "OSMAN PASHA", 5.8, 9.5);
+      // camera: drift in on the bed, then turn toward the light at the door
+      tl.fromTo("#d-world", { scale: 1.32, x: 140, svgOrigin: "440 1400" }, { scale: 1.48, x: 160, duration: 4.6, ease: "sine.inOut" }, 0);
+      tl.to("#d-world", { scale: 1.16, x: -60, duration: 2.6, ease: "power2.inOut" }, 4.8);
+      tl.to("#d-world", { scale: 1.22, duration: 2.6, ease: "sine.inOut" }, 7.4);
+
+      window.__timelines["pashadies"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,260 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Serif Ethiopic";
+      src: url("assets/fonts/noto-serif-ethiopic-700.woff2") format("woff2");
+      font-weight: 700;
+      font-display: block;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #04080c;
+    }
+    #r-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+    #r-black {
+      position: absolute;
+      inset: 0;
+      background: #030407;
+      opacity: 0;
+    }
+    #r-end {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 1920px;
+    }
+    #r-endeyes {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+    #r-title {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 760px;
+      text-align: center;
+    }
+    #r-geez {
+      font-family: "Noto Serif Ethiopic", serif;
+      font-weight: 700;
+      font-size: 120px;
+      color: #f0c27a;
+      text-shadow: 0 0 24px rgba(240, 194, 122, 0.45);
+    }
+    #r-name {
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      font-size: 136px;
+      letter-spacing: 0.12em;
+      text-indent: 0.12em;
+      color: #f6ecd6;
+      line-height: 1.05;
+    }
+    #r-name span {
+      display: inline-block;
+    }
+    #r-tag {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 44px;
+      color: #f3d98f;
+      margin-top: 18px;
+    }
+  </style>
+  <div id="root" data-composition-id="reveal" data-width="1080" data-height="1920">
+    <svg id="r-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <defs>
+        <radialGradient id="r-bg" cx="0.5" cy="0.42" r="0.7">
+          <stop offset="0" stop-color="#14403e" />
+          <stop offset="0.55" stop-color="#0a1c22" />
+          <stop offset="1" stop-color="#03070b" />
+        </radialGradient>
+        <linearGradient id="r-robe" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3a2a3a" />
+          <stop offset="0.6" stop-color="#241a28" />
+          <stop offset="1" stop-color="#0d2a2c" />
+        </linearGradient>
+        <linearGradient id="r-veil" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#e8fff6" stop-opacity="0.55" />
+          <stop offset="1" stop-color="#9ff5d8" stop-opacity="0.08" />
+        </linearGradient>
+        <radialGradient id="r-faceglow" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#8ff5cf" stop-opacity="0.35" />
+          <stop offset="1" stop-color="#8ff5cf" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="1080" height="1920" fill="url(#r-bg)" />
+      <g id="r-curtain" fill="none" stroke-linecap="round" filter="url(#r-boil)"></g>
+      <g id="r-mistback"></g>
+      <g id="r-cam" filter="url(#r-boil)">
+        <g id="r-spirit">
+          <circle cx="540" cy="720" r="420" fill="url(#r-faceglow)" />
+          <g id="r-hairback" fill="none" stroke-linecap="round"></g>
+          <path
+            fill="url(#r-robe)"
+            stroke="#22140f"
+            stroke-width="4.5"
+            stroke-linejoin="round"
+            d="M400,900 C330,960 300,1100 280,1300 C260,1500 200,1720 120,1960 L960,1960 C880,1720 820,1500 800,1300 C780,1100 750,960 680,900 C640,880 440,880 400,900 Z"
+          />
+          <g id="r-bark" fill="none" stroke="#22140f" stroke-linecap="round" opacity="0.6"></g>
+          <g id="r-hands"></g>
+          <path fill="url(#r-veil)" stroke="#bff8e6" stroke-opacity="0.5" stroke-width="3" d="M540,500 C420,500 360,600 350,720 C340,860 300,980 250,1140 C380,1180 700,1180 830,1140 C780,980 740,860 730,720 C720,600 660,500 540,500 Z" />
+          <path id="r-tibeb" fill="none" stroke-linecap="round" d="M260,1120 C400,1160 680,1160 820,1120" />
+          <g id="r-face">
+            <path fill="#d9cfbd" stroke="#22140f" stroke-width="4.5" d="M540,590 C620,590 662,660 660,740 C658,820 620,880 540,900 C460,880 422,820 420,740 C418,660 460,590 540,590 Z" />
+            <path fill="#b8a890" opacity="0.6" d="M470,800 C480,850 510,880 540,890 C520,860 500,830 470,800 Z M610,800 C600,850 570,880 540,890 C560,860 580,830 610,800 Z" />
+            <g fill="none" stroke="#7a6a5a" stroke-width="3" stroke-linecap="round" opacity="0.8">
+              <path d="M500,620 L512,650 L504,670 M580,624 L572,654 M640,700 L624,712 M440,710 L456,720 M520,860 L530,880" />
+            </g>
+            <g id="r-eyes"></g>
+            <path d="M516,846 C530,852 550,852 564,846" fill="none" stroke="#2a1a20" stroke-width="5" stroke-linecap="round" />
+          </g>
+          <g id="r-crown"></g>
+          <g id="r-hairfront" fill="none" stroke-linecap="round"></g>
+          <g id="r-roots"></g>
+        </g>
+      </g>
+      <g id="r-mist"></g>
+      <g id="r-motes"></g>
+    </svg>
+    <div id="r-black"></div>
+    <div id="r-end">
+      <svg id="r-endeyes" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore><g id="r-endeyesG"></g></svg>
+      <div id="r-title">
+        <div id="r-geez">አድባር</div>
+        <div id="r-name"><span>A</span><span>D</span><span>B</span><span>A</span><span>R</span></div>
+        <div id="r-tag">she is always watching</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const FX = "r";
+      /*@COMMON*/
+      const DUR = 11;
+      const tl = gsap.timeline({ paused: true });
+      stdDefs(document.getElementById("r-svg"));
+      const endDefs = stdDefs(document.getElementById("r-endeyes"));
+      endDefs.innerHTML = endDefs.innerHTML.replaceAll('id="r-', 'id="r2-');
+      const R = rng(61);
+      // hanging vine curtain in the dark
+      const cur = document.getElementById("r-curtain");
+      const curtain = [];
+      for (let i = 0; i < 26; i++) {
+        const x = 20 + i * 41 + R() * 20;
+        const p = el("path", { stroke: R() > 0.5 ? "#0f2a28" : "#16362f", "stroke-width": (5 + R() * 6).toFixed(1) }, cur);
+        curtain.push({ p, x, len: 500 + R() * 900, ph: R() * 6.28 });
+      }
+      // hair of hanging roots and vines
+      function strands(gid, n, seed, front) {
+        const g = document.getElementById(gid);
+        const Rs = rng(seed);
+        const out = [];
+        for (let i = 0; i < n; i++) {
+          const side = i % 2 ? 1 : -1;
+          const x0 = 540 + side * (front ? 125 + Rs() * 40 : 60 + Rs() * 70);
+          const p = el("path", { stroke: front ? "#1d3e36" : "#10241f", "stroke-width": (front ? 7 : 10) + Rs() * 6 }, g);
+          const leaves = [];
+          for (let k = 0; k < 4; k++) leaves.push(el("ellipse", { rx: 9, ry: 5, fill: "#2f6a52", stroke: OUT, "stroke-width": 2 }, g));
+          out.push({ p, leaves, x0, side, spread: 120 + Rs() * 220, len: 700 + Rs() * 700, ph: Rs() * 6.28 });
+        }
+        return out;
+      }
+      const hairB = strands("r-hairback", 18, 71, false);
+      const hairF = strands("r-hairfront", 8, 72, true);
+      // bark lines on the robe
+      const bk = document.getElementById("r-bark");
+      for (let i = 0; i < 9; i++) {
+        const x = 360 + i * 45;
+        el("path", { d: `M${x},950 C${x - 10},1200 ${x - 40 + i * 6},1500 ${x - 120 + i * 30},1960`, "stroke-width": 3 + (i % 3) }, bk);
+      }
+      // a glowing woven border on the veil: green, yellow, red
+      const tb = document.getElementById("r-tibeb");
+      tibeb(document.getElementById("r-spirit"), tb.getAttribute("d"), 12);
+      // crown of fig leaves
+      const cr = document.getElementById("r-crown");
+      for (let k = 0; k < 9; k++) {
+        const a = Math.PI * (0.1 + (k / 8) * 0.8);
+        const x = 540 - Math.cos(a) * 140, y = 610 - Math.sin(a) * 70;
+        el("path", { d: "M0,-26 C16,-16 16,12 0,24 C-16,12 -16,-16 0,-26 Z", fill: k % 2 ? "#2f6a52" : "#3f8a62", stroke: OUT, "stroke-width": 4, transform: `translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${((a * 180) / Math.PI - 90).toFixed(1)})` }, cr);
+      }
+      // branch hands
+      const hg = document.getElementById("r-hands");
+      const hands = [-1, 1].map((side) => {
+        const g = el("g", { transform: `translate(${540 + side * 250},1200)` }, hg);
+        const fingers = [];
+        for (let k = 0; k < 5; k++) fingers.push(el("path", { fill: "none", stroke: "#3a2a3a", "stroke-width": 9 - k, "stroke-linecap": "round" }, g));
+        el("circle", { r: 26, fill: "#3a2a3a", stroke: OUT, "stroke-width": 3.5 }, g);
+        return { side, fingers };
+      });
+      const eyes = drawBarkEyes(document.getElementById("r-eyes"), 540, 740, 0.62, { trunk: "#d9cfbd" });
+      const endEyes = drawBarkEyes(document.getElementById("r-endeyesG"), 540, 600, 0.9, { trunk: "#030407" });
+      const mistB = makeMist(document.getElementById("r-mistback"), 8, 3, [-300, 300, 1700, 1300], "#6fb8a8", 0.25);
+      const mist = makeMist(document.getElementById("r-mist"), 10, 5, [-300, 1500, 1700, 500], "#9ac8d8", 0.4);
+      const motes = makeMotes(document.getElementById("r-motes"), 34, 66, [60, 300, 960, 1400], "#9fffd8");
+
+      const clock = { t: 0 };
+      function render(t) {
+        boilTick(t);
+        curtain.forEach((c) => {
+          const w = Math.sin(t * 0.9 + c.ph) * 24;
+          c.p.setAttribute("d", `M${c.x},-20 C${c.x + w * 0.3},${c.len * 0.4} ${c.x + w},${c.len * 0.7} ${c.x + w * 1.4},${c.len}`);
+        });
+        [hairB, hairF].forEach((set) =>
+          set.forEach((h) => {
+            const w = Math.sin(t * 1.1 + h.ph) * 30;
+            const x1 = h.x0 + h.side * h.spread * 0.6 + w * 0.4;
+            const x2 = h.x0 + h.side * h.spread + w;
+            const y0 = 640, y2 = y0 + h.len;
+            h.p.setAttribute("d", `M${h.x0},${y0} C${x1},${y0 + h.len * 0.3} ${x2 - h.side * 40},${y0 + h.len * 0.7} ${x2},${y2}`);
+            h.leaves.forEach((lf, k) => {
+              const u = 0.3 + k * 0.18;
+              const x = h.x0 + (x2 - h.x0) * u + Math.sin(u * 3) * h.side * 20;
+              const y = y0 + h.len * u;
+              lf.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${(w + k * 40).toFixed(1)})`);
+            });
+          }),
+        );
+        const open = keys(t, [[2.95, 0], [3.55, 0.3], [4.15, 0.3], [4.45, 1.05]]);
+        const hand = keys(t, [[3.45, 0], [5.35, 1]]);
+        hands.forEach((h) => {
+          h.fingers.forEach((f, k) => {
+            const a = (-60 + k * 30) * (Math.PI / 180) * (0.4 + hand * 0.8);
+            const L = 90 + hand * 60 - Math.abs(k - 2) * 12;
+            const ex = h.side * Math.cos(a) * L, ey = Math.sin(a) * L;
+            f.setAttribute("d", `M0,0 Q${(ex * 0.5 + h.side * 10).toFixed(1)},${(ey * 0.5 - 20).toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)}`);
+          });
+        });
+        setEyes(eyes, open, keys(t, [[4.55, 0], [4.95, -0.6], [5.35, 0]]));
+        setEyes(endEyes, keys(t, [[6.55, 1], [8.45, 1], [8.55, 0], [8.70, 1]]), 0);
+        mistB(t);
+        mist(t);
+        motes(t);
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      // she rises, tilts her head, then leans into the lens
+      tl.fromTo("#r-spirit", { y: 760 }, { y: 0, duration: 3.6, ease: "expo.out" }, 0);
+      tl.fromTo("#r-face", { rotation: 0, svgOrigin: "540 760" }, { rotation: 9, duration: 1.0, ease: "power2.inOut" }, 4.55);
+      tl.fromTo("#r-cam", { scale: 1, svgOrigin: "540 760" }, { scale: 1.06, duration: 1.2, ease: "power1.out" }, 4.35);
+      tl.to("#r-cam", { scale: 1.9, duration: 0.9, ease: "power3.in" }, 5.65);
+      tl.fromTo("#r-black", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 6.45);
+      tl.fromTo("#r-end", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 6.55);
+      tl.fromTo("#r-geez", { opacity: 0, filter: "blur(16px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.7, ease: "power3.out" }, 6.95);
+      tl.fromTo("#r-name span", { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "back.out(1.5)", stagger: 0.07 }, 7.25);
+      tl.fromTo("#r-tag", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 7.55);
+
+      window.__timelines["reveal"] = tl;
+    })();
+  </script>
+</template>

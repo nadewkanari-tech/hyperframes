@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>The Guest</title>
+<style>
+@font-face { font-family: Cormorant; src: url(fonts/cormorant-garamond-latin-600-normal.woff2); font-weight: 600; }
+@font-face { font-family: Cormorant; src: url(fonts/cormorant-garamond-latin-700-normal.woff2); font-weight: 700; }
+@font-face { font-family: Ethiopic; src: url(fonts/noto-serif-ethiopic-ethiopic-700-normal.woff2); font-weight: 700; }
+html, body { margin: 0; background: #000; overflow: hidden; }
+#c { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#sub { position: absolute; left: 0; right: 0; bottom: 330px; text-align: center; opacity: 0; }
+#sub .band { display: inline-block; padding: 10px 34px 14px; border-radius: 16px; background: rgba(8, 5, 4, .42); box-shadow: 0 0 30px 18px rgba(8, 5, 4, .34); }
+#sub .en { font-family: Cormorant; font-weight: 600; font-size: 52px; letter-spacing: .01em; line-height: 1.2; white-space: nowrap; color: #f6ead4;
+  text-shadow: 0 0 2px rgba(0,0,0,.9), 0 2px 12px rgba(0,0,0,.75); }
+</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+<script src="vendor/perfect-freehand.js"></script>
+<script src="vendor/rough.js"></script>
+<script src="vendor/flubber.js"></script>
+</head><body><canvas id="c"></canvas><div id="sub"><div class="band"><div class="en"></div></div></div>
+<script type="module" src="src/main.js"></script>
+</body></html>

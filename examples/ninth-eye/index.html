@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>The Ninth Eye</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+    @font-face { font-family: "Noto Serif Ethiopic"; src: url("assets/fonts/noto-serif-ethiopic-700.woff2") format("woff2"); font-weight: 700; font-display: block; }
+    @font-face { font-family: "EB Garamond"; src: url("assets/fonts/EBGaramond-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
+    @font-face { font-family: "EB Garamond"; src: url("assets/fonts/EBGaramond-700.woff2") format("woff2"); font-weight: 700; font-display: block; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; }
+      #root > .clip { position: absolute; inset: 0; }
+      /* subtitles: an overlay on the film */
+      #subs { position: absolute; left: 260px; right: 260px; bottom: 70px; height: 120px; z-index: 40; pointer-events: none; }
+      .sub {
+        position: absolute; left: 0; right: 0; bottom: 0; text-align: center;
+        font-family: "EB Garamond", serif; font-weight: 400; font-size: 46px; line-height: 1.2; color: #f3ead8;
+        text-shadow: 0 0 10px rgba(0, 0, 0, 0.95), 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 28px rgba(0, 0, 0, 0.8);
+      }
+      #grain { position: absolute; inset: 0; z-index: 50; pointer-events: none; opacity: 0.32; mix-blend-mode: overlay; }
+      #vig { position: absolute; inset: 0; z-index: 51; pointer-events: none; background: radial-gradient(ellipse 78% 70% at 50% 48%, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.62) 100%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="124" data-width="1920" data-height="1080">
+      <div id="title" class="clip" data-composition-id="title" data-composition-src="compositions/title.html" data-start="0" data-duration="7" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="night" class="clip" data-composition-id="night" data-composition-src="compositions/night.html" data-start="7" data-duration="13" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="scribe" class="clip" data-composition-id="scribe" data-composition-src="compositions/scribe.html" data-start="20" data-duration="12" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="scroll" class="clip" data-composition-id="scroll" data-composition-src="compositions/scroll.html" data-start="32" data-duration="15" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="hush" class="clip" data-composition-id="hush" data-composition-src="compositions/hush.html" data-start="47" data-duration="9" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="ink" class="clip" data-composition-id="ink" data-composition-src="compositions/ink.html" data-start="56" data-duration="12" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="fog" class="clip" data-composition-id="fog" data-composition-src="compositions/fog.html" data-start="68" data-duration="14" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="shadow" class="clip" data-composition-id="shadow" data-composition-src="compositions/shadow.html" data-start="82" data-duration="11" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="dark" class="clip" data-composition-id="dark" data-composition-src="compositions/dark.html" data-start="93" data-duration="7" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="dawn" class="clip" data-composition-id="dawn" data-composition-src="compositions/dawn.html" data-start="100" data-duration="8" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="catch" class="clip" data-composition-id="catch" data-composition-src="compositions/catch.html" data-start="108" data-duration="10" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="end" class="clip" data-composition-id="end" data-composition-src="compositions/end.html" data-start="118" data-duration="6" data-track-index="1" data-width="1920" data-height="1080"></div>
+
+      <div id="subs" data-layout-allow-caption-zone></div>
+      <svg id="grain" width="1920" height="1080" viewBox="0 0 1920 1080" data-layout-ignore>
+        <filter id="film-grain" x="0" y="0" width="100%" height="100%"><feTurbulence id="grain-turb" type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="1" result="g" /><feColorMatrix in="g" type="saturate" values="0" /></filter>
+        <rect width="1920" height="1080" filter="url(#film-grain)" />
+      </svg>
+      <div id="vig" data-layout-ignore></div>
+      <audio id="mix" class="clip" src="assets/audio/ninth-eye-mix.mp3" data-start="0" data-duration="124" data-track-index="2" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 124 }, 0);
+      window.__timelines["main"] = tl;
+      // film grain that changes every frame (seeded by the frame number)
+      const turb = document.getElementById("grain-turb");
+      const g = { t: 0 };
+      tl.fromTo(g, { t: 0 }, { t: 124, duration: 124, ease: "none", onUpdate: () => turb.setAttribute("seed", String(1 + Math.floor(g.t * 24) % 97)) }, 0);
+      // subtitles: each sentence fades in on its spoken time
+      (function () {
+        const SUBS = [{"t": 8.2, "e": 13.51, "s": "In the highlands, when a child falls sick, the family sends for a debtera."}, {"t": 13.51, "e": 16.86, "s": "A scribe, who paints healing scrolls."}, {"t": 21.0, "e": 24.69, "s": "Haile painted for little Amata, burning with fever."}, {"t": 24.69, "e": 25.49, "s": "Eight eyes."}, {"t": 25.49, "e": 28.5, "s": "One for each watch of the night."}, {"t": 38.0, "e": 40.61, "s": "The ninth eye is painted at dawn."}, {"t": 40.61, "e": 41.64, "s": "Never before."}, {"t": 41.64, "e": 44.89, "s": "Before dawn, the ninth eye is not an eye."}, {"t": 44.89, "e": 46.62, "s": "It is a door."}, {"t": 49.5, "e": 53.51, "s": "Near midnight, the hyenas stopped laughing."}, {"t": 57.5, "e": 59.28, "s": "The ink began to move."}, {"t": 59.28, "e": 62.08, "s": "He had not lifted his pen."}, {"t": 70.0, "e": 76.48, "s": "Out in the fog, between the trees, something had waited a long time for a door."}, {"t": 84.0, "e": 88.61, "s": "Behind his shadow, a second shadow stood up."}, {"t": 101.5, "e": 104.04, "s": "In the morning, the girl was well."}, {"t": 104.04, "e": 105.86, "s": "Haile was gone."}, {"t": 109.0, "e": 111.36, "s": "The scroll had nine eyes now."}, {"t": 111.36, "e": 113.73, "s": "And the angel had a new face."}, {"t": 113.73, "e": 117.53, "s": "A scroll always keeps what it catches."}];
+        const host = document.getElementById("subs");
+        SUBS.forEach((s, i) => {
+          const d = document.createElement("div");
+          d.className = "sub";
+          d.id = "sub" + i;
+          d.textContent = s.s;
+          host.appendChild(d);
+          gsap.set(d, { autoAlpha: 0 });
+          tl.fromTo(d, { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "power2.out" }, s.t);
+          tl.to(d, { autoAlpha: 0, duration: 0.25, ease: "power2.in" }, Math.max(s.t + 0.4, s.e - 0.28));
+        });
+      })();
+    </script>
+  </body>
+</html>

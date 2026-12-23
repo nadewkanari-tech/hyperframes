@@ -1,0 +1,1162 @@
+{
+  "articles_and_essays": null,
+  "cite_this": {
+    "apa": "Hondius, J. &amp; Mercator, G. (1619) <cite>Abyssinia, or the Empire of Prester John</cite>. Amsterdam: J. Hondius. [Map] Retrieved from the Library of Congress, https://www.loc.gov/item/2021668727/.",
+    "chicago": "Hondius, Jodocus,  Contributor, and Gerhard Mercator. <cite>Abyssinia, or the Empire of Prester John</cite>. Amsterdam: J. Hondius, 1619. Map. https://www.loc.gov/item/2021668727/.",
+    "mla": "Hondius, Jodocus,  Contributor, and Gerhard Mercator. <cite>Abyssinia, or the Empire of Prester John</cite>. Amsterdam: J. Hondius, 1619. Map. Retrieved from the Library of Congress, &lt;www.loc.gov/item/2021668727/&gt;."
+  },
+  "item": {
+    "_version_": 1743711309342441472,
+    "access_restricted": false,
+    "aka": [
+      "http://lccn.loc.gov/2021668727",
+      "https://hdl.loc.gov/loc.wdl/wdl.18895",
+      "http://www.loc.gov/resource/wdl.18895/",
+      "http://www.loc.gov/item/2021668727/",
+      "http://www.loc.gov/resource/gdcwdl.wdl_18895/"
+    ],
+    "campaigns": [],
+    "contributor_names": [
+      "Hondius, Jodocus, 1563-1612 Contributor.",
+      "Mercator, Gerhard, 1512-1594 Attributed Name."
+    ],
+    "contributors": [
+      { "hondius, jodocus": "https://www.loc.gov/search/?fa=contributor:hondius,+jodocus&fo=json" },
+      {
+        "mercator, gerhard": "https://www.loc.gov/search/?fa=contributor:mercator,+gerhard&fo=json"
+      }
+    ],
+    "control_number": "",
+    "created_published": ["Amsterdam : J. Hondius, 1619."],
+    "date": "1619-01-01",
+    "dates": [{ "1619": "https://www.loc.gov/search/?dates=1619/1619&fo=json" }],
+    "description": [
+      "Jodocus Hondius (1563-1612) was a Flemish cartographer and publisher of maps and a central figure in the golden age of Dutch cartography. He was responsible for publishing the maps of Gerhard Mercator (1512-94), the single most important cartographer of the age of discovery, after he bought the plates to Mercator's atlas from his grandsons. Hondius then worked with his brother-in-law, the engraver Pieter van der Keere, to add about 40 new maps to Mercator's atlas to create what became known as the Mercator-Hondius Atlas, published in Amsterdam in 1606. The Hondius publishing house remained one of the most important businesses active in the European map trade until the early 1630s. This map depicts the realm of the legendary Christian emperor Prester John in Abyssinia (present-day Ethiopia). The legend emerged during the 12th century-Prester John may have been a real person, a \"Presbyter John\" during the Crusades-and concerned parts of the world that seemed exotic and were not well known or understood at the time. The story was an object of much speculation from the Middle Ages up to the early modern period. The map abounds in the fantasies of the time about the interior of Africa. In addition to the empire of Prester John, the map shows the lands of the Amazons throughout the southern regions and a nearby lake named Zaire inhabited by Tritons and Sirens. Cannibals threaten the then recently Christianized kingdom of the Congo on the Atlantic coast of Africa. The Atlantic is here called the Oceanus Aethiopicus (Ethiopian Ocean), and the coast is shown in more detail in the inset map-possibly derived from a 1591 map of the Congo by Filippo Pigafetta (1533-1604), itself derived from the reports of the Portuguese explorer Duarte Lopez, who reached the Congo in 1578 and stayed for some years. The inset bears a title cartouche that reads \"Congi Regni in Africa Christiani Nova description\" (Christian Kingdom of the Congo, new description). The map also depicts part of Arabia, up to Gidda (Jeddah) on the Red Sea, including Mecha (Mecca) somewhat north of its true position, the area of the Straits of Bab el-Mandeb and along the coast of Yemen and east to the area of Zufar in present-day Oman. The Gulf of Aden is here named the Sinus Arabicus (Arabian Gulf). Many details are speculative, with an exaggerated number of rivers and Lakes Tanganyika and Victoria much smaller than they should be. The map has scales in German miles and Spanish leagues. Relief is shown pictorially."
+    ],
+    "digital_id": ["https://hdl.loc.gov/loc.wdl/wdl.18895"],
+    "digitized": true,
+    "display_offsite": true,
+    "extract_timestamp": "2021-07-24T06:06:19.102Z",
+    "extract_urls": [
+      "http://lccn.loc.gov/2021668727#wdlpartner",
+      "http://lccn.loc.gov/2021668727#catalog-split-09"
+    ],
+    "format": [{ "map": "https://www.loc.gov/search/?fa=original_format:map&fo=json" }],
+    "group": [
+      "wdlpartner",
+      "catalog-split-09",
+      "catalog",
+      "world-digital-library-partners",
+      "main-catalog-split-09",
+      "main-catalog"
+    ],
+    "hassegments": false,
+    "id": "http://www.loc.gov/item/2021668727/",
+    "iiif_manifest_url": "https://www.loc.gov/item/2021668727/manifest.json",
+    "image_url": [
+      "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:18:89:5:wdl_18895:HC.MAP.0246/full/pct:6.25/0/default.jpg",
+      "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:18:89:5:wdl_18895:HC.MAP.0246/full/pct:6.25/0/default.jpg#h=365&w=502",
+      "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:18:89:5:wdl_18895:HC.MAP.0246/full/pct:12.5/0/default.jpg#h=730&w=1004",
+      "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:18:89:5:wdl_18895:HC.MAP.0246/full/pct:25/0/default.jpg#h=1460&w=2009",
+      "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:18:89:5:wdl_18895:HC.MAP.0246/full/pct:50/0/default.jpg#h=2921&w=4018",
+      "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:18:89:5:wdl_18895:HC.MAP.0246/full/pct:100/0/default.jpg#h=5843&w=8037"
+    ],
+    "index": 1,
+    "item": {
+      "contributors": [
+        "Hondius, Jodocus, 1563-1612 Contributor.",
+        "Mercator, Gerhard, 1512-1594 Attributed Name."
+      ],
+      "created_published": ["Amsterdam : J. Hondius, 1619."],
+      "date": "1619",
+      "digital_id": ["https://hdl.loc.gov/loc.wdl/wdl.18895"],
+      "format": ["cartographic"],
+      "language": ["lat"],
+      "medium": ["1 online resource."],
+      "notes": [
+        "Title devised, in English, by Library staff.",
+        "Original resource extent: 1 map : color ; 34 x 49 centimeters.",
+        "Reference extracted from World Digital Library: Glenn Van den Bosch, \"Maps on the Legend of Prester John,\" Brussels International Map Collectors' Circle (BIMCC) Newsletter, number 29, September 2007. http://www.bimcc.org/uploads/newsletters/nl29.pdf.",
+        "Original resource at: Qatar National Library.",
+        "Content in Latin.",
+        "Description based on data extracted from World Digital Library, which may be extracted from partner institutions."
+      ],
+      "other_title": ["Abissinorum sive Pretiosi Ioannis Imperiu"],
+      "subjects": ["1619", "Maps", "Prester John (Legendary character)"],
+      "summary": [
+        "Jodocus Hondius (1563-1612) was a Flemish cartographer and publisher of maps and a central figure in the golden age of Dutch cartography. He was responsible for publishing the maps of Gerhard Mercator (1512-94), the single most important cartographer of the age of discovery, after he bought the plates to Mercator's atlas from his grandsons. Hondius then worked with his brother-in-law, the engraver Pieter van der Keere, to add about 40 new maps to Mercator's atlas to create what became known as the Mercator-Hondius Atlas, published in Amsterdam in 1606. The Hondius publishing house remained one of the most important businesses active in the European map trade until the early 1630s. This map depicts the realm of the legendary Christian emperor Prester John in Abyssinia (present-day Ethiopia). The legend emerged during the 12th century-Prester John may have been a real person, a \"Presbyter John\" during the Crusades-and concerned parts of the world that seemed exotic and were not well known or understood at the time. The story was an object of much speculation from the Middle Ages up to the early modern period. The map abounds in the fantasies of the time about the interior of Africa. In addition to the empire of Prester John, the map shows the lands of the Amazons throughout the southern regions and a nearby lake named Zaire inhabited by Tritons and Sirens. Cannibals threaten the then recently Christianized kingdom of the Congo on the Atlantic coast of Africa. The Atlantic is here called the Oceanus Aethiopicus (Ethiopian Ocean), and the coast is shown in more detail in the inset map-possibly derived from a 1591 map of the Congo by Filippo Pigafetta (1533-1604), itself derived from the reports of the Portuguese explorer Duarte Lopez, who reached the Congo in 1578 and stayed for some years. The inset bears a title cartouche that reads \"Congi Regni in Africa Christiani Nova description\" (Christian Kingdom of the Congo, new description). The map also depicts part of Arabia, up to Gidda (Jeddah) on the Red Sea, including Mecha (Mecca) somewhat north of its true position, the area of the Straits of Bab el-Mandeb and along the coast of Yemen and east to the area of Zufar in present-day Oman. The Gulf of Aden is here named the Sinus Arabicus (Arabian Gulf). Many details are speculative, with an exaggerated number of rivers and Lakes Tanganyika and Victoria much smaller than they should be. The map has scales in German miles and Spanish leagues. Relief is shown pictorially."
+      ],
+      "title": "Abyssinia, or the Empire of Prester John."
+    },
+    "language": ["latin"],
+    "languages": [{ "latin": "https://www.loc.gov/search/?fa=language:latin&fo=json" }],
+    "library_of_congress_control_number": "2021668727",
+    "medium": ["1 online resource."],
+    "mime_type": ["application/zip", "image/jpeg", "image/jp2"],
+    "notes": [
+      "Title devised, in English, by Library staff.",
+      "Original resource extent: 1 map : color ; 34 x 49 centimeters.",
+      "Reference extracted from World Digital Library: Glenn Van den Bosch, \"Maps on the Legend of Prester John,\" Brussels International Map Collectors' Circle (BIMCC) Newsletter, number 29, September 2007. http://www.bimcc.org/uploads/newsletters/nl29.pdf.",
+      "Original resource at: Qatar National Library.",
+      "Content in Latin.",
+      "Description based on data extracted from World Digital Library, which may be extracted from partner institutions."
+    ],
+    "number": ["2021668727", "2021-07-14t08:40:03"],
+    "number_lccn": ["2021668727"],
+    "number_source_modified": ["2021-07-14t08:40:03"],
+    "online_format": ["compressed data", "image"],
+    "original_format": ["map"],
+    "other_formats": [
+      { "label": "MARCXML Record", "link": "https://lccn.loc.gov/2021668727/marcxml" },
+      { "label": "MODS Record", "link": "https://lccn.loc.gov/2021668727/mods" },
+      { "label": "Dublin Core Record", "link": "https://lccn.loc.gov/2021668727/dc" }
+    ],
+    "other_title": ["Abissinorum sive Pretiosi Ioannis Imperiu"],
+    "partof": [
+      {
+        "count": 347,
+        "title": "qatar national library",
+        "url": "https://www.loc.gov/search/?fa=partof:qatar+national+library&fo=json"
+      },
+      {
+        "count": 5089,
+        "title": "world digital library - partner items",
+        "url": "https://www.loc.gov/search/?fa=partof:world+digital+library+-+partner+items&fo=json"
+      },
+      {
+        "count": 20945,
+        "title": "world digital library",
+        "url": "https://www.loc.gov/collections/world-digital-library/?fo=json"
+      },
+      {
+        "count": 1902971,
+        "title": "catalog",
+        "url": "https://www.loc.gov/search/?fa=partof:catalog&fo=json"
+      }
+    ],
+    "resources": [
+      {
+        "files": 1,
+        "image": "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:18:89:5:wdl_18895:HC.MAP.0246/full/pct:6.25/0/default.jpg",
+        "url": "https://www.loc.gov/resource/gdcwdl.wdl_18895/",
+        "zip": "https://tile.loc.gov/storage-services/service/gdc/gdcwdl/wd/l_/18/89/5/wdl_18895/wdl_18895.zip"
+      }
+    ],
+    "rights": [
+      "<p>The Library of Congress is unaware of any copyright or other restrictions in the World Digital Library Collection. Absent any such restrictions, these materials are free to use and reuse. Researchers are encouraged to review the source information attached to each item. For information on contacting WDL partner organizations, <a href=\"https://webarchive.loc.gov/all/2/https://www.wdl.org/en/partners/\">see this archived list of partners</a></p>\n<p>The Library asks that researchers approach the materials in this collection with respect for the culture and sensibilities of the people whose lives, ideas, and creativity are documented here.</p>\n<p>Credit Line: [Original Source citation], World Digital Library</p>\n<p>More about <a href=\"/legal/\">Copyright and other Restrictions</a></p>\n<p>For additional information and contact information for many of the partner organizations, see this archived <a href=\"/item/lcwaN0018836/\">capture of the World Digital Library site</a> from 2021.</p>\n<p>For guidance about compiling full citations consult <a href=\"/programs/teachers/getting-started-with-primary-sources/citing/\">Citing Primary Sources</a>.</p>"
+    ],
+    "score": 17.155008,
+    "shard": "01",
+    "shelf_id": "http://lccn.loc.gov/2021668727",
+    "site": ["catalog"],
+    "subject": ["maps", "prester john (legendary character)"],
+    "subject_headings": ["1619", "Maps", "Prester John (Legendary character)"],
+    "subjects": [
+      { "maps": "https://www.loc.gov/search/?fa=subject:maps&fo=json" },
+      {
+        "prester john (legendary character)": "https://www.loc.gov/search/?fa=subject:prester+john+%28legendary+character%29&fo=json"
+      }
+    ],
+    "summary": [
+      "Jodocus Hondius (1563-1612) was a Flemish cartographer and publisher of maps and a central figure in the golden age of Dutch cartography. He was responsible for publishing the maps of Gerhard Mercator (1512-94), the single most important cartographer of the age of discovery, after he bought the plates to Mercator's atlas from his grandsons. Hondius then worked with his brother-in-law, the engraver Pieter van der Keere, to add about 40 new maps to Mercator's atlas to create what became known as the Mercator-Hondius Atlas, published in Amsterdam in 1606. The Hondius publishing house remained one of the most important businesses active in the European map trade until the early 1630s. This map depicts the realm of the legendary Christian emperor Prester John in Abyssinia (present-day Ethiopia). The legend emerged during the 12th century-Prester John may have been a real person, a \"Presbyter John\" during the Crusades-and concerned parts of the world that seemed exotic and were not well known or understood at the time. The story was an object of much speculation from the Middle Ages up to the early modern period. The map abounds in the fantasies of the time about the interior of Africa. In addition to the empire of Prester John, the map shows the lands of the Amazons throughout the southern regions and a nearby lake named Zaire inhabited by Tritons and Sirens. Cannibals threaten the then recently Christianized kingdom of the Congo on the Atlantic coast of Africa. The Atlantic is here called the Oceanus Aethiopicus (Ethiopian Ocean), and the coast is shown in more detail in the inset map-possibly derived from a 1591 map of the Congo by Filippo Pigafetta (1533-1604), itself derived from the reports of the Portuguese explorer Duarte Lopez, who reached the Congo in 1578 and stayed for some years. The inset bears a title cartouche that reads \"Congi Regni in Africa Christiani Nova description\" (Christian Kingdom of the Congo, new description). The map also depicts part of Arabia, up to Gidda (Jeddah) on the Red Sea, including Mecha (Mecca) somewhat north of its true position, the area of the Straits of Bab el-Mandeb and along the coast of Yemen and east to the area of Zufar in present-day Oman. The Gulf of Aden is here named the Sinus Arabicus (Arabian Gulf). Many details are speculative, with an exaggerated number of rivers and Lakes Tanganyika and Victoria much smaller than they should be. The map has scales in German miles and Spanish leagues. Relief is shown pictorially."
+    ],
+    "timestamp": "2022-09-11T21:44:50.769Z",
+    "title": "Abyssinia, or the Empire of Prester John.",
+    "type": ["cartographic"],
+    "url": "https://www.loc.gov/item/2021668727/"
+  },
+  "more_like_this": [
+    {
+      "access_restricted": false,
+      "aka": [
+        "http://lccn.loc.gov/map55000728",
+        "http://www.loc.gov/item/map55000728/",
+        "https://search.catalog.loc.gov/instances/1bf2058a-465b-58dd-802a-0ce931215629",
+        "http://www.loc.gov/resource/rbc.2003rosen0730/",
+        "https://hdl.loc.gov/loc.rbc/rosenwald.0730.2"
+      ],
+      "campaigns": [],
+      "contributor": [
+        "mercator, rumold",
+        "lessing j. rosenwald collection (library of congress)",
+        "mercator, gerhard"
+      ],
+      "date": "1595",
+      "dates": ["1595"],
+      "description": [
+        "The first part, originally published in 1585, is composed of three fascicles, each with a special t. p.: Galli\u00e6 tabul\u0119 geographic\u00e6 ; Belgii Inferioris geographic\u00e6 tabul\u0119 ; Germaniae tabul\u0119 geographic\u00e6. The second part, originally published in 1589, has special t. p.: Italiae, Sclavoni\u00e6, et Graeci\u00e6 tabul\u0119 geographic\u0119. The third part, under whose title the work is published, precedes the first and second parts. Left unfinished by the author, it was completed, and the whole work edited and published by his son, Rumold Mercator, in 1595. Relief shown pictorially. Includes indexes. LC copy bound in contemporary brown calf binding stamped in blind, with one border and some vignettes in gilt. The letters T. D. N. G. M. S. appear in gilt on front cover, and the date in gilt, on the back of the book. Library of Congress. Lessing J. Rosenwald collection, 730 List of geographical atlases in the Library of Congress, 3400, 5918 Also available in digital form on the Library of Congress Web site. LC copy from the library of F.E. Lauber, with his bookplate. Conserved; 04-84-021.1 1984 Library of Congress Conservation Division. For treatment information, contact the Preservation Directorate. https://ask.loc.gov/preservation pda LAC knj 2019-07-02 update (2 cards)"
+      ],
+      "digitized": true,
+      "extract_timestamp": "2026-08-26T15:06:44.580Z",
+      "group": ["paprika-rbc", "catalog-split-09", "catalog", "main-catalog-split-09"],
+      "hassegments": true,
+      "id": "http://www.loc.gov/item/map55000728/",
+      "image_url": [
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2003rosen0730:005/full/pct:12.5/0/default.jpg",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2003rosen0730:005/full/pct:12.5/0/default.jpg#h=307&w=431",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2003rosen0730:005/full/pct:25.0/0/default.jpg#h=614&w=862",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2003rosen0730:005/full/pct:50.0/0/default.jpg#h=1229&w=1724",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2003rosen0730:005/full/pct:100.0/0/default.jpg#h=2458&w=3448"
+      ],
+      "index": 1,
+      "language": ["latin"],
+      "location": ["germany", "duisburg", "d\u00fcsseldorf"],
+      "mime_type": ["image/jpeg", "application/pdf", "image/jp2"],
+      "number": [
+        "http://www.loc.gov/resource/rbc0001.2003rosen0730",
+        "2026-08-24t17:27:04.300000",
+        "17315657",
+        "map55000728"
+      ],
+      "online_format": ["image", "pdf"],
+      "original_format": ["map"],
+      "other_title": [
+        "Atlas",
+        "Cosmographicae meditationes de fabrica mvndi et fabricati figvra",
+        "Atlas sive Cosmographicae meditationes de fabrica mundi et fabricati figura"
+      ],
+      "partof": [
+        "catalog",
+        "rare book selections",
+        "lessing j. rosenwald collection",
+        "rare book and special collections division"
+      ],
+      "score": 5.5368123,
+      "shelf_id": "G1007 .A7 1595 G1007 .A7 1595 G1007 .A7 1595",
+      "site": ["catalog"],
+      "subject": [
+        "d\u00fcsseldorf",
+        "germany",
+        "duisburg",
+        "early maps",
+        "world atlases",
+        "geography",
+        "early works to 1800"
+      ],
+      "timestamp": "2026-08-26T15:20:20.301Z",
+      "title": "Atlas sive Cosmographicae meditationes de fabrica mvndi et fabricati figvra",
+      "type": ["cartographic"],
+      "url": "https://www.loc.gov/item/map55000728/"
+    },
+    {
+      "access_restricted": false,
+      "aka": [
+        "http://lccn.loc.gov/2020587765",
+        "http://www.loc.gov/item/2020587765/",
+        "https://search.catalog.loc.gov/instances/765a80e8-47e0-5413-a934-3054e404c728",
+        "http://www.loc.gov/resource/rbc.2023rosen0730/",
+        "https://hdl.loc.gov/loc.rbc/Rosenwald.0730"
+      ],
+      "campaigns": [],
+      "contributor": ["mercator, gerhard"],
+      "date": "1595",
+      "dates": ["1595"],
+      "description": [
+        "Composite atlas containing 58 of the 107 maps published in the 1595 Atlas sive Cosmographicae. Some of the maps may be from the parts published in 1585 and 1589 rather than from the complete atlas issued in 1595. Relief shown pictorially. Title provided by cataloger. Lacks all title pages and indexes, except for \"Index locorvm tabvlae generalis Belgii Inferioris\" bound between maps 27 and 28. List of geographical atlases in the Library of Congress, 5919"
+      ],
+      "digitized": true,
+      "extract_timestamp": "2026-10-07T12:39:42.268Z",
+      "group": [
+        "paprika-rbc",
+        "catalog-split-10",
+        "catalog",
+        "rbc/scd",
+        "main-catalog-split-10",
+        "rare-book-scan-on-demand-new"
+      ],
+      "hassegments": true,
+      "id": "http://www.loc.gov/item/2020587765/",
+      "image_url": [
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2023rosen0730:0010/full/pct:6.25/0/default.jpg",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2023rosen0730:0010/full/pct:6.25/0/default.jpg#h=429&w=304",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2023rosen0730:0010/full/pct:12.5/0/default.jpg#h=859&w=609",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2023rosen0730:0010/full/pct:25.0/0/default.jpg#h=1719&w=1219",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2023rosen0730:0010/full/pct:50.0/0/default.jpg#h=3438&w=2438",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2023rosen0730:0010/full/pct:100.0/0/default.jpg#h=6877&w=4877"
+      ],
+      "index": 2,
+      "language": ["latin"],
+      "mime_type": ["image/jpeg", "application/pdf", "image/jp2"],
+      "number": [
+        "http://www.loc.gov/resource/rbc0001.2023rosen0730",
+        "2026-09-18t11:22:44.900000",
+        "2020587765"
+      ],
+      "online_format": ["image", "pdf"],
+      "original_format": ["map"],
+      "other_title": [
+        "Title from Phillips: Atlas sive Cosmographicae meditationes de fabrica mvndi et fabricati figvra"
+      ],
+      "partof": [
+        "catalog",
+        "rare book selections",
+        "lessing j. rosenwald collection",
+        "rare book and special collections division"
+      ],
+      "score": 5.5368123,
+      "shelf_id": "G1007 .A7 1595b",
+      "site": ["catalog"],
+      "subject": ["world atlases", "early maps", "composite atlases"],
+      "timestamp": "2026-10-07T13:35:35.505Z",
+      "title": "[Composite atlas of maps by Gerard Mercator]",
+      "type": ["cartographic"],
+      "url": "https://www.loc.gov/item/2020587765/"
+    },
+    {
+      "access_restricted": false,
+      "aka": [
+        "http://lccn.loc.gov/11031776",
+        "http://www.loc.gov/item/11031776/",
+        "http://www.loc.gov/resource/gdcmassbookdig.historicalgeogra00macc_0/",
+        "https://hdl.loc.gov/loc.gdc/11031776",
+        "http://www.loc.gov/resource/11031776/"
+      ],
+      "campaigns": [],
+      "contributor": ["maccoun, townsend"],
+      "date": "1911",
+      "dates": ["1911"],
+      "description": ["Also available in digital form."],
+      "digitized": true,
+      "extract_timestamp": "2026-01-15T13:14:21.900Z",
+      "group": ["paprika-iabooks", "catalog-split-10", "catalog", "main-catalog-split-10"],
+      "hassegments": true,
+      "id": "http://www.loc.gov/item/11031776/",
+      "image_url": [
+        "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:historicalgeogra00macc_0:historicalgeogra00macc_0_0005/full/pct:12.5/0/default.jpg",
+        "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:historicalgeogra00macc_0:historicalgeogra00macc_0_0005/full/pct:12.5/0/default.jpg#h=434&w=341",
+        "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:historicalgeogra00macc_0:historicalgeogra00macc_0_0005/full/pct:25.0/0/default.jpg#h=868&w=683",
+        "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:historicalgeogra00macc_0:historicalgeogra00macc_0_0005/full/pct:50.0/0/default.jpg#h=1736&w=1366",
+        "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:historicalgeogra00macc_0:historicalgeogra00macc_0_0005/full/pct:100.0/0/default.jpg#h=3472&w=2732"
+      ],
+      "index": 3,
+      "language": ["english"],
+      "location": ["united states"],
+      "mime_type": ["image/jpeg", "application/pdf", "image/jp2"],
+      "number": ["11031776", "2023-02-17t14:14:22"],
+      "online_format": ["image", "pdf"],
+      "original_format": ["map"],
+      "partof": ["selected digitized books", "catalog", "general collections"],
+      "score": 4.323312,
+      "shelf_id": "https://repo.loc.gov/access/public/gdcmassbookdig/historicalgeogra00macc_0/.resource.json",
+      "site": ["catalog"],
+      "subject": ["historical geography", "maps", "history", "united states"],
+      "timestamp": "2026-01-15T13:15:04.209Z",
+      "title": "An historical geography of the United States,",
+      "type": ["cartographic"],
+      "url": "https://www.loc.gov/item/11031776/"
+    },
+    {
+      "access_restricted": false,
+      "aka": [
+        "http://lccn.loc.gov/gm70005359",
+        "http://www.loc.gov/item/gm70005359/",
+        "https://search.catalog.loc.gov/instances/7f8b2404-31da-502b-82da-1af6aca3286f",
+        "http://www.loc.gov/resource/rbc.rbcdrake_d054/",
+        "https://hdl.loc.gov/loc.rbc/rbdk.d054"
+      ],
+      "campaigns": [],
+      "contributor": [
+        "hans and hanni kraus sir francis drake collection (library of congress)",
+        "jefferys, thomas",
+        "donne, benjamin"
+      ],
+      "date": "1765",
+      "dates": ["1765"],
+      "description": [
+        "Insets: The Island of Lundy.--A plan of the city and suburbs of Exeter.--A plan of the town and citadel of Plymouth.--A plan of Stoke Town and Plymouth dock. Scale ca. 1:63,360; statue miles 69 1/2 nearly to a degree. AACR2 drakenew Vault"
+      ],
+      "digitized": true,
+      "extract_timestamp": "2026-08-28T11:15:46.310Z",
+      "group": ["paprika-rbc", "catalog-split-01", "catalog", "main-catalog-split-01"],
+      "hassegments": true,
+      "id": "http://www.loc.gov/item/gm70005359/",
+      "image_url": [
+        "https://tile.loc.gov/image-services/iiif/public:rbc:rbcdrake_d054:00050000/full/pct:6.25/0/default.jpg",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:rbcdrake_d054:00050000/full/pct:6.25/0/default.jpg#h=269&w=182",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:rbcdrake_d054:00050000/full/pct:12.5/0/default.jpg#h=539&w=365",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:rbcdrake_d054:00050000/full/pct:25.0/0/default.jpg#h=1078&w=730",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:rbcdrake_d054:00050000/full/pct:50.0/0/default.jpg#h=2157&w=1460",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:rbcdrake_d054:00050000/full/pct:100.0/0/default.jpg#h=4314&w=2920"
+      ],
+      "index": 4,
+      "language": ["english"],
+      "location": ["exeter", "england", "devon"],
+      "mime_type": ["image/jpeg", "application/pdf", "image/jp2"],
+      "number": [
+        "http://www.loc.gov/resource/rbcdrake.d054",
+        "gm70005359",
+        "2026-08-26t15:05:00.300000"
+      ],
+      "online_format": ["image", "pdf"],
+      "original_format": ["map"],
+      "partof": [
+        "catalog",
+        "rare book selections",
+        "sir francis drake (kraus collection)",
+        "rare book and special collections division"
+      ],
+      "score": 4.323312,
+      "shelf_id": "G5753.D4 1765 .D6",
+      "site": ["catalog"],
+      "subject": ["maps", "devon (england)", "exeter (england)", "early works to 1800"],
+      "timestamp": "2026-08-28T11:20:10.233Z",
+      "title": "A map of the county of Devon, with the city & county of Exeter",
+      "type": ["cartographic"],
+      "url": "https://www.loc.gov/item/gm70005359/"
+    },
+    {
+      "access_restricted": false,
+      "aka": [
+        "http://lccn.loc.gov/2006629918",
+        "http://www.loc.gov/item/2006629918/",
+        "https://search.catalog.loc.gov/instances/4d314c37-4703-590b-b984-70fafc1bc532",
+        "http://www.loc.gov/resource/rbc.2024kislak2006629918/",
+        "https://hdl.loc.gov/loc.rbc/Kislak.2006629918"
+      ],
+      "campaigns": [],
+      "contributor": [
+        "bonpland, aim\u00e9",
+        "t\ufe20s\ufe21arskosel\u02b9skai\ufe20a\ufe21 dvort\ufe20s\ufe21ovai\ufe20a\ufe21 bibl\u012boteka",
+        "pihan delaforest, a. (ange)",
+        "jay i. kislak collection (library of congress)",
+        "humboldt, alexander von",
+        "imprimerie de langlois",
+        "coutant, l. (jean louis denis)"
+      ],
+      "date": "1814",
+      "dates": ["1814"],
+      "description": [
+        "Relief shown by hachures, spot heights, and pictorially. Maps drawn by the author and other expedition participants in Central and South America, some completed in Paris. Engraved in Paris by a variety of engravers. Several are signed: De l'Imprimerie de Langlois. \"A. Pihan de la Forest, imprimeur de la Cour de cassation ...\"--Verso of half title. Plate no. 3, Tableau physique des \u00celes Canaries, is signed: grav\u00e9 en couleur par L. Coutant. Some other plates are signed by the same engraver. Originally published, by Librairie de Gide, as one of two atlases accompanying Voyage aux r\u00e9gions equinoxiales du nouveau continent, fait en 1799, 1800, 1801, 1802, 1803 et 1804, par Al. de Humboldt et A. Bonpland. Paris: F. Schoell, etc., 1805-1834. Most of the parts have been published separately. \"Tableau de cartes g\u00e9ographiques et physiques,\" at front, identifies xxx numbered plates and has note at end: cette feuille provisoire sera remplac\u00e9e.\" The text explains that the plates issued with the original ed. of Humboldt and Bonpland did not follow numerical order and omitted some plates. This issue of the maps is sequential and complete. Plates in this issue were intended to accompany the 2nd printing, 1826. The plates are numbered 1 through 39 and include [28] single or half-sheet and [11] folded plates. Plate no. 23, Carte de l'ile de Cuba, reflects new observations by Humboldt and other travelers. Palau y Dulcet, vol. 6, p. 673, list an ed. published 1814-1819 with 41 maps and charts (item 117013). BN, vol. 74, col. 1184-1185 Sabin, vol. 8, item 33753 Provenance: Gift of Jay I. Kislak Foundation. Previously part of the Imperial Russian Library: has black-ink stamp: Biblioth\u00e8que de Tsarskoe Selo. Kislak accession no. 1994.022.00.0012 rbc/kislak"
+      ],
+      "digitized": true,
+      "extract_timestamp": "2026-08-29T11:36:28.682Z",
+      "group": ["paprika-rbc", "catalog-split-11", "catalog", "main-catalog-split-11"],
+      "hassegments": true,
+      "id": "http://www.loc.gov/item/2006629918/",
+      "image_url": [
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2024kislak2006629918:0007/full/pct:3.125/0/default.jpg",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2024kislak2006629918:0007/full/pct:3.125/0/default.jpg#h=365&w=270",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2024kislak2006629918:0007/full/pct:6.25/0/default.jpg#h=730&w=540",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2024kislak2006629918:0007/full/pct:12.5/0/default.jpg#h=1461&w=1080",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2024kislak2006629918:0007/full/pct:25.0/0/default.jpg#h=2923&w=2160",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2024kislak2006629918:0007/full/pct:50.0/0/default.jpg#h=5847&w=4321",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2024kislak2006629918:0007/full/pct:100.0/0/default.jpg#h=11695&w=8643"
+      ],
+      "index": 5,
+      "language": ["french"],
+      "location": ["south america", "france", "paris", "cuba", "central america"],
+      "mime_type": ["image/jpeg", "application/pdf", "image/jp2"],
+      "number": [
+        "http://www.loc.gov/resource/rbc0001.2024kislak2006629918",
+        "2006629918",
+        "2026-08-24t16:44:12.900000"
+      ],
+      "online_format": ["image", "pdf"],
+      "original_format": ["map"],
+      "other_title": [
+        "Half title: Atlas g\u00e9ographique et physique du nouveau continent",
+        "Voyage de Humboldt et Bonpland, atlas g\u00e9ographique et physique"
+      ],
+      "partof": [
+        "catalog",
+        "rare book selections",
+        "jay i. kislak collection",
+        "rare book and special collections division"
+      ],
+      "score": 4.323312,
+      "shelf_id": "G1700 .H82 1834",
+      "site": ["catalog"],
+      "subject": [
+        "south america",
+        "france",
+        "scientific expeditions",
+        "paris",
+        "cuba",
+        "central america",
+        "maps"
+      ],
+      "timestamp": "2026-08-29T12:01:49.994Z",
+      "title": "Atlas g\u00e9ographique et physique des r\u00e9gions \u00e9quinoxiales du nouveau continent, fond\u00e9 sur des observations astronomiques, des mesures trigonom\u00e9triques et des nivellemens barom\u00e9triques",
+      "type": ["cartographic"],
+      "url": "https://www.loc.gov/item/2006629918/"
+    },
+    {
+      "access_restricted": false,
+      "aka": [
+        "http://lccn.loc.gov/map48000550",
+        "http://www.loc.gov/item/map48000550/",
+        "https://search.catalog.loc.gov/instances/1c0513e3-64e1-5b3e-8cc3-1ab6d4db8b80",
+        "http://www.loc.gov/resource/rbc.2023rosen1248a/",
+        "http://www.loc.gov/resource/rbc.2023rosen1248b/",
+        "https://hdl.loc.gov/loc.rbc/Rosenwald.1248a",
+        "https://hdl.loc.gov/loc.rbc/Rosenwald.1248b"
+      ],
+      "campaigns": [],
+      "contributor": [
+        "walsingham, francis",
+        "ryther, augustine",
+        "scatter, francis",
+        "lessing j. rosenwald collection (library of congress)",
+        "saxton, christopher",
+        "terwoort, lenaert",
+        "hooghe, cornelis de",
+        "hogenberg, remigius"
+      ],
+      "date": "1579",
+      "dates": ["1579"],
+      "description": [
+        "Binder's title: Saxton's atlas. London, 1573-79. Interleaved. Front. (port. of Queen Elizabeth) dated 1579; maps, dated 1574-79, are drawn by Christopher Saxton and engraved by Augustine Ryther, Remigius Hogenberg, Leonard Terwoort, Nicholas Reynolds, Cornelius Hogius and Francis Scatter. Most of the leaves have watermark: bunch of grapes. Degrees and minutes of latitude and longitude have been added to border of general map of England and Wales. Described in detail in \"A list of geographical atlases in the Library of Congress,\" comp. by P. L. Phillips, Washington, 1909-20, v. 1, entry no. 2913, and in \"The printed maps in the atlases of Great Britain and Ireland,\" by Thomas Chubb, London [1927] 1st entry. Library of Congress. Lessing J. Rosenwald collection, 1248 English Short Title Catalogue (ESTC), S95054 List of geographical atlases in the Library of Congress, 2913 Rosenwald 1248 Conserved Library of Congress Conservation Division. 001184.5 1973 For treatment information, contact the Conservation Division. pda Geography and Maps Division copy Conserved; 002522 1982 Library of Congress Conservation Division. For treatment information, contact the Preservation Directorate. https://ask.loc.gov/preservation pda Rosenwald 1248 Conserved Library of Congress Conservation Division. 4604 2020 For treatment information, contact the Conservation Division. pda Conserved; 003370 1977 Library of Congress Conservation Division. For treatment information, contact the Preservation Directorate. https://ask.loc.gov/preservation pda Rosenwald copy 2 and copy 3 Conserved; 003408.46-47 1977 Library of Congress Conservation Division. For treatment information, contact the Preservation Directorate. https://ask.loc.gov/preservation pda LAC knj 2019-07-02 update (4 cards) LAC rwp 2019-07-12 review LC Review of LAC Completed/Approved 2019-07-18"
+      ],
+      "digitized": true,
+      "extract_timestamp": "2026-09-16T13:13:11.344Z",
+      "group": ["paprika-rbc", "catalog-split-04", "catalog", "main-catalog-split-04"],
+      "hassegments": true,
+      "id": "http://www.loc.gov/item/map48000550/",
+      "image_url": [
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2023rosen1248a:0022/full/pct:6.25/0/default.jpg",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2023rosen1248a:0022/full/pct:6.25/0/default.jpg#h=439&w=309",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2023rosen1248a:0022/full/pct:12.5/0/default.jpg#h=878&w=619",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2023rosen1248a:0022/full/pct:25.0/0/default.jpg#h=1756&w=1239",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2023rosen1248a:0022/full/pct:50.0/0/default.jpg#h=3512&w=2478",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2023rosen1248a:0022/full/pct:100.0/0/default.jpg#h=7024&w=4956"
+      ],
+      "index": 6,
+      "language": ["english"],
+      "location": ["england", "wales"],
+      "mime_type": [
+        "text/xml",
+        "image/jpeg",
+        "image/jp2",
+        "text/plain",
+        "application/json",
+        "application/pdf"
+      ],
+      "number": [
+        "http://www.loc.gov/resource/rbc0001.2023rosen1248a",
+        "2026-09-14t16:29:57",
+        "http://www.loc.gov/resource/rbc0001.2023rosen1248b",
+        "map48000550"
+      ],
+      "online_format": ["online text", "image", "pdf"],
+      "original_format": ["map"],
+      "other_title": [
+        "Binder's title: Saxton's atlas",
+        "Title from \"List of geographical atlases\": Saxton's maps of England and Wales"
+      ],
+      "partof": [
+        "catalog",
+        "rare book selections",
+        "lessing j. rosenwald collection",
+        "rare book and special collections division"
+      ],
+      "score": 4.323312,
+      "shelf_id": "G1807 .S3 1579 G1807 .S3 Copy 2 G1807 .S3 Copy 3",
+      "site": ["catalog"],
+      "subject": ["wales", "england", "early maps", "maps", "atlases", "early works to 1800"],
+      "timestamp": "2026-09-16T13:24:14.754Z",
+      "title": "An atlas of England and Wales",
+      "type": ["cartographic"],
+      "url": "https://www.loc.gov/item/map48000550/"
+    }
+  ],
+  "options": {
+    "access_group": [""],
+    "access_group_raw": "",
+    "all": null,
+    "api_version": "1",
+    "app_context": null,
+    "application_shim": null,
+    "application_version": "$Revision$",
+    "attribute": null,
+    "attribute!": null,
+    "attribute_map": null,
+    "cache_tags": [
+      "wdlpartner",
+      "catalog-split-09",
+      "catalog",
+      "world-digital-library-partners",
+      "main-catalog-split-09",
+      "main-catalog",
+      "paprika-rbc",
+      "catalog-split-10",
+      "rbc/scd",
+      "main-catalog-split-10",
+      "rare-book-scan-on-demand-new",
+      "paprika-iabooks",
+      "catalog-split-01",
+      "main-catalog-split-01",
+      "catalog-split-11",
+      "main-catalog-split-11",
+      "catalog-split-04",
+      "main-catalog-split-04",
+      "catalog-split-15",
+      "main-catalog-split-15",
+      "catalog-split-07",
+      "main-catalog-split-07",
+      "catalog-split-08",
+      "main-catalog-split-08"
+    ],
+    "callback": null,
+    "clip": null,
+    "clip_image_width": null,
+    "clip_rotation": null,
+    "content_filter": null,
+    "content_replacement": "",
+    "count": null,
+    "dates": null,
+    "default_count": 25,
+    "delimiter": null,
+    "digital_id": null,
+    "display_level": null,
+    "distance": null,
+    "downloadOption": null,
+    "duration": 1.988612413406372,
+    "embed": [],
+    "embed!": [],
+    "error_response_status": null,
+    "excludeTerms": null,
+    "facetLimits": "",
+    "facetPrefix": null,
+    "facet_count": null,
+    "facet_style": null,
+    "field": null,
+    "format": "json",
+    "host": "www.loc.gov",
+    "ical": false,
+    "id": "2021668727/",
+    "iiif": false,
+    "index": null,
+    "inputEncoding": "UTF-8",
+    "is_partial": true,
+    "item": null,
+    "items": null,
+    "keys": null,
+    "language": null,
+    "latlong": null,
+    "method": "GET",
+    "newSearch": null,
+    "new_clip_url": false,
+    "onsite": false,
+    "operator": null,
+    "outputEncoding": "UTF-8",
+    "page_campaigns": [],
+    "path_info": "/item/2021668727/",
+    "port": "443",
+    "proxypath": null,
+    "query_string": "fo=json",
+    "redirect_proxy": false,
+    "redirect_to_item": null,
+    "referer": "",
+    "region": "",
+    "release_id": 123456789,
+    "request_host": "www.loc.gov",
+    "request_params": { "fo": ["json"] },
+    "request_url": "https://www.loc.gov/item/2021668727/?fo=json",
+    "resource": "",
+    "resource_sequence": null,
+    "scheme": "https",
+    "searchIn": null,
+    "searchTerms": "",
+    "segments": null,
+    "shards": ["01"],
+    "site_id": null,
+    "site_type": null,
+    "solrQuery": "",
+    "sortBy": null,
+    "sortOrder": null,
+    "startPage": null,
+    "style": null,
+    "suggested": null,
+    "target": null,
+    "template": "layouts/item/layout",
+    "timestamp": 1796931771.5684805,
+    "tz_aware": null,
+    "unionFacets": "",
+    "webcast_permalink": null
+  },
+  "related_items": [
+    {
+      "access_restricted": false,
+      "aka": [
+        "http://lccn.loc.gov/53057094",
+        "http://www.loc.gov/item/53057094/",
+        "https://search.catalog.loc.gov/instances/a3254a88-211c-5a16-838b-78b081b38466",
+        "http://www.loc.gov/resource/rbc.2023rosen1463/",
+        "https://hdl.loc.gov/loc.rbc/Rosenwald.1463"
+      ],
+      "campaigns": [],
+      "contributor": [
+        "beale, john",
+        "schweitzer, christoph",
+        "hall, william",
+        "sudbury, john",
+        "speed, john",
+        "camden, william",
+        "levis, howard coppuck",
+        "humble, george",
+        "lessing j. rosenwald collection (library of congress)",
+        "hondius, jodocus"
+      ],
+      "date": "1611",
+      "dates": ["1611"],
+      "description": [
+        "Engraved title page. Continues the author's History of Great Britaine. Printed by by William Hall and John Beale. Cf. ESTC. \"The text is mainly taken from: Camden, William. Britannia\"--ESTC. Woodcuts by Christoph Schweitzer. Some of the maps are signed by Jodocus Hondius. Cf. ESTC. LC copy: Imperfect? Leaf at end wanting? English Short Title Catalogue (ESTC) S117917 Library of Congress. Lessing J. Rosenwald collection, 1463 LC copy has bookplate of Howard C. Levis. LAC snh 2019-03-20 update (1 card) LAC ddw 2022-02-23 update (1 card)"
+      ],
+      "digitized": true,
+      "extract_timestamp": "2026-10-07T12:42:16.361Z",
+      "group": [
+        "paprika-rbc",
+        "catalog-split-01",
+        "catalog",
+        "rbc/scd",
+        "main-catalog-split-01",
+        "rare-book-scan-on-demand-new"
+      ],
+      "hassegments": true,
+      "id": "http://www.loc.gov/item/53057094/",
+      "image_url": [
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2023rosen1463:0010/full/pct:6.25/0/default.jpg",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2023rosen1463:0010/full/pct:6.25/0/default.jpg#h=433&w=298",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2023rosen1463:0010/full/pct:12.5/0/default.jpg#h=867&w=596",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2023rosen1463:0010/full/pct:25.0/0/default.jpg#h=1735&w=1192",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2023rosen1463:0010/full/pct:50.0/0/default.jpg#h=3471&w=2384",
+        "https://tile.loc.gov/image-services/iiif/public:rbc:2023rosen1463:0010/full/pct:100.0/0/default.jpg#h=6942&w=4769"
+      ],
+      "index": 1,
+      "language": ["english"],
+      "location": ["london", "england", "great britain"],
+      "mime_type": [
+        "text/xml",
+        "image/jpeg",
+        "image/jp2",
+        "text/plain",
+        "application/json",
+        "application/pdf"
+      ],
+      "number": [
+        "5866256",
+        "2026-09-18t11:22:39.600000",
+        "53057094",
+        "http://www.loc.gov/resource/rbc0001.2023rosen1463"
+      ],
+      "online_format": ["online text", "image", "pdf"],
+      "original_format": ["book"],
+      "partof": [
+        "catalog",
+        "rare book selections",
+        "lessing j. rosenwald collection",
+        "rare book and special collections division"
+      ],
+      "score": 10.801923,
+      "shelf_id": "DA610 .S76",
+      "site": ["catalog"],
+      "subject": [
+        "description and travel",
+        "england",
+        "great britain",
+        "maps",
+        "london",
+        "early works to 1800"
+      ],
+      "timestamp": "2026-10-07T13:53:18.026Z",
+      "title": "The theatre of the empire of Great Britaine: presenting an exact geography of the kingdomes of England, Scotland, Ireland, and the iles adioyning: with the shires, hundreds, cities and shire-townes, within ye kingdome of England",
+      "type": ["text"],
+      "url": "https://www.loc.gov/item/53057094/"
+    },
+    {
+      "access_restricted": false,
+      "aka": [
+        "https://hdl.loc.gov/loc.wdl/wdl.14716",
+        "http://www.loc.gov/item/2021666964/",
+        "http://lccn.loc.gov/2021666964",
+        "http://www.loc.gov/resource/wdl.14716/",
+        "http://www.loc.gov/resource/gdcwdl.wdl_14716/",
+        "http://www.loc.gov/resource/gdcwdl.wdl_14716_001/",
+        "http://www.loc.gov/resource/gdcwdl.wdl_14716_002/"
+      ],
+      "campaigns": [],
+      "contributor": ["hall, s. r.", "ouseley, william, sir", "burckhardt, john lewis"],
+      "date": "1819-01-01",
+      "dates": ["1819"],
+      "description": [
+        "John Lewis Burckhardt (1784-1817) was born Johann Ludwig Burckhardt in Lausanne, Switzerland. His accounts of his travels in the Middle East in the early 19th century are among the earliest modern European descriptions of Syria, Arabia, Egypt, and Sudan. Upon finishing university studies in Switzerland, he went to England to enroll in Cambridge University, where he studied Arabic and Islam in order to prepare himself for a career as an explorer-adventurer. As his acquaintance Muhammad 'Ali Basha, ruler of Egypt, said of his adventurism, he possessed the \"travelling madness.\" Burckhardt spent his early twenties in Syria, where he perfected his Arabic and established himself as a scholar of Islam and a mendicant. In 1814-15 he travelled to the western Arabian Peninsula. Travels in Arabia  is one of several anthropological and geographical works written by Burckhardt before his life was cut short at age 33 by an illness that he contracted in Cairo. The chapter entitled \"Remarks on the inhabitants of Mekka and Djidda\" is rich in detail and opinions regarding domestic customs, tribes, treatment of slaves, everyday commerce, feast days, relations with other nationalities, and intellectual life. At the time of Burckhardt's visit, Mecca and the whole of the Hejaz region was under the control of the governor-general of the Ottoman sultan, Muhammad 'Ali Basha. His defeat of the Wahhabi forces affected daily life in the region. Burckhardt's other  works include descriptions of Syria, the Levant, Sinai, and the Nile Valley; Notes on Bedouins and Wahabys; and a collection of Arabic, primarily Egyptian, proverbs compiled posthumously from his field diaries. This book is in two volumes and contains several maps and diagrams. Appendices give details of pilgrimage and trade routes emanating from Mecca. Burckhardt personally traveled some of these routes; others he learned about from descriptions by travelers and Bedouin. The book was published under the auspices of the African Association for Promoting the Discovery of the Interior Parts of Africa, which was founded in England in 1788 to foster the exploration of Africa and abolition of the African slave trade."
+      ],
+      "digitized": true,
+      "extract_timestamp": "2021-07-23T23:25:40.205Z",
+      "group": [
+        "wdlpartner",
+        "catalog-split-10",
+        "catalog",
+        "world-digital-library-partners",
+        "main-catalog-split-10",
+        "main-catalog"
+      ],
+      "hassegments": true,
+      "id": "http://www.loc.gov/item/2021666964/",
+      "image_url": [
+        "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:14:71:6_:00:1:wdl_14716_001:1020080008-0009/full/pct:6.25/0/default.jpg",
+        "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:14:71:6_:00:1:wdl_14716_001:1020080008-0009/full/pct:6.25/0/default.jpg#h=231&w=318",
+        "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:14:71:6_:00:1:wdl_14716_001:1020080008-0009/full/pct:12.5/0/default.jpg#h=462&w=637",
+        "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:14:71:6_:00:1:wdl_14716_001:1020080008-0009/full/pct:25/0/default.jpg#h=925&w=1275",
+        "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:14:71:6_:00:1:wdl_14716_001:1020080008-0009/full/pct:50/0/default.jpg#h=1850&w=2551",
+        "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:14:71:6_:00:1:wdl_14716_001:1020080008-0009/full/pct:100/0/default.jpg#h=3700&w=5102"
+      ],
+      "index": 2,
+      "language": ["english"],
+      "location": ["makkah", "saudi arabia", "syrian arab republic", "egypt", "mecca"],
+      "mime_type": ["application/zip", "application/pdf", "image/jpeg", "image/jp2"],
+      "number": ["2021-05-27t08:39:54", "2021666964"],
+      "online_format": ["compressed data", "pdf", "image"],
+      "original_format": ["book"],
+      "partof": [
+        "world digital library",
+        "catalog",
+        "world digital library - partner items",
+        "qatar national library"
+      ],
+      "score": 9.321362,
+      "shelf_id": "http://lccn.loc.gov/2021666964",
+      "site": ["catalog"],
+      "subject": [
+        "makkah",
+        "saudi arabia",
+        "description and travel",
+        "syrian arab republic",
+        "1814 to 1825",
+        "islam",
+        "egypt",
+        "arabian peninsula",
+        "mecca",
+        "pilgrims and pilgrimages"
+      ],
+      "timestamp": "2022-09-11T21:18:51.620Z",
+      "title": "Travels in Arabia: Comprehending an Account of those Territories in Hedjaz which the Mohammedans Regard as Sacred.",
+      "type": ["text"],
+      "url": "https://www.loc.gov/item/2021666964/"
+    },
+    {
+      "access_restricted": false,
+      "aka": [
+        "http://www.loc.gov/item/2021666969/",
+        "http://www.loc.gov/resource/wdl.14760/",
+        "http://www.loc.gov/resource/gdcwdl.wdl_14760/",
+        "https://hdl.loc.gov/loc.wdl/wdl.14760",
+        "http://lccn.loc.gov/2021666969",
+        "http://www.loc.gov/resource/gdcwdl.wdl_14760_001/",
+        "http://www.loc.gov/resource/gdcwdl.wdl_14760_002/",
+        "http://www.loc.gov/resource/gdcwdl.wdl_14760_003/"
+      ],
+      "campaigns": [],
+      "contributor": ["prisse d'avennes"],
+      "date": "1877-01-01",
+      "dates": ["1877"],
+      "description": [
+        "L'art arabe d'apre\u0300s les monuments du Kaire: depuis le VIIe sie\u0300cle jusqu'a\u0300 la fin du XVIIIe (Arab art as seen through the monuments of Cairo: From the seventh century to the end of the 18th) is an immense, sumptuously produced work that illustrates the richness of Islamic art and architecture as seen in the streets, buildings, monuments, decorative arts, and books and manuscripts of the city of Cairo. It was produced by Achille-Constant-The\u0301odore-E\u0301mile Prisse d'Avennes, who is said to have supervised the printing of the work as well as that of his other masterpiece, a luxurious atlas of ancient Egyptian art. The work contains a total of 200 full-page plates in three volumes; each volume has its own table of contents. The illustrations have spare captions, but the book contains no explanatory text. The illustrations for the most part were produced by chromolithography, a 19th-century technique that could be used to reproduce images in multiple colors. Prisse d'Avennes was born in France in 1807. He traveled widely in Egypt and North Africa. After his conversion to Islam he was known as Idris, or Edris, Effendi. He made early and important contributions to the field of Egyptology and Oriental studies in general, but much about his origins and background remains unknown. In the course of a long and adventurous life, he was a military instructor, architect of irrigation systems, soldier in the Greek fight for independence in the 1820s, Muslim convert and associate of Egypt's rulers, as well as an editor of scholarly journals and member of learned societies. His role as a founding father of the science of Egyptology is rarely recognized, perhaps because he instigated the removal of antiquities from Egypt to France."
+      ],
+      "digitized": true,
+      "extract_timestamp": "2021-07-23T23:25:40.205Z",
+      "group": [
+        "wdlpartner",
+        "catalog-split-15",
+        "catalog",
+        "world-digital-library-partners",
+        "main-catalog-split-15",
+        "main-catalog"
+      ],
+      "hassegments": true,
+      "id": "http://www.loc.gov/item/2021666969/",
+      "image_url": [
+        "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:14:76:0_:00:1:wdl_14760_001:4939_Page_131/full/pct:3.125/0/default.jpg",
+        "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:14:76:0_:00:1:wdl_14760_001:4939_Page_131/full/pct:3.125/0/default.jpg#h=281&w=228",
+        "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:14:76:0_:00:1:wdl_14760_001:4939_Page_131/full/pct:6.25/0/default.jpg#h=562&w=456",
+        "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:14:76:0_:00:1:wdl_14760_001:4939_Page_131/full/pct:12.5/0/default.jpg#h=1125&w=912",
+        "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:14:76:0_:00:1:wdl_14760_001:4939_Page_131/full/pct:25/0/default.jpg#h=2250&w=1824",
+        "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:14:76:0_:00:1:wdl_14760_001:4939_Page_131/full/pct:50/0/default.jpg#h=4500&w=3648",
+        "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:14:76:0_:00:1:wdl_14760_001:4939_Page_131/full/pct:100/0/default.jpg#h=9000&w=7296"
+      ],
+      "index": 3,
+      "language": ["french"],
+      "location": ["cairo", "egypt"],
+      "mime_type": ["application/zip", "application/pdf", "image/jpeg", "image/jp2"],
+      "number": ["2021-05-27t08:39:56", "2021666969"],
+      "online_format": ["compressed data", "pdf", "image"],
+      "original_format": ["book"],
+      "other_title": [
+        "L'art arabe d'apr\u00e8s les monuments du Kaire : depuis le VIIe si\u00e8cle jusqu'\u00e0 la fin du XVIIIe"
+      ],
+      "partof": [
+        "world digital library",
+        "catalog",
+        "world digital library - partner items",
+        "qatar national library"
+      ],
+      "score": 9.321362,
+      "shelf_id": "http://lccn.loc.gov/2021666969",
+      "site": ["catalog"],
+      "subject": [
+        "cairo",
+        "art, arab",
+        "islamic art",
+        "monuments and memorials",
+        "600 to 1799",
+        "egypt",
+        "islamic architecture"
+      ],
+      "timestamp": "2022-09-11T21:18:51.620Z",
+      "title": "Arab Art as Seen Through the Monuments of Cairo: From the Seventh Century to the End of the 18th.",
+      "type": ["text"],
+      "url": "https://www.loc.gov/item/2021666969/"
+    },
+    {
+      "access_restricted": false,
+      "aka": [
+        "http://lccn.loc.gov/2021666970",
+        "http://www.loc.gov/resource/gdcwdl.wdl_14763/",
+        "https://hdl.loc.gov/loc.wdl/wdl.14763",
+        "http://www.loc.gov/resource/wdl.14763/",
+        "http://www.loc.gov/item/2021666970/"
+      ],
+      "campaigns": [],
+      "contributor": [
+        "burckhardt, john lewis",
+        "ouseley, william, sir",
+        "association for promoting the discovery of the interior parts of africa"
+      ],
+      "date": "1830-01-01",
+      "dates": ["1830"],
+      "description": [
+        "This collection of Egyptian proverbs was compiled in the early 19th century by the traveler and Arabist John Lewis Burckhardt (1784--1817). It is based on an unpublished manuscript by Sharif al-Din ibn Asad, an unknown author of the early 18th century. The proverbs are given in the original Arabic, as well as translated into English and provided with explanatory notes on language and cultural practices. Many of the proverbs can be readily understood by the non-Egyptian reader. \"The beetle is a beauty in the eyes of its mother,\" for example, needs no explanation. Others require the addition of context. \"A thousand cranes in the air are not worth one sparrow in the fist\" leads Burckhardt to explain that the crane is abundant in the Nile Delta and that \"fist\" stands for \"hand\" in colloquial usage, making this proverb the Arabic equivalent, in effect, of the English \"a bird in hand is worth two in the bush.\" Other proverbs require a good deal more explanation. One example is, \"A thousand lovers bring less shame than one temporary husband,\" which refers to al-mustahil (complex procedures for remarriage to a former husband). Burckhardt states that this was a common practice in Egypt at the time of his residency. Egyptian colloquial speech differs markedly from the classical Arabic, and it is thus unfortunate for today's reader that the Arab text of the proverbs is not vowelled. Egyptians are known for their proverbs and sharp speech, so it is surprising that there are not more anthologies of sayings and proverbs. Perhaps the best known is al-Amthal al-'ammiyah (Colloquial proverbs), a collection in Arabic by Ahmad Taymur Pasha (1871-1930). This work, which is vowelled, offers an interesting comparison with Burckhardt's compilation of a century earlier."
+      ],
+      "digitized": true,
+      "extract_timestamp": "2021-07-23T23:25:40.205Z",
+      "group": [
+        "wdlpartner",
+        "catalog-split-07",
+        "catalog",
+        "world-digital-library-partners",
+        "main-catalog-split-07",
+        "main-catalog"
+      ],
+      "hassegments": true,
+      "id": "http://www.loc.gov/item/2021666970/",
+      "image_url": [
+        "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:14:76:3:wdl_14763:1021320004-0005/full/pct:6.25/0/default.jpg",
+        "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:14:76:3:wdl_14763:1021320004-0005/full/pct:6.25/0/default.jpg#h=294&w=460",
+        "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:14:76:3:wdl_14763:1021320004-0005/full/pct:12.5/0/default.jpg#h=589&w=921",
+        "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:14:76:3:wdl_14763:1021320004-0005/full/pct:25/0/default.jpg#h=1178&w=1843",
+        "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:14:76:3:wdl_14763:1021320004-0005/full/pct:50/0/default.jpg#h=2357&w=3687",
+        "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:14:76:3:wdl_14763:1021320004-0005/full/pct:100/0/default.jpg#h=4714&w=7374"
+      ],
+      "index": 4,
+      "language": ["arabic", "english"],
+      "location": ["egypt"],
+      "mime_type": ["application/zip", "application/pdf", "image/jpeg", "image/jp2"],
+      "number": ["2021666970", "2021-05-27t08:39:57"],
+      "online_format": ["compressed data", "pdf", "image"],
+      "original_format": ["book"],
+      "partof": [
+        "world digital library",
+        "catalog",
+        "world digital library - partner items",
+        "qatar national library"
+      ],
+      "score": 9.321362,
+      "shelf_id": "http://lccn.loc.gov/2021666970",
+      "site": ["catalog"],
+      "subject": ["folklore", "egypt", "proverbs, arabic", "arabic language"],
+      "timestamp": "2022-09-11T21:18:51.620Z",
+      "title": "Arabic Proverbs, or, the Manners and Customs of the Modern Egyptians.",
+      "type": ["text"],
+      "url": "https://www.loc.gov/item/2021666970/"
+    },
+    {
+      "access_restricted": false,
+      "aka": [
+        "http://www.loc.gov/resource/wdl.17600/",
+        "http://www.loc.gov/item/2021667376/",
+        "http://lccn.loc.gov/2021667376",
+        "https://hdl.loc.gov/loc.wdl/wdl.17600",
+        "http://www.loc.gov/resource/gdcwdl.wdl_17600/"
+      ],
+      "campaigns": [],
+      "date": "1700-01-01",
+      "dates": ["1700"],
+      "description": [
+        "This manuscript preserves an untitled treatise that is referred to in the introduction simply as Kita\u0304bun muh\u0323tawin \u02bbala\u0301 siyyar h\u0323a\u0304l t\u0323a\u0304\u02bbifati al-sa\u0304mirah wa t\u0323uqu\u0304si diya\u0304natihim (A book containing the history of the Samaritan sect and the rituals of their religion). The author is unknown. The work is divided into ten chapters, covering what Samaritans \"believe to be the truth about their doctrine and faith.\" The chapters are: 1) On the origins of the Samaritan sect; 2) The belief in Mount Gerizim as their qibla (prayer direction); 3) The observance of the Sabbath; 4) Circumcision and the rules governing it; 5) Samaritan months and festivals; 6) Impurities and ablution; 7) Rules governing ritual slaughter; 8) Marriage rituals; 9) The nonexistence of a doctrine of abrogation in their Torah; and 10) The rituals pertaining to death, passage to the afterlife, and resurrection. The Samaritans are an ancient, ethnoreligious group of Levantine origins. They believe they are descendants of the original Israelites. Often referred to as the smallest religious minority in the world, today they number about 800, and live in tight-knit communities on the holy site of Mount Gerizim, near present-day Nablus, and in Holon, south of present-day Tel Aviv, Israel. The manuscript is written in black ink, in naskh style, with catchwords on rectos. Each chapter begins with a rubricated synopsis that gives an overview of the chapter. The manuscript is almost entirely void of images, with the exception of two small illustrations, on pages 126 verso and 127 recto (frames 69 and 70 in this presentation). The first illustration shows an altar \"taken from the Book of Exodus,\" with two water bowls in the center, and notes on the sides indicating where a sacrifice is slaughtered and where worshipers stand. The second illustration is a drawing of a kiln \"taken from the covenant with Abram.\" No scribe name or copy date is given, but the manuscript was likely produced in the 18th century."
+      ],
+      "digitized": true,
+      "extract_timestamp": "2021-07-24T01:48:32.482Z",
+      "group": [
+        "wdlpartner",
+        "catalog-split-08",
+        "catalog",
+        "world-digital-library-partners",
+        "main-catalog-split-08",
+        "main-catalog"
+      ],
+      "hassegments": true,
+      "id": "http://www.loc.gov/item/2021667376/",
+      "image_url": [
+        "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:17:60:0:wdl_17600:5810005/full/pct:6.25/0/default.jpg",
+        "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:17:60:0:wdl_17600:5810005/full/pct:6.25/0/default.jpg#h=232&w=363",
+        "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:17:60:0:wdl_17600:5810005/full/pct:12.5/0/default.jpg#h=464&w=727",
+        "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:17:60:0:wdl_17600:5810005/full/pct:25/0/default.jpg#h=928&w=1455",
+        "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:17:60:0:wdl_17600:5810005/full/pct:50/0/default.jpg#h=1857&w=2910",
+        "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:17:60:0:wdl_17600:5810005/full/pct:100/0/default.jpg#h=3714&w=5821"
+      ],
+      "index": 5,
+      "language": ["arabic"],
+      "location": ["veshomron", "israel", "nablus", "tel-aviv"],
+      "mime_type": ["application/zip", "application/pdf", "image/jpeg", "image/jp2"],
+      "number": ["2021-05-27t16:57:05", "2021667376"],
+      "online_format": ["compressed data", "pdf", "image"],
+      "original_format": ["book"],
+      "partof": [
+        "world digital library",
+        "catalog",
+        "world digital library - partner items",
+        "qatar national library"
+      ],
+      "score": 9.321362,
+      "shelf_id": "http://lccn.loc.gov/2021667376",
+      "site": ["catalog"],
+      "subject": [
+        "veshomron",
+        "samaritans",
+        "monastic and religious life",
+        "1700 to 1799",
+        "religion",
+        "nablus",
+        "israel",
+        "tel-aviv",
+        "naskh script"
+      ],
+      "timestamp": "2022-09-11T21:29:44.655Z",
+      "title": "A Book Containing the History of the Samaritan Sect and the Rituals of Their Religion.",
+      "type": ["text"],
+      "url": "https://www.loc.gov/item/2021667376/"
+    },
+    {
+      "access_restricted": false,
+      "aka": [
+        "http://lccn.loc.gov/2021667377",
+        "http://www.loc.gov/resource/wdl.17601/",
+        "http://www.loc.gov/item/2021667377/",
+        "http://www.loc.gov/resource/gdcwdl.wdl_17601/",
+        "https://hdl.loc.gov/loc.wdl/wdl.17601"
+      ],
+      "campaigns": [],
+      "contributor": ["ghundij\u0101n\u012b, al-\u1e25asan ibn a\u1e25mad, active 1038"],
+      "date": "1789-01-01",
+      "dates": ["1789"],
+      "description": [
+        "Asma\u0304\u02bc khayl al-\u02bbarab wa ansa\u0304buha\u0304 wa dhikr fursa\u0304niha\u0304 (Names of Arabian horses, their pedigrees, and their horsemen) is a compendium containing 518 names of Arabian horses from the pre-Islamic and Islamic eras and the knights who owned them. In some entries, the horse pedigree is also provided, together with excerpts from poems and anecdotes pertaining to the horse or to the battles in which it fought. The names are alphabetically grouped, but within each alphabetical group the entries are not in order. The author was al-Hassan ibn Ahmad al-Ghundijani, also known as Abu Muhammad al-A\u02bbrabi, a philologist and genealogist who was active in the 11th century. Writing about horses emerged as a genre during the first five centuries of Islamic history, probably as a result of the key role played by horses in the spread of Islam. Among the earliest works on the subject were Ibn al-Kalbi's Ansa\u0304b al-khayl fi\u0304 al-ja\u0304hiliyya wa al-isla\u0304m (Horses' pedigrees before and after Islam), Ibn al-Muthanna's al-Khayl (Horses), and a book by al-Asma\u02bbi bearing the same title. In many places, the treatise presented here reads like an anthology of poetry, sampling a wide array of poetic texts that express the strong bond between the Arab horseman and his horse. For example, one poet describes his horse named \u02bbArib (The eloquent) as the \"most loved among the loved ones,\" and pledges to use himself as a shield to protect his horse in combat. The text is rendered in a voweled naskh style in black ink, in 16 lines per page. The rubricated horse names are given at the beginning of each entry. This manuscript copy was completed on Jumada al-Akhirah 3, 1203 (February 28, 1789) in Medina, in present-day Saudi Arabia."
+      ],
+      "digitized": true,
+      "extract_timestamp": "2021-07-24T02:00:29.142Z",
+      "group": [
+        "wdlpartner",
+        "catalog-split-09",
+        "catalog",
+        "world-digital-library-partners",
+        "main-catalog-split-09",
+        "main-catalog"
+      ],
+      "hassegments": true,
+      "id": "http://www.loc.gov/item/2021667377/",
+      "image_url": [
+        "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:17:60:1:wdl_17601:10970003/full/pct:6.25/0/default.jpg",
+        "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:17:60:1:wdl_17601:10970003/full/pct:6.25/0/default.jpg#h=235&w=310",
+        "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:17:60:1:wdl_17601:10970003/full/pct:12.5/0/default.jpg#h=470&w=620",
+        "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:17:60:1:wdl_17601:10970003/full/pct:25/0/default.jpg#h=940&w=1240",
+        "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:17:60:1:wdl_17601:10970003/full/pct:50/0/default.jpg#h=1881&w=2480",
+        "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:17:60:1:wdl_17601:10970003/full/pct:100/0/default.jpg#h=3763&w=4960"
+      ],
+      "index": 6,
+      "language": ["arabic"],
+      "location": ["saudi arabia"],
+      "mime_type": ["application/zip", "application/pdf", "image/jpeg", "image/jp2"],
+      "number": ["2021667377", "2021-05-27t16:56:56"],
+      "online_format": ["compressed data", "pdf", "image"],
+      "original_format": ["book"],
+      "partof": [
+        "world digital library",
+        "catalog",
+        "world digital library - partner items",
+        "qatar national library"
+      ],
+      "score": 9.321362,
+      "shelf_id": "http://lccn.loc.gov/2021667377",
+      "site": ["catalog"],
+      "subject": [
+        "saudi arabia",
+        "arabic poetry",
+        "encyclopedias and dictionaries",
+        "horses",
+        "1789-02-28",
+        "arabic manuscripts",
+        "naskh script"
+      ],
+      "timestamp": "2022-09-11T21:29:44.655Z",
+      "title": "Names of Arabian Horses, Their Pedigrees, and Their Horsemen.",
+      "type": ["text"],
+      "url": "https://www.loc.gov/item/2021667377/"
+    }
+  ],
+  "resources": [
+    {
+      "files": [
+        [
+          {
+            "height": 365,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "url": "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:18:89:5:wdl_18895:HC.MAP.0246/full/pct:6.25/0/default.jpg",
+            "width": 502
+          },
+          {
+            "height": 730,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "url": "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:18:89:5:wdl_18895:HC.MAP.0246/full/pct:12.5/0/default.jpg",
+            "width": 1004
+          },
+          {
+            "height": 1460,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "url": "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:18:89:5:wdl_18895:HC.MAP.0246/full/pct:25/0/default.jpg",
+            "width": 2009
+          },
+          {
+            "height": 2921,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "url": "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:18:89:5:wdl_18895:HC.MAP.0246/full/pct:50/0/default.jpg",
+            "width": 4018
+          },
+          {
+            "height": 5843,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "url": "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:18:89:5:wdl_18895:HC.MAP.0246/full/pct:100/0/default.jpg",
+            "width": 8037
+          },
+          {
+            "height": 5843,
+            "info": "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:18:89:5:wdl_18895:HC.MAP.0246/info.json",
+            "levels": 7,
+            "mimetype": "image/jp2",
+            "size": 9165739,
+            "url": "https://tile.loc.gov/storage-services/service/gdc/gdcwdl/wd/l_/18/89/5/wdl_18895/HC.MAP.0246.jp2",
+            "width": 8037
+          }
+        ]
+      ],
+      "image": "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:18:89:5:wdl_18895:HC.MAP.0246/full/pct:6.25/0/default.jpg",
+      "url": "https://www.loc.gov/resource/gdcwdl.wdl_18895/",
+      "zip": "https://tile.loc.gov/storage-services/service/gdc/gdcwdl/wd/l_/18/89/5/wdl_18895/wdl_18895.zip"
+    }
+  ],
+  "timestamp": 1796931773559
+}

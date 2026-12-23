@@ -1,0 +1,19 @@
+Kaldi and the Dancing Goats — six views of the coffee highlands · asset sources & licenses
+
+Artwork     All drawn procedurally in code (print.js / nature.js / figures.js / views.js / main.js):
+            paper, woodgrain, baren rubbing, woodblock colour separations, figures, goats, landscapes, the monastery.
+            Original compositions; no existing print, painting, character, logo or brand is reproduced.
+Music       Original score (music/score.py). Shamisen and koto = physical models (pluck model in the Lemo-Opuscar
+            library, no samples). Shakuhachi = processed samples "flute" (VSCO 2 CE, Versilian Studios, CC0 1.0) and
+            "recorder" (VCSL, CC0 1.0). Taiko / hyoshigi = synthesis + samples "gran_cassa", "toms", "frame_drum",
+            "woodblock" (VCSL, CC0 1.0) and "claves" (FreePats world percussion, CC0 1.0).
+Sound FX    Synthesized in code (mix.py). No recordings.
+Voice       Kokoro TTS v1.0 (kokoro-onnx), Apache-2.0 — voice bf_emma.
+Fonts       Shippori Mincho B1 (FONTDASU), Google Fonts, SIL Open Font License 1.1 (fonts/, unmodified latin subset).
+            Noto Serif Ethiopic (Google), SIL Open Font License 1.1 — fetched by tools/fonts.sh, licence in
+            fonts/OFL-NotoSerifEthiopic.txt.
+Tools       Lemo-Opuscar library (MIT): print engine, renderer, TTS wrapper, sampler and mixing helpers.
+Story       The Kaldi tale is a legend, first written down in 1671 by Antoine Faustus Nairon, centuries after the
+            events it describes. Coffee does grow wild in the forests of south-west Ethiopia (Kaffa). The monastery,
+            the abbot, the monks and every scene here are invented for this film.
+Reference   Grammar studied (not copied): Japanese ukiyo-e landscape series and the handscroll format.

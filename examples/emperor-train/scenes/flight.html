@@ -1,0 +1,83 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #151a26; }
+    #f-svg { position: absolute; left: 0; top: 0; }
+  </style>
+  <div id="root" data-composition-id="flight" data-width="1080" data-height="1920">
+    <svg id="f-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <g id="f-l0"></g><g id="f-l1"></g><g id="f-l2"></g><g id="f-l3"></g><g id="f-l4"></g><g id="f-ui"></g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "f";
+      /*@COMMON*/
+      const DUR = 11;
+      const tl = gsap.timeline({ paused: true });
+      const svg = document.getElementById("f-svg");
+      stdDefs(svg);
+      const L = [0, 1, 2, 3, 4].map((i) => document.getElementById("f-l" + i));
+      const ui = document.getElementById("f-ui");
+      const cam = camRig([[L[0], 0.05], [L[1], 0.3], [L[2], 0.6], [L[3], 1], [L[4], 1.35]]);
+      el("rect", { x: -3000, y: -3000, width: 8000, height: 9000, fill: grad(svg, "f-sky", [[0, "#141a2c"], [0.4, "#3a2c40"], [0.5, "#8a3a2a"], [0.54, "#d9702c"]]) }, L[0]);
+      ridge(L[1], 1120, 61, "#2c2438", 260, 240, -2000, 4000);
+      const farSmoke = [[200, 1000], [700, 960], [1300, 1010]].map(([x, y], i) => smoke(L[1], x, y, 7, 120 + i, "#141018", { h: 900, lean: 260, r: 70, speed: 0.1 }));
+      // Addis Ababa
+      const city = L[2];
+      ridge(city, 1330, 62, "#1c1826", 60, 300, -2000, 4000);
+      const R = rng(17), fl = [];
+      for (let i = 0; i < 15; i++) {
+        const x = -500 + i * 170 + R() * 60, w = 110 + R() * 90, h = 120 + R() * 200, y = 1340;
+        const round = R() < 0.35;
+        if (round) { el("path", { d: `M${x},${y} L${x},${y - 80} L${x + w * 0.5},${y - 80 - h * 0.5} L${x + w},${y - 80} L${x + w},${y} Z`, fill: "#120f18" }, city); }
+        else { el("path", { d: `M${x},${y} L${x},${y - h} L${x + w},${y - h} L${x + w},${y} Z`, fill: "#161220" }, city); for (let k = 0; k < 2; k++) el("path", { d: `M${x + 18 + k * (w * 0.45)},${y - h + 26} h${w * 0.24} v${h * 0.3} h${-w * 0.24} Z`, fill: "#f08a2c", opacity: 0.5 + R() * 0.5 }, city); }
+        if (R() < 0.6) fl.push(flame(el("g", { transform: `translate(${x + w * 0.5},${y - (round ? 100 : h)})` }, city), 0.5 + R() * 0.5));
+      }
+      el("path", { d: "M560,1340 L560,1060 Q650,960 740,1060 L740,1340 Z M640,960 v-70 M616,912 h48", fill: "#120f18", stroke: "#120f18", "stroke-width": 10 }, city);
+      const W = L[3];
+      el("rect", { x: -3000, y: 1440, width: 8000, height: 4000, fill: "#0f0d14" }, W);
+      el("path", { d: "M-3000,1440 h8000 v14 h-8000 Z", fill: "#3a2a2c" }, W);
+      const looters = mob(W, 18, 131, [-400, 1500, 1500, 70], { h: 170, colors: ["#0a0810"], heads: ["#0a0810"] });
+      const looters2 = mob(W, 12, 132, [-400, 1500, 1520, 60], { h: 180, colors: ["#0a0810"], heads: ["#0a0810"], flip: true });
+      const glow = el("rect", { x: -3000, y: 600, width: 8000, height: 1000, fill: grad(svg, "f-gl", [[0, "#f08a2c", 0], [1, "#f08a2c", 0.3]]) }, W);
+      // the conquerors
+      const ita = mob(W, 24, 133, [1700, 3600, 1560, 60], { h: 220, colors: [PAL.ital, PAL.italD], heads: [PAL.pale], hat: "#8b9474", pole: 120, flip: true });
+      const off = cast(W, "italianOfficer");
+      const ig = el("g", {}, W), ifl = drawFlag(ig, ITA, 170, 110);
+      // the train, close to camera, already leaving
+      const TG = el("g", {}, L[4]);
+      const train = drawTrain(el("g", { transform: "scale(1.9)" }, TG), 3, { royal: "#3a1a16" });
+      const p1 = plate(ui, "2 MAY 1936  ·  TO DJIBOUTI", 130, 640, { size: 30 });
+      const p2 = plate(ui, "ADDIS ABABA  ·  THREE DAYS", 130, 640, { size: 30, bar: PAL.red });
+      const p3 = plate(ui, "5 MAY 1936", 130, 640, { size: 38, bar: "#2f7a3c" });
+
+      const clock = { t: 0 };
+      function render(t) {
+        const d = 400 + t * 900;
+        TG.setAttribute("transform", `translate(${(-3600 + d * 1.5).toFixed(1)},2230)`);
+        train.roll(d / 1.9);
+        farSmoke.forEach((s) => s(t, 0.8));
+        fl.forEach((f, i) => f(t + i * 0.7, keys(t, [[2.4, 0.3], [4.4, 1.25]])));
+        looters(t, 1, t * 70, 9);
+        looters2(t, 1, -t * 80, 9);
+        glow.setAttribute("opacity", (0.6 + 0.4 * Math.sin(t * 3.1) * Math.sin(t * 1.3)).toFixed(3));
+        const m = Math.max(0, t - 6.6);
+        ita(t, 1, -m * 250, 7);
+        off.at(1640 - m * 250, 1650, 1.0, true, 0, off.walk(t, 1, 5.6, 0.6));
+        ig.setAttribute("transform", `translate(${(1830 - m * 250).toFixed(1)},1640)`);
+        ifl.wave(t, true);
+        p1(keys(t, [[0.4, 0], [0.9, 1], [2.3, 1], [2.7, 0]]));
+        p2(keys(t, [[3.0, 0], [3.6, 1], [6.6, 1], [7.0, 0]]));
+        p3(keys(t, [[7.6, 0], [8.2, 1], [10.6, 1]]));
+        cam(
+          spl(t, [[0, -160], [2.6, 0], [6.6, 180], [8.4, 420], [11, 300]]),
+          spl(t, [[0, 520], [2.6, 330], [6.6, 250], [11, 330]]),
+          spl(t, [[0, 0.95], [2.6, 1.05], [6.6, 1.3], [8.4, 1.12], [11, 1.2]]),
+        );
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      window.__timelines["flight"] = tl;
+    })();
+  </script>
+</template>

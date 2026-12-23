@@ -1,0 +1,274 @@
+[
+  {
+    "file": "flag_wind.mp3",
+    "t": 10.0,
+    "from": 2.0,
+    "len": 2.7,
+    "g": 0.35,
+    "pan": -0.2,
+    "fade_in": 0.3,
+    "fade_out": 0.6
+  },
+  {
+    "file": "horse_neigh.mp3",
+    "t": 12.9,
+    "from": 0.3,
+    "len": 1.0,
+    "g": 0.25,
+    "pan": 0.3,
+    "fade_out": 0.3
+  },
+  {
+    "file": "rifle_reload.mp3",
+    "t": 18.6,
+    "from": 0.4,
+    "len": 1.4,
+    "g": 0.55,
+    "fade_out": 0.3
+  },
+  {
+    "file": "flag_wind.mp3",
+    "t": 22.35,
+    "from": 6.0,
+    "len": 2.7,
+    "g": 0.3,
+    "pan": 0.2,
+    "fade_in": 0.2,
+    "fade_out": 0.4
+  },
+  {
+    "file": "horse_neigh.mp3",
+    "t": 23.0,
+    "from": 0.35,
+    "len": 1.0,
+    "g": 0.45,
+    "pan": 0.15,
+    "fade_out": 0.3
+  },
+  {
+    "file": "gallop_passby.mp3",
+    "t": 24.6,
+    "from": 5.0,
+    "len": 2.6,
+    "g": 0.6,
+    "pan": -0.3,
+    "fade_in": 0.4,
+    "fade_out": 0.5
+  },
+  {
+    "file": "stampede.mp3",
+    "t": 26.85,
+    "from": 10.0,
+    "len": 3.2,
+    "g": 0.3,
+    "fade_in": 0.2,
+    "fade_out": 1.0
+  },
+  {
+    "file": "battle_crowd.mp3",
+    "t": 30.0,
+    "from": 0.0,
+    "len": 10.0,
+    "g": 0.22,
+    "fade_in": 1.0,
+    "fade_out": 1.0,
+    "what": "Crowds, Loop Group, Army Fighting In Battle 01"
+  },
+  {
+    "file": "flag_wind.mp3",
+    "t": 30.0,
+    "from": 2.0,
+    "len": 2.3,
+    "g": 0.25,
+    "fade_in": 0.3,
+    "fade_out": 0.4,
+    "what": "Cloth, Flap, Flag, Strong Wind, Medium"
+  },
+  {
+    "file": "musket_shot.mp3",
+    "t": 32.7,
+    "from": 0.08,
+    "len": 0.95,
+    "g": 0.55,
+    "pan": -0.5,
+    "fade_out": 0.3,
+    "what": "Guns, Antique, Musket, Barrel End Blow (volley)"
+  },
+  {
+    "file": "musket_shot.mp3",
+    "t": 32.76,
+    "from": 1.08,
+    "len": 0.95,
+    "g": 0.55,
+    "pan": 0.3,
+    "fade_out": 0.3,
+    "what": "Guns, Antique, Musket, Barrel End Blow (volley)"
+  },
+  {
+    "file": "musket_shot.mp3",
+    "t": 32.81,
+    "from": 2.08,
+    "len": 0.95,
+    "g": 0.55,
+    "pan": -0.1,
+    "fade_out": 0.3,
+    "what": "Guns, Antique, Musket, Barrel End Blow (volley)"
+  },
+  {
+    "file": "musket_shot.mp3",
+    "t": 32.87,
+    "from": 0.08,
+    "len": 0.95,
+    "g": 0.55,
+    "pan": 0.6,
+    "fade_out": 0.3,
+    "what": "Guns, Antique, Musket, Barrel End Blow (volley)"
+  },
+  {
+    "file": "musket_shot.mp3",
+    "t": 32.94,
+    "from": 1.08,
+    "len": 0.95,
+    "g": 0.55,
+    "pan": -0.7,
+    "fade_out": 0.3,
+    "what": "Guns, Antique, Musket, Barrel End Blow (volley)"
+  },
+  {
+    "file": "musket_shot.mp3",
+    "t": 33.01,
+    "from": 2.08,
+    "len": 0.95,
+    "g": 0.55,
+    "pan": 0.1,
+    "fade_out": 0.3,
+    "what": "Guns, Antique, Musket, Barrel End Blow (volley)"
+  },
+  {
+    "file": "cannon_close.mp3",
+    "t": 34.27,
+    "from": 0.03,
+    "len": 4.0,
+    "g": 0.95,
+    "fade_out": 1.0,
+    "what": "Guns, Artillery, Cannon, Fire, Close"
+  },
+  {
+    "file": "cannon_distant.mp3",
+    "t": 35.1,
+    "from": 0.03,
+    "len": 3.0,
+    "g": 0.35,
+    "pan": 0.4,
+    "fade_out": 1.0,
+    "what": "Guns, Artillery, Cannon, Fire, Distant"
+  },
+  {
+    "file": "sword_clash.mp3",
+    "t": 36.7,
+    "from": 0.04,
+    "len": 1.3,
+    "g": 0.85,
+    "fade_out": 0.5,
+    "what": "Weapons, Sword, Sword Hits, Metallic Clash, Impact"
+  },
+  {
+    "file": "shield_hit.mp3",
+    "t": 36.71,
+    "from": 0.0,
+    "len": 1.6,
+    "g": 0.8,
+    "fade_out": 0.6,
+    "what": "Weapons, Armor, Shield, Hit, Wood, Bass, Close"
+  },
+  {
+    "file": "rifles_distant.mp3",
+    "t": 37.7,
+    "from": 0.0,
+    "len": 2.0,
+    "g": 0.4,
+    "fade_in": 0.1,
+    "fade_out": 0.8,
+    "what": "Guns, Rifle, Military Base, Exterior Shots, Many, Distant 02"
+  },
+  {
+    "file": "charge_cry.mp3",
+    "t": 42.0,
+    "from": 0.6,
+    "len": 2.4,
+    "g": 0.5,
+    "fade_in": 0.15,
+    "fade_out": 0.6,
+    "what": "Gobena raises spear, army cry"
+  },
+  {
+    "file": "stampede.mp3",
+    "t": 43.85,
+    "from": 20.0,
+    "len": 2.4,
+    "g": 0.6,
+    "fade_in": 0.2,
+    "fade_out": 0.5,
+    "what": "cavalry charge"
+  },
+  {
+    "file": "shield_hit.mp3",
+    "t": 44.06,
+    "from": 0.0,
+    "len": 1.2,
+    "g": 0.6,
+    "pan": 0.2,
+    "fade_out": 0.4,
+    "what": "charge hits the line"
+  },
+  {
+    "file": "horse_neigh.mp3",
+    "t": 45.4,
+    "from": 0.4,
+    "len": 1.0,
+    "g": 0.4,
+    "pan": -0.2,
+    "fade_out": 0.3,
+    "what": "horse rears as the king is thrown"
+  },
+  {
+    "file": "body_fall.mp3",
+    "t": 47.02,
+    "from": 0.3,
+    "len": 1.0,
+    "g": 0.8,
+    "fade_out": 0.4,
+    "what": "Tekle Haymanot hits the ground"
+  },
+  {
+    "file": "gallop_passby.mp3",
+    "t": 48.0,
+    "from": 8.0,
+    "len": 2.0,
+    "g": 0.22,
+    "fade_in": 0.4,
+    "fade_out": 0.6,
+    "what": "Menelik rides up"
+  },
+  {
+    "file": "flag_wind.mp3",
+    "t": 50.0,
+    "from": 12.0,
+    "len": 2.4,
+    "g": 0.22,
+    "fade_in": 0.6,
+    "fade_out": 0.6,
+    "what": "a fallen banner stirs on the empty field"
+  },
+  {
+    "file": "flag_wind.mp3",
+    "t": 57.4,
+    "from": 18.0,
+    "len": 4.4,
+    "g": 0.28,
+    "pan": -0.2,
+    "fade_in": 0.5,
+    "fade_out": 1.5,
+    "what": "wind in Gobena's cape on the hilltop"
+  }
+]

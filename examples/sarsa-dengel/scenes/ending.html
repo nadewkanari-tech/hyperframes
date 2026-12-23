@@ -1,0 +1,188 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Serif Ethiopic";
+      src: url("assets/fonts/noto-serif-ethiopic-700.woff2") format("woff2");
+      font-weight: 700;
+      font-display: block;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #2a1e3a;
+    }
+    #n-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+    #n-shade {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 600px;
+      height: 620px;
+      z-index: 5;
+      background: linear-gradient(180deg, rgba(20, 8, 16, 0) 0%, rgba(20, 8, 16, 0.6) 30%, rgba(20, 8, 16, 0.6) 70%, rgba(20, 8, 16, 0) 100%);
+      opacity: 0;
+    }
+    #n-title {
+      position: absolute;
+      left: 100px;
+      right: 190px;
+      top: 700px;
+      text-align: center;
+      z-index: 6;
+    }
+    #n-name {
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      font-size: 88px;
+      line-height: 1.02;
+      letter-spacing: 0.04em;
+      color: #fff6e0;
+      text-shadow: 0 6px 26px rgba(40, 10, 10, 0.75);
+    }
+    #n-name span {
+      display: inline-block;
+    }
+    #n-geez {
+      font-family: "Noto Serif Ethiopic", serif;
+      font-weight: 700;
+      font-size: 58px;
+      color: #ffd98a;
+      margin-top: 16px;
+      text-shadow: 0 2px 14px rgba(40, 10, 10, 0.8);
+    }
+    #n-sub {
+      font-family: "EB Garamond", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 44px;
+      color: #fff2d0;
+      margin-top: 18px;
+      text-shadow: 0 2px 12px rgba(40, 10, 10, 0.8);
+    }
+    #n-black {
+      position: absolute;
+      inset: 0;
+      z-index: 9;
+      background: #0b0608;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="ending" data-width="1080" data-height="1920">
+    <svg id="n-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <defs>
+        <linearGradient id="n-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1e1a36" />
+          <stop offset="0.38" stop-color="#5a2e5a" />
+          <stop offset="0.6" stop-color="#d0685a" />
+          <stop offset="0.72" stop-color="#ffc07a" />
+        </linearGradient>
+        <radialGradient id="n-sun" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#fff2c4" stop-opacity="1" />
+          <stop offset="0.3" stop-color="#ffd08a" stop-opacity="0.6" />
+          <stop offset="1" stop-color="#ffa868" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="n-halo" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#fff2c0" stop-opacity="0.9" />
+          <stop offset="1" stop-color="#ffcf6a" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <g id="n-world" filter="url(#n-boil)">
+        <rect x="-300" y="-300" width="1680" height="2600" fill="url(#n-sky)" />
+        <g id="n-stars"></g>
+        <g id="n-sunG">
+          <circle cx="760" cy="1180" r="440" fill="url(#n-sun)" />
+          <circle cx="760" cy="1180" r="92" fill="#fff0c4" stroke="#e8a060" stroke-width="4" />
+        </g>
+        <path id="n-cres" d="M300,1000 A150,150 0 1 0 300,1300 A190,190 0 0 1 300,1000 Z" fill="#c8403a" stroke="#22140f" stroke-width="5" opacity="0.85" />
+        <g id="n-far"></g>
+        <g id="n-near"></g>
+        <path fill="#4a3240" stroke="#22140f" stroke-width="5" stroke-linejoin="round" d="M-300,2300 L-300,1700 C-100,1690 160,1660 300,1640 C380,1600 430,1590 470,1602 L640,1606 C700,1610 760,1650 860,1680 C1000,1700 1200,1720 1400,1730 L1400,2300 Z" />
+        <path fill="url(#n-hatch)" d="M640,1606 C700,1610 760,1650 860,1680 C1000,1700 1200,1720 1400,1730 L1400,2300 L700,2300 Z" />
+        <circle id="n-glow" cx="540" cy="1400" r="380" fill="url(#n-halo)" opacity="0" />
+        <g id="n-old"></g>
+        <g id="n-boy"></g>
+        <g id="n-motes"></g>
+      </g>
+    </svg>
+    <div id="n-shade"></div>
+    <div id="n-title">
+      <div id="n-name"><span>SARSA</span> <span>THE</span> <span>GREAT</span></div>
+      <div id="n-geez">ሠርፀ ድንግል</div>
+      <div id="n-sub">Emperor of Ethiopia · 1563 – 1597</div>
+    </div>
+    <div id="n-black"></div>
+  </div>
+  <script>
+    (function () {
+      const FX = "n";
+      /*@COMMON*/
+      const DUR = 19;
+      const tl = gsap.timeline({ paused: true });
+      stdDefs(document.getElementById("n-svg"));
+      const R = rng(9);
+      const st = document.getElementById("n-stars");
+      const stars = [];
+      for (let i = 0; i < 90; i++) stars.push({ e: el("circle", { cx: (R() * 1300 - 100).toFixed(1), cy: (R() * 900 - 200).toFixed(1), r: (1 + R() * 2.2).toFixed(1), fill: "#fff3d6" }, st), o: 0.3 + R() * 0.6, ph: R() * 6 });
+      drawAmbas(document.getElementById("n-far"), 1220, ["#7a4a5e", "#5e3a50"], 4);
+      drawAmbas(document.getElementById("n-near"), 1440, ["#4e3446"], 11);
+      // the old emperor, then the boy he was
+      const old = cast(document.getElementById("n-old"), "sarsaOld", 440);
+      staff(old.handB, 400, true);
+      const boy = cast(document.getElementById("n-boy"), "sarsaBoy", 300);
+      const sp = spear(boy.hand, 330);
+      const motes = makeMotes(document.getElementById("n-motes"), 30, 31, [0, 900, 1080, 900], "#ffd8a0");
+
+      const clock = { t: 0 };
+      function render(t) {
+        boilTick(t);
+        // the long sunset of a reign: the sun sinks, the stars come out
+        const set = keys(t, [[0, 0], [8, 1]]);
+        document.getElementById("n-sunG").setAttribute("transform", `translate(0,${(set * 260).toFixed(1)})`);
+        stars.forEach((s) => s.e.setAttribute("opacity", (s.o * keys(t, [[2, 0], [7, 1]]) * (0.75 + 0.25 * Math.sin(t * 2 + s.ph))).toFixed(3)));
+        // the crescent sinks away behind the mountains
+        document.getElementById("n-cres").setAttribute("transform", `translate(0,${(keys(t, [[6.5, 0], [10, 420]])).toFixed(1)})`);
+        // the old man looks out, bows his head, and fades
+        old.P.setAttribute("transform", "translate(540,1606) scale(-1,1)");
+        poseArm(old, 10, -14);
+        poseArm(old, 26, -64, 0, true);
+        const rest = keys(t, [[1.0, 0], [2.2, 1]]);
+        old.head.setAttribute("transform", `rotate(${(-rest * 10).toFixed(2)},${old.nk[0]},${old.nk[1]})`);
+        old.face.set(0.2 + rest * 0.5, "calm");
+        const swap = keys(t, [[5.8, 0], [7.2, 1]]);
+        old.P.setAttribute("opacity", (1 - swap).toFixed(3));
+        // the boy who stood against an empire, spear raised
+        boy.P.setAttribute("transform", "translate(540,1606) scale(-1,1)");
+        boy.P.setAttribute("opacity", swap.toFixed(3));
+        const lift = keys(t, [[7.4, 0], [8.6, 1]]);
+        const sd = 10 + lift * 26, eb = -40 - lift * 50;
+        poseArm(boy, sd, eb);
+        upright(sp, sd, eb, 0);
+        poseArm(boy, 14, -20, 0, true);
+        boy.head.setAttribute("transform", `rotate(${(4 - lift * 9).toFixed(2)},${boy.nk[0]},${boy.nk[1]})`);
+        boy.face.set(keys(t, [[12, 0], [12.1, 1], [12.2, 0]]), lift > 0.5 ? "smile" : "calm");
+        document.getElementById("n-glow").setAttribute("opacity", (Math.sin(swap * Math.PI) * 0.9 + lift * 0.4).toFixed(3));
+        motes(t, 0.4 + swap * 0.5);
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      stamp(tl, "1563 – 1597", 0.8, 5.6);
+      stamp(tl, "30+ YEARS ON THE THRONE", 3.2, 5.6, 730, 60, 36);
+      tl.fromTo("#n-world", { scale: 1.6, y: -200, svgOrigin: "540 1500" }, { scale: 1.2, y: -40, duration: 6, ease: "sine.inOut" }, 0);
+      tl.to("#n-world", { scale: 1.5, y: -160, duration: 3, ease: "power2.inOut" }, 6.2);
+      tl.to("#n-world", { scale: 1.36, y: -90, duration: 9, ease: "sine.inOut" }, 9.6);
+      tl.to("#n-shade", { opacity: 1, duration: 0.6, ease: "power2.out" }, 9.2);
+      tl.fromTo("#n-name span", { opacity: 0, y: 40, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "back.out(1.6)", stagger: 0.16 }, 9.45);
+      tl.fromTo("#n-geez", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "power2.out" }, 10.4);
+      tl.fromTo("#n-sub", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 11.0);
+      tl.fromTo("#n-title", { y: 0, scale: 1 }, { y: -50, scale: 1.05, duration: 6.2, ease: "sine.inOut" }, 11.4);
+      tl.to("#n-black", { opacity: 1, duration: 1.6, ease: "power1.in" }, 17.2);
+
+      window.__timelines["ending"] = tl;
+    })();
+  </script>
+</template>

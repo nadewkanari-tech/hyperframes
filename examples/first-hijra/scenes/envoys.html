@@ -1,0 +1,99 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #c9a982;
+    }
+    #e-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="envoys" data-width="1080" data-height="1920">
+    <svg id="e-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <g id="e-world" filter="url(#e-boil)">
+        <g id="e-hall"></g>
+        <g id="e-back"></g>
+        <g id="e-gifts"></g>
+        <g id="e-front"></g>
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "e";
+      /*@COMMON*/
+      const DUR = 8;
+      const FLOOR = 1520;
+      const tl = gsap.timeline({ paused: true });
+      stdDefs(document.getElementById("e-svg"));
+      drawCourt(document.getElementById("e-hall"), FLOOR);
+      const back = document.getElementById("e-back");
+      const front = document.getElementById("e-front");
+      // the refugees stand together at the side of the hall
+      const refugees = ["jafar", "husband", "wife", "widow", "child"].map((w, i) => ({ r: cast(back, w, w === "child" ? 250 : 380 - (i % 2) * 16), x: 840 + i * 52, i }));
+      const king = cast(back, "king", 470);
+      staff(king.handB, 360, true);
+      const guard = cast(back, "guard", 430);
+      staff(guard.hand, 380, false);
+      // the envoys, each carrying a rolled hide
+      const envA = cast(front, "envoyA", 440);
+      const envB = cast(front, "envoyB", 430);
+      const giftA = hide(envA.hand, 0, 10, 0.8, "#a06a3a");
+      const giftB = hide(envB.hand, 0, 10, 0.8, "#8a5a2a");
+      const gifts = document.getElementById("e-gifts");
+      const floorGifts = [hide(gifts, 470, FLOOR + 40, 0.9, "#a06a3a"), hide(gifts, 560, FLOOR + 70, 0.9, "#8a5a2a"), hide(gifts, 420, FLOOR + 90, 0.8, "#b07a44")];
+
+      const clock = { t: 0 };
+      function render(t) {
+        boilTick(t);
+        king.P.setAttribute("transform", `translate(250,${FLOOR}) scale(-1,1)`);
+        guard.P.setAttribute("transform", `translate(70,${FLOOR - 10}) scale(-0.95,0.95)`);
+        poseArm(guard, 14, -60);
+        poseArm(king, 12, -20);
+        poseArm(king, 26, -64, 0, true);
+        const frown = keys(t, [[5.6, 0], [6.2, 1]]);
+        king.face.set(keys(t, [[1.5, 0], [1.6, 1], [1.7, 0], [6.8, 0], [6.9, 1], [7.0, 0]]), frown > 0.5 ? "sad" : "calm");
+        guard.face.set(keys(t, [[3, 0], [3.1, 1], [3.2, 0]]), "calm");
+        refugees.forEach(({ r, x, i }) => {
+          r.P.setAttribute("transform", `translate(${x},${FLOOR - 30}) scale(0.92)`);
+          const worry = keys(t, [[5.7, 0], [6.3, 1]]);
+          r.head.setAttribute("transform", `rotate(${(-worry * 10 + i).toFixed(2)},${r.nk[0]},${r.nk[1]})`);
+          if (r === refugees[1].r) poseArm(r, worry * 40, -80);
+        });
+        // the envoys walk in from the right, set down their gifts, then one points at the refugees
+        const u = keys(t, [[0.3, 0], [3.0, 1]]);
+        const ax = 1250 - u * 700, bx = 1400 - u * 720;
+        envA.P.setAttribute("transform", `translate(${ax.toFixed(1)},${FLOOR + 40})`);
+        envB.P.setAttribute("transform", `translate(${bx.toFixed(1)},${FLOOR + 70})`);
+        walkPose(envA, t, u > 0 && u < 1 ? 1 : 0, 6);
+        walkPose(envB, t + 0.5, u > 0 && u < 1 ? 1 : 0, 6);
+        const lay = keys(t, [[3.3, 0], [3.9, 1], [4.4, 1], [4.8, 0]]);
+        [envA, envB].forEach((e) => {
+          e.body.setAttribute("transform", `rotate(${(-lay * 18).toFixed(2)},0,${(-e.H * 0.5).toFixed(1)})`);
+          e.head.setAttribute("transform", `rotate(${(-lay * 26).toFixed(2)},${e.nk[0]},${(-e.H * 0.5).toFixed(1)})`);
+        });
+        const set = t > 4.0;
+        giftA.setAttribute("opacity", set ? 0 : 1);
+        giftB.setAttribute("opacity", set ? 0 : 1);
+        floorGifts.forEach((gg, i) => gg.setAttribute("opacity", set ? (i < 2 || t > 4.4 ? 1 : 0) : 0));
+        poseArm(envA, 20 + lay * 40, -50, 0);
+        poseArm(envB, 20 + lay * 40, -50, 0);
+        // "...to hand them back": envoy A turns and points at the refugees
+        const point = keys(t, [[5.4, 0], [6.0, 1]]);
+        if (point > 0) {
+          envA.P.setAttribute("transform", `translate(${ax.toFixed(1)},${FLOOR + 40}) scale(${point > 0.5 ? -1 : 1},1)`);
+          poseArm(envA, 20 + point * 75, -6);
+        }
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      tl.fromTo("#e-world", { x: -40, scale: 1.04, svgOrigin: "540 1300" }, { x: 20, scale: 1, duration: DUR, ease: "sine.inOut" }, 0);
+
+      window.__timelines["envoys"] = tl;
+    })();
+  </script>
+</template>

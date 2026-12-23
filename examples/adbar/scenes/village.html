@@ -1,0 +1,173 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Serif Ethiopic";
+      src: url("assets/fonts/noto-serif-ethiopic-700.woff2") format("woff2");
+      font-weight: 700;
+      font-display: block;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0b1026;
+    }
+    #v-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+    #v-title {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 640px;
+      text-align: center;
+    }
+    #v-geez {
+      font-family: "Noto Serif Ethiopic", serif;
+      font-weight: 700;
+      font-size: 110px;
+      color: #f0c27a;
+      text-shadow: 0 0 24px rgba(240, 194, 122, 0.45);
+    }
+    #v-name {
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      font-size: 130px;
+      line-height: 1;
+      letter-spacing: 0.08em;
+      text-indent: 0.08em;
+      color: #f6ecd6;
+      text-shadow: 0 6px 0 #22140f, 0 0 50px rgba(255, 207, 74, 0.35);
+      margin-top: 4px;
+    }
+    #v-name span {
+      display: inline-block;
+    }
+    #v-tag {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 46px;
+      color: #f3d98f;
+      margin-top: 18px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+    }
+  </style>
+  <div id="root" data-composition-id="village" data-width="1080" data-height="1920">
+    <svg id="v-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <g id="v-world" filter="url(#v-boil)">
+        <defs>
+          <linearGradient id="v-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#070b1e" />
+            <stop offset="0.45" stop-color="#16224a" />
+            <stop offset="0.75" stop-color="#2c3a6c" />
+            <stop offset="0.9" stop-color="#4a4a7a" />
+          </linearGradient>
+          <radialGradient id="v-moonglow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#f6ecd0" stop-opacity="0.55" />
+            <stop offset="1" stop-color="#9aa8e8" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="v-treeglow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#7cf5c8" stop-opacity="0.45" />
+            <stop offset="1" stop-color="#7cf5c8" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="v-door" cx="0.5" cy="0.6" r="0.6">
+            <stop offset="0" stop-color="#ffd27a" />
+            <stop offset="1" stop-color="#e07a2a" />
+          </radialGradient>
+        </defs>
+        <rect x="-200" y="-200" width="1480" height="3000" fill="url(#v-sky)" />
+        <g id="v-stars"></g>
+        <circle cx="720" cy="520" r="420" fill="url(#v-moonglow)" />
+        <g id="v-moon">
+          <circle cx="720" cy="520" r="150" fill="#f6ecd0" stroke="#22140f" stroke-width="4.5" />
+          <circle cx="670" cy="480" r="26" fill="#e2d4b0" />
+          <circle cx="770" cy="570" r="18" fill="#e2d4b0" />
+          <circle cx="760" cy="460" r="12" fill="#e2d4b0" />
+        </g>
+        <g id="v-clouds" fill="#3a4680" opacity="0.8">
+          <path d="M420,600 C450,570 520,566 550,590 C580,560 660,556 690,592 C730,580 790,596 790,620 L430,620 C400,618 400,606 420,600 Z" />
+          <path d="M820,760 C840,736 900,732 922,752 C946,728 1010,726 1030,756 C1060,748 1100,760 1100,780 L830,780 C806,778 806,766 820,760 Z" />
+        </g>
+        <path fill="#26345e" stroke="#22140f" stroke-width="4" d="M-40,2100 L-40,1960 C40,1950 80,1900 140,1892 L300,1890 C340,1896 360,1940 420,1950 C500,1960 540,1920 600,1910 L760,1906 C800,1912 820,1950 880,1960 C960,1970 1020,1940 1120,1934 L1120,2100 Z" />
+        <path fill="#1c2850" stroke="#22140f" stroke-width="4" d="M-40,2700 L-40,2140 C120,2100 300,2080 460,2100 C560,2112 600,2160 660,2190 C720,2150 800,2120 900,2118 C1000,2116 1080,2140 1120,2150 L1120,2700 Z" />
+        <circle cx="690" cy="1880" r="560" fill="url(#v-treeglow)" />
+        <g id="v-tree"></g>
+        <g id="v-motes"></g>
+        <g id="v-village"></g>
+        <path fill="#0f1730" stroke="#22140f" stroke-width="4" d="M-40,2700 L-40,2460 C150,2420 300,2440 460,2480 C600,2514 780,2500 1120,2470 L1120,2700 Z" />
+        <path fill="none" stroke="#2a3866" stroke-width="40" stroke-linecap="round" d="M120,2700 C260,2560 420,2470 560,2380 C620,2340 650,2300 680,2260" />
+        <g fill="#0b1124" stroke="#22140f" stroke-width="4">
+          <path d="M40,2600 l10,-90 l14,90 M70,2600 l26,-120 l8,120 M110,2604 l-6,-80 l20,80 M940,2560 l8,-96 l14,96 M970,2566 l24,-130 l6,130 M1010,2570 l-10,-70 l22,70" />
+        </g>
+      </g>
+    </svg>
+
+    <div id="v-title">
+      <div id="v-geez">አድባር</div>
+      <div id="v-name"><span>A</span><span>D</span><span>B</span><span>A</span><span>R</span></div>
+      <div id="v-tag">the spirit in the tree</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const FX = "v";
+      /*@COMMON*/
+      const DUR = 8;
+      const tl = gsap.timeline({ paused: true });
+      stdDefs(document.getElementById("v-svg"));
+      const R = rng(3);
+      const st = document.getElementById("v-stars");
+      const stars = [];
+      for (let i = 0; i < 140; i++) {
+        const c = el("circle", { cx: (R() * 1080).toFixed(1), cy: (R() * 1800).toFixed(1), r: (1 + R() * 2.4).toFixed(2), fill: "#fff6dc" }, st);
+        stars.push({ c, ph: R() * 6.28, b: 0.3 + R() * 0.6 });
+      }
+      const tree = drawWarka(document.getElementById("v-tree"), 690, 2260, 0.62, {
+        trunk: "#3a2c48",
+        trunkLight: "#5a4a72",
+        trunkDark: "#241a32",
+        leaf: "#1d3a44",
+        leafLight: "#2c5a5e",
+        leafDark: "#122630",
+        ribbon: ["#8a3a52", "#9a8a3a", "#3a7a5a"],
+      }, { seed: 11 });
+      // village of round houses, doors glowing
+      const vg = document.getElementById("v-village");
+      [[120, 2440, 1.0], [250, 2470, 0.85], [380, 2430, 0.9], [60, 2520, 1.1], [300, 2560, 1.15]].forEach(([x, y, s], i) => {
+        const h = el("g", { transform: `translate(${x},${y}) scale(${s})` }, vg);
+        el("path", { d: "M-70,0 L-70,-80 L70,-80 L70,0 Z", fill: "#2a2440", stroke: OUT, "stroke-width": 4 }, h);
+        el("path", { d: "M-92,-72 L0,-170 L92,-72 Z", fill: "#3a3052", stroke: OUT, "stroke-width": 4, "stroke-linejoin": "round" }, h);
+        el("path", { d: "M-50,-90 L0,-150 M50,-90 L0,-150", stroke: "#4c4268", "stroke-width": 4 }, h);
+        el("path", { d: "M-20,0 L-20,-48 Q0,-62 20,-48 L20,0 Z", fill: "url(#v-door)", filter: `url(#${FX}-glow)` }, h);
+        el("path", { d: `M10,-170 C${-10 + i * 4},-220 ${30 - i * 3},-260 ${0 + i * 6},-320`, fill: "none", stroke: "#6a6a9a", "stroke-width": 8, "stroke-linecap": "round", opacity: 0.35 }, h);
+      });
+      const motes = makeMotes(document.getElementById("v-motes"), 26, 5, [380, 1700, 620, 520], "#9fffd8");
+
+      const clock = { t: 0 };
+      function render(t) {
+        boilTick(t);
+        stars.forEach((s, i) => s.c.setAttribute("opacity", (s.b * (0.6 + 0.4 * Math.sin(t * 1.4 + s.ph))).toFixed(3)));
+        motes(t);
+        tree.sway(t, 0.4);
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+
+      // camera: crane down from the moon to the village and its tree, then lean in
+      tl.fromTo("#v-world", { y: 0 }, { y: -780, duration: 6.4, ease: "power2.inOut" }, 0);
+      tl.fromTo("#v-clouds", { x: 0 }, { x: -60, duration: DUR, ease: "none" }, 0);
+      tl.fromTo("#v-world", { scale: 1, svgOrigin: "690 1980" }, { scale: 1.12, duration: 1.8, ease: "power2.in" }, 6.2);
+
+      // title: glow-in Ge'ez, letters drop in, tagline; then it lifts away
+      tl.fromTo("#v-geez", { opacity: 0, filter: "blur(16px)", scale: 0.9 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.8, ease: "power3.out" }, 0.3);
+      tl.fromTo("#v-name span", { opacity: 0, y: -60, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "back.out(1.6)", stagger: 0.07 }, 0.7);
+      tl.fromTo("#v-tag", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "power2.out" }, 1.4);
+      tl.to("#v-title", { opacity: 0, y: -80, filter: "blur(10px)", duration: 0.6, ease: "power2.in" }, 4.4);
+
+      window.__timelines["village"] = tl;
+    })();
+  </script>
+</template>

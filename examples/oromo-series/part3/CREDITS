@@ -1,0 +1,30 @@
+THE RECORD · PART 3 · THE CAMPAIGNS — credits and sources
+
+Pictures (scans on the light table)
+- Page images from the chapter "Duula Galaa: Liberation and Resettlement" by Deribie Mekonnen Demmeksa,
+  in his book "New Order in East Africa" (independently published, 2018), published under CC BY 4.0.
+  Pages were cropped and dimmed; quotations are lit, nothing in them is altered.
+    Duula Galaa: Liberation and Resettlement   doi:10.5281/zenodo.18436246
+      title record; pp. 277, 281, 282, 283, 289, 292, 294, 297, 299, 300, 301 (Figure 5), 319, 320, 322,
+      323 (Figure 6), 324, 326, 332, 338, 339, 350
+  Licence: https://creativecommons.org/licenses/by/4.0/
+- Works quoted inside those pages (shown as printed there, credited on screen):
+  Abba Bahrey, history of the Oromo (1593), in the Amharic translation of Getachew Haile (2002);
+  Atsme Giyorgis, as edited by Bairu Tafla (1987); João Bermudez, via Pankhurst (1997);
+  Mohammed Hassen, The Oromo of Ethiopia: A History 1570–1860 (1990); Dirribi Demissie Bokku (2011);
+  Asafa Jalata (2005); Tsega Etefa (2012); Lapiso G. Delebo; Donald Levine (1974).
+
+Voice
+- Narration synthesised with Kokoro-82M (Apache-2.0), voice bm_george.
+
+Music and sound
+- Score written for this film; samples from VS Chamber Orchestra: Community Edition and the
+  Versilian Community Sample Library (Versilian Studios, CC0), and the FreePats project (CC0).
+- Foley, the drum and the light-table hum are synthesised in code (mix.py).
+
+Type
+- IBM Plex Sans and IBM Plex Mono (SIL Open Font License 1.1).
+- Source Serif 4 (SIL Open Font License 1.1). Licence texts are in fonts/.
+
+The person publishing this film is responsible for checking the rights to every material in it
+before publishing, including the supplied PDFs.

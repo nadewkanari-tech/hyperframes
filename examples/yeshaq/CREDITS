@@ -1,0 +1,5 @@
+Narration: Kokoro TTS, voice bm_lewis (Apache-2.0)
+Fonts: EB Garamond, Noto Serif Ethiopic (SIL Open Font License, see assets/fonts)
+Animation: HyperFrames, GSAP
+Score: original, played on sampled instruments from the Lemo-Opuscar library:
+Samples (CC0): Karoryfer Samples / sfzinstruments, VS Chamber Orchestra: Community Edition (Versilian Studios), Versilian Community Sample Library (Versilian Studios)Sound effects: synthesised in scripts/mix.py

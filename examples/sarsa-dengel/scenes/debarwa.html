@@ -1,0 +1,140 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #c8b890;
+    }
+    #t-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="debarwa" data-width="1080" data-height="1920">
+    <svg id="t-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <defs>
+        <linearGradient id="t-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#6a9ab8" />
+          <stop offset="0.6" stop-color="#f2dcaa" />
+        </linearGradient>
+        <radialGradient id="t-gold" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#fff2a0" stop-opacity="0.9" />
+          <stop offset="1" stop-color="#ffcf4a" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <g id="t-shake">
+        <g id="t-world" filter="url(#t-boil)">
+          <rect x="-300" y="-300" width="1680" height="2600" fill="url(#t-sky)" />
+          <g id="t-far"></g>
+          <path fill="#b89a62" stroke="#22140f" stroke-width="5" d="M-300,2300 L-300,1470 C200,1450 700,1470 1400,1450 L1400,2300 Z" />
+          <path fill="url(#t-hatch)" d="M-300,1880 C200,1860 700,1880 1400,1860 L1400,2300 L-300,2300 Z" />
+          <g id="t-fort"></g>
+          <g id="t-rubble"></g>
+          <g id="t-dustB"></g>
+          <g id="t-men"></g>
+          <g id="t-horse"></g>
+          <g id="t-chests"></g>
+          <circle id="t-goldglow" cx="380" cy="1760" r="340" fill="url(#t-gold)" opacity="0" />
+          <g id="t-coins"></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "t";
+      /*@COMMON*/
+      const DUR = 9;
+      const tl = gsap.timeline({ paused: true });
+      stdDefs(document.getElementById("t-svg"));
+      const R = rng(81);
+      drawAmbas(document.getElementById("t-far"), 1380, ["#9aa0a8", "#7a8088"], 6);
+      // the Ottoman fortress at Debarwa
+      const fort = drawFort(document.getElementById("t-fort"), 560, 1480, 1.05, "ottoman");
+      const dustB = makeSmoke(document.getElementById("t-dustB"), 3, 560, 1440, 5.7, 26, 200, "#d8c098");
+      // rubble heaps that rise as the walls come down
+      const rub = el("path", { fill: "#b8a07a", stroke: OUT, "stroke-width": 4 }, document.getElementById("t-rubble"));
+      // the emperor rides in with his men
+      const men = army(document.getElementById("t-men"), { who: ["warrior", "warrior2"], rows: 1, cols: 4, x: 1300, y: 1660, dx: 130, H: 300, seed: 5, weapon: "spear", shields: true });
+      const horse = drawHorse(document.getElementById("t-horse"), 1, "#e8e0d0", "#7a1f3a");
+      const sarsa = mount(horse, "sarsa", 310);
+      // treasure chests: lids swing open on "seized the treasure"
+      const cg = document.getElementById("t-chests");
+      const chests = [[260, 1800, 1], [470, 1830, 1.1], [660, 1790, 0.9]].map(([x, y, s]) => {
+        const C = el("g", { transform: `translate(${x},${y}) scale(${s})` }, cg);
+        el("path", { d: "M-80,0 L80,0 L80,-80 L-80,-80 Z", fill: "#7a4a2a", stroke: OUT, "stroke-width": 4 }, C);
+        el("path", { d: "M-80,-40 L80,-40 M-50,0 L-50,-80 M50,0 L50,-80", stroke: "#e0b84a", "stroke-width": 6 }, C);
+        el("path", { d: "M-70,-80 C-40,-104 40,-104 70,-80 Z", fill: "#ffd84a", stroke: OUT, "stroke-width": 3 }, C);
+        const lid = el("g", { transform: "translate(80,-80)" }, C);
+        el("path", { d: "M-160,0 C-160,-50 0,-50 0,0 Z", fill: "#8a5a32", stroke: OUT, "stroke-width": 4 }, lid);
+        el("path", { d: "M-160,0 C-160,-50 0,-50 0,0", fill: "none", stroke: "#e0b84a", "stroke-width": 5 }, lid);
+        return { lid, x, y, s };
+      });
+      // coins that spill and glitter
+      const coins = [];
+      const coinG = document.getElementById("t-coins");
+      for (let i = 0; i < 40; i++) {
+        const c = chests[i % 3];
+        coins.push({ e: el("ellipse", { rx: 12, ry: 12, fill: "#ffd84a", stroke: OUT, "stroke-width": 2.5 }, coinG), x: c.x, y: c.y - 90 * c.s, vx: (R() - 0.5) * 460, vy: -380 - R() * 360, t0: 2.6 + (i % 3) * 0.2 + R() * 0.4, ph: R() * 6 });
+      }
+      const goldglow = document.getElementById("t-goldglow");
+      const shake = document.getElementById("t-shake");
+      // the tumbling order of the walls: tower last
+      const fall = [[5.7, -1], [6.0, 1], [6.5, 1]];
+
+      const clock = { t: 0 };
+      function render(t) {
+        boilTick(t);
+        // the ride in
+        const ride = keys(t, [[0, 0], [2.4, 1]]);
+        horse.G.setAttribute("transform", `translate(${(1380 - ride * 520).toFixed(1)},1810) scale(0.95)`);
+        horse.set(t, ride < 1 ? 1 : 0.1, 9);
+        const point = keys(t, [[5.2, 0], [5.6, 1]]);
+        poseArm(sarsa, 30 + point * 70, -40 + point * 20);
+        poseArm(sarsa, 20, -40, 0, true);
+        sarsa.face.set(keys(t, [[4, 0], [4.1, 1], [4.2, 0]]), t > 7 ? "smile" : "calm");
+        const mr = keys(t, [[0.4, 0], [3.0, 1]]);
+        men.pose(t, mr > 0 && mr < 1 ? 1 : 0, -mr * 560, keys(t, [[7.2, 0], [7.8, 1]]));
+        // chests open; coins arc out and land
+        chests.forEach((c, i) => c.lid.setAttribute("transform", `translate(80,-80) rotate(${(keys(t, [[2.5 + i * 0.2, 0], [2.9 + i * 0.2, 1]]) * 118).toFixed(2)})`));
+        coins.forEach((c) => {
+          const u = Math.max(0, t - c.t0);
+          const land = c.y + 120;
+          let x = c.x + c.vx * Math.min(u, 0.9), y = c.y + c.vy * u + 900 * u * u;
+          if (y > land) y = land;
+          c.e.setAttribute("cx", x.toFixed(1));
+          c.e.setAttribute("cy", y.toFixed(1));
+          c.e.setAttribute("rx", (12 * Math.abs(Math.cos(t * 8 + c.ph)) + 2).toFixed(1));
+          c.e.setAttribute("opacity", u > 0 ? 1 : 0);
+        });
+        goldglow.setAttribute("opacity", (keys(t, [[2.6, 0], [3.2, 1]]) * (0.8 + 0.2 * Math.sin(t * 6))).toFixed(3));
+        // the fortress comes down on "tore down their fortress"
+        fort.blocks.forEach((b, i) => {
+          const [t0, dir] = fall[i];
+          const u = keys(t, [[t0, 0], [t0 + 0.9, 1]]);
+          const cx = [-200, 200, 0][i];
+          b.setAttribute("transform", `translate(0,${(u * u * 260).toFixed(1)}) rotate(${(u * dir * 26).toFixed(2)},${cx},0)`);
+          b.setAttribute("opacity", (1 - keys(t, [[t0 + 0.5, 0], [t0 + 1.1, 1]])).toFixed(3));
+        });
+        if (fort.wave) fort.wave(t);
+        const rh = keys(t, [[5.9, 0], [7.4, 1]]);
+        rub.setAttribute("d", `M120,1490 C200,${(1490 - rh * 110).toFixed(1)} 320,${(1490 - rh * 170).toFixed(1)} 460,${(1490 - rh * 140).toFixed(1)} C560,${(1490 - rh * 200).toFixed(1)} 700,${(1490 - rh * 130).toFixed(1)} 1000,1490 Z`);
+        dustB(t);
+        const ts = t - 5.7;
+        const sh = ts > 0 ? Math.exp(-ts * 2.5) * 14 : 0;
+        shake.setAttribute("transform", `translate(${(Math.sin(t * 60) * sh).toFixed(2)},${(Math.cos(t * 47) * sh).toFixed(2)})`);
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      stamp(tl, "DEBARWA", 0.6, 8.6);
+      tl.fromTo("#t-world", { scale: 1.3, x: 120, svgOrigin: "540 1600" }, { scale: 1.42, x: 40, y: -40, duration: 2.4, ease: "sine.inOut" }, 0);
+      tl.to("#t-world", { scale: 1.62, x: 170, y: -220, duration: 1.6, ease: "power2.inOut" }, 2.3);
+      tl.to("#t-world", { scale: 1.18, x: 0, y: 0, duration: 1.6, ease: "power2.inOut" }, 4.6);
+      tl.to("#t-world", { scale: 1.26, duration: 2.8, ease: "sine.inOut" }, 6.2);
+
+      window.__timelines["debarwa"] = tl;
+    })();
+  </script>
+</template>

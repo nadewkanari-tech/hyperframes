@@ -1,0 +1,159 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #a8b8a0;
+    }
+    #o-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="oromo" data-width="1080" data-height="1920">
+    <svg id="o-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <defs>
+        <linearGradient id="o-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#7a9ab8" />
+          <stop offset="0.6" stop-color="#e8dcb0" />
+        </linearGradient>
+      </defs>
+      <g id="o-world" filter="url(#o-boil)">
+        <g id="o-field">
+          <rect x="-300" y="-300" width="1680" height="2600" fill="url(#o-sky)" />
+          <g id="o-far"></g>
+          <path fill="#7a9a5a" stroke="#22140f" stroke-width="5" d="M-300,2300 L-300,1500 C200,1480 700,1500 1400,1470 L1400,2300 Z" />
+          <path fill="url(#o-hatch)" d="M-300,1890 C200,1870 700,1890 1400,1870 L1400,2300 L-300,2300 Z" />
+          <g id="o-oromo"></g>
+          <g id="o-eth"></g>
+          <g id="o-horse"></g>
+        </g>
+        <g id="o-map">
+          <rect x="-200" y="-300" width="1480" height="2600" fill="#e8d4a8" />
+          <rect x="-200" y="-300" width="1480" height="2600" fill="url(#o-hatch)" opacity="0.22" />
+          <path id="o-sea" fill="#9cc4b4" />
+          <path id="o-land" fill="#ecd9ae" stroke="#2b1b12" stroke-width="5" stroke-linejoin="round" />
+          <path id="o-plateau" fill="#d8bc88" stroke="#2b1b12" stroke-width="4" stroke-dasharray="10 8" />
+          <g id="o-hills"></g>
+          <path id="o-trail" fill="none" stroke="#8a1f1a" stroke-width="8" stroke-linecap="round" />
+          <g id="o-labels"></g>
+          <g id="o-arrows"></g>
+          <g id="o-crown"></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "o";
+      /*@COMMON*/
+      const DUR = 10;
+      const tl = gsap.timeline({ paused: true });
+      stdDefs(document.getElementById("o-svg"));
+      const R = rng(91);
+      // ---- the field
+      drawAmbas(document.getElementById("o-far"), 1400, ["#8a9aa0", "#6a7a80"], 14);
+      const oro = army(document.getElementById("o-oromo"), { who: ["oromo", "oromo2"], rows: 2, cols: 3, x: -500, y: 1720, dx: 120, H: 320, rowDy: 70, rowDx: 50, seed: 3, weapon: "spear", shields: true, facing: "right" });
+      const eth = army(document.getElementById("o-eth"), { who: ["warrior", "warrior2"], rows: 2, cols: 3, x: 1300, y: 1720, dx: 120, H: 330, rowDy: 70, rowDx: 50, seed: 7, weapon: "spear", shields: true });
+      const horse = drawHorse(document.getElementById("o-horse"), 1, "#e8e0d0", "#7a1f3a");
+      const sarsa = mount(horse, "sarsa", 310);
+      const sword = scimitar(sarsa.hand, 130);
+      // ---- the map of the highlands
+      const P = (lon, lat) => [540 + (lon - 38.5) * 230, 1150 + (12 - lat) * 230];
+      function smooth(pts, closed) {
+        const p = pts.map(([lo, la]) => P(lo, la));
+        let d = `M${p[0][0].toFixed(1)},${p[0][1].toFixed(1)}`;
+        const n = p.length;
+        const at = (i) => (closed ? p[(i + n) % n] : p[Math.max(0, Math.min(n - 1, i))]);
+        const last = closed ? n : n - 1;
+        for (let i = 0; i < last; i++) {
+          const p0 = at(i - 1), p1 = at(i), p2 = at(i + 1), p3 = at(i + 2);
+          const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+          const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+          d += ` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+        }
+        return d + (closed ? " Z" : "");
+      }
+      document.getElementById("o-sea").setAttribute("d", "M-200,-300 L1280,-300 L1280,2300 L-200,2300 Z");
+      document.getElementById("o-land").setAttribute("d", smooth([[30, 24], [36.0, 22.0], [37.2, 19.6], [38.2, 18.0], [39.0, 16.6], [39.45, 15.62], [39.72, 15.25], [40.4, 14.7], [41.5, 13.8], [42.7, 12.9], [43.3, 12.4], [43.1, 11.6], [44.5, 10.4], [47, 11], [50, 11.5], [50, 0], [30, 0]], true));
+      document.getElementById("o-plateau").setAttribute("d", smooth([[37.0, 15.0], [38.6, 15.4], [39.6, 14.3], [39.8, 12.5], [40.0, 10.5], [39.8, 8.8], [38.6, 8.0], [37.2, 8.4], [35.8, 9.4], [35.6, 11.2], [36.0, 13.2]], true));
+      const hg = document.getElementById("o-hills");
+      for (let i = 0; i < 60; i++) {
+        const lo = 36.2 + R() * 3.4, la = 8.8 + R() * 5.8;
+        const [x, y] = P(lo, la), s = 0.6 + R() * 0.5;
+        if (Math.hypot(lo - 37.3, la - 12) < 0.5) continue;
+        el("path", { d: `M${x - 26 * s},${y} L${x - 6 * s},${y - 30 * s} L${x + 10 * s},${y - 26 * s} L${x + 26 * s},${y} Z`, fill: "#c8a878", stroke: "#2b1b12", "stroke-width": 2.5 }, hg);
+      }
+      const tana = P(37.3, 12.0);
+      el("ellipse", { cx: tana[0], cy: tana[1], rx: 64, ry: 84, fill: "#9cc4b4", stroke: "#2b1b12", "stroke-width": 4 }, hg);
+      const lab = document.getElementById("o-labels");
+      const txt = (x, y, s, size, it, col) => { const e = el("text", { x, y, "text-anchor": "middle", "font-family": it ? "EB Garamond, serif" : "Playfair Display, serif", "font-style": it ? "italic" : "normal", "font-weight": 700, "font-size": size, fill: col || "#2b1b12", stroke: "#ecd9ae", "stroke-width": 6, "paint-order": "stroke", "letter-spacing": it ? 0 : 4 }, lab); e.textContent = s; return e; };
+      const SH = P(39.2, 9.4), DM = P(37.6, 12.5);
+      txt(SH[0], SH[1] + 80, "SHEWA", 60);
+      txt(tana[0], tana[1] + 140, "Lake Tana", 48, true);
+      txt(DM[0] + 230, DM[1] - 20, "DEMBIYA", 56);
+      txt(P(41.2, 15.2)[0] + 30, P(41.2, 15.2)[1], "Red Sea", 40, true, "#3a5a50");
+      const ms = P(39.45, 15.61);
+      el("circle", { cx: ms[0], cy: ms[1], r: 9, fill: "#2b1b12" }, lab);
+      txt(ms[0] - 20, ms[1] + 50, "Massawa", 44, true);
+      // southern peoples moving north: soft arrows
+      const ag = document.getElementById("o-arrows");
+      const arrows = [[38.0, 7.6, 38.4, 9.6], [39.4, 7.4, 39.3, 9.2], [40.4, 8.4, 40.0, 10.2]].map(([a, b, c, d]) => {
+        const [x0, y0] = P(a, b), [x1, y1] = P(c, d);
+        const p = el("path", { d: `M${x0},${y0} Q${(x0 + x1) / 2 + 30},${(y0 + y1) / 2} ${x1},${y1}`, fill: "none", stroke: "#6a4a2a", "stroke-width": 10, "stroke-linecap": "round", opacity: 0.75 }, ag);
+        const L = p.getTotalLength();
+        const head = el("path", { d: "M-18,10 L0,-16 L18,10 Z", fill: "#6a4a2a", opacity: 0.75 }, ag);
+        return { p, L, head };
+      });
+      // the crown moves from Shewa to Dembiya
+      const trail = document.getElementById("o-trail");
+      trail.setAttribute("d", `M${SH[0]},${SH[1]} C${SH[0] - 40},${SH[1] - 200} ${DM[0] + 120},${DM[1] + 260} ${DM[0]},${DM[1]}`);
+      const TL = trail.getTotalLength();
+      const crown = el("g", {}, document.getElementById("o-crown"));
+      el("circle", { r: 52, fill: "#f3e4c3", stroke: "#2b1b12", "stroke-width": 4 }, crown);
+      crownFor({ fa: 40, fb: 44, head0: el("g", { transform: "translate(0,46)" }, crown) });
+      const map = document.getElementById("o-map");
+
+      const clock = { t: 0 };
+      function render(t) {
+        boilTick(t);
+        // the field: two forces close on each other in the hills
+        const adv = keys(t, [[0, 0], [3.6, 1]]);
+        oro.pose(t, adv < 1 ? 1 : 0, adv * 520, keys(t, [[2.6, 0], [3.2, 1]]));
+        eth.pose(t, adv < 1 ? 1 : 0, -adv * 520, keys(t, [[2.8, 0], [3.4, 1]]));
+        horse.G.setAttribute("transform", `translate(${(1450 - adv * 520).toFixed(1)},1840) scale(0.95)`);
+        horse.set(t, adv < 1 ? 1 : 0.1, 8);
+        poseArm(sarsa, 60 + keys(t, [[2.6, 0], [3.2, 60]]), -40);
+        sword.setAttribute("transform", "rotate(-40)");
+        poseArm(sarsa, 30, -40, 0, true);
+        sarsa.face.set(0, "calm");
+        // the map card slides up over the field
+        const up = keys(t, [[4.2, 0], [4.9, 1]]);
+        map.setAttribute("transform", `translate(0,${((1 - up) * 2400).toFixed(1)}) rotate(${((1 - up) * 6).toFixed(2)},540,960)`);
+        map.setAttribute("display", up > 0 ? "inline" : "none");
+        arrows.forEach((a, i) => {
+          const u = keys(t, [[4.9 + i * 0.15, 0], [6.0 + i * 0.15, 1]]);
+          a.p.setAttribute("stroke-dasharray", `${(u * a.L).toFixed(1)} ${a.L}`);
+          const q = a.p.getPointAtLength(u * a.L), q0 = a.p.getPointAtLength(Math.max(0, u * a.L - 4));
+          a.head.setAttribute("transform", `translate(${q.x.toFixed(1)},${q.y.toFixed(1)}) rotate(${(Math.atan2(q.y - q0.y, q.x - q0.x) * 57.3 + 90).toFixed(1)})`);
+          a.head.setAttribute("opacity", u > 0.05 ? 0.75 : 0);
+        });
+        const mv = keys(t, [[6.2, 0], [8.0, 1]]);
+        trail.setAttribute("stroke-dasharray", `${(mv * TL).toFixed(1)} ${TL}`);
+        const c = trail.getPointAtLength(mv * TL);
+        crown.setAttribute("transform", `translate(${c.x.toFixed(1)},${c.y.toFixed(1)}) scale(${(1 + Math.sin(mv * Math.PI) * 0.15).toFixed(3)})`);
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      stamp(tl, "WARS IN THE SOUTH", 0.6, 4.0);
+      stamp(tl, "THE COURT MOVES NORTH", 6.4, 9.6);
+      tl.fromTo("#o-world", { scale: 1.4, x: 0, svgOrigin: "540 1700" }, { scale: 1.5, x: -40, duration: 4.2, ease: "sine.inOut" }, 0);
+      tl.to("#o-world", { scale: 1.0, x: 0, y: 0, duration: 0.8, ease: "power2.inOut" }, 4.2);
+      tl.to("#o-world", { scale: 1.08, duration: 4.8, ease: "sine.inOut" }, 5.0);
+
+      window.__timelines["oromo"] = tl;
+    })();
+  </script>
+</template>

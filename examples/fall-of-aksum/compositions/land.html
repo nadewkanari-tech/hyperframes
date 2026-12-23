@@ -1,0 +1,299 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #e9dcb8;
+    }
+    #root .layer {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 1080px;
+    }
+    .cap {
+      position: absolute;
+      left: 210px;
+      bottom: 140px;
+      max-width: 980px;
+      padding: 26px 44px 30px;
+      color: #2b1b12;
+    }
+    .cap .plate {
+      position: absolute;
+      inset: 0;
+      background: #f3e4c3;
+      box-shadow: 0 14px 34px rgba(40, 20, 8, 0.35);
+    }
+    .cap .date {
+      position: relative;
+      font-family: "EB Garamond", serif;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 0.3em;
+      color: #8f3519;
+    }
+    .cap .line {
+      position: relative;
+      font-family: "EB Garamond", serif;
+      font-weight: 500;
+      font-size: 44px;
+      line-height: 1.16;
+      margin-top: 6px;
+    }
+    .cap .sub {
+      position: relative;
+      font-family: "EB Garamond", serif;
+      font-style: italic;
+      font-size: 30px;
+      color: #4a3322;
+      margin-top: 8px;
+    }
+    .cap .w {
+      display: inline-block;
+    }
+  </style>
+  <div id="root" data-composition-id="land" data-width="1920" data-height="1080">
+    <svg width="0" height="0" style="position: absolute" data-layout-ignore>
+      <defs>
+        <filter id="l-boil" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence id="l-turb" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="l-rough" x="-5%" y="-10%" width="110%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="4" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="12" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <pattern id="l-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+          <line x1="0" y1="0" x2="0" y2="9" stroke="#2b1b12" stroke-width="1.6" stroke-opacity="0.3" />
+        </pattern>
+        <linearGradient id="l-sky1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#b7cfc6" />
+          <stop offset="0.6" stop-color="#ece3c2" />
+        </linearGradient>
+        <linearGradient id="l-sky2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#d9a56a" />
+          <stop offset="0.6" stop-color="#f1cf8f" />
+        </linearGradient>
+        <radialGradient id="l-sunglow" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#fff0c2" stop-opacity="0.9" />
+          <stop offset="1" stop-color="#f7b864" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+    </svg>
+
+    <svg class="layer" id="l-skyl" width="1920" viewBox="0 0 1920 1080" data-layout-ignore>
+      <rect width="1920" height="1080" fill="url(#l-sky1)" />
+      <rect id="l-hot" width="1920" height="1080" fill="url(#l-sky2)" opacity="0" />
+      <g id="l-sun" transform="translate(1380,230)">
+        <circle id="l-sunhalo" r="240" fill="url(#l-sunglow)" opacity="0.5" />
+        <circle id="l-sundisc" r="64" fill="#fff1c8" stroke="#c98a3a" stroke-width="3" filter="url(#l-boil)" />
+      </g>
+    </svg>
+    <svg class="layer" id="l-cloudl" width="1920" viewBox="0 0 1920 1080" data-layout-ignore>
+      <g id="l-cloud" filter="url(#l-boil)">
+        <g id="l-virga" stroke="#7d8790" stroke-width="3" stroke-linecap="round" opacity="0.7">
+          <path d="M60,90 l-14,90" />
+          <path d="M110,96 l-16,110" />
+          <path d="M160,92 l-14,84" />
+          <path d="M210,96 l-16,120" />
+          <path d="M260,92 l-14,96" />
+          <path d="M310,94 l-12,74" />
+        </g>
+        <path
+          id="l-cloudbody"
+          d="M20,90 C10,50 60,26 100,40 C120,0 200,-10 230,30 C270,6 340,20 348,60 C390,60 404,96 370,108 L40,108 C10,106 4,96 20,90 Z"
+          fill="#a2a9ad"
+          stroke="#2b1b12"
+          stroke-width="3"
+        />
+        <path d="M60,96 C120,86 200,90 330,94" fill="none" stroke="#7f878c" stroke-width="3" />
+      </g>
+    </svg>
+    <svg class="layer" id="l-far" width="2200" viewBox="0 0 2200 1080" data-layout-ignore>
+      <path
+        filter="url(#l-boil)"
+        fill="#a7a596"
+        stroke="#4f4a44"
+        stroke-width="2.5"
+        stroke-opacity="0.5"
+        d="M-20,1100 L-20,560 C60,556 100,520 150,512 L320,508 C360,514 380,556 450,566 C540,576 580,540 650,530 L830,526 C870,532 890,572 960,580 C1050,590 1100,556 1170,546 L1360,542 C1400,548 1420,590 1490,598 C1580,606 1620,574 1690,566 L1880,562 C1920,568 1940,600 2010,606 C2080,610 2140,600 2220,598 L2220,1100 Z"
+      />
+    </svg>
+    <svg class="layer" id="l-hills" width="2700" viewBox="0 0 2700 1080" data-layout-ignore>
+      <g filter="url(#l-boil)">
+        <path
+          id="l-hillfill"
+          fill="#7f8b43"
+          stroke="#2b1b12"
+          stroke-width="3"
+          d="M-20,1100 L-20,700 C120,640 280,590 460,596 C640,602 720,670 880,676 C1040,682 1140,610 1320,604 C1500,598 1600,664 1760,672 C1920,680 2040,620 2220,616 C2400,612 2560,660 2720,680 L2720,1100 Z"
+        />
+        <g id="l-gullies" fill="none" stroke="#6b4a2a" stroke-width="5" stroke-linecap="round">
+          <path class="l-gully" d="M460,612 C450,660 476,700 452,760 C440,800 460,840 450,900" />
+          <path class="l-gully" d="M380,626 C396,676 370,720 390,790" />
+          <path class="l-gully" d="M1320,618 C1306,670 1334,720 1310,790 C1300,830 1320,880 1306,940" />
+          <path class="l-gully" d="M1240,630 C1256,680 1232,730 1250,800" />
+          <path class="l-gully" d="M2220,630 C2206,682 2232,730 2210,800 C2200,846 2220,890 2210,950" />
+          <path class="l-gully" d="M2140,640 C2156,690 2132,740 2150,810" />
+          <path class="l-gully" d="M880,690 C870,730 890,770 874,820" />
+          <path class="l-gully" d="M1760,686 C1750,726 1770,770 1754,820" />
+        </g>
+        <g id="l-stumps" fill="#6b4226" stroke="#2b1b12" stroke-width="2"></g>
+        <g id="l-trees"></g>
+      </g>
+    </svg>
+    <svg class="layer" id="l-fields" width="3000" viewBox="0 0 3000 1080" data-layout-ignore>
+      <g filter="url(#l-boil)">
+        <path id="l-fieldfill" fill="#9a9a4c" stroke="#2b1b12" stroke-width="3" d="M-20,1100 L-20,860 C400,830 900,840 1400,850 C1900,860 2400,836 3020,846 L3020,1100 Z" />
+        <g id="l-furrows" fill="none" stroke="#5f6a2c" stroke-width="3" stroke-opacity="0.8"></g>
+        <path fill="url(#l-hatch)" d="M-20,1100 L-20,960 C800,940 1800,960 3020,940 L3020,1100 Z" />
+      </g>
+    </svg>
+    <svg class="layer" id="l-fg" width="3400" viewBox="0 0 3400 1080" data-layout-ignore>
+      <g filter="url(#l-boil)" stroke="#2b1b12" stroke-width="3" stroke-linejoin="round">
+        <path fill="#7a5a36" d="M-20,1100 L-20,990 C200,970 400,980 560,1010 C640,1026 700,1060 720,1100 Z" />
+        <path fill="#7a5a36" d="M1700,1100 C1800,1030 2000,1000 2200,998 C2400,996 2560,1030 2620,1100 Z" />
+        <path fill="#8a5a34" d="M1500,1010 L1504,948 C1530,940 1580,940 1604,948 L1608,1010 Z" />
+        <ellipse cx="1554" cy="948" rx="50" ry="12" fill="#c69a64" />
+        <path fill="none" d="M1530,948 C1544,940 1566,940 1580,948 M1540,950 C1550,946 1560,946 1568,950" stroke-width="2" />
+        <path fill="#6b4226" d="M1600,930 L1616,936 L1580,1010 L1566,1004 Z" />
+        <path fill="#9aa0a4" d="M1594,918 C1612,904 1640,910 1648,930 L1620,944 Z" />
+        <path fill="none" stroke="#5a3a22" stroke-width="7" stroke-linecap="round" d="M2300,1000 C2296,940 2310,880 2290,820 M2296,900 C2330,880 2350,860 2370,830 M2294,940 C2260,920 2240,890 2230,860" />
+      </g>
+    </svg>
+
+    <div class="cap" id="l-cap1">
+      <div class="plate" style="filter: url(#l-rough)"></div>
+      <div class="date">AT HOME</div>
+      <div class="line">The land itself grew tired.</div>
+      <div class="sub">Forests fell for fuel, farms and building.</div>
+    </div>
+    <div class="cap" id="l-cap2">
+      <div class="plate" style="filter: url(#l-rough)"></div>
+      <div class="line">Soil washed off the hills, and the rains grew unreliable.</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const DUR = 9;
+      const tl = gsap.timeline({ paused: true });
+      const NS = "http://www.w3.org/2000/svg";
+      function rng(seed) {
+        let s = seed >>> 0;
+        return () => {
+          s = (s * 1664525 + 1013904223) >>> 0;
+          return s / 4294967296;
+        };
+      }
+      function el(tag, attrs, parent) {
+        const e = document.createElementNS(NS, tag);
+        for (const k in attrs) e.setAttribute(k, attrs[k]);
+        if (parent) parent.appendChild(e);
+        return e;
+      }
+      // hill surface height at x (matches the hill path closely enough to plant trees)
+      const hill = document.getElementById("l-hillfill");
+      const HL = hill.getTotalLength();
+      const samples = [];
+      for (let i = 0; i <= 600; i++) {
+        const p = hill.getPointAtLength((i / 600) * HL);
+        if (p.y < 1000) samples.push(p);
+      }
+      const yAt = (x) => {
+        let best = samples[0];
+        for (const p of samples) if (Math.abs(p.x - x) < Math.abs(best.x - x)) best = p;
+        return best.y;
+      };
+      // forest
+      const R = rng(33);
+      const tg = document.getElementById("l-trees");
+      const sg = document.getElementById("l-stumps");
+      const trees = [];
+      for (let i = 0; i < 46; i++) {
+        const x = 30 + i * 58 + R() * 30;
+        const y = yAt(x) + 8 + R() * 50;
+        const s = 0.7 + R() * 0.5;
+        const g = el("g", {}, tg);
+        el("path", { d: `M${x},${y} L${x},${y - 18 * s}`, stroke: "#4a3324", "stroke-width": 5 * s }, g);
+        if (i % 4 === 0) {
+          el("path", { d: `M${x - 44 * s},${y - 60 * s} C${x - 20 * s},${y - 82 * s} ${x + 30 * s},${y - 84 * s} ${x + 50 * s},${y - 64 * s} C${x + 30 * s},${y - 56 * s} ${x - 20 * s},${y - 54 * s} ${x - 44 * s},${y - 60 * s} Z M${x},${y - 18 * s} L${x},${y - 60 * s}`, fill: "#55692c", stroke: "#2b1b12", "stroke-width": 2 }, g);
+        } else {
+          el("path", { d: `M${x - 20 * s},${y - 14 * s} C${x - 24 * s},${y - 56 * s} ${x - 9 * s},${y - 92 * s} ${x},${y - 110 * s} C${x + 9 * s},${y - 92 * s} ${x + 24 * s},${y - 56 * s} ${x + 20 * s},${y - 14 * s} Z`, fill: i % 3 ? "#4b6128" : "#5c7030", stroke: "#2b1b12", "stroke-width": 2 }, g);
+        }
+        const st = el("rect", { x: x - 5 * s, y: y - 8 * s, width: 10 * s, height: 9 * s, opacity: 0 }, sg);
+        trees.push({ g, st, x, y, dir: R() > 0.5 ? 1 : -1 });
+      }
+      // furrows
+      const fg = document.getElementById("l-furrows");
+      for (let i = 0; i < 9; i++) {
+        const y = 880 + i * 10;
+        el("path", { d: `M-20,${y} C600,${y - 10} 1400,${y + 8} 2200,${y - 4} C2600,${y - 8} 2800,${y} 3020,${y - 6}` }, fg);
+      }
+
+      const turb = document.getElementById("l-turb");
+      const clock = { t: 0 };
+      function render(t) {
+        turb.setAttribute("seed", 1 + (Math.floor(t * 12) % 6));
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+
+      // camera trucks LEFT
+      const cam = (sel, dx) => tl.fromTo(sel, { x: 0 }, { x: dx, duration: DUR, ease: "none" }, 0);
+      cam("#l-far", -160);
+      cam("#l-hills", -560);
+      cam("#l-fields", -900);
+      cam("#l-fg", -1300);
+
+      // forest falls in a wave, tree by tree (each leaves a stump)
+      trees.forEach((tr, i) => {
+        const at = 0.9 + i * 0.075;
+        tl.to(tr.st, { opacity: 1, duration: 0.01 }, at);
+        tl.fromTo(tr.g, { rotation: 0 }, { rotation: 84 * tr.dir, svgOrigin: `${tr.x} ${tr.y}`, duration: 0.55, ease: "power2.in" }, at);
+        tl.to(tr.g, { opacity: 0, duration: 0.3, ease: "power1.in" }, at + 0.5);
+      });
+      // the hills dry out; gullies cut into the bare slopes
+      tl.to("#l-hillfill", { attr: { fill: "#c39a5e" }, duration: 4.0, ease: "power1.inOut" }, 2.2);
+      tl.to("#l-fieldfill", { attr: { fill: "#c7a86a" }, duration: 4.0, ease: "power1.inOut" }, 3.0);
+      tl.to("#l-furrows", { attr: { stroke: "#8a6a3a" }, duration: 4.0, ease: "power1.inOut" }, 3.0);
+      document.querySelectorAll(".l-gully").forEach((g, i) => {
+        const L = g.getTotalLength();
+        g.setAttribute("stroke-dasharray", `${L} ${L}`);
+        tl.fromTo(g, { attr: { "stroke-dashoffset": L } }, { attr: { "stroke-dashoffset": 0 }, duration: 1.4, ease: "power2.out" }, 4.6 + i * 0.12);
+      });
+      // the sky heats; a rain cloud passes, its rain never reaching the ground
+      tl.to("#l-hot", { opacity: 1, duration: 5.0, ease: "power1.inOut" }, 2.5);
+      tl.fromTo("#l-sundisc", { attr: { r: 64 } }, { attr: { r: 88 }, duration: 5.0, ease: "power1.inOut" }, 2.5);
+      tl.fromTo("#l-sunhalo", { opacity: 0.5 }, { opacity: 1, duration: 5.0, ease: "power1.inOut" }, 2.5);
+      tl.fromTo("#l-cloud", { x: 1960, y: 230, opacity: 1 }, { x: 900, y: 230, duration: 4.4, ease: "power1.out" }, 4.2);
+      tl.fromTo("#l-virga", { scaleY: 1 }, { scaleY: 0.2, transformOrigin: "50% 0%", duration: 2.2, ease: "power2.in" }, 6.0);
+      tl.to("#l-cloudbody", { attr: { fill: "#e6d7b4" }, duration: 2.0, ease: "power1.in" }, 6.6);
+      tl.to("#l-cloud", { opacity: 0, duration: 1.0, ease: "power1.in" }, 7.8);
+
+      function cap(id, tIn, tOut) {
+        const root = document.getElementById(id);
+        const plate = root.querySelector(".plate");
+        root.querySelectorAll(".date,.line,.sub").forEach((p) => {
+          p.innerHTML = p.textContent
+            .trim()
+            .split(/\s+/)
+            .map((w) => '<span class="w">' + w + "</span>")
+            .join(" ");
+        });
+        const ws = root.querySelectorAll(".w");
+        tl.fromTo(plate, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: "power3.out" }, tIn);
+        tl.fromTo(ws, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, stagger: 0.03, ease: "power2.out" }, tIn + 0.15);
+        if (tOut != null) {
+          tl.to(ws, { opacity: 0, filter: "blur(6px)", duration: 0.2, stagger: 0.01, ease: "power2.in" }, tOut);
+          tl.to(plate, { clipPath: "inset(0% 0% 0% 100%)", duration: 0.3, ease: "power3.in" }, tOut + 0.12);
+        }
+      }
+      cap("l-cap1", 0.6, 4.2);
+      cap("l-cap2", 4.7, null);
+
+      window.__timelines["land"] = tl;
+    })();
+  </script>
+</template>

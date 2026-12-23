@@ -1,0 +1,167 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #e8d4a8;
+    }
+    #m-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="map" data-width="1080" data-height="1920">
+    <svg id="m-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+      <g id="m-world" filter="url(#m-boil)">
+        <rect x="-600" y="-600" width="2400" height="3200" fill="#e8d4a8" />
+        <rect x="-600" y="-600" width="2400" height="3200" fill="url(#m-hatch)" opacity="0.25" />
+        <path id="m-sea" fill="#9cc4b4" />
+        <g id="m-ripples" fill="none" stroke="#5f8a7c" stroke-linejoin="round"></g>
+        <path id="m-land" fill="#ecd9ae" stroke="#2b1b12" stroke-width="5" stroke-linejoin="round" />
+        <g id="m-hills"></g>
+        <path id="m-habesh" fill="#c8403a" opacity="0" stroke="#8a1f1a" stroke-width="5" stroke-dasharray="14 10" />
+        <path id="m-habeshH" fill="url(#m-hatch)" opacity="0" />
+        <path id="m-route" fill="none" stroke="#8a1f1a" stroke-width="8" stroke-linecap="round" />
+        <g id="m-places"></g>
+        <g id="m-march"></g>
+        <g id="m-pins"></g>
+        <text id="m-hlabel" x="560" y="560" text-anchor="middle" font-family="Playfair Display, serif" font-weight="700" font-size="120" letter-spacing="14" fill="#8a1f1a" stroke="#f3e4c3" stroke-width="6" paint-order="stroke" opacity="0">HABESH</text>
+        <text id="m-hsub" x="560" y="626" text-anchor="middle" font-family="EB Garamond, serif" font-style="italic" font-weight="700" font-size="46" fill="#2b1b12" opacity="0">an Ottoman province</text>
+        <g id="m-compass" transform="translate(150,1560)"></g>
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const FX = "m";
+      /*@COMMON*/
+      const DUR = 10;
+      const tl = gsap.timeline({ paused: true });
+      stdDefs(document.getElementById("m-svg"));
+      const P = (lon, lat) => [740 + (lon - 39.45) * 260, 1000 + (15.61 - lat) * 268];
+      function smooth(pts, closed) {
+        const p = pts.map(([lo, la]) => P(lo, la));
+        let d = `M${p[0][0].toFixed(1)},${p[0][1].toFixed(1)}`;
+        const n = p.length;
+        const at = (i) => (closed ? p[(i + n) % n] : p[Math.max(0, Math.min(n - 1, i))]);
+        const last = closed ? n : n - 1;
+        for (let i = 0; i < last; i++) {
+          const p0 = at(i - 1), p1 = at(i), p2 = at(i + 1), p3 = at(i + 2);
+          const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+          const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+          d += ` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+        }
+        return d + (closed ? " Z" : "");
+      }
+      // the African shore of the Red Sea, Suakin to the Bab-el-Mandeb
+      const COAST = [[30, 24], [35.5, 23.9], [36.0, 22.0], [37.2, 19.6], [37.5, 18.7], [38.2, 18.0], [38.6, 17.2], [39.0, 16.6], [39.25, 16.0], [39.45, 15.62], [39.6, 15.5], [39.72, 15.25], [39.95, 15.3], [40.05, 15.1], [40.4, 14.7], [40.8, 14.4], [41.5, 13.8], [42.2, 13.2], [42.7, 12.9], [43.3, 12.4], [43.1, 11.6], [43.6, 11.0], [43, 2], [30, 2]];
+      const land = smooth(COAST, true);
+      document.getElementById("m-land").setAttribute("d", land);
+      document.getElementById("m-sea").setAttribute("d", "M-600,-600 L1800,-600 L1800,2600 L-600,2600 Z");
+      // ripples: the coastline echoed out to sea, the old cartographer's way
+      const rg = document.getElementById("m-ripples");
+      [10, 22, 36, 52].forEach((o, i) => el("path", { d: land, transform: `translate(${o},${-o * 0.25})`, "stroke-width": 3 - i * 0.5, opacity: 0.8 - i * 0.15 }, rg));
+      // the Dahlak islands
+      [[40.1, 15.75, 16, 10], [40.3, 15.9, 10, 7], [39.95, 15.95, 8, 5]].forEach(([lo, la, rx, ry]) => { const [x, y] = P(lo, la); el("ellipse", { cx: x, cy: y, rx: rx * 2, ry: ry * 2, fill: "#ecd9ae", stroke: "#2b1b12", "stroke-width": 3.5 }, document.getElementById("m-land").parentNode); });
+      // the highlands: inked mountain glyphs on the plateau
+      const R = rng(17);
+      const hg = document.getElementById("m-hills");
+      for (let i = 0; i < 120; i++) {
+        const lo = 36.9 + R() * 2.6, la = 9.5 + R() * 6.3;
+        if (lo > 38.6 + (la - 13) * 0.25 && la > 13) continue;
+        const [x, y] = P(lo, la), s = 0.7 + R() * 0.6;
+        el("path", { d: `M${x - 30 * s},${y} L${x - 8 * s},${y - 34 * s} L${x + 10 * s},${y - 30 * s} L${x + 30 * s},${y} Z`, fill: "#c8a878", stroke: "#2b1b12", "stroke-width": 3 }, hg);
+        el("path", { d: `M${x + 2 * s},${y - 32 * s} L${x + 30 * s},${y} L${x + 8 * s},${y} Z`, fill: `url(#${FX}-hatch)` }, hg);
+      }
+      const tana = P(37.3, 12.0);
+      el("ellipse", { cx: tana[0], cy: tana[1], rx: 70, ry: 90, fill: "#9cc4b4", stroke: "#2b1b12", "stroke-width": 4 }, hg);
+      // places
+      const pg = document.getElementById("m-places");
+      const place = (lo, la, name, dx, dy, big) => {
+        const [x, y] = P(lo, la);
+        el("circle", { cx: x, cy: y, r: big ? 12 : 9, fill: "#2b1b12" }, pg);
+        const tx = el("text", { x: x + dx, y: y + dy, "font-family": "EB Garamond, serif", "font-weight": 700, "font-style": "italic", "font-size": big ? 50 : 42, fill: "#2b1b12", stroke: "#ecd9ae", "stroke-width": 6, "paint-order": "stroke", "text-anchor": dx < 0 ? "end" : "start" }, pg);
+        tx.textContent = name;
+        return [x, y];
+      };
+      const MAS = place(39.45, 15.61, "Massawa", -24, -18, true);
+      const ARQ = place(39.58, 15.53, "Arqiqo", 24, 40, false);
+      const DEB = place(38.83, 15.1, "Debarwa", -26, 12, true);
+      place(38.72, 14.13, "Aksum", -22, 14, false);
+      const tl2 = el("text", { x: tana[0], y: tana[1] + 10, "text-anchor": "middle", "font-family": "EB Garamond, serif", "font-style": "italic", "font-size": 32, fill: "#2b1b12" }, pg);
+      tl2.textContent = "L. Tana";
+      const sea = el("text", { x: 960, y: 760, "text-anchor": "middle", "font-family": "EB Garamond, serif", "font-style": "italic", "font-weight": 700, "font-size": 48, fill: "#3a5a50", transform: "rotate(-56,960,760)" }, pg);
+      sea.textContent = "R e d   S e a";
+      const hl = el("text", { x: 260, y: 1360, "font-family": "Playfair Display, serif", "font-weight": 700, "font-size": 50, "letter-spacing": 8, fill: "#5a3a22", opacity: 0.85 }, pg);
+      hl.textContent = "HIGHLANDS";
+      // the route: Massawa, Arqiqo, then inland to Debarwa
+      const route = document.getElementById("m-route");
+      route.setAttribute("d", `M${MAS[0]},${MAS[1]} Q${MAS[0] + 40},${MAS[1] + 10} ${ARQ[0]},${ARQ[1]} C${ARQ[0] - 60},${ARQ[1] + 80} ${DEB[0] + 120},${DEB[1] - 10} ${DEB[0]},${DEB[1]}`);
+      const RL = route.getTotalLength();
+      // pins with the crescent
+      const pins = [MAS, ARQ, DEB].map(([x, y]) => {
+        const g = el("g", {}, document.getElementById("m-pins"));
+        el("path", { d: "M0,0 L0,-90", stroke: "#2b1b12", "stroke-width": 5 }, g);
+        el("path", { d: "M0,-90 L64,-80 L60,-46 L0,-50 Z", fill: "#b8322a", stroke: "#2b1b12", "stroke-width": 3.5 }, g);
+        el("path", { d: "M30,-80 A12,12 0 1 0 30,-56 A9,9 0 1 1 30,-80 Z", fill: "#f6f1e6" }, g);
+        return { g, x, y };
+      });
+      // a tiny column of janissaries marching along the route
+      const march = [0, 1, 2, 3].map((i) => { const r = cast(document.getElementById("m-march"), i % 2 ? "jan2" : "jan", 74); musket(r.hand, 50); return r; });
+      // Habesh: the coastal strip the Ottomans claimed
+      const HAB = smooth([[37.0, 19.4], [37.5, 18.7], [38.2, 18.0], [38.6, 17.2], [39.0, 16.6], [39.25, 16.0], [39.45, 15.62], [39.6, 15.5], [39.72, 15.25], [39.5, 14.95], [38.9, 14.9], [38.6, 15.15], [38.6, 15.6], [38.4, 16.5], [37.6, 17.6], [36.7, 18.6]], true);
+      ["m-habesh", "m-habeshH"].forEach((id) => document.getElementById(id).setAttribute("d", HAB));
+      // compass rose
+      const cp = document.getElementById("m-compass");
+      el("circle", { r: 70, fill: "none", stroke: "#2b1b12", "stroke-width": 3 }, cp);
+      el("path", { d: "M0,-90 L14,0 L0,90 L-14,0 Z M-90,0 L0,14 L90,0 L0,-14 Z", fill: "#c8a878", stroke: "#2b1b12", "stroke-width": 3 }, cp);
+      const nt = el("text", { y: -100, "text-anchor": "middle", "font-family": "Playfair Display, serif", "font-weight": 700, "font-size": 36, fill: "#2b1b12" }, cp);
+      nt.textContent = "N";
+
+      const clock = { t: 0 };
+      function render(t) {
+        boilTick(t);
+        // pins drop in on "port", "Arqiqo", "Debarwa"
+        [0.6, 1.7, 3.9].forEach((t0, i) => {
+          const u = keys(t, [[t0, 0], [t0 + 0.35, 1]]);
+          const pn = pins[i];
+          pn.g.setAttribute("transform", `translate(${pn.x},${(pn.y - (1 - u) * 120).toFixed(1)}) scale(${(0.62 + 0.08 * u).toFixed(3)})`);
+          pn.g.setAttribute("opacity", u.toFixed(3));
+        });
+        const r = keys(t, [[1.5, 0], [2.0, 0.12], [2.7, 0.12], [3.9, 1]]);
+        route.setAttribute("opacity", r > 0 ? 1 : 0);
+        route.setAttribute("stroke-dasharray", `${(r * RL).toFixed(1)} ${RL}`);
+        // the column follows the head of the route
+        march.forEach((m, i) => {
+          const L = Math.max(0, r * RL - i * 34);
+          const p = route.getPointAtLength(L), q = route.getPointAtLength(Math.max(0, L - 2));
+          const dir = p.x < q.x ? 1 : -1;
+          m.P.setAttribute("transform", `translate(${p.x.toFixed(1)},${(p.y + 6).toFixed(1)}) scale(${dir},1)`);
+          m.P.setAttribute("opacity", r > 0.02 && t < 9.4 ? 1 : 0);
+          walkPose(m, t + i, r > 0 && r < 1 ? 1 : 0, 9);
+          poseArm(m, 20, -70);
+        });
+        // the province is claimed
+        const h = keys(t, [[5.2, 0], [6.4, 1]]);
+        document.getElementById("m-habesh").setAttribute("opacity", (h * 0.32).toFixed(3));
+        document.getElementById("m-habeshH").setAttribute("opacity", (h * 0.6).toFixed(3));
+        document.getElementById("m-habesh").setAttribute("stroke-dashoffset", (-t * 30).toFixed(1));
+        const hv = keys(t, [[7.5, 0], [8.0, 1]]);
+        const lab = document.getElementById("m-hlabel");
+        lab.setAttribute("opacity", hv.toFixed(3));
+        lab.setAttribute("transform", `translate(560,560) scale(${(1.25 - hv * 0.25).toFixed(3)}) translate(-560,-560)`);
+        document.getElementById("m-hsub").setAttribute("opacity", keys(t, [[8.1, 0], [8.6, 1]]).toFixed(3));
+      }
+      render(0);
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      // camera: close on the port, follow the march inland, pull back to show the province
+      tl.fromTo("#m-world", { scale: 1.9, x: -230, y: 120, svgOrigin: "740 1000" }, { scale: 1.55, x: 40, y: 60, duration: 4.4, ease: "sine.inOut" }, 0);
+      tl.to("#m-world", { scale: 1.0, x: 120, y: 260, duration: 2.6, ease: "power2.inOut" }, 4.6);
+      tl.to("#m-world", { scale: 1.04, duration: 3, ease: "sine.inOut" }, 7.2);
+
+      window.__timelines["map"] = tl;
+    })();
+  </script>
+</template>

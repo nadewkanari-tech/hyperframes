@@ -1,0 +1,33 @@
+{
+  "subs": [
+    [3, 5.38, "Ethiopia, the 1260s.", ""],
+    [5.62, 8.61, "The Zagwe kings ruled", "the highlands from Roha,"],
+    [8.66, 13.15, "where whole churches had been", "cut down into the living rock."],
+    [13.2, 16.81, "Their dynasty had held the", "throne for well over a century."],
+    [16.86, 22.06, "Its greatest king, Lalibela, gave", "that holy city its later name."],
+    [23.2, 25.93, "Far to the south, in", "Amhara, by Lake Hayq,"],
+    [25.98, 29.78, "an island monastery", "stood: Saint Stephen's."],
+    [29.9, 34.05, "Here, tradition says, a young", "local lord named Yekuno Amlak"],
+    [34.1, 38.63, "was taught by the monks, and", "by the abbot Iyasus Mo'a."],
+    [39.3, 42.63, "Who his parents were,", "we do not truly know."],
+    [42.68, 47.95, "Their names appear only in traditions", "written down long after him."],
+    [48, 50.89, "Tradition says the Zagwe", "king saw a threat in him,"],
+    [50.94, 54.23, "and jailed him on a", "mountain called Malot."],
+    [54.28, 55.95, "He escaped.", ""],
+    [56, 60.01, "He gathered allies: the lords", "of Amhara, the men of Shewa,"],
+    [60.06, 64.35, "and even the Muslim sultan", "of Shewa, who sent him help."],
+    [64.4, 68.69, "In 1270, at Ansata, his", "army crushed the Zagwe."],
+    [68.74, 73.14, "Their king fled into a", "church, and was killed there."],
+    [73.6, 76.15, "Yekuno Amlak took the throne.", ""],
+    [76.2, 81.13, "But a sword alone could not", "make a stranger a rightful king."],
+    [81.5, 85.71, "So texts written for his", "dynasty gave him a royal past:"],
+    [85.76, 87.59, "descent from the old kings of Aksum,", ""],
+    [87.64, 91.24, "and from Solomon and", "the Queen of Sheba."],
+    [92.4, 97.35, "The Kebra Nagast told that story", "some forty years after his death."],
+    [97.4, 99.99, "Historians find no evidence for it.", ""],
+    [100.04, 102.84, "It was a claim, not a fact.", ""],
+    [103.5, 109.14, "He died in 1285, and his line", "ruled Ethiopia until 1974."],
+    [110, 114.53, "But where Yekuno Amlak really", "came from, no one knows."]
+  ],
+  "vo": [3, 13.2, 23.2, 29.9, 39.3, 48, 56, 64.4, 73.6, 81.5, 92.4, 103.5]
+}
